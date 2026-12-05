@@ -13001,30 +13001,61 @@ function _F() {
                             boxShadow: "0 24px 60px -12px rgba(0, 0, 0, 0.78)"
                           },
                           children: [
-                            // Floating Top Badge (Reference Style)
+                            // Floating Top Badge (Pinned Top-Left with Inline Coordinates)
                             v.jsx("div", {
-                              className: "absolute top-3.5 sm:top-5 left-3.5 sm:left-5 z-20 pointer-events-none",
+                              style: {
+                                position: "absolute",
+                                top: "16px",
+                                left: "16px",
+                                zIndex: 20,
+                                pointerEvents: "none"
+                              },
                               children: v.jsx("span", {
-                                className: "px-3.5 py-1.5 rounded-full text-[10.5px] font-extrabold uppercase tracking-[0.18em] shadow-xl bg-[#f82793] text-white",
+                                style: {
+                                  display: "inline-block",
+                                  padding: "6px 14px",
+                                  borderRadius: "9999px",
+                                  fontSize: "10.5px",
+                                  fontWeight: 800,
+                                  textTransform: "uppercase",
+                                  letterSpacing: "0.18em",
+                                  backgroundColor: "#f82793",
+                                  color: "#ffffff",
+                                  boxShadow: "0 8px 20px rgba(0, 0, 0, 0.35)"
+                                },
                                 children: cur.badge || "30% OFF"
                               })
                             }),
 
-                            // Floating Top Right Controls (Zoom + Rating - High Contrast Dark Text & Icon)
+                            // Floating Top Right Controls (Rating + Zoom Pinned Top-Right)
                             v.jsxs("div", {
-                              className: "absolute top-3.5 sm:top-5 right-3.5 sm:right-5 z-20 flex items-center gap-2",
+                              style: {
+                                position: "absolute",
+                                top: "16px",
+                                right: "16px",
+                                zIndex: 20,
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "8px"
+                              },
                               children: [
                                 v.jsxs("div", {
-                                  className: "flex items-center gap-1.5 px-3 py-1.5 rounded-full shadow-lg pointer-events-none select-none",
                                   style: {
-                                    background: "#ffffff",
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: "6px",
+                                    padding: "6px 12px",
+                                    borderRadius: "9999px",
+                                    backgroundColor: "#ffffff",
                                     boxShadow: "0 4px 16px rgba(0, 0, 0, 0.18)",
-                                    color: "#0e0c12"
+                                    color: "#0e0c12",
+                                    pointerEvents: "none",
+                                    userSelect: "none"
                                   },
                                   children: [
-                                    v.jsx("span", { style: { color: "#d97706", fontSize: "13px" }, children: "★" }),
-                                    v.jsx("span", { style: { color: "#0e0c12", fontWeight: 800, fontSize: "12px" }, children: (cur.rating || 4.9).toFixed(1) }),
-                                    v.jsx("span", { style: { color: "rgba(14, 12, 18, 0.55)", fontWeight: 500, fontSize: "11px" }, children: "(" + (cur.reviewsCount || 348) + ")" })
+                                    v.jsx("span", { style: { color: "#d97706", fontSize: "13px", lineHeight: 1 }, children: "★" }),
+                                    v.jsx("span", { style: { color: "#0e0c12", fontWeight: 800, fontSize: "12px", lineHeight: 1 }, children: (cur.rating || 4.9).toFixed(1) }),
+                                    v.jsx("span", { style: { color: "rgba(14, 12, 18, 0.55)", fontWeight: 500, fontSize: "11px", lineHeight: 1 }, children: "(" + (cur.reviewsCount || 348) + ")" })
                                   ]
                                 }),
                                 v.jsx("button", {
@@ -13035,12 +13066,19 @@ function _F() {
                                       window.open(imgUrl, "_blank");
                                     } catch (e) { }
                                   },
-                                  className: "w-9 h-9 rounded-full flex items-center justify-center transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-lg",
                                   style: {
-                                    background: "#ffffff",
+                                    width: "36px",
+                                    height: "36px",
+                                    borderRadius: "9999px",
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    backgroundColor: "#ffffff",
                                     boxShadow: "0 4px 16px rgba(0, 0, 0, 0.18)",
                                     color: "#0e0c12",
-                                    border: "none"
+                                    border: "none",
+                                    padding: 0,
+                                    cursor: "pointer"
                                   },
                                   "aria-label": "Open full resolution image",
                                   children: v.jsx("svg", {
@@ -13079,37 +13117,96 @@ function _F() {
                               }
                             }),
 
-                            // Left Arrow Button
+                            // Left Arrow Button (Pinned Middle-Left)
                             cur.images && cur.images.length > 1 && v.jsx("button", {
                               type: "button",
                               onClick: () => scrollToSlide(activeThumb - 1),
                               disabled: activeThumb === 0,
-                              className: "absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white hover:bg-white text-black flex items-center justify-center transition-all shadow-xl hover:scale-110 active:scale-95 cursor-pointer disabled:opacity-25 disabled:pointer-events-none",
+                              style: {
+                                position: "absolute",
+                                left: "14px",
+                                top: "50%",
+                                transform: "translateY(-50%)",
+                                zIndex: 20,
+                                width: "40px",
+                                height: "40px",
+                                borderRadius: "9999px",
+                                backgroundColor: "#ffffff",
+                                color: "#000000",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                border: "none",
+                                padding: 0,
+                                boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+                                cursor: activeThumb === 0 ? "default" : "pointer",
+                                opacity: activeThumb === 0 ? 0.3 : 1,
+                                pointerEvents: activeThumb === 0 ? "none" : "auto",
+                                transition: "transform 0.2s ease, opacity 0.2s ease"
+                              },
                               "aria-label": "Previous image",
-                              children: v.jsx("span", { className: "text-lg font-bold leading-none -ml-0.5", children: "←" })
+                              children: v.jsx("span", { style: { fontSize: "18px", fontWeight: 700, lineHeight: 1 }, children: "←" })
                             }),
 
-                            // Right Arrow Button
+                            // Right Arrow Button (Pinned Middle-Right)
                             cur.images && cur.images.length > 1 && v.jsx("button", {
                               type: "button",
                               onClick: () => scrollToSlide(activeThumb + 1),
                               disabled: activeThumb === cur.images.length - 1,
-                              className: "absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white hover:bg-white text-black flex items-center justify-center transition-all shadow-xl hover:scale-110 active:scale-95 cursor-pointer disabled:opacity-25 disabled:pointer-events-none",
+                              style: {
+                                position: "absolute",
+                                right: "14px",
+                                top: "50%",
+                                transform: "translateY(-50%)",
+                                zIndex: 20,
+                                width: "40px",
+                                height: "40px",
+                                borderRadius: "9999px",
+                                backgroundColor: "#ffffff",
+                                color: "#000000",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                border: "none",
+                                padding: 0,
+                                boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+                                cursor: activeThumb === cur.images.length - 1 ? "default" : "pointer",
+                                opacity: activeThumb === cur.images.length - 1 ? 0.3 : 1,
+                                pointerEvents: activeThumb === cur.images.length - 1 ? "none" : "auto",
+                                transition: "transform 0.2s ease, opacity 0.2s ease"
+                              },
                               "aria-label": "Next image",
-                              children: v.jsx("span", { className: "text-lg font-bold leading-none -mr-0.5", children: "→" })
+                              children: v.jsx("span", { style: { fontSize: "18px", fontWeight: 700, lineHeight: 1 }, children: "→" })
                             }),
 
-                            // Slide Indicator Dots (Bottom Overlay)
+                            // Slide Indicator Dots (Pinned Bottom-Center)
                             cur.images && cur.images.length > 1 && v.jsx("div", {
-                              className: "absolute bottom-3.5 sm:bottom-4 inset-x-0 z-20 flex items-center justify-center gap-2",
+                              style: {
+                                position: "absolute",
+                                bottom: "16px",
+                                left: 0,
+                                right: 0,
+                                zIndex: 20,
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: "8px"
+                              },
                               children: cur.images.map((_, idx) => v.jsx("button", {
                                 key: idx,
                                 type: "button",
                                 onClick: () => scrollToSlide(idx),
-                                className: "transition-all cursor-pointer rounded-full " +
-                                  (activeThumb === idx
-                                    ? "w-7 h-2 bg-[#f82793] shadow-md shadow-[#f82793]/50"
-                                    : "w-2 h-2 bg-white/50 hover:bg-white/90"),
+                                style: {
+                                  width: activeThumb === idx ? "28px" : "8px",
+                                  height: "8px",
+                                  borderRadius: "9999px",
+                                  border: "none",
+                                  padding: 0,
+                                  cursor: "pointer",
+                                  backgroundColor: activeThumb === idx ? "#f82793" : "rgba(255, 255, 255, 0.55)",
+                                  boxShadow: activeThumb === idx ? "0 2px 10px rgba(248, 39, 147, 0.55)" : "0 1px 4px rgba(0, 0, 0, 0.35)",
+                                  transition: "all 0.2s ease"
+                                },
                                 "aria-label": `Go to slide ${idx + 1}`
                               }))
                             })
@@ -13119,22 +13216,39 @@ function _F() {
 
                       // Synchronized Borderless Thumbnails Row (Whole Images, Zero Borders/Padding)
                       cur.images && cur.images.length > 1 && v.jsx("div", {
-                        className: "flex items-center justify-center gap-3 overflow-x-auto py-2 px-1 no-scrollbar",
+                        style: {
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "12px",
+                          overflowX: "auto",
+                          padding: "8px 4px"
+                        },
+                        className: "no-scrollbar",
                         children: cur.images.map((img, idx) => v.jsx("button", {
                           key: idx,
                           type: "button",
                           onClick: () => scrollToSlide(idx),
-                          className: "relative h-16 rounded-xl overflow-hidden transition-all cursor-pointer shrink-0 border-0 p-0 bg-transparent " +
-                            (activeThumb === idx
-                              ? "ring-2 ring-[#f82793] shadow-[0_6px_18px_rgba(248,39,147,0.45)] scale-105 -translate-y-0.5 opacity-100"
-                              : "opacity-60 hover:opacity-100"),
-                          style: { border: "none", padding: 0, background: "transparent" },
+                          style: {
+                            position: "relative",
+                            height: "64px",
+                            borderRadius: "12px",
+                            overflow: "hidden",
+                            cursor: "pointer",
+                            flexShrink: 0,
+                            border: "none",
+                            padding: 0,
+                            background: "transparent",
+                            opacity: activeThumb === idx ? 1 : 0.6,
+                            transform: activeThumb === idx ? "translateY(-2px) scale(1.04)" : "none",
+                            boxShadow: activeThumb === idx ? "0 0 0 2px #f82793, 0 6px 18px rgba(248, 39, 147, 0.45)" : "none",
+                            transition: "all 0.2s ease"
+                          },
                           "aria-label": img.label || `View angle ${idx + 1}`,
                           children: v.jsx("img", {
                             src: img.src,
                             alt: img.label || cur.name,
-                            style: { height: "64px", width: "auto", maxWidth: "92px", objectFit: "contain", display: "block" },
-                            className: "rounded-xl"
+                            style: { height: "64px", width: "auto", maxWidth: "92px", objectFit: "contain", display: "block", borderRadius: "12px" }
                           })
                         }))
                       }),
