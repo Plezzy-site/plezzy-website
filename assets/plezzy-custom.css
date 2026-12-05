@@ -665,7 +665,7 @@
         display: flex !important;
         flex-direction: column !important;
         justify-content: flex-end !important;
-        background-color: #f3acce !important;
+        background-color: #9c3d39 !important;
       }
       #plezzy-hero-video-banner {
         position: absolute !important;
@@ -685,11 +685,11 @@
           margin-top: 0 !important;
           padding-top: 0 !important;
           width: 100% !important;
-          height: 52vh !important;
-          min-height: 380px !important;
-          max-height: 500px !important;
-          aspect-ratio: unset !important;
-          background-color: #f3acce !important;
+          aspect-ratio: 1024 / 900 !important;
+          height: auto !important;
+          min-height: auto !important;
+          max-height: none !important;
+          background-color: #9c3d39 !important;
           display: flex !important;
           flex-direction: column !important;
           justify-content: flex-end !important;
@@ -698,7 +698,7 @@
           overflow: hidden !important;
         }
         #plezzy-hero-video-banner {
-          content: url('/assets/plezzy-hero-banner-tall.jpg?v=20261104_grid_images_white_bg_v32') !important;
+          content: url('/assets/plezzy-hero-banner-tall.jpg?v=20261205_hero_tulip_v94') !important;
           position: absolute !important;
           inset: 0 !important;
           width: 100% !important;
@@ -710,8 +710,8 @@
         }
         #hero-left-content {
           position: absolute !important;
-          bottom: 12px !important;
-          left: 14px !important;
+          bottom: clamp(14px, 4.5vw, 28px) !important;
+          left: 5.86% !important;
           padding: 0 !important;
           margin: 0 !important;
           width: auto !important;
@@ -790,16 +790,18 @@
       @media (max-width: 639px) {
         #hero-left-content {
           position: absolute !important;
-          bottom: 12px !important;
-          left: 14px !important;
+          bottom: clamp(14px, 4.5vw, 24px) !important;
+          left: 5.86% !important;
           padding: 0 !important;
           margin: 0 !important;
           width: auto !important;
           max-width: none !important;
         }
         #hero-left-content button, #hero-explore-btn {
-          padding: 8px 18px !important;
-          font-size: 11px !important;
+          min-height: 0 !important;
+          padding: 9px 20px !important;
+          font-size: 11.5px !important;
+          line-height: 1.15 !important;
         }
       }
 
@@ -2489,8 +2491,8 @@
       /* Hero Content Smooth Entrance & Lower Left Positioning */
       #hero-left-content {
         position: absolute !important;
-        bottom: 24px !important;
-        left: 28px !important;
+        bottom: clamp(6px, 0.95vw, 15px) !important;
+        left: 2.83% !important;
         width: auto !important;
         max-width: none !important;
         padding: 0 !important;
@@ -3119,16 +3121,16 @@
           text-shadow: none !important;
         }
 
-        /* 2. Hero Section & Mobile Hero Image (Taller Editorial Hero on Mobile) */
+        /* 2. Hero Section & Mobile Hero Image (Balanced 1024x900 Editorial Hero on Mobile) */
         #hero {
           margin-top: 0 !important;
           padding-top: 0 !important;
           width: 100% !important;
-          height: 52vh !important;
-          min-height: 380px !important;
-          max-height: 500px !important;
-          aspect-ratio: unset !important;
-          background-color: #f3acce !important;
+          aspect-ratio: 1024 / 900 !important;
+          height: auto !important;
+          min-height: auto !important;
+          max-height: none !important;
+          background-color: #9c3d39 !important;
           display: flex !important;
           flex-direction: column !important;
           justify-content: flex-end !important;
@@ -3137,7 +3139,7 @@
           overflow: hidden !important;
         }
         #plezzy-hero-video-banner {
-          content: url('/assets/plezzy-hero-banner-tall.jpg?v=20261104_grid_images_white_bg_v32') !important;
+          content: url('/assets/plezzy-hero-banner-tall.jpg?v=20261205_hero_tulip_v94') !important;
           position: absolute !important;
           inset: 0 !important;
           width: 100% !important;
@@ -3147,8 +3149,8 @@
         }
         #hero-left-content {
           position: absolute !important;
-          bottom: 12px !important;
-          left: 14px !important;
+          bottom: clamp(14px, 4.5vw, 28px) !important;
+          left: 5.86% !important;
           width: auto !important;
           max-width: none !important;
           padding: 0 !important;
@@ -3554,23 +3556,34 @@
         transform: scale(0.96) !important;
       }
 
-      /* Increased Size for Explore Now Button */
+      /* Responsive Proportional Sizing for Explore Now Button */
       #hero-left-content button,
       #hero-explore-btn {
         width: auto !important;
         max-width: none !important;
         height: auto !important;
-        padding: 14px 34px !important;
-        font-size: 14px !important;
+        min-height: 0 !important;
+        padding: clamp(6px, 0.55vw, 10px) clamp(16px, 1.6vw, 28px) !important;
+        font-size: clamp(10.5px, 0.85vw, 13px) !important;
+        line-height: 1.15 !important;
         font-weight: 800 !important;
-        letter-spacing: 0.1em !important;
+        letter-spacing: 0.08em !important;
         text-transform: none !important;
         border-radius: 9999px !important;
         white-space: nowrap !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        min-height: 48px !important;
+      }
+      @media (max-width: 768px) {
+        #hero-left-content button,
+        #hero-explore-btn {
+          min-height: 0 !important;
+          padding: 9px 22px !important;
+          font-size: 11.5px !important;
+          line-height: 1.15 !important;
+          letter-spacing: 0.07em !important;
+        }
       }
 
       /* Split Editorial Shop Luxe & Shop Standard Silver Capsule Buttons */
