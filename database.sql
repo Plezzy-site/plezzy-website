@@ -221,18 +221,29 @@ INSERT INTO `products` (
   `price_inr`, `original_inr`, `price_usd`, `rating`, `reviews_count`, `image`,
   `images_json`, `shades_json`, `categories_json`, `desc1`, `desc2`, `accordions_json`, `availability`
 ) VALUES (
-  'plz-elixir', 'banana-espresso', 'Banana Espresso', 'pH-balanced organic botanical intimacy serum for silky hydration',
-  'LUBES', 'BEST SELLER', 'ultra-glide clean moisture & botanical nourishment', 'pH-balanced organic botanical intimacy serum formulated for silky, long-lasting hydration.',
-  1299, 1699, '$16.00',
-  4.9, 520, '/assets/products/nectar-elixir-main.jpg?v=20261104_bento_new_images_v31',
-  '[{"src":"/assets/products/nectar-elixir-main.jpg?v=20261104_bento_new_images_v31","label":"Canister with Dripping Viscous Drop"},{"src":"/assets/products/nectar-elixir-macro.jpg","label":"Graphic Halftone Banana Label Artwork"},{"src":"/assets/products/nectar-elixir-detail.jpg","label":"Dispenser Nozzle & Viscosity Closeup"}]', '[{"name":"pure botanical","color":"#F0E130","desc":"canary yellow dispenser","badge":"essential"}]', '["STANDARD","HIM","HER","LUBES"]',
-  'Banana Espresso is a water-soluble, clean botanical formulation that provides an effortless, frictionless glide with skin-soothing hydration. Packaged in a contemporary airtight pump dispenser featuring signature graphic artwork.', 'Formulated to match the body\'s natural chemistry with a balanced pH of 3.9–4.2. Safe with natural rubber latex and all silicone wellness objects.', '[{"title":"Benefits & Sensory Ritual","content":"Ultra-slippery, non-sticky texture that never gets tacky or leaves stains. Provides restorative moisture to delicate skin barriers."},{"title":"Application & Care","content":"Dispense 2–3 pumps into palms and warm gently before applying. Compatible with all silicone devices, condoms, and natural touch rituals."},{"title":"Materials & Ingredients","content":"Purified Aqua, Plant-Derived Hyaluronic Acid, Organic Aloe Barbadensis Leaf Juice, Vegetable Glycerin, Chamomile Extract, Citric Acid. 100% Vegan, cruelty-free, paraben-free."},{"title":"Stealth Delivery & 1-Year Guarantee","content":"Shipped with neutral return address and zero product descriptions on exterior packing. 100% satisfaction guarantee."}]',
+  'plz-elixir', 'bellarina', 'Bellarina', 'Sculpted tulip-petal silicone stimulator with precision flutter core',
+  'LUX', 'BEST SELLER', 'tulip-petal targeted resonance & flutter stimulation', 'Sculpted in velvety lavender silicone with graceful twin petals, internal fluttering tip, and flared ballerina collar.',
+  1299, 1899, '$16.00',
+  4.9, 520, '/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96',
+  '[{"src":"/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96","label":"Sculpted Tulip Head & Dewdrop Silicone"},{"src":"/assets/products/bellarina-water.jpg?v=20261205_bellarina_v96","label":"IPX7 Submersible Waterproof Immersion"},{"src":"/assets/products/bellarina-full.jpg?v=20261205_bellarina_v96","label":"Full Flared Ballerina Silhouette & Control Button"},{"src":"/assets/products/bellarina-glass.jpg?v=20261205_bellarina_v96","label":"Studio Glass Stand & Balanced Contour"},{"src":"/assets/products/bellarina-detail.jpg?v=20261205_bellarina_v96","label":"Precision Twin-Petal Tip & Flutter Core Closeup"}]', '[{"name":"lavender mist","color":"#C9BDE8","desc":"soft lilac matte silicone","badge":"signature"}]', '["STANDARD","LUX","HER"]',
+  'Bellarina pairs architectural elegance with intimate precision. Crafted from silky body-safe lavender silicone, its open tulip petals cradle a softly oscillating inner tongue while the sculpted ballerina collar offers effortless grip and intuitive control.', 'Engineered with whisper-quiet sonic rhythm modes and a recessed one-touch power key. 100% IPX7 waterproof for bath and shower rituals, with sleek magnetic USB rechargeability.', '[{"title":"Benefits & Sensory Ritual","content":"Softly contoured twin petals hug sensitive curves while the central fluttering node delivers focused, rhythmic stimulation at the touch of a single recessed button."},{"title":"Application & Care","content":"Long-press the recessed power button on the lower handle for 2 seconds to turn on or off; tap gently to cycle through multi-speed wave modes. Wash with warm water and mild toy cleanser after use."},{"title":"Materials & Engineering Specs","content":"100% body-safe hypoallergenic liquid silicone & skin-smooth ABS trim. IPX7 fully waterproof and submersible. Whisper-quiet motor (<30dB) with USB rechargeable battery."},{"title":"Stealth Delivery & 1-Year Guarantee","content":"Shipped in a completely plain unmarked outer parcel with zero brand or product markings and a neutral billing descriptor. Covered by our 1-year replacement guarantee."}]',
   'in_stock'
 ) ON DUPLICATE KEY UPDATE
+  `slug` = VALUES(`slug`),
   `name` = VALUES(`name`),
+  `subtitle` = VALUES(`subtitle`),
+  `category` = VALUES(`category`),
+  `role` = VALUES(`role`),
+  `tagline` = VALUES(`tagline`),
   `price_inr` = VALUES(`price_inr`),
   `original_inr` = VALUES(`original_inr`),
   `image` = VALUES(`image`),
+  `images_json` = VALUES(`images_json`),
+  `shades_json` = VALUES(`shades_json`),
+  `categories_json` = VALUES(`categories_json`),
+  `desc1` = VALUES(`desc1`),
+  `desc2` = VALUES(`desc2`),
+  `accordions_json` = VALUES(`accordions_json`),
   `availability` = VALUES(`availability`);
 
 INSERT INTO `products` (

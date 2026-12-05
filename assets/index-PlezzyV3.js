@@ -6747,58 +6747,66 @@ const allCatalogProducts = [
   },
   {
     "id": "plz-elixir",
-    "slug": "banana-espresso",
-    "name": "Banana Espresso",
-    "subtitle": "pH-balanced organic botanical intimacy serum for silky hydration",
-    "category": "ELIXIRS & LUBES",
+    "slug": "bellarina",
+    "name": "Bellarina",
+    "subtitle": "Sculpted tulip-petal silicone stimulator with precision flutter core",
+    "category": "MASSAGERS",
     "badge": "BEST SELLER",
-    "role": "ultra-glide clean moisture & botanical nourishment",
-    "tagline": "pH-balanced organic botanical intimacy serum formulated for silky, long-lasting hydration.",
+    "role": "tulip-petal targeted resonance & flutter stimulation",
+    "tagline": "Sculpted in velvety lavender silicone with graceful twin petals, internal fluttering tip, and flared ballerina collar.",
     "priceINR": 1299,
     "priceUSD": "$16.00",
     "rating": 4.9,
     "reviewsCount": 520,
-    "image": "/assets/products/nectar-elixir-main.jpg?v=20261104_bento_new_images_v31",
+    "image": "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
     "images": [
       {
-        "src": "/assets/products/nectar-elixir-main.jpg?v=20261104_bento_new_images_v31",
-        "label": "Canister with Dripping Viscous Drop"
+        "src": "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
+        "label": "Sculpted Tulip Head & Dewdrop Silicone"
       },
       {
-        "src": "/assets/products/nectar-elixir-macro.jpg",
-        "label": "Graphic Halftone Banana Label Artwork"
+        "src": "/assets/products/bellarina-water.jpg?v=20261205_bellarina_v96",
+        "label": "IPX7 Submersible Waterproof Immersion"
       },
       {
-        "src": "/assets/products/nectar-elixir-detail.jpg",
-        "label": "Dispenser Nozzle & Viscosity Closeup"
+        "src": "/assets/products/bellarina-full.jpg?v=20261205_bellarina_v96",
+        "label": "Full Flared Ballerina Silhouette & Control Button"
+      },
+      {
+        "src": "/assets/products/bellarina-glass.jpg?v=20261205_bellarina_v96",
+        "label": "Studio Glass Stand & Balanced Contour"
+      },
+      {
+        "src": "/assets/products/bellarina-detail.jpg?v=20261205_bellarina_v96",
+        "label": "Precision Twin-Petal Tip & Flutter Core Closeup"
       }
     ],
     "shades": [
       {
-        "name": "Pure Botanical",
-        "color": "#F0E130",
-        "desc": "Canary Yellow Dispenser",
-        "badge": "Essential"
+        "name": "Lavender Mist",
+        "color": "#C9BDE8",
+        "desc": "Soft lilac matte silicone",
+        "badge": "Signature"
       }
     ],
-    "desc1": "Banana Espresso is a water-soluble, clean botanical formulation that provides an effortless, frictionless glide with skin-soothing hydration. Packaged in a contemporary airtight pump dispenser featuring signature graphic artwork.",
-    "desc2": "Formulated to match the body's natural chemistry with a balanced pH of 3.9–4.2. Safe with natural rubber latex and all silicone wellness objects.",
+    "desc1": "Bellarina pairs architectural elegance with intimate precision. Crafted from silky body-safe lavender silicone, its open tulip petals cradle a softly oscillating inner tongue while the sculpted ballerina collar offers effortless grip and intuitive control.",
+    "desc2": "Engineered with whisper-quiet sonic rhythm modes and a recessed one-touch power key. 100% IPX7 waterproof for bath and shower rituals, with sleek magnetic USB rechargeability.",
     "accordions": [
       {
         "title": "Benefits & Sensory Ritual",
-        "content": "Ultra-slippery, non-sticky texture that never gets tacky or leaves stains. Provides restorative moisture to delicate skin barriers."
+        "content": "Softly contoured twin petals hug sensitive curves while the central fluttering node delivers focused, rhythmic stimulation at the touch of a single recessed button."
       },
       {
         "title": "Application & Care",
-        "content": "Dispense 2–3 pumps into palms and warm gently before applying. Compatible with all silicone devices, condoms, and natural touch rituals."
+        "content": "Long-press the recessed power button on the lower handle for 2 seconds to turn on or off; tap gently to cycle through multi-speed wave modes. Wash with warm water and mild toy cleanser after use."
       },
       {
-        "title": "Materials & Ingredients",
-        "content": "Purified Aqua, Plant-Derived Hyaluronic Acid, Organic Aloe Barbadensis Leaf Juice, Vegetable Glycerin, Chamomile Extract, Citric Acid. 100% Vegan, cruelty-free, paraben-free."
+        "title": "Materials & Engineering Specs",
+        "content": "100% body-safe hypoallergenic liquid silicone & skin-smooth ABS trim. IPX7 fully waterproof and submersible. Whisper-quiet motor (<30dB) with USB rechargeable battery."
       },
       {
         "title": "Stealth Delivery & 1-Year Guarantee",
-        "content": "Shipped with neutral return address and zero product descriptions on exterior packing. 100% satisfaction guarantee."
+        "content": "Shipped in a completely plain unmarked outer parcel with zero brand or product markings and a neutral billing descriptor. Covered by our 1-year replacement guarantee."
       }
     ],
     "availability": "in_stock",
@@ -6806,13 +6814,13 @@ const allCatalogProducts = [
     "priceNumeric": 1299,
     "categories": [
       "ALL",
-      "ELIXIRS & LUBES",
+      "MASSAGERS",
+      "STANDARD",
       "FOR COUPLES",
-      "FOR HER",
-      "FOR HIM"
+      "FOR HER"
     ],
     "badgeType": "bestseller",
-    "originalINR": 1699
+    "originalINR": 1899
   },
   {
     "id": "plz-cherry-wand",
@@ -7727,12 +7735,12 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
     }
     if (c === "HIM" || c === "FOR HIM") {
       return pCats.includes("HIM") || pCats.includes("FOR HIM") || pCat.includes("HIM") ||
-        ['plz-pebble', 'plz-elixir', 'plz-suede-pouch', 'plz-cards-guide', 'plz-lovers-suite', 'plz-ritual-set'].includes(pid);
+        ['plz-pebble', 'plz-suede-pouch', 'plz-cards-guide', 'plz-lovers-suite', 'plz-ritual-set'].includes(pid);
     }
     if (c === "LUBES" || c === "LUBE" || c === "ELIXIRS") {
       return pCats.includes("LUBES") || pCats.includes("ELIXIRS & LUBES") || pCats.includes("LUBE") ||
         pCat.includes("LUBE") || pCat.includes("ELIXIR") ||
-        ['plz-elixir', 'plz-ritual-set', 'plz-lovers-suite'].includes(pid);
+        ['plz-ritual-set', 'plz-lovers-suite'].includes(pid);
     }
     if (c === "COUPLES" || c === "COMBO" || c === "COMBOS") {
       return pCats.includes("COUPLES") || pCats.includes("COMBO") || pCats.includes("COMBOS") || pCats.includes("BUNDLE") || pCats.includes("BUNDLES") ||
@@ -11607,58 +11615,66 @@ function _F() {
     },
     {
       "id": "plz-elixir",
-      "slug": "banana-espresso",
-      "name": "Banana Espresso",
-      "subtitle": "BOTANICAL HYDRATION ELIXIR \u2022 BANANA ESPRESSO",
-      "category": "Botanical Elixirs",
+      "slug": "bellarina",
+      "name": "Bellarina",
+      "subtitle": "SCULPTED TULIP MASSAGER \u2022 BELLARINA",
+      "category": "Sculptural Resonance",
       "badge": "Bestseller",
-      "role": "ultra-glide clean moisture & botanical nourishment",
-      "tagline": "pH-balanced organic botanical intimacy serum formulated for silky, long-lasting hydration.",
+      "role": "tulip-petal targeted resonance & flutter stimulation",
+      "tagline": "Sculpted in velvety lavender silicone with graceful twin petals, internal fluttering tip, and flared ballerina collar.",
       "priceINR": 1299,
       "priceUSD": "$16.00",
       "rating": 4.9,
       "reviewsCount": 520,
-      "image": "/assets/products/nectar-elixir-main.jpg?v=20261104_bento_new_images_v31",
+      "image": "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
       "images": [
         {
-          "src": "/assets/products/nectar-elixir-main.jpg?v=20261104_bento_new_images_v31",
-          "label": "Canister with Dripping Viscous Drop"
+          "src": "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
+          "label": "Sculpted Tulip Head & Dewdrop Silicone"
         },
         {
-          "src": "/assets/products/nectar-elixir-macro.jpg",
-          "label": "Graphic Halftone Banana Label Artwork"
+          "src": "/assets/products/bellarina-water.jpg?v=20261205_bellarina_v96",
+          "label": "IPX7 Submersible Waterproof Immersion"
         },
         {
-          "src": "/assets/products/nectar-elixir-detail.jpg",
-          "label": "Dispenser Nozzle & Viscosity Closeup"
+          "src": "/assets/products/bellarina-full.jpg?v=20261205_bellarina_v96",
+          "label": "Full Flared Ballerina Silhouette & Control Button"
+        },
+        {
+          "src": "/assets/products/bellarina-glass.jpg?v=20261205_bellarina_v96",
+          "label": "Studio Glass Stand & Balanced Contour"
+        },
+        {
+          "src": "/assets/products/bellarina-detail.jpg?v=20261205_bellarina_v96",
+          "label": "Precision Twin-Petal Tip & Flutter Core Closeup"
         }
       ],
       "shades": [
         {
-          "name": "Pure Botanical",
-          "color": "#F0E130",
-          "desc": "Canary Yellow Dispenser",
-          "badge": "Essential"
+          "name": "Lavender Mist",
+          "color": "#C9BDE8",
+          "desc": "Soft Lilac Matte Silicone",
+          "badge": "Signature"
         }
       ],
-      "desc1": "Banana Espresso is a water-soluble, clean botanical formulation that provides an effortless, frictionless glide with skin-soothing hydration. Packaged in a contemporary airtight pump dispenser featuring signature graphic artwork.",
-      "desc2": "Formulated to match the body's natural chemistry with a balanced pH of 3.9\u20134.2. Safe with natural rubber latex and all silicone wellness objects.",
+      "desc1": "Bellarina pairs architectural elegance with intimate precision. Crafted from silky body-safe lavender silicone, its open tulip petals cradle a softly oscillating inner tongue while the sculpted ballerina collar offers effortless grip and intuitive control.",
+      "desc2": "Engineered with whisper-quiet sonic rhythm modes and a recessed one-touch power key. 100% IPX7 waterproof for bath and shower rituals, with sleek magnetic USB rechargeability.",
       "accordions": [
         {
           "title": "Benefits & Sensory Ritual",
-          "content": "Ultra-slippery, non-sticky texture that never gets tacky or leaves stains. Provides restorative moisture to delicate skin barriers."
+          "content": "Softly contoured twin petals hug sensitive curves while the central fluttering node delivers focused, rhythmic stimulation at the touch of a single recessed button."
         },
         {
           "title": "Application & Care",
-          "content": "Dispense 2\u20133 pumps into palms and warm gently before applying. Compatible with all silicone devices, condoms, and natural touch rituals."
+          "content": "Long-press the recessed power button on the lower handle for 2 seconds to turn on or off; tap gently to cycle through multi-speed wave modes. Wash with warm water and mild toy cleanser after use."
         },
         {
-          "title": "Materials & Ingredients",
-          "content": "Purified Aqua, Plant-Derived Hyaluronic Acid, Organic Aloe Barbadensis Leaf Juice, Vegetable Glycerin, Chamomile Extract, Citric Acid. 100% Vegan, cruelty-free, paraben-free."
+          "title": "Materials & Engineering Specs",
+          "content": "100% body-safe hypoallergenic liquid silicone & skin-smooth ABS trim. IPX7 fully waterproof and submersible. Whisper-quiet motor (<30dB) with USB rechargeable battery."
         },
         {
           "title": "Stealth Delivery & 1-Year Guarantee",
-          "content": "Shipped with neutral return address and zero product descriptions on exterior packing. 100% satisfaction guarantee."
+          "content": "Shipped in a completely plain unmarked outer parcel with zero brand or product markings and a neutral billing descriptor. Covered by our 1-year replacement guarantee."
         }
       ],
       "availability": "in_stock",
@@ -11982,7 +11998,7 @@ function _F() {
     if (typeof activeTarget === "string") {
       if (activeTarget === "plz-pebble" || activeTarget === "pocket-muse" || activeTarget === "pocket-pebble" || activeTarget.includes("muse") || activeTarget === "std-1" || activeTarget.includes("pearl") || activeTarget.includes("pebble")) cur = prods.find(p => p.id === "plz-pebble") || prods[0];
       else if (activeTarget === "plz-dual-wand" || activeTarget === "cloud-kiss" || activeTarget === "astral-wave-wand" || activeTarget.includes("cloud") || activeTarget.includes("kiss") || activeTarget === "std-2" || activeTarget.includes("puff") || activeTarget.includes("astral")) cur = prods.find(p => p.id === "plz-dual-wand") || prods[1];
-      else if (activeTarget === "plz-elixir" || activeTarget === "banana-espresso" || activeTarget === "nectar-elixir" || activeTarget.includes("banana") || activeTarget.includes("espresso") || activeTarget === "lux-2" || activeTarget.includes("nectar") || activeTarget.includes("elixir")) cur = prods.find(p => p.id === "plz-elixir") || prods[2];
+      else if (activeTarget === "plz-elixir" || activeTarget === "bellarina" || activeTarget.includes("bellarina") || activeTarget === "banana-espresso" || activeTarget === "nectar-elixir" || activeTarget === "lux-2") cur = prods.find(p => p.id === "plz-elixir") || prods[2];
       else if (activeTarget === "plz-cherry-wand" || activeTarget === "rose-rush" || activeTarget === "carmine-resonance-wand" || activeTarget.includes("rose") || activeTarget.includes("rush") || activeTarget === "lux-1" || activeTarget.includes("carmine") || activeTarget.includes("cherry") || activeTarget.includes("whisper")) cur = prods.find(p => p.id === "plz-cherry-wand") || prods[3];
       else {
         const found = prods.find(p => p.id === activeTarget || p.slug === activeTarget || (p.name && p.name.toLowerCase() === activeTarget.toLowerCase()));
