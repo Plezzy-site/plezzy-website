@@ -13890,7 +13890,7 @@ function _F() {
                 width: "100%",
                 marginTop: "0px",
                 aspectRatio: "1024 / 388",
-                backgroundColor: "#9c3d39",
+                backgroundColor: "#b6473d",
                 paddingTop: "0px"
               },
               children: [
@@ -13901,11 +13901,11 @@ function _F() {
                   children: [
                     v.jsx("source", {
                       media: "(max-width: 768px)",
-                      srcSet: "/assets/plezzy-hero-banner-tall.jpg?v=20261205_hero_tulip_v94"
+                      srcSet: "/assets/plezzy-hero-banner-tall.jpg?v=20261205_hero_tulip_v95"
                     }),
                     v.jsx("img", {
                       id: "plezzy-hero-video-banner",
-                      src: "/assets/plezzy-hero-banner-new.jpg?v=20261205_hero_tulip_v94",
+                      src: "/assets/plezzy-hero-banner-new.jpg?v=20261205_hero_tulip_v95",
                       alt: "PLEZZY Feel Good. Feel Everything.",
                       className: "editorial-bw-img w-full h-full select-none",
                       style: {
@@ -14377,7 +14377,7 @@ function _F() {
                     id: "plezzy-campaign-video",
                     src: "/plezzy-hero-video.mp4?v=20260925",
                     preload: "none",
-                    poster: "/assets/plezzy-hero-banner.jpg?v=20261205_hero_tulip_v94",
+                    poster: "/assets/plezzy-hero-banner.jpg?v=20261205_hero_tulip_v95",
                     autoPlay: false,
                     loop: true,
                     muted: true,
