@@ -1279,14 +1279,13 @@
         object-fit: cover !important;
       }
 
-      /* PDP Main Hero Box */
+      /* PDP Main Hero Box (Borderless Whole-Image Fit) */
       .pdp-main-img-box {
         width: 100% !important;
-        aspect-ratio: 3 / 4 !important;
-        max-height: 580px !important;
-        background-color: #f3efe7 !important;
-        border-radius: 24px !important;
-        border: 1px solid #e5e2dd !important;
+        max-height: 680px !important;
+        background-color: transparent !important;
+        border-radius: 28px !important;
+        border: none !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -1295,10 +1294,13 @@
         padding: 0 !important;
       }
       .pdp-main-img-box img {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: 100% !important;
+        max-height: min(680px, 76vh) !important;
+        object-fit: contain !important;
         object-position: center !important;
+        border-radius: 28px !important;
       }
 
       /* Giant Rhode Architectural Wordmark (Plezzy Main Pink - Clean No Glow) */
