@@ -6781,6 +6781,10 @@ const allCatalogProducts = [
         "label": "Studio Glass Stand & Balanced Contour"
       },
       {
+        "src": "/assets/products/bellarina-bubbles.jpg?v=20261207_bellarina_bubbles_v100",
+        "label": "Floating Studio Silhouette with Iridescent Bubbles"
+      },
+      {
         "src": "/assets/products/bellarina-detail.jpg?v=20261207_bellarina_media_v99",
         "label": "Precision Twin-Petal Tip & Flutter Core Closeup"
       },
@@ -11660,6 +11664,10 @@ function _F() {
           "label": "Studio Glass Stand & Balanced Contour"
         },
         {
+          "src": "/assets/products/bellarina-bubbles.jpg?v=20261207_bellarina_bubbles_v100",
+          "label": "Floating Studio Silhouette with Iridescent Bubbles"
+        },
+        {
           "src": "/assets/products/bellarina-detail.jpg?v=20261207_bellarina_media_v99",
           "label": "Precision Twin-Petal Tip & Flutter Core Closeup"
         },
@@ -12996,263 +13004,234 @@ function _F() {
                   v.jsxs("div", {
                     className: "lg:col-span-7 space-y-4 w-full max-w-full",
                     children: [
-                      // Main Display Stage (Hugs Active Image Tightly — Full Uncropped View & Zero Borders)
-                      v.jsx("div", {
-                        className: "w-full flex justify-center items-center select-none",
-                        children: v.jsxs("div", {
-                          onTouchStart: (e) => {
-                            try { pdpTouchStartX.current = e.touches[0].clientX; } catch (err) { }
-                          },
-                          onTouchEnd: (e) => {
-                            try {
-                              if (pdpTouchStartX.current === null || !cur.images || cur.images.length < 2) return;
-                              const dx = e.changedTouches[0].clientX - pdpTouchStartX.current;
-                              pdpTouchStartX.current = null;
-                              if (Math.abs(dx) > 40) {
-                                scrollToSlide(dx < 0 ? activeThumb + 1 : activeThumb - 1);
-                              }
-                            } catch (err) { }
-                          },
-                          className: "relative inline-flex justify-center items-center overflow-hidden rounded-[28px] select-none shadow-2xl max-w-full",
-                          style: {
-                            borderRadius: "28px",
-                            overflow: "hidden",
-                            border: "none",
-                            padding: 0,
-                            background: "transparent",
-                            boxShadow: "0 24px 60px -12px rgba(0, 0, 0, 0.78)"
-                          },
-                          children: [
-                            // Floating Top Badge (Pinned Top-Left with Inline Coordinates)
-                            v.jsx("div", {
+                      // Main Display Stage (Fixed Bounds — Arrows & Badges Stay Locked Across Every Slide)
+                      v.jsxs("div", {
+                        onTouchStart: (e) => {
+                          try { pdpTouchStartX.current = e.touches[0].clientX; } catch (err) { }
+                        },
+                        onTouchEnd: (e) => {
+                          try {
+                            if (pdpTouchStartX.current === null || !cur.images || cur.images.length < 2) return;
+                            const dx = e.changedTouches[0].clientX - pdpTouchStartX.current;
+                            pdpTouchStartX.current = null;
+                            if (Math.abs(dx) > 40) {
+                              scrollToSlide(dx < 0 ? activeThumb + 1 : activeThumb - 1);
+                            }
+                          } catch (err) { }
+                        },
+                        className: "pdp-fixed-stage select-none",
+                        children: [
+                          // Floating Top Badge (Locked Top-Left of Fixed Stage)
+                          v.jsx("div", {
+                            style: {
+                              position: "absolute",
+                              top: "12px",
+                              left: "12px",
+                              zIndex: 20,
+                              pointerEvents: "none"
+                            },
+                            children: v.jsx("span", {
                               style: {
-                                position: "absolute",
-                                top: "16px",
-                                left: "16px",
-                                zIndex: 20,
-                                pointerEvents: "none"
+                                display: "inline-block",
+                                padding: "6px 14px",
+                                borderRadius: "9999px",
+                                fontSize: "10.5px",
+                                fontWeight: 800,
+                                textTransform: "uppercase",
+                                letterSpacing: "0.18em",
+                                backgroundColor: "#f82793",
+                                color: "#ffffff",
+                                boxShadow: "0 8px 20px rgba(0, 0, 0, 0.35)"
                               },
-                              children: v.jsx("span", {
+                              children: cur.badge || "30% OFF"
+                            })
+                          }),
+
+                          // Floating Top Right Controls (Rating + Zoom Locked Top-Right of Fixed Stage)
+                          v.jsxs("div", {
+                            style: {
+                              position: "absolute",
+                              top: "12px",
+                              right: "12px",
+                              zIndex: 20,
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "8px"
+                            },
+                            children: [
+                              v.jsxs("div", {
                                 style: {
-                                  display: "inline-block",
-                                  padding: "6px 14px",
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: "6px",
+                                  padding: "6px 12px",
                                   borderRadius: "9999px",
-                                  fontSize: "10.5px",
-                                  fontWeight: 800,
-                                  textTransform: "uppercase",
-                                  letterSpacing: "0.18em",
-                                  backgroundColor: "#f82793",
-                                  color: "#ffffff",
-                                  boxShadow: "0 8px 20px rgba(0, 0, 0, 0.35)"
+                                  backgroundColor: "#ffffff",
+                                  boxShadow: "0 4px 16px rgba(0, 0, 0, 0.18)",
+                                  color: "#0e0c12",
+                                  pointerEvents: "none",
+                                  userSelect: "none"
                                 },
-                                children: cur.badge || "30% OFF"
-                              })
-                            }),
-
-                            // Floating Top Right Controls (Rating + Zoom Pinned Top-Right)
-                            v.jsxs("div", {
-                              style: {
-                                position: "absolute",
-                                top: "16px",
-                                right: "16px",
-                                zIndex: 20,
-                                display: "flex",
-                                alignItems: "center",
-                                gap: "8px"
-                              },
-                              children: [
-                                v.jsxs("div", {
-                                  style: {
-                                    display: "inline-flex",
-                                    alignItems: "center",
-                                    gap: "6px",
-                                    padding: "6px 12px",
-                                    borderRadius: "9999px",
-                                    backgroundColor: "#ffffff",
-                                    boxShadow: "0 4px 16px rgba(0, 0, 0, 0.18)",
-                                    color: "#0e0c12",
-                                    pointerEvents: "none",
-                                    userSelect: "none"
-                                  },
-                                  children: [
-                                    v.jsx("span", { style: { color: "#d97706", fontSize: "13px", lineHeight: 1 }, children: "★" }),
-                                    v.jsx("span", { style: { color: "#0e0c12", fontWeight: 800, fontSize: "12px", lineHeight: 1 }, children: (cur.rating || 4.9).toFixed(1) }),
-                                    v.jsx("span", { style: { color: "rgba(14, 12, 18, 0.55)", fontWeight: 500, fontSize: "11px", lineHeight: 1 }, children: "(" + (cur.reviewsCount || 348) + ")" })
-                                  ]
-                                }),
-                                v.jsx("button", {
-                                  type: "button",
-                                  onClick: () => {
-                                    try {
-                                      const imgUrl = (cur.images && cur.images[activeThumb]) ? cur.images[activeThumb].src : cur.image;
-                                      window.open(imgUrl, "_blank");
-                                    } catch (e) { }
-                                  },
-                                  style: {
-                                    width: "36px",
-                                    height: "36px",
-                                    borderRadius: "9999px",
-                                    display: "inline-flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    backgroundColor: "#ffffff",
-                                    boxShadow: "0 4px 16px rgba(0, 0, 0, 0.18)",
-                                    color: "#0e0c12",
-                                    border: "none",
-                                    padding: 0,
-                                    cursor: "pointer"
-                                  },
-                                  "aria-label": "Open full resolution image",
-                                  children: v.jsx("svg", {
-                                    width: "16",
-                                    height: "16",
-                                    viewBox: "0 0 24 24",
-                                    fill: "none",
-                                    stroke: "#0e0c12",
-                                    strokeWidth: "2.4",
-                                    strokeLinecap: "round",
-                                    strokeLinejoin: "round",
-                                    children: [
-                                      v.jsx("circle", { cx: "11", cy: "11", r: "8" }),
-                                      v.jsx("line", { x1: "21", y1: "21", x2: "16.65", y2: "16.65" }),
-                                      v.jsx("line", { x1: "11", y1: "8", x2: "11", y2: "14" }),
-                                      v.jsx("line", { x1: "8", y1: "11", x2: "14", y2: "11" })
-                                    ]
-                                  })
-                                })
-                              ]
-                            }),
-
-                            // Uncropped Full Image or Video Display (Zero Zoom, Zero Letterbox Borders)
-                            isActiveVideo ? v.jsx("video", {
-                              key: activeMediaObj.src,
-                              src: activeMediaObj.src,
-                              poster: activeMediaObj.poster || undefined,
-                              autoPlay: true,
-                              loop: true,
-                              muted: true,
-                              playsInline: true,
-                              controls: true,
-                              style: {
-                                width: "auto",
-                                height: "auto",
-                                maxWidth: "100%",
-                                maxHeight: "min(680px, 76vh)",
-                                objectFit: "contain",
-                                borderRadius: "28px",
-                                display: "block",
-                                backgroundColor: "transparent"
-                              }
-                            }) : v.jsx("img", {
-                              src: activeMediaObj.src || cur.image,
-                              alt: activeMediaObj.label || cur.name,
-                              className: "select-none block",
-                              style: {
-                                width: "auto",
-                                height: "auto",
-                                maxWidth: "100%",
-                                maxHeight: "min(680px, 76vh)",
-                                objectFit: "contain",
-                                borderRadius: "28px",
-                                display: "block"
-                              }
-                            }),
-
-                            // Left Arrow Button (Pinned Middle-Left)
-                            cur.images && cur.images.length > 1 && v.jsx("button", {
-                              type: "button",
-                              onClick: () => scrollToSlide(activeThumb - 1),
-                              disabled: activeThumb === 0,
-                              style: {
-                                position: "absolute",
-                                left: "14px",
-                                top: "50%",
-                                transform: "translateY(-50%)",
-                                zIndex: 20,
-                                width: "40px",
-                                height: "40px",
-                                borderRadius: "9999px",
-                                backgroundColor: "#ffffff",
-                                color: "#000000",
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                border: "none",
-                                padding: 0,
-                                boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
-                                cursor: activeThumb === 0 ? "default" : "pointer",
-                                opacity: activeThumb === 0 ? 0.3 : 1,
-                                pointerEvents: activeThumb === 0 ? "none" : "auto",
-                                transition: "transform 0.2s ease, opacity 0.2s ease"
-                              },
-                              "aria-label": "Previous image",
-                              children: v.jsx("span", { style: { fontSize: "18px", fontWeight: 700, lineHeight: 1 }, children: "←" })
-                            }),
-
-                            // Right Arrow Button (Pinned Middle-Right)
-                            cur.images && cur.images.length > 1 && v.jsx("button", {
-                              type: "button",
-                              onClick: () => scrollToSlide(activeThumb + 1),
-                              disabled: activeThumb === cur.images.length - 1,
-                              style: {
-                                position: "absolute",
-                                right: "14px",
-                                top: "50%",
-                                transform: "translateY(-50%)",
-                                zIndex: 20,
-                                width: "40px",
-                                height: "40px",
-                                borderRadius: "9999px",
-                                backgroundColor: "#ffffff",
-                                color: "#000000",
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                border: "none",
-                                padding: 0,
-                                boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
-                                cursor: activeThumb === cur.images.length - 1 ? "default" : "pointer",
-                                opacity: activeThumb === cur.images.length - 1 ? 0.3 : 1,
-                                pointerEvents: activeThumb === cur.images.length - 1 ? "none" : "auto",
-                                transition: "transform 0.2s ease, opacity 0.2s ease"
-                              },
-                              "aria-label": "Next image",
-                              children: v.jsx("span", { style: { fontSize: "18px", fontWeight: 700, lineHeight: 1 }, children: "→" })
-                            }),
-
-                            // Slide Indicator Dots (Pinned Bottom-Center on Image/GIF slides)
-                            !isActiveVideo && cur.images && cur.images.length > 1 && v.jsx("div", {
-                              style: {
-                                position: "absolute",
-                                bottom: "16px",
-                                left: 0,
-                                right: 0,
-                                zIndex: 20,
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                gap: "8px"
-                              },
-                              children: cur.images.map((_, idx) => v.jsx("button", {
-                                key: idx,
+                                children: [
+                                  v.jsx("span", { style: { color: "#d97706", fontSize: "13px", lineHeight: 1 }, children: "★" }),
+                                  v.jsx("span", { style: { color: "#0e0c12", fontWeight: 800, fontSize: "12px", lineHeight: 1 }, children: (cur.rating || 4.9).toFixed(1) }),
+                                  v.jsx("span", { style: { color: "rgba(14, 12, 18, 0.55)", fontWeight: 500, fontSize: "11px", lineHeight: 1 }, children: "(" + (cur.reviewsCount || 348) + ")" })
+                                ]
+                              }),
+                              v.jsx("button", {
                                 type: "button",
-                                onClick: () => scrollToSlide(idx),
+                                onClick: () => {
+                                  try {
+                                    const imgUrl = (cur.images && cur.images[activeThumb]) ? cur.images[activeThumb].src : cur.image;
+                                    window.open(imgUrl, "_blank");
+                                  } catch (e) { }
+                                },
                                 style: {
-                                  width: activeThumb === idx ? "28px" : "8px",
-                                  height: "8px",
+                                  width: "36px",
+                                  height: "36px",
                                   borderRadius: "9999px",
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  backgroundColor: "#ffffff",
+                                  boxShadow: "0 4px 16px rgba(0, 0, 0, 0.18)",
+                                  color: "#0e0c12",
                                   border: "none",
                                   padding: 0,
-                                  cursor: "pointer",
-                                  backgroundColor: activeThumb === idx ? "#f82793" : "rgba(255, 255, 255, 0.55)",
-                                  boxShadow: activeThumb === idx ? "0 2px 10px rgba(248, 39, 147, 0.55)" : "0 1px 4px rgba(0, 0, 0, 0.35)",
-                                  transition: "all 0.2s ease"
+                                  cursor: "pointer"
                                 },
-                                "aria-label": `Go to slide ${idx + 1}`
-                              }))
-                            })
-                          ]
-                        })
+                                "aria-label": "Open full resolution image",
+                                children: v.jsx("svg", {
+                                  width: "16",
+                                  height: "16",
+                                  viewBox: "0 0 24 24",
+                                  fill: "none",
+                                  stroke: "#0e0c12",
+                                  strokeWidth: "2.4",
+                                  strokeLinecap: "round",
+                                  strokeLinejoin: "round",
+                                  children: [
+                                    v.jsx("circle", { cx: "11", cy: "11", r: "8" }),
+                                    v.jsx("line", { x1: "21", y1: "21", x2: "16.65", y2: "16.65" }),
+                                    v.jsx("line", { x1: "11", y1: "8", x2: "11", y2: "14" }),
+                                    v.jsx("line", { x1: "8", y1: "11", x2: "14", y2: "11" })
+                                  ]
+                                })
+                              })
+                            ]
+                          }),
+
+                          // Uncropped Full Image or Video Display Centered Inside Fixed Stage
+                          isActiveVideo ? v.jsx("video", {
+                            key: activeMediaObj.src,
+                            src: activeMediaObj.src,
+                            poster: activeMediaObj.poster || undefined,
+                            autoPlay: true,
+                            loop: true,
+                            muted: true,
+                            playsInline: true,
+                            controls: true,
+                            className: "pdp-stage-media"
+                          }) : v.jsx("img", {
+                            src: activeMediaObj.src || cur.image,
+                            alt: activeMediaObj.label || cur.name,
+                            className: "pdp-stage-media select-none"
+                          }),
+
+                          // Left Arrow Button (Locked Fixed Position on Outer Stage)
+                          cur.images && cur.images.length > 1 && v.jsx("button", {
+                            type: "button",
+                            onClick: () => scrollToSlide(activeThumb - 1),
+                            disabled: activeThumb === 0,
+                            style: {
+                              position: "absolute",
+                              left: "10px",
+                              top: "50%",
+                              transform: "translateY(-50%)",
+                              zIndex: 25,
+                              width: "40px",
+                              height: "40px",
+                              borderRadius: "9999px",
+                              backgroundColor: "#ffffff",
+                              color: "#000000",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              border: "none",
+                              padding: 0,
+                              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+                              cursor: activeThumb === 0 ? "default" : "pointer",
+                              opacity: activeThumb === 0 ? 0.3 : 1,
+                              pointerEvents: activeThumb === 0 ? "none" : "auto",
+                              transition: "transform 0.2s ease, opacity 0.2s ease"
+                            },
+                            "aria-label": "Previous image",
+                            children: v.jsx("span", { style: { fontSize: "18px", fontWeight: 700, lineHeight: 1 }, children: "←" })
+                          }),
+
+                          // Right Arrow Button (Locked Fixed Position on Outer Stage)
+                          cur.images && cur.images.length > 1 && v.jsx("button", {
+                            type: "button",
+                            onClick: () => scrollToSlide(activeThumb + 1),
+                            disabled: activeThumb === cur.images.length - 1,
+                            style: {
+                              position: "absolute",
+                              right: "10px",
+                              top: "50%",
+                              transform: "translateY(-50%)",
+                              zIndex: 25,
+                              width: "40px",
+                              height: "40px",
+                              borderRadius: "9999px",
+                              backgroundColor: "#ffffff",
+                              color: "#000000",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              border: "none",
+                              padding: 0,
+                              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+                              cursor: activeThumb === cur.images.length - 1 ? "default" : "pointer",
+                              opacity: activeThumb === cur.images.length - 1 ? 0.3 : 1,
+                              pointerEvents: activeThumb === cur.images.length - 1 ? "none" : "auto",
+                              transition: "transform 0.2s ease, opacity 0.2s ease"
+                            },
+                            "aria-label": "Next image",
+                            children: v.jsx("span", { style: { fontSize: "18px", fontWeight: 700, lineHeight: 1 }, children: "→" })
+                          }),
+
+                          // Slide Indicator Dots (Locked Bottom-Center on Image/GIF slides)
+                          !isActiveVideo && cur.images && cur.images.length > 1 && v.jsx("div", {
+                            style: {
+                              position: "absolute",
+                              bottom: "12px",
+                              left: 0,
+                              right: 0,
+                              zIndex: 20,
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              gap: "8px"
+                            },
+                            children: cur.images.map((_, idx) => v.jsx("button", {
+                              key: idx,
+                              type: "button",
+                              onClick: () => scrollToSlide(idx),
+                              style: {
+                                width: activeThumb === idx ? "28px" : "8px",
+                                height: "8px",
+                                borderRadius: "9999px",
+                                border: "none",
+                                padding: 0,
+                                cursor: "pointer",
+                                backgroundColor: activeThumb === idx ? "#f82793" : "rgba(255, 255, 255, 0.55)",
+                                boxShadow: activeThumb === idx ? "0 2px 10px rgba(248, 39, 147, 0.55)" : "0 1px 4px rgba(0, 0, 0, 0.35)",
+                                transition: "all 0.2s ease"
+                              },
+                              "aria-label": `Go to slide ${idx + 1}`
+                            }))
+                          })
+                        ]
                       }),
 
                       // Synchronized Borderless Thumbnails Row (Whole Images, Zero Borders/Padding)

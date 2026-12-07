@@ -1279,6 +1279,39 @@
         object-fit: cover !important;
       }
 
+      /* PDP Fixed Stage (Locked Arrows & Uncropped Whole Media) */
+      .pdp-fixed-stage {
+        position: relative !important;
+        width: 100% !important;
+        height: min(620px, 72vh) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      .pdp-stage-media {
+        width: auto !important;
+        height: auto !important;
+        max-width: calc(100% - 108px) !important;
+        max-height: 100% !important;
+        object-fit: contain !important;
+        border-radius: 24px !important;
+        display: block !important;
+        box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.78) !important;
+      }
+      @media (max-width: 640px) {
+        .pdp-fixed-stage {
+          height: min(440px, 58vh) !important;
+        }
+        .pdp-stage-media {
+          max-width: 100% !important;
+          border-radius: 20px !important;
+        }
+      }
+
       /* PDP Main Hero Box (Borderless Whole-Image Fit) */
       .pdp-main-img-box {
         width: 100% !important;
