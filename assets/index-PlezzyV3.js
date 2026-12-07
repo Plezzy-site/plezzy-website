@@ -6761,24 +6761,34 @@ const allCatalogProducts = [
     "image": "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
     "images": [
       {
-        "src": "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
+        "src": "/assets/products/bellarina-main.jpg?v=20261207_bellarina_media_v99",
         "label": "Sculpted Tulip Head & Dewdrop Silicone"
       },
       {
-        "src": "/assets/products/bellarina-water.jpg?v=20261205_bellarina_v96",
+        "src": "/assets/products/bellarina-water.jpg?v=20261207_bellarina_media_v99",
         "label": "IPX7 Submersible Waterproof Immersion"
       },
       {
-        "src": "/assets/products/bellarina-full.jpg?v=20261205_bellarina_v96",
+        "src": "/assets/products/bellarina-vid1.gif?v=20261207_bellarina_media_v99",
+        "label": "Botanical Elixir Splash & Petal Motion (GIF)"
+      },
+      {
+        "src": "/assets/products/bellarina-full.jpg?v=20261207_bellarina_media_v99",
         "label": "Full Flared Ballerina Silhouette & Control Button"
       },
       {
-        "src": "/assets/products/bellarina-glass.jpg?v=20261205_bellarina_v96",
+        "src": "/assets/products/bellarina-glass.jpg?v=20261207_bellarina_media_v99",
         "label": "Studio Glass Stand & Balanced Contour"
       },
       {
-        "src": "/assets/products/bellarina-detail.jpg?v=20261205_bellarina_v96",
+        "src": "/assets/products/bellarina-detail.jpg?v=20261207_bellarina_media_v99",
         "label": "Precision Twin-Petal Tip & Flutter Core Closeup"
+      },
+      {
+        "type": "video",
+        "src": "/assets/products/bellarina-vid2.mp4?v=20261207_bellarina_media_v99",
+        "poster": "/assets/products/bellarina-vid2-poster.jpg?v=20261207_bellarina_media_v99",
+        "label": "Underwater IPX7 Immersion Showcase (Video)"
       }
     ],
     "shades": [
@@ -11630,24 +11640,34 @@ function _F() {
       "image": "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
       "images": [
         {
-          "src": "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
+          "src": "/assets/products/bellarina-main.jpg?v=20261207_bellarina_media_v99",
           "label": "Sculpted Tulip Head & Dewdrop Silicone"
         },
         {
-          "src": "/assets/products/bellarina-water.jpg?v=20261205_bellarina_v96",
+          "src": "/assets/products/bellarina-water.jpg?v=20261207_bellarina_media_v99",
           "label": "IPX7 Submersible Waterproof Immersion"
         },
         {
-          "src": "/assets/products/bellarina-full.jpg?v=20261205_bellarina_v96",
+          "src": "/assets/products/bellarina-vid1.gif?v=20261207_bellarina_media_v99",
+          "label": "Botanical Elixir Splash & Petal Motion (GIF)"
+        },
+        {
+          "src": "/assets/products/bellarina-full.jpg?v=20261207_bellarina_media_v99",
           "label": "Full Flared Ballerina Silhouette & Control Button"
         },
         {
-          "src": "/assets/products/bellarina-glass.jpg?v=20261205_bellarina_v96",
+          "src": "/assets/products/bellarina-glass.jpg?v=20261207_bellarina_media_v99",
           "label": "Studio Glass Stand & Balanced Contour"
         },
         {
-          "src": "/assets/products/bellarina-detail.jpg?v=20261205_bellarina_v96",
+          "src": "/assets/products/bellarina-detail.jpg?v=20261207_bellarina_media_v99",
           "label": "Precision Twin-Petal Tip & Flutter Core Closeup"
+        },
+        {
+          "type": "video",
+          "src": "/assets/products/bellarina-vid2.mp4?v=20261207_bellarina_media_v99",
+          "poster": "/assets/products/bellarina-vid2-poster.jpg?v=20261207_bellarina_media_v99",
+          "label": "Underwater IPX7 Immersion Showcase (Video)"
         }
       ],
       "shades": [
@@ -12013,7 +12033,9 @@ function _F() {
   }
 
   const isPdp = Boolean(selectedProd || t);
-  const activeImgUrl = (cur.images && cur.images[activeThumb]?.src) || cur.image;
+  const activeMediaObj = (cur.images && cur.images[activeThumb]) || { src: cur.image, label: cur.name };
+  const isActiveVideo = activeMediaObj.type === "video" || /\.(mp4|mov|webm)(\?|$)/i.test(activeMediaObj.src || "");
+  const activeImgUrl = isActiveVideo ? (activeMediaObj.poster || cur.image) : (activeMediaObj.src || cur.image);
   const currentShadeObj = (cur.shades && cur.shades.find(sh => sh.name === selectedColor)) || (cur.shades && cur.shades[0]) || { name: "monet", desc: "shimmery apricot", color: "#b9745d" };
   const activeColProd = prods[activeCollectionIndex] || prods[0];
 
@@ -13101,10 +13123,29 @@ function _F() {
                               ]
                             }),
 
-                            // Uncropped Full Image Display (Zero Zoom, Zero Letterbox Borders)
-                            v.jsx("img", {
-                              src: activeImgUrl,
-                              alt: (cur.images && cur.images[activeThumb] && cur.images[activeThumb].label) || cur.name,
+                            // Uncropped Full Image or Video Display (Zero Zoom, Zero Letterbox Borders)
+                            isActiveVideo ? v.jsx("video", {
+                              key: activeMediaObj.src,
+                              src: activeMediaObj.src,
+                              poster: activeMediaObj.poster || undefined,
+                              autoPlay: true,
+                              loop: true,
+                              muted: true,
+                              playsInline: true,
+                              controls: true,
+                              style: {
+                                width: "auto",
+                                height: "auto",
+                                maxWidth: "100%",
+                                maxHeight: "min(680px, 76vh)",
+                                objectFit: "contain",
+                                borderRadius: "28px",
+                                display: "block",
+                                backgroundColor: "transparent"
+                              }
+                            }) : v.jsx("img", {
+                              src: activeMediaObj.src || cur.image,
+                              alt: activeMediaObj.label || cur.name,
                               className: "select-none block",
                               style: {
                                 width: "auto",
@@ -13179,8 +13220,8 @@ function _F() {
                               children: v.jsx("span", { style: { fontSize: "18px", fontWeight: 700, lineHeight: 1 }, children: "→" })
                             }),
 
-                            // Slide Indicator Dots (Pinned Bottom-Center)
-                            cur.images && cur.images.length > 1 && v.jsx("div", {
+                            // Slide Indicator Dots (Pinned Bottom-Center on Image/GIF slides)
+                            !isActiveVideo && cur.images && cur.images.length > 1 && v.jsx("div", {
                               style: {
                                 position: "absolute",
                                 bottom: "16px",
@@ -13225,32 +13266,65 @@ function _F() {
                           padding: "8px 4px"
                         },
                         className: "no-scrollbar",
-                        children: cur.images.map((img, idx) => v.jsx("button", {
-                          key: idx,
-                          type: "button",
-                          onClick: () => scrollToSlide(idx),
-                          style: {
-                            position: "relative",
-                            height: "64px",
-                            borderRadius: "12px",
-                            overflow: "hidden",
-                            cursor: "pointer",
-                            flexShrink: 0,
-                            border: "none",
-                            padding: 0,
-                            background: "transparent",
-                            opacity: activeThumb === idx ? 1 : 0.6,
-                            transform: activeThumb === idx ? "translateY(-2px) scale(1.04)" : "none",
-                            boxShadow: activeThumb === idx ? "0 0 0 2px #f82793, 0 6px 18px rgba(248, 39, 147, 0.45)" : "none",
-                            transition: "all 0.2s ease"
-                          },
-                          "aria-label": img.label || `View angle ${idx + 1}`,
-                          children: v.jsx("img", {
-                            src: img.src,
-                            alt: img.label || cur.name,
-                            style: { height: "64px", width: "auto", maxWidth: "92px", objectFit: "contain", display: "block", borderRadius: "12px" }
-                          })
-                        }))
+                        children: cur.images.map((img, idx) => {
+                          const isVidThumb = img.type === "video" || /\.(mp4|mov|webm)(\?|$)/i.test(img.src || "");
+                          const thumbSrc = isVidThumb ? (img.poster || cur.image) : img.src;
+                          return v.jsxs("button", {
+                            key: idx,
+                            type: "button",
+                            onClick: () => scrollToSlide(idx),
+                            style: {
+                              position: "relative",
+                              height: "64px",
+                              borderRadius: "12px",
+                              overflow: "hidden",
+                              cursor: "pointer",
+                              flexShrink: 0,
+                              border: "none",
+                              padding: 0,
+                              background: "transparent",
+                              opacity: activeThumb === idx ? 1 : 0.6,
+                              transform: activeThumb === idx ? "translateY(-2px) scale(1.04)" : "none",
+                              boxShadow: activeThumb === idx ? "0 0 0 2px #f82793, 0 6px 18px rgba(248, 39, 147, 0.45)" : "none",
+                              transition: "all 0.2s ease"
+                            },
+                            "aria-label": img.label || `View angle ${idx + 1}`,
+                            children: [
+                              v.jsx("img", {
+                                src: thumbSrc,
+                                alt: img.label || cur.name,
+                                style: { height: "64px", width: "auto", maxWidth: "92px", objectFit: "contain", display: "block", borderRadius: "12px" }
+                              }),
+                              isVidThumb && v.jsx("span", {
+                                style: {
+                                  position: "absolute",
+                                  inset: 0,
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  backgroundColor: "rgba(0, 0, 0, 0.28)",
+                                  pointerEvents: "none"
+                                },
+                                children: v.jsx("span", {
+                                  style: {
+                                    width: "26px",
+                                    height: "26px",
+                                    borderRadius: "9999px",
+                                    backgroundColor: "rgba(255, 255, 255, 0.92)",
+                                    color: "#0e0c12",
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    fontSize: "10px",
+                                    paddingLeft: "2px",
+                                    boxShadow: "0 2px 8px rgba(0,0,0,0.35)"
+                                  },
+                                  children: "▶"
+                                })
+                              })
+                            ]
+                          });
+                        })
                       }),
 
                       // Photo Caption

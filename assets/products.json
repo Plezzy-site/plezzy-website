@@ -160,24 +160,34 @@
     "image": "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
     "images": [
       {
-        "src": "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
+        "src": "/assets/products/bellarina-main.jpg?v=20261207_bellarina_media_v99",
         "label": "Sculpted Tulip Head & Dewdrop Silicone"
       },
       {
-        "src": "/assets/products/bellarina-water.jpg?v=20261205_bellarina_v96",
+        "src": "/assets/products/bellarina-water.jpg?v=20261207_bellarina_media_v99",
         "label": "IPX7 Submersible Waterproof Immersion"
       },
       {
-        "src": "/assets/products/bellarina-full.jpg?v=20261205_bellarina_v96",
+        "src": "/assets/products/bellarina-vid1.gif?v=20261207_bellarina_media_v99",
+        "label": "Botanical Elixir Splash & Petal Motion (GIF)"
+      },
+      {
+        "src": "/assets/products/bellarina-full.jpg?v=20261207_bellarina_media_v99",
         "label": "Full Flared Ballerina Silhouette & Control Button"
       },
       {
-        "src": "/assets/products/bellarina-glass.jpg?v=20261205_bellarina_v96",
+        "src": "/assets/products/bellarina-glass.jpg?v=20261207_bellarina_media_v99",
         "label": "Studio Glass Stand & Balanced Contour"
       },
       {
-        "src": "/assets/products/bellarina-detail.jpg?v=20261205_bellarina_v96",
+        "src": "/assets/products/bellarina-detail.jpg?v=20261207_bellarina_media_v99",
         "label": "Precision Twin-Petal Tip & Flutter Core Closeup"
+      },
+      {
+        "type": "video",
+        "src": "/assets/products/bellarina-vid2.mp4?v=20261207_bellarina_media_v99",
+        "poster": "/assets/products/bellarina-vid2-poster.jpg?v=20261207_bellarina_media_v99",
+        "label": "Underwater IPX7 Immersion Showcase (Video)"
       }
     ],
     "shades": [
