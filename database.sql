@@ -327,18 +327,33 @@ INSERT INTO `products` (
   `price_inr`, `original_inr`, `price_usd`, `rating`, `reviews_count`, `image`,
   `images_json`, `shades_json`, `categories_json`, `desc1`, `desc2`, `accordions_json`, `availability`
 ) VALUES (
-  'plz-ritual-set', 'the-sensory-ritual-set', 'The Sensory Ritual Set', 'Complete wellness ritual: Pocket Muse, Banana Espresso serum & travel pouch',
-  'LUX', 'SAVE 35%', 'complete 3-piece introductory wellness suite', 'Complete wellness ritual including Pocket Muse, Banana Espresso serum & travel pouch.',
+  'plz-ritual-set', 'booty-call', 'Booty Call', 'Sculpted rose-base body-safe silicone plug with zero-friction glide',
+  'STANDARD', 'SAVE 35%', 'rose-base tapered body-safe silicone contour', 'Soft, smooth, made for you — sculpted with a rose-shaped flared base and silky silicone for effortless, zero-friction glide.',
   3999, 5499, '$49.00',
-  5, 142, '/assets/lifestyle-flatlay.jpg',
-  '[{"src":"/assets/lifestyle-flatlay.jpg","label":"Complete Ritual Flatlay"},{"src":"/assets/photoshoot-pouch-discrete.jpg","label":"With Travel Pouch"}]', '[{"name":"curated ritual edition","color":"#F7C948","desc":"gold & saffron edition","badge":"curated"}]', '["LUX","HER","HIM","LUBES"]',
-  'The complete Plezzy ritual experience bundled together in a keepsake gift box: our flagship Pocket Muse, full-size Banana Espresso organic elixir, and antimicrobial vegan suede pouch.', 'Enjoy a 35% savings compared to purchasing each item individually.', '[{"title":"Included in Ritual Set","content":"1x Pocket Muse pebble, 1x Banana Espresso botanical serum (100ml), 1x Suede Travel Pouch, 1x Magnetic Charging Cable."},{"title":"Stealth Gift Box","content":"Packed in a neutral luxury gift box with plain outer mailer."}]',
+  5, 142, '/assets/products/booty-call-main.jpg?v=20261218_booty_call_v101',
+  '[{"src":"/assets/products/booty-call-main.jpg?v=20261218_booty_call_v101","label":"Sculpted Crimson Rose-Base Silicone Profile"},{"src":"/assets/products/booty-call-gel.jpg?v=20261218_booty_call_v101","label":"Lube-Friendly Zero-Friction Gel Glide"},{"src":"/assets/products/booty-call-vid8.gif?v=20261218_booty_call_v101","label":"Velvety Whipped-Cream & Elixir Ritual (GIF)"},{"src":"/assets/products/booty-call-cream.jpg?v=20261218_booty_call_v101","label":"Silky Matte Finish & Tapered Contour"},{"src":"/assets/products/booty-call-glide.jpg?v=20261218_booty_call_v101","label":"Made to Glide — Silky Silicone, Zero Friction"},{"src":"/assets/products/booty-call-features.jpg?v=20261218_booty_call_v101","label":"Body-Safe, Beginner-Friendly & Easy-Clean Highlights"},{"src":"/assets/products/booty-call-sizes.jpg?v=20261218_booty_call_v101","label":"Size Comparison — Booty Call (Mini) & Booty Call"},{"src":"/assets/products/booty-call-base.jpg?v=20261218_booty_call_v101","label":"Treat Yourself — Flared Rose-Shaped Base"},{"src":"/assets/products/booty-call-rose.jpg?v=20261218_booty_call_v101","label":"Love Is Rose — Sculpted Petal Base Closeup"}]', '[{"name":"Crimson Rose (Standard)","color":"#C90B1A","desc":"Booty Call regular flared rose-base edition","badge":"Signature"},{"name":"Crimson Rose (Mini)","color":"#E01E37","desc":"Booty Call (Mini) beginner-friendly petite edition","badge":"Beginner Friendly"}]', '["ALL","STANDARD","LUX","HER","HIM","COUPLES"]',
+  'Bloom where it feels right with Booty Call — crafted from velvety, body-safe matte crimson silicone with a sculpted rose-shaped flared base and smoothly tapered contour for comfortable, zero-friction glide.', 'Designed to be beginner-friendly and effortlessly lube-compatible, Booty Call is available in both Mini and Standard silhouettes and rinses clean in seconds.', '[{"title":"Design & Zero-Friction Glide","content":"Silky body-safe silicone adapts smoothly to body warmth for minimal friction, while the gradually tapered tip and slender neck provide gentle comfort for beginners and experienced users alike."},{"title":"Rose-Shaped Flared Base","content":"Sculpted into an intricate multi-petal rose, the wide flared base stays securely positioned for comfortable wear and effortless retrieval."},{"title":"Sizes, Lube Pairing & Easy Care","content":"Available in Booty Call (Mini) and Standard Booty Call sizing. Pair generously with water-based lubricant (lube friendly; avoid silicone-based lubricants to protect the velvety surface). Clean with warm water and mild soap after each use."},{"title":"Stealth Delivery & Quality Guarantee","content":"Shipped in a 100% plain, unbranded outer parcel with a neutral billing descriptor and zero external product labels."}]',
   'in_stock'
 ) ON DUPLICATE KEY UPDATE
+  `slug` = VALUES(`slug`),
   `name` = VALUES(`name`),
+  `subtitle` = VALUES(`subtitle`),
+  `category` = VALUES(`category`),
+  `badge` = VALUES(`badge`),
+  `role` = VALUES(`role`),
+  `tagline` = VALUES(`tagline`),
   `price_inr` = VALUES(`price_inr`),
   `original_inr` = VALUES(`original_inr`),
+  `price_usd` = VALUES(`price_usd`),
+  `rating` = VALUES(`rating`),
+  `reviews_count` = VALUES(`reviews_count`),
   `image` = VALUES(`image`),
+  `images_json` = VALUES(`images_json`),
+  `shades_json` = VALUES(`shades_json`),
+  `categories_json` = VALUES(`categories_json`),
+  `desc1` = VALUES(`desc1`),
+  `desc2` = VALUES(`desc2`),
+  `accordions_json` = VALUES(`accordions_json`),
   `availability` = VALUES(`availability`);
 
 INSERT INTO `products` (

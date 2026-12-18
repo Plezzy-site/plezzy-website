@@ -7106,19 +7106,22 @@ const allCatalogProducts = [
   },
   {
     "id": "plz-ritual-set",
-    "slug": "the-sensory-ritual-set",
-    "name": "The Sensory Ritual Set",
-    "subtitle": "Complete wellness ritual: Pocket Muse, Banana Espresso serum & travel pouch",
-    "category": "BUNDLES & GIFTING",
+    "slug": "booty-call",
+    "name": "Booty Call",
+    "subtitle": "Sculpted rose-base body-safe silicone plug with zero-friction glide",
+    "category": "STANDARD",
     "categories": [
       "ALL",
-      "BUNDLES & GIFTING",
-      "FOR COUPLES"
+      "STANDARD",
+      "LUX",
+      "HER",
+      "HIM",
+      "COUPLES"
     ],
     "badge": "SAVE 35%",
     "badgeType": "discount",
-    "role": "complete 3-piece introductory wellness suite",
-    "tagline": "Complete wellness ritual including Pocket Muse, Banana Espresso serum & travel pouch.",
+    "role": "rose-base tapered body-safe silicone contour",
+    "tagline": "Soft, smooth, made for you — sculpted with a rose-shaped flared base and silky silicone for effortless, zero-friction glide.",
     "priceINR": 3999,
     "originalINR": 5499,
     "price": 3999,
@@ -7126,35 +7129,77 @@ const allCatalogProducts = [
     "priceUSD": "$49.00",
     "rating": 5,
     "reviewsCount": 142,
-    "image": "/assets/lifestyle-flatlay.jpg",
+    "image": "/assets/products/booty-call-main.jpg?v=20261218_booty_call_v101",
     "images": [
       {
-        "src": "/assets/lifestyle-flatlay.jpg",
-        "label": "Complete Ritual Flatlay"
+        "src": "/assets/products/booty-call-main.jpg?v=20261218_booty_call_v101",
+        "label": "Sculpted Crimson Rose-Base Silicone Profile"
       },
       {
-        "src": "/assets/photoshoot-pouch-discrete.jpg",
-        "label": "With Travel Pouch"
+        "src": "/assets/products/booty-call-gel.jpg?v=20261218_booty_call_v101",
+        "label": "Lube-Friendly Zero-Friction Gel Glide"
+      },
+      {
+        "src": "/assets/products/booty-call-vid8.gif?v=20261218_booty_call_v101",
+        "label": "Velvety Whipped-Cream & Elixir Ritual (GIF)"
+      },
+      {
+        "src": "/assets/products/booty-call-cream.jpg?v=20261218_booty_call_v101",
+        "label": "Silky Matte Finish & Tapered Contour"
+      },
+      {
+        "src": "/assets/products/booty-call-glide.jpg?v=20261218_booty_call_v101",
+        "label": "Made to Glide — Silky Silicone, Zero Friction"
+      },
+      {
+        "src": "/assets/products/booty-call-features.jpg?v=20261218_booty_call_v101",
+        "label": "Body-Safe, Beginner-Friendly & Easy-Clean Highlights"
+      },
+      {
+        "src": "/assets/products/booty-call-sizes.jpg?v=20261218_booty_call_v101",
+        "label": "Size Comparison — Booty Call (Mini) & Booty Call"
+      },
+      {
+        "src": "/assets/products/booty-call-base.jpg?v=20261218_booty_call_v101",
+        "label": "Treat Yourself — Flared Rose-Shaped Base"
+      },
+      {
+        "src": "/assets/products/booty-call-rose.jpg?v=20261218_booty_call_v101",
+        "label": "Love Is Rose — Sculpted Petal Base Closeup"
       }
     ],
     "shades": [
       {
-        "name": "Curated Ritual Edition",
-        "color": "#F7C948",
-        "desc": "Gold & Saffron Edition",
-        "badge": "Curated"
-      }
-    ],
-    "desc1": "The complete Plezzy ritual experience bundled together in a keepsake gift box: our flagship Pocket Muse, full-size Banana Espresso organic elixir, and antimicrobial vegan suede pouch.",
-    "desc2": "Enjoy a 35% savings compared to purchasing each item individually.",
-    "accordions": [
-      {
-        "title": "Included in Ritual Set",
-        "content": "1x Pocket Muse pebble, 1x Banana Espresso botanical serum (100ml), 1x Suede Travel Pouch, 1x Magnetic Charging Cable."
+        "name": "Crimson Rose (Standard)",
+        "color": "#C90B1A",
+        "desc": "Booty Call regular flared rose-base edition",
+        "badge": "Signature"
       },
       {
-        "title": "Stealth Gift Box",
-        "content": "Packed in a neutral luxury gift box with plain outer mailer."
+        "name": "Crimson Rose (Mini)",
+        "color": "#E01E37",
+        "desc": "Booty Call (Mini) beginner-friendly petite edition",
+        "badge": "Beginner Friendly"
+      }
+    ],
+    "desc1": "Bloom where it feels right with Booty Call — crafted from velvety, body-safe matte crimson silicone with a sculpted rose-shaped flared base and smoothly tapered contour for comfortable, zero-friction glide.",
+    "desc2": "Designed to be beginner-friendly and effortlessly lube-compatible, Booty Call is available in both Mini and Standard silhouettes and rinses clean in seconds.",
+    "accordions": [
+      {
+        "title": "Design & Zero-Friction Glide",
+        "content": "Silky body-safe silicone adapts smoothly to body warmth for minimal friction, while the gradually tapered tip and slender neck provide gentle comfort for beginners and experienced users alike."
+      },
+      {
+        "title": "Rose-Shaped Flared Base",
+        "content": "Sculpted into an intricate multi-petal rose, the wide flared base stays securely positioned for comfortable wear and effortless retrieval."
+      },
+      {
+        "title": "Sizes, Lube Pairing & Easy Care",
+        "content": "Available in Booty Call (Mini) and Standard Booty Call sizing. Pair generously with water-based lubricant (lube friendly; avoid silicone-based lubricants to protect the velvety surface). Clean with warm water and mild soap after each use."
+      },
+      {
+        "title": "Stealth Delivery & Quality Guarantee",
+        "content": "Shipped in a 100% plain, unbranded outer parcel with a neutral billing descriptor and zero external product labels."
       }
     ],
     "availability": "in_stock"
@@ -7745,7 +7790,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
 
     if (c === "HER" || c === "FOR HER") {
       return pCats.includes("HER") || pCats.includes("FOR HER") || pCat.includes("HER") ||
-        ['plz-dual-wand', 'plz-cherry-wand', 'plz-velvet-solstice', 'plz-rose-petal', 'plz-pebble', 'plz-elixir', 'plz-suede-pouch', 'plz-lovers-suite'].includes(pid);
+        ['plz-dual-wand', 'plz-cherry-wand', 'plz-velvet-solstice', 'plz-rose-petal', 'plz-pebble', 'plz-elixir', 'plz-suede-pouch', 'plz-lovers-suite', 'plz-ritual-set'].includes(pid);
     }
     if (c === "HIM" || c === "FOR HIM") {
       return pCats.includes("HIM") || pCats.includes("FOR HIM") || pCat.includes("HIM") ||
@@ -7754,12 +7799,12 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
     if (c === "LUBES" || c === "LUBE" || c === "ELIXIRS") {
       return pCats.includes("LUBES") || pCats.includes("ELIXIRS & LUBES") || pCats.includes("LUBE") ||
         pCat.includes("LUBE") || pCat.includes("ELIXIR") ||
-        ['plz-ritual-set', 'plz-lovers-suite'].includes(pid);
+        ['plz-lovers-suite'].includes(pid);
     }
     if (c === "COUPLES" || c === "COMBO" || c === "COMBOS") {
       return pCats.includes("COUPLES") || pCats.includes("COMBO") || pCats.includes("COMBOS") || pCats.includes("BUNDLE") || pCats.includes("BUNDLES") ||
         pCats.includes("SET") || pCats.includes("SETS") || pCat.includes("COMBO") || pCat.includes("BUNDLE") || pCat.includes("SET") ||
-        ['plz-lovers-suite', 'plz-ritual-set'].includes(pid) ||
+        ['plz-lovers-suite'].includes(pid) ||
         String(p.name || "").toLowerCase().includes("suite") || String(p.name || "").toLowerCase().includes("set") || String(p.name || "").toLowerCase().includes("bundle");
     }
     if (c === "DIGITAL GUIDES" || c === "GUIDES" || c === "CARDS") {
@@ -12028,6 +12073,7 @@ function _F() {
       if (activeTarget === "plz-pebble" || activeTarget === "pocket-muse" || activeTarget === "pocket-pebble" || activeTarget.includes("muse") || activeTarget === "std-1" || activeTarget.includes("pearl") || activeTarget.includes("pebble")) cur = prods.find(p => p.id === "plz-pebble") || prods[0];
       else if (activeTarget === "plz-dual-wand" || activeTarget === "cloud-kiss" || activeTarget === "astral-wave-wand" || activeTarget.includes("cloud") || activeTarget.includes("kiss") || activeTarget === "std-2" || activeTarget.includes("puff") || activeTarget.includes("astral")) cur = prods.find(p => p.id === "plz-dual-wand") || prods[1];
       else if (activeTarget === "plz-elixir" || activeTarget === "bellarina" || activeTarget.includes("bellarina") || activeTarget === "banana-espresso" || activeTarget === "nectar-elixir" || activeTarget === "lux-2") cur = prods.find(p => p.id === "plz-elixir") || prods[2];
+      else if (activeTarget === "plz-ritual-set" || activeTarget === "booty-call" || activeTarget.includes("booty")) cur = prods.find(p => p.id === "plz-ritual-set") || prods[0];
       else if (activeTarget === "plz-cherry-wand" || activeTarget === "rose-rush" || activeTarget === "carmine-resonance-wand" || activeTarget.includes("rose") || activeTarget.includes("rush") || activeTarget === "lux-1" || activeTarget.includes("carmine") || activeTarget.includes("cherry") || activeTarget.includes("whisper")) cur = prods.find(p => p.id === "plz-cherry-wand") || prods[3];
       else {
         const found = prods.find(p => p.id === activeTarget || p.slug === activeTarget || (p.name && p.name.toLowerCase() === activeTarget.toLowerCase()));
