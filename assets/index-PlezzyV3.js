@@ -8496,6 +8496,894 @@ const PLEZZY_STATE_PREFIX_MAP = {
   "85": "Jharkhand (Dhanbad/Jamshedpur)"
 };
 
+const PLEZZY_INTIMATE_TRACKS = [
+  {
+    id: "tadow",
+    youtubeId: "hC8CH0Z3L54",
+    title: "Tadow",
+    artist: "FKJ & Masego",
+    category: "groove",
+    categoryLabel: "Silk & Saxophone Groove",
+    duration: "5:01",
+    mood: "Warm Slow-Groove Flow",
+    lyricNote: "Unscripted saxophone warmth layered over velvet electric guitar loops — built to slow the room down.",
+    description: "An improvised, hypnotic Red Bull Studios Paris session blending sensual alto sax with silk-smooth guitar grooves.",
+    pairedProductId: "plz-elixir",
+    pairingNote: "Slow, unhurried rhythm built for mindful skin contact and pinpoint sensory play."
+  },
+  {
+    id: "apocalypse",
+    youtubeId: "sElE_BfQ67s",
+    title: "Apocalypse",
+    artist: "Cigarettes After Sex",
+    category: "ambient",
+    categoryLabel: "Midnight Dream Pop",
+    duration: "4:50",
+    mood: "Dim-Lit Slow Haze",
+    lyricNote: "\"Come out and haunt me... I know you want me.\"",
+    description: "Weightless reverberating guitars and whispered vocals crafted for late-night closeness and lingering touch.",
+    pairedProductId: "plz-dual-wand",
+    pairingNote: "Gentle acoustic waves and soft hazy atmosphere in sync."
+  },
+  {
+    id: "no-ordinary-love",
+    youtubeId: "_WcWHZc8s2I",
+    title: "No Ordinary Love",
+    artist: "Sade",
+    category: "slow-burn",
+    categoryLabel: "Timeless Velvet Soul",
+    duration: "7:20",
+    mood: "Silk Candlelight Classic",
+    lyricNote: "\"I gave you all the love I got... this is no ordinary love.\"",
+    description: "An iconic seven-minute slow burn of silky basslines, atmospheric synths, and Sade's intoxicating poise.",
+    pairedProductId: "plz-velvet-solstice",
+    pairingNote: "Sustained deep resonance tuned for unhurried, deeply absorbing evenings."
+  },
+  {
+    id: "best-part",
+    youtubeId: "vBy7FaapGRo",
+    title: "Best Part (ft. H.E.R.)",
+    artist: "Daniel Caesar & H.E.R.",
+    category: "slow-burn",
+    categoryLabel: "Intimate Acoustic R&B",
+    duration: "3:30",
+    mood: "Soft Morning Afterglow",
+    lyricNote: "\"If life is a movie, you're the best part.\"",
+    description: "Warm stripped-back guitar chords and honeyed dual harmonies for tender, unguarded moments together.",
+    pairedProductId: "plz-lovers-suite",
+    pairingNote: "A soothing partner-focused soundtrack for shared discovery."
+  },
+  {
+    id: "belong-to-you",
+    youtubeId: "rg1owJWN2Ic",
+    title: "Belong To You (Acoustic)",
+    artist: "Sabrina Claudio",
+    category: "slow-burn",
+    categoryLabel: "Minimal Satin R&B",
+    duration: "3:15",
+    mood: "Whisper-Soft Intimacy",
+    lyricNote: "\"Soft silhouettes under satin light — every breath stays close.\"",
+    description: "Intimate, whisper-close vocals and sparse acoustic strums designed for quiet rituals behind closed doors.",
+    pairedProductId: "plz-pebble",
+    pairingNote: "Whisper-quiet acoustic frequencies meet understated acoustic intimacy."
+  },
+  {
+    id: "fade-into-you",
+    youtubeId: "ImKY6TZEyrI",
+    title: "Fade Into You",
+    artist: "Mazzy Star",
+    category: "ambient",
+    categoryLabel: "Candlelight Shoegaze",
+    duration: "4:55",
+    mood: "Hypnotic Dream Haze",
+    lyricNote: "\"I want to hold the hand inside you...\"",
+    description: "Languid acoustic strums and slide guitar drift seamlessly into a dreamlike, deeply romantic trance.",
+    pairedProductId: "plz-rose-petal",
+    pairingNote: "Hypnotic repetitive cadence ideal for rhythmic relaxation."
+  },
+  {
+    id: "i-feel-like-im-drowning",
+    youtubeId: "i_WTHkBuqbg",
+    title: "I Feel Like I'm Drowning",
+    artist: "Two Feet",
+    category: "dark-pulse",
+    categoryLabel: "Deep Sub-Bass Blues",
+    duration: "3:05",
+    mood: "Smoky Crimson Tension",
+    lyricNote: "Heavy guitar reverb drops into rich sub-bass pressure built for midnight chemistry.",
+    description: "Minimalist blues guitar bends anchored by deep, slow sub-bass pulses that set a bold, seductive pace.",
+    pairedProductId: "plz-cherry-wand",
+    pairingNote: "Deep low-frequency resonance paired with commanding bass grooves."
+  },
+  {
+    id: "love-is-a-bitch",
+    youtubeId: "6tnv-JDJC0Q",
+    title: "Love Is a Bitch",
+    artist: "Two Feet",
+    category: "dark-pulse",
+    categoryLabel: "Nocturnal Pulse Drop",
+    duration: "2:56",
+    mood: "Dark Velvet Chemistry",
+    lyricNote: "Tense acoustic anticipation breaking into warm, hypnotic electronic drops.",
+    description: "A sultry, razor-sharp buildup with rich low-end groove crafted for bold night-in sessions.",
+    pairedProductId: "plz-ritual-set",
+    pairingNote: "Confident crimson energy matched with sleek, zero-friction allure."
+  }
+];
+
+function PlezzyMusicPage({ onBackToHome, onSelectProduct, onNavigateToCollections, prods = [] }) {
+  const { playClickFeedback: s } = Pn();
+  const [activeTrack, setActiveTrack] = G.useState(PLEZZY_INTIMATE_TRACKS[0]);
+  const [selectedFilter, setSelectedFilter] = G.useState("all");
+  const [isPlaying, setIsPlaying] = G.useState(true);
+  const [isMuted, setIsMuted] = G.useState(false);
+  const iframeRef = G.useRef(null);
+  const playerRef = G.useRef(null);
+  const activeTrackRef = G.useRef(activeTrack);
+
+  G.useEffect(() => {
+    activeTrackRef.current = activeTrack;
+  }, [activeTrack]);
+
+  G.useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  const sendYTCommand = (func, args = []) => {
+    try {
+      if (iframeRef.current && iframeRef.current.contentWindow) {
+        iframeRef.current.contentWindow.postMessage(
+          JSON.stringify({ event: "command", func, args }),
+          "*"
+        );
+      }
+    } catch (err) { }
+  };
+
+  const registerYTListener = () => {
+    try {
+      if (iframeRef.current && iframeRef.current.contentWindow) {
+        iframeRef.current.contentWindow.postMessage(
+          JSON.stringify({ event: "listening", id: 1 }),
+          "*"
+        );
+      }
+    } catch (err) { }
+  };
+
+  const playNextTrack = () => {
+    try { s(); } catch (err) { }
+    const curIdx = PLEZZY_INTIMATE_TRACKS.findIndex((t) => t.id === activeTrackRef.current.id);
+    const nextIdx = (curIdx + 1) % PLEZZY_INTIMATE_TRACKS.length;
+    setActiveTrack(PLEZZY_INTIMATE_TRACKS[nextIdx]);
+    setIsPlaying(true);
+  };
+
+  const playPrevTrack = () => {
+    try { s(); } catch (err) { }
+    const curIdx = PLEZZY_INTIMATE_TRACKS.findIndex((t) => t.id === activeTrackRef.current.id);
+    const prevIdx = (curIdx - 1 + PLEZZY_INTIMATE_TRACKS.length) % PLEZZY_INTIMATE_TRACKS.length;
+    setActiveTrack(PLEZZY_INTIMATE_TRACKS[prevIdx]);
+    setIsPlaying(true);
+  };
+
+  G.useEffect(() => {
+    const handleYTMessage = (e) => {
+      try {
+        const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+        if (data && data.event === "onStateChange") {
+          if (data.info === 1) {
+            setIsPlaying(true);
+          } else if (data.info === 2) {
+            setIsPlaying(false);
+          } else if (data.info === 0) {
+            playNextTrack();
+          }
+        }
+      } catch (err) { }
+    };
+    window.addEventListener("message", handleYTMessage);
+    return () => window.removeEventListener("message", handleYTMessage);
+  }, []);
+
+  const togglePlayPause = () => {
+    try { s(); } catch (err) { }
+    if (isPlaying) {
+      sendYTCommand("pauseVideo");
+      setIsPlaying(false);
+    } else {
+      sendYTCommand("playVideo");
+      setIsPlaying(true);
+    }
+  };
+
+  const toggleMute = () => {
+    try { s(); } catch (err) { }
+    if (isMuted) {
+      sendYTCommand("unMute");
+      setIsMuted(false);
+    } else {
+      sendYTCommand("mute");
+      setIsMuted(true);
+    }
+  };
+
+  const restartTrack = () => {
+    try { s(); } catch (err) { }
+    sendYTCommand("seekTo", [0, true]);
+    sendYTCommand("playVideo");
+    setIsPlaying(true);
+  };
+
+  const handleSelectTrack = (track) => {
+    try { s(); } catch (err) { }
+    setActiveTrack(track);
+    setIsPlaying(true);
+    if (playerRef.current) {
+      playerRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
+  const filteredTracks = PLEZZY_INTIMATE_TRACKS.filter((t) => {
+    if (selectedFilter === "all") return true;
+    return t.category === selectedFilter;
+  });
+
+  const pairedProd = (prods || []).find((p) => p.id === activeTrack.pairedProductId) || (prods || [])[0];
+  const ytOrigin = typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : "";
+
+  return v.jsxs("div", {
+    className: "relative w-full min-h-screen text-white pt-24 sm:pt-28 pb-24 select-none overflow-x-hidden",
+    style: { backgroundColor: "#08060c" },
+    children: [
+      v.jsxs("div", {
+        style: { position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 },
+        children: [
+          v.jsx("div", {
+            style: {
+              position: "absolute",
+              top: "-120px",
+              left: "50%",
+              transform: "translateX(-50%)",
+              width: "960px",
+              height: "540px",
+              background: "radial-gradient(circle at center, rgba(248, 39, 147, 0.22) 0%, rgba(168, 22, 108, 0.08) 48%, transparent 78%)",
+              filter: "blur(95px)"
+            }
+          }),
+          v.jsx("div", {
+            style: {
+              position: "absolute",
+              bottom: "12%",
+              right: "-60px",
+              width: "460px",
+              height: "460px",
+              background: "radial-gradient(circle at center, rgba(248, 39, 147, 0.14) 0%, transparent 70%)",
+              filter: "blur(110px)"
+            }
+          })
+        ]
+      }),
+
+      v.jsxs("div", {
+        className: "relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+        children: [
+
+          v.jsxs("div", {
+            className: "flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 sm:mb-10",
+            style: { borderBottom: "1px solid rgba(255, 255, 255, 0.12)" },
+            children: [
+              v.jsxs("button", {
+                type: "button",
+                onClick: onBackToHome,
+                className: "inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-widest transition-all cursor-pointer",
+                style: {
+                  backgroundColor: "rgba(255,255,255,0.06)",
+                  border: "1px solid rgba(255,255,255,0.18)",
+                  color: "#ffffff"
+                },
+                children: [
+                  v.jsx("span", { children: "←" }),
+                  v.jsx("span", { children: "BACK TO STORE" })
+                ]
+              }),
+              v.jsxs("div", {
+                className: "flex items-center gap-2.5 px-3.5 py-1.5 rounded-full",
+                style: {
+                  backgroundColor: isPlaying ? "rgba(248, 39, 147, 0.14)" : "rgba(255,255,255,0.06)",
+                  border: isPlaying ? "1px solid rgba(248, 39, 147, 0.45)" : "1px solid rgba(255,255,255,0.15)"
+                },
+                children: [
+                  v.jsx("span", {
+                    className: isPlaying ? "animate-pulse" : "",
+                    style: {
+                      width: "8px",
+                      height: "8px",
+                      borderRadius: "9999px",
+                      backgroundColor: isPlaying ? "#f82793" : "rgba(255,255,255,0.45)",
+                      boxShadow: isPlaying ? "0 0 12px #f82793" : "none"
+                    }
+                  }),
+                  v.jsx("span", {
+                    className: "font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest",
+                    style: { color: isPlaying ? "#ff6db7" : "rgba(255,255,255,0.75)" },
+                    children: isPlaying ? "STREAMING FROM YOUTUBE" : "PLAYBACK PAUSED"
+                  })
+                ]
+              })
+            ]
+          }),
+
+          v.jsxs("div", {
+            className: "text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-4",
+            children: [
+              v.jsx("div", {
+                className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full",
+                style: {
+                  backgroundColor: "rgba(248, 39, 147, 0.12)",
+                  border: "1px solid rgba(248, 39, 147, 0.4)"
+                },
+                children: v.jsx("span", {
+                  className: "font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em]",
+                  style: { color: "#ff72bc" },
+                  children: "PLEZZY SOUNDROOM • INTIMATE SESSIONS"
+                })
+              }),
+              v.jsxs("h1", {
+                className: "font-extrabold tracking-tight text-white uppercase leading-none",
+                style: {
+                  fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
+                  fontSize: "clamp(2.35rem, 6vw, 4.5rem)",
+                  letterSpacing: "-0.04em"
+                },
+                children: [
+                  "MUSIC FOR ",
+                  v.jsx("span", {
+                    className: "font-serif italic font-normal lowercase",
+                    style: {
+                      fontFamily: "'Cormorant Garamond', Georgia, serif",
+                      color: "#f82793",
+                      fontSize: "clamp(2.7rem, 6.5vw, 5rem)"
+                    },
+                    children: "slow burn."
+                  })
+                ]
+              }),
+              v.jsx("p", {
+                className: "text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed",
+                style: { color: "rgba(255,255,255,0.72)" },
+                children: "A handpicked playlist of sensual R&B, dreamy candlelight ambience, and deep nocturnal grooves streamed live from YouTube — designed to pair effortlessly with every PLEZZY ritual."
+              })
+            ]
+          }),
+
+          v.jsx("div", {
+            ref: playerRef,
+            id: "plezzy-music-stage",
+            className: "mb-14 sm:mb-20",
+            children: v.jsxs("div", {
+              className: "rounded-3xl p-3 sm:p-5 md:p-6 shadow-2xl",
+              style: {
+                background: "linear-gradient(160deg, rgba(22, 16, 28, 0.94) 0%, rgba(10, 8, 14, 0.98) 100%)",
+                border: "1.5px solid rgba(248, 39, 147, 0.45)",
+                boxShadow: "0 30px 90px -15px rgba(0, 0, 0, 0.95), 0 0 50px rgba(248, 39, 147, 0.16)"
+              },
+              children: [
+
+                v.jsxs("div", {
+                  className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 px-1 sm:px-2",
+                  children: [
+                    v.jsxs("div", {
+                      className: "flex items-center gap-3",
+                      children: [
+                        v.jsx("div", {
+                          className: "flex items-center justify-center rounded-full shrink-0",
+                          style: {
+                            width: "42px",
+                            height: "42px",
+                            backgroundColor: "rgba(248, 39, 147, 0.16)",
+                            border: "1px solid rgba(248, 39, 147, 0.55)"
+                          },
+                          children: v.jsx("span", {
+                            className: isPlaying ? "animate-spin" : "",
+                            style: { fontSize: "17px", color: "#f82793", animationDuration: "6s" },
+                            children: "💿"
+                          })
+                        }),
+                        v.jsxs("div", {
+                          className: "text-left",
+                          children: [
+                            v.jsx("span", {
+                              className: "font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.25em] block",
+                              style: { color: "#ff72bc" },
+                              children: "NOW PLAYING"
+                            }),
+                            v.jsxs("h2", {
+                              className: "font-bold text-base sm:text-xl text-white leading-tight",
+                              children: [
+                                activeTrack.title,
+                                " ",
+                                v.jsxs("span", {
+                                  className: "font-normal text-sm",
+                                  style: { color: "rgba(255,255,255,0.68)" },
+                                  children: ["— ", activeTrack.artist]
+                                })
+                              ]
+                            })
+                          ]
+                        })
+                      ]
+                    }),
+
+                    v.jsxs("div", {
+                      className: "flex flex-wrap items-center gap-2",
+                      children: [
+                        v.jsxs("a", {
+                          href: `https://www.youtube.com/watch?v=${activeTrack.youtubeId}`,
+                          target: "_blank",
+                          rel: "noopener noreferrer",
+                          className: "px-3.5 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-widest transition-all flex items-center gap-1.5 cursor-pointer",
+                          style: {
+                            backgroundColor: "rgba(248, 39, 147, 0.16)",
+                            border: "1px solid rgba(248, 39, 147, 0.55)",
+                            color: "#ffffff"
+                          },
+                          children: [
+                            v.jsx("span", { children: "OPEN YOUTUBE" }),
+                            v.jsx("span", { children: "↗" })
+                          ]
+                        }),
+                        v.jsx("span", {
+                          className: "px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-widest hidden sm:inline-block",
+                          style: {
+                            backgroundColor: "rgba(255,255,255,0.06)",
+                            border: "1px solid rgba(255,255,255,0.16)",
+                            color: "rgba(255,255,255,0.85)"
+                          },
+                          children: activeTrack.categoryLabel
+                        }),
+                        v.jsx("span", {
+                          className: "px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest",
+                          style: {
+                            backgroundColor: "rgba(255,255,255,0.06)",
+                            border: "1px solid rgba(255,255,255,0.16)",
+                            color: "#ffffff"
+                          },
+                          children: activeTrack.duration
+                        })
+                      ]
+                    })
+                  ]
+                }),
+
+                v.jsx("div", {
+                  className: "relative w-full aspect-video rounded-2xl overflow-hidden bg-black",
+                  style: { border: "1px solid rgba(255,255,255,0.12)", pointerEvents: "auto" },
+                  children: v.jsx("iframe", {
+                    ref: iframeRef,
+                    src: `https://www.youtube.com/embed/${activeTrack.youtubeId}?enablejsapi=1&autoplay=1&rel=0&playsinline=1&origin=${ytOrigin}`,
+                    title: `${activeTrack.title} by ${activeTrack.artist}`,
+                    onLoad: registerYTListener,
+                    className: "w-full h-full border-0",
+                    style: { position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, pointerEvents: "auto", zIndex: 10 },
+                    allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+                    allowFullScreen: true,
+                    referrerPolicy: "strict-origin-when-cross-origin"
+                  }, activeTrack.youtubeId)
+                }),
+
+                v.jsxs("div", {
+                  className: "mt-4 p-3 sm:p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 sm:gap-4",
+                  style: {
+                    backgroundColor: "rgba(10, 8, 14, 0.92)",
+                    border: "1px solid rgba(255,255,255,0.14)"
+                  },
+                  children: [
+                    v.jsxs("div", {
+                      className: "flex items-center gap-2 sm:gap-3",
+                      children: [
+                        v.jsx("button", {
+                          type: "button",
+                          onClick: playPrevTrack,
+                          title: "Previous Track",
+                          className: "flex items-center justify-center rounded-full text-white transition-all cursor-pointer",
+                          style: {
+                            width: "40px",
+                            height: "40px",
+                            backgroundColor: "rgba(255,255,255,0.08)",
+                            border: "1px solid rgba(255,255,255,0.2)"
+                          },
+                          children: "⏮"
+                        }),
+                        v.jsxs("button", {
+                          type: "button",
+                          onClick: togglePlayPause,
+                          className: "px-5 sm:px-7 py-2.5 rounded-full font-mono text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] flex items-center gap-2 transition-all cursor-pointer",
+                          style: isPlaying
+                            ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "0 6px 24px rgba(248, 39, 147, 0.48)", border: "none" }
+                            : { backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(248, 39, 147, 0.55)" },
+                          children: [
+                            v.jsx("span", { children: isPlaying ? "⏸" : "▶" }),
+                            v.jsx("span", { children: isPlaying ? "PAUSE TRACK" : "PLAY TRACK" })
+                          ]
+                        }),
+                        v.jsx("button", {
+                          type: "button",
+                          onClick: playNextTrack,
+                          title: "Next Track",
+                          className: "flex items-center justify-center rounded-full text-white transition-all cursor-pointer",
+                          style: {
+                            width: "40px",
+                            height: "40px",
+                            backgroundColor: "rgba(255,255,255,0.08)",
+                            border: "1px solid rgba(255,255,255,0.2)"
+                          },
+                          children: "⏭"
+                        })
+                      ]
+                    }),
+
+                    v.jsxs("div", {
+                      className: "hidden md:flex items-center gap-2.5 font-mono text-xs",
+                      children: [
+                        v.jsxs("div", {
+                          className: "flex items-end gap-1",
+                          style: { height: "18px" },
+                          children: [
+                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "16px" : "4px", borderRadius: "99px", backgroundColor: "#f82793", animationDelay: "0s" } }),
+                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "12px" : "4px", borderRadius: "99px", backgroundColor: "#ff7ac0", animationDelay: "0.2s" } }),
+                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "18px" : "4px", borderRadius: "99px", backgroundColor: "#f82793", animationDelay: "0.4s" } }),
+                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "10px" : "4px", borderRadius: "99px", backgroundColor: "#ff7ac0", animationDelay: "0.15s" } })
+                          ]
+                        }),
+                        v.jsx("span", {
+                          className: "text-[10px] tracking-widest uppercase",
+                          style: { color: "rgba(255,255,255,0.75)" },
+                          children: activeTrack.mood
+                        })
+                      ]
+                    }),
+
+                    v.jsxs("div", {
+                      className: "flex items-center gap-2",
+                      children: [
+                        v.jsxs("button", {
+                          type: "button",
+                          onClick: toggleMute,
+                          className: "px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all",
+                          style: isMuted
+                            ? { backgroundColor: "rgba(248, 39, 147, 0.22)", border: "1px solid #f82793", color: "#ffb0d9" }
+                            : { backgroundColor: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.18)", color: "#ffffff" },
+                          children: [
+                            v.jsx("span", { children: isMuted ? "🔇" : "🔊" }),
+                            v.jsx("span", { children: isMuted ? "UNMUTE" : "MUTE" })
+                          ]
+                        }),
+                        v.jsxs("button", {
+                          type: "button",
+                          onClick: restartTrack,
+                          title: "Restart track",
+                          className: "px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all",
+                          style: {
+                            backgroundColor: "rgba(255,255,255,0.08)",
+                            border: "1px solid rgba(255,255,255,0.18)",
+                            color: "#ffffff"
+                          },
+                          children: [
+                            v.jsx("span", { children: "↺" }),
+                            v.jsx("span", { className: "hidden sm:inline", children: "REPLAY" })
+                          ]
+                        })
+                      ]
+                    })
+                  ]
+                }),
+
+                v.jsxs("div", {
+                  className: "mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 p-4 sm:p-6 rounded-2xl",
+                  style: {
+                    backgroundColor: "rgba(255,255,255,0.03)",
+                    border: "1px solid rgba(255,255,255,0.1)"
+                  },
+                  children: [
+                    v.jsxs("div", {
+                      className: "lg:col-span-7 flex flex-col justify-between text-left space-y-3",
+                      children: [
+                        v.jsxs("div", {
+                          children: [
+                            v.jsxs("div", {
+                              className: "flex flex-wrap items-center gap-2 mb-2",
+                              children: [
+                                v.jsx("span", {
+                                  className: "font-mono text-[10px] font-bold uppercase tracking-[0.2em]",
+                                  style: { color: "#ff72bc" },
+                                  children: "SENSORY NOTE"
+                                }),
+                                v.jsx("span", { style: { color: "rgba(255,255,255,0.35)" }, children: "•" }),
+                                v.jsx("span", {
+                                  className: "font-mono text-[10px] uppercase tracking-wider",
+                                  style: { color: "rgba(255,255,255,0.65)" },
+                                  children: activeTrack.mood
+                                })
+                              ]
+                            }),
+                            v.jsx("blockquote", {
+                              className: "font-serif italic text-base sm:text-lg text-white leading-relaxed pl-4 py-2 my-2 rounded-r-xl",
+                              style: {
+                                fontFamily: "'Cormorant Garamond', Georgia, serif",
+                                borderLeft: "2px solid #f82793",
+                                backgroundColor: "rgba(0,0,0,0.35)"
+                              },
+                              children: activeTrack.lyricNote
+                            })
+                          ]
+                        }),
+                        v.jsx("p", {
+                          className: "text-xs sm:text-sm leading-relaxed",
+                          style: { color: "rgba(255,255,255,0.74)" },
+                          children: activeTrack.description
+                        })
+                      ]
+                    }),
+
+                    pairedProd && v.jsxs("div", {
+                      className: "lg:col-span-5 p-4 sm:p-5 rounded-2xl flex flex-col justify-between text-left",
+                      style: {
+                        background: "linear-gradient(145deg, rgba(248, 39, 147, 0.1) 0%, rgba(16, 12, 22, 0.92) 100%)",
+                        border: "1px solid rgba(248, 39, 147, 0.35)"
+                      },
+                      children: [
+                        v.jsxs("div", {
+                          children: [
+                            v.jsx("span", {
+                              className: "font-mono text-[9px] font-bold uppercase tracking-[0.24em] block mb-2.5",
+                              style: { color: "#ff72bc" },
+                              children: "PLEZZY RITUAL PAIRING"
+                            }),
+                            v.jsxs("div", {
+                              className: "flex items-center gap-3.5",
+                              children: [
+                                v.jsx("img", {
+                                  src: (pairedProd.images && pairedProd.images[0] && pairedProd.images[0].src) || pairedProd.image,
+                                  alt: pairedProd.name,
+                                  className: "rounded-xl object-cover shrink-0",
+                                  style: { width: "58px", height: "58px", border: "1px solid rgba(255,255,255,0.18)" }
+                                }),
+                                v.jsxs("div", {
+                                  className: "min-w-0",
+                                  children: [
+                                    v.jsx("h4", {
+                                      className: "font-extrabold text-base text-white truncate",
+                                      children: pairedProd.name
+                                    }),
+                                    v.jsxs("p", {
+                                      className: "text-[11px] font-mono",
+                                      style: { color: "rgba(255,255,255,0.68)" },
+                                      children: ["Rs. ", Number(pairedProd.priceINR || pairedProd.price || 2499).toLocaleString("en-IN")]
+                                    })
+                                  ]
+                                })
+                              ]
+                            }),
+                            v.jsx("p", {
+                              className: "text-xs leading-relaxed mt-3",
+                              style: { color: "rgba(255,255,255,0.72)" },
+                              children: activeTrack.pairingNote
+                            })
+                          ]
+                        }),
+                        v.jsxs("button", {
+                          type: "button",
+                          onClick: () => {
+                            if (onSelectProduct) onSelectProduct(pairedProd);
+                          },
+                          className: "mt-4 w-full py-2.5 px-4 rounded-full font-mono text-[11px] font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer",
+                          style: {
+                            backgroundColor: "#ffffff",
+                            color: "#0e0c12"
+                          },
+                          children: [
+                            v.jsx("span", { children: "EXPLORE PAIRING" }),
+                            v.jsx("span", { children: "→" })
+                          ]
+                        })
+                      ]
+                    })
+                  ]
+                })
+
+              ]
+            })
+          }),
+
+          v.jsxs("div", {
+            className: "mb-16",
+            children: [
+              v.jsxs("div", {
+                className: "flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 pb-6",
+                style: { borderBottom: "1px solid rgba(255,255,255,0.12)" },
+                children: [
+                  v.jsxs("div", {
+                    className: "text-left",
+                    children: [
+                      v.jsx("span", {
+                        className: "font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] block mb-1",
+                        style: { color: "#f82793" },
+                        children: "PLEZZY JUKEBOX • SELECT A TRACK"
+                      }),
+                      v.jsx("h2", {
+                        className: "font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-white",
+                        style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" },
+                        children: "CURATED INTIMATE PLAYLIST"
+                      })
+                    ]
+                  }),
+
+                  v.jsx("div", {
+                    className: "flex flex-wrap items-center gap-2",
+                    children: [
+                      { id: "all", label: `All Tracks (${PLEZZY_INTIMATE_TRACKS.length})` },
+                      { id: "slow-burn", label: "Slow Burn R&B" },
+                      { id: "ambient", label: "Ambient & Dream" },
+                      { id: "groove", label: "Silk Groove" },
+                      { id: "dark-pulse", label: "Dark Bass Pulse" }
+                    ].map((f) => {
+                      const isSel = selectedFilter === f.id;
+                      return v.jsx("button", {
+                        key: f.id,
+                        type: "button",
+                        onClick: () => {
+                          try { s(); } catch (err) { }
+                          setSelectedFilter(f.id);
+                        },
+                        className: "px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer",
+                        style: isSel
+                          ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "0 4px 18px rgba(248, 39, 147, 0.45)", border: "1px solid transparent" }
+                          : { backgroundColor: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.75)", border: "1px solid rgba(255,255,255,0.14)" },
+                        children: f.label
+                      });
+                    })
+                  })
+                ]
+              }),
+
+              v.jsx("div", {
+                className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6",
+                children: filteredTracks.map((track) => {
+                  const isCurrent = activeTrack.id === track.id;
+                  const cardPaired = (prods || []).find((p) => p.id === track.pairedProductId);
+                  return v.jsxs("div", {
+                    key: track.id,
+                    onClick: () => handleSelectTrack(track),
+                    role: "button",
+                    tabIndex: 0,
+                    onKeyDown: (e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleSelectTrack(track);
+                      }
+                    },
+                    className: `plezzy-music-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer text-left ${isCurrent ? "is-active" : ""}`,
+                    children: [
+                      v.jsxs("div", {
+                        children: [
+                          v.jsxs("div", {
+                            className: "relative aspect-video rounded-xl overflow-hidden mb-4 bg-black",
+                            children: [
+                              v.jsx("img", {
+                                src: `https://img.youtube.com/vi/${track.youtubeId}/hqdefault.jpg`,
+                                alt: `${track.title} — ${track.artist}`,
+                                loading: "lazy",
+                                className: "w-full h-full object-cover"
+                              }),
+                              v.jsx("div", {
+                                style: {
+                                  position: "absolute",
+                                  inset: 0,
+                                  background: "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.18) 55%, transparent 100%)"
+                                }
+                              }),
+                              v.jsx("div", {
+                                className: "absolute top-3 left-3 z-10",
+                                children: isCurrent && isPlaying ? (
+                                  v.jsxs("div", {
+                                    className: "flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[9px] font-black uppercase tracking-wider shadow-lg",
+                                    style: { backgroundColor: "#f82793", color: "#ffffff" },
+                                    children: [
+                                      v.jsx("span", { className: "w-2 h-2 rounded-full bg-white animate-ping" }),
+                                      v.jsx("span", { children: "PLAYING NOW" })
+                                    ]
+                                  })
+                                ) : isCurrent ? (
+                                  v.jsx("div", {
+                                    className: "px-3 py-1 rounded-full font-mono text-[9px] font-bold uppercase tracking-wider",
+                                    style: { backgroundColor: "rgba(255,255,255,0.22)", color: "#ffffff" },
+                                    children: "PAUSED"
+                                  })
+                                ) : (
+                                  v.jsx("div", {
+                                    className: "flex items-center justify-center rounded-full text-xs font-bold",
+                                    style: {
+                                      width: "34px",
+                                      height: "34px",
+                                      backgroundColor: "rgba(0,0,0,0.72)",
+                                      border: "1px solid rgba(248, 39, 147, 0.7)",
+                                      color: "#ff72bc"
+                                    },
+                                    children: "▶"
+                                  })
+                                )
+                              }),
+                              v.jsx("span", {
+                                className: "absolute bottom-2.5 right-2.5 font-mono text-[10px] px-2 py-0.5 rounded text-white",
+                                style: { backgroundColor: "rgba(0,0,0,0.78)" },
+                                children: track.duration
+                              })
+                            ]
+                          }),
+
+                          v.jsx("span", {
+                            className: "font-mono text-[10px] uppercase tracking-widest block mb-1",
+                            style: { color: "#ff72bc" },
+                            children: track.categoryLabel
+                          }),
+                          v.jsx("h3", {
+                            className: "font-extrabold text-lg sm:text-xl text-white leading-tight",
+                            children: track.title
+                          }),
+                          v.jsx("p", {
+                            className: "text-xs font-medium mt-0.5",
+                            style: { color: "rgba(255,255,255,0.72)" },
+                            children: track.artist
+                          }),
+                          v.jsx("p", {
+                            className: "text-xs mt-2.5 leading-relaxed line-clamp-2",
+                            style: { color: "rgba(255,255,255,0.62)" },
+                            children: track.description
+                          })
+                        ]
+                      }),
+
+                      v.jsxs("div", {
+                        className: "mt-4 pt-3 flex items-center justify-between gap-2",
+                        style: { borderTop: "1px solid rgba(255,255,255,0.1)" },
+                        children: [
+                          v.jsxs("div", {
+                            className: "min-w-0",
+                            children: [
+                              v.jsx("span", {
+                                className: "font-mono text-[9px] uppercase tracking-widest block",
+                                style: { color: "rgba(255,255,255,0.45)" },
+                                children: "PAIRS WITH"
+                              }),
+                              v.jsx("span", {
+                                className: "font-mono text-[11px] font-bold text-white truncate block",
+                                children: (cardPaired && cardPaired.name) || "PLEZZY Essential"
+                              })
+                            ]
+                          }),
+                          v.jsx("span", {
+                            className: "px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider shrink-0",
+                            style: isCurrent
+                              ? { backgroundColor: "#f82793", color: "#ffffff" }
+                              : { backgroundColor: "rgba(255,255,255,0.08)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.18)" },
+                            children: isCurrent ? "ACTIVE" : "PLAY ▶"
+                          })
+                        ]
+                      })
+                    ]
+                  });
+                })
+              })
+            ]
+          })
+
+        ]
+      })
+    ]
+  });
+}
+
 function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct }) {
   const {
     cart,
@@ -11912,6 +12800,19 @@ function _F() {
     return false;
   };
   const [isAccountView, setIsAccountView] = G.useState(checkIsAccount);
+  // Music View URL Routing
+  const checkIsMusic = () => {
+    try {
+      if (typeof window !== "undefined" && window.__PLEZZY_DEFAULT_VIEW__ === "music") return true;
+      const pathname = (typeof window !== "undefined" && window.location.pathname) ? window.location.pathname.toLowerCase() : "";
+      if (pathname.includes("music")) return true;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("view") === "music" || params.has("music")) return true;
+      if (window.location.hash === "#music") return true;
+    } catch (e) { }
+    return false;
+  };
+  const [isMusicView, setIsMusicView] = G.useState(checkIsMusic);
   const [accountActiveTab, setAccountActiveTab] = G.useState(() => {
     try {
       const hash = window.location.hash ? window.location.hash.replace("#", "") : "";
@@ -11940,6 +12841,7 @@ function _F() {
       setIsCollectionsView(checkIsCollections());
       setIsCartView(checkIsCart());
       setIsAccountView(checkIsAccount());
+      setIsMusicView(checkIsMusic());
       try {
         const hash = window.location.hash ? window.location.hash.replace("#", "") : "";
         if (["profile", "orders", "addresses", "wishlist", "notifications"].includes(hash)) {
@@ -11966,6 +12868,7 @@ function _F() {
     setIsAccountView(true);
     setIsCartView(false);
     setIsCollectionsView(false);
+    setIsMusicView(false);
     setSelectedProd(null);
     setIsAdminView(false);
     setIsMobileNavOpen(false);
@@ -11995,11 +12898,33 @@ function _F() {
     setSelectedProd(null);
     if (setProd) try { setProd(null); } catch (err) { }
     setIsCollectionsView(true);
+    setIsMusicView(false);
     setIsAdminView(false);
     setIsMobileNavOpen(false);
     try {
       if (!window.location.pathname.includes("collection")) {
         window.location.href = "/collections";
+        return;
+      }
+    } catch (err) { }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const navigateToMusic = (e) => {
+    if (e) try { e.preventDefault(); } catch (err) { }
+    try { s(); } catch (err) { }
+    setSelectedProd(null);
+    if (setProd) try { setProd(null); } catch (err) { }
+    setIsMusicView(true);
+    setIsCollectionsView(false);
+    setIsCartView(false);
+    setIsAccountView(false);
+    setIsAdminView(false);
+    setIsMobileNavOpen(false);
+    setIsNavClosing(false);
+    try {
+      if (!window.location.pathname.includes("music")) {
+        window.location.href = "/music";
         return;
       }
     } catch (err) { }
@@ -12066,6 +12991,10 @@ function _F() {
   const handleSelectProduct = (product) => {
     s();
     setSelectedProd(product.id);
+    setIsMusicView(false);
+    setIsCollectionsView(false);
+    setIsCartView(false);
+    setIsAccountView(false);
     if (setProd) try { setProd(product.id); } catch (e) { }
     try {
       const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?product=" + product.id;
@@ -12133,12 +13062,13 @@ function _F() {
     setIsCollectionsView(false);
     setIsCartView(false);
     setIsAccountView(false);
+    setIsMusicView(false);
     setIsAdminView(false);
     setIsShopMenuOpen(false);
     setIsMobileNavOpen(false);
     setIsSearchOpen(false);
     try {
-      if (window.location.pathname.includes("collection") || window.location.pathname.includes("account") || window.location.pathname.includes("cart")) {
+      if (window.location.pathname.includes("collection") || window.location.pathname.includes("account") || window.location.pathname.includes("cart") || window.location.pathname.includes("music")) {
         window.location.href = "/";
         return;
       }
@@ -12776,6 +13706,16 @@ function _F() {
                     },
                     {
                       num: "05",
+                      label: "Intimate Sounds",
+                      tag: "Curated YouTube Mixes",
+                      href: "/music",
+                      action: (e) => {
+                        if (e) try { e.preventDefault(); } catch (err) { }
+                        navigateToMusic(e);
+                      }
+                    },
+                    {
+                      num: "06",
                       label: "Our Story",
                       tag: "Modern Intimacy",
                       href: "/#campaign-statement",
@@ -12796,7 +13736,7 @@ function _F() {
                       }
                     },
                     {
-                      num: "06",
+                      num: "07",
                       label: "My Account",
                       tag: "Orders, Addresses & Wishlist",
                       href: "/account",
@@ -12889,6 +13829,19 @@ function _F() {
             handleSelectProduct(p);
           },
           prods
+        })
+      ) : isMusicView ? (
+        v.jsx(PlezzyMusicPage, {
+          prods,
+          onBackToHome: handleBackToHome,
+          onSelectProduct: (p) => {
+            setIsMusicView(false);
+            handleSelectProduct(p);
+          },
+          onNavigateToCollections: () => {
+            setIsMusicView(false);
+            window.location.href = "/collections";
+          }
         })
       ) : (isCollectionsView && !isPdp) ? (
         v.jsx(PlezzyCollectionsPage, {
@@ -14956,6 +15909,7 @@ function _F() {
                         children: [
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Our Story & Ethos" }) }),
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("community"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "The Pleasure Journal" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: navigateToMusic, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Intimate Sounds" }) }),
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Body-Safe Standards" }) }),
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Careers & Press" }) })
                         ]

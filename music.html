@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      /* Clean URL standard navigation: strip index.html and .html extensions */
+      (function() {
+        try {
+          var p = window.location.pathname;
+          if (p === "/index.html" || p.endsWith("/index.html")) {
+            var c = p.replace(/\/index\.html$/, "/") || "/";
+            window.history.replaceState(null, "", c + window.location.search + window.location.hash);
+          } else if (p.endsWith(".html")) {
+            var c = p.replace(/\.html$/, "");
+            window.history.replaceState(null, "", c + window.location.search + window.location.hash);
+          }
+        } catch(e) {}
+      })();
+    </script>
+
+    <!-- Search Engine Indexing (Clean Index & Follow) -->
+    <meta name="robots" content="index, follow" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23f1f0ed'/><text x='50' y='64' font-family='sans-serif' font-size='42' font-weight='600' fill='%2367645e' text-anchor='middle'>p</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/assets/plezzy-brand-logo-transparent.png" />
+    <title>Intimate Sounds — PLEZZY</title>
+    <meta name="description" content="Curated intimate soundscapes, slow-burn R&B, and atmospheric YouTube mixes paired with PLEZZY essentials." />
+
+    <!-- Google Fonts: Luxury Editorial Serif & Clean Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <script>
+      window.__PLEZZY_DEFAULT_VIEW__ = "music";
+    </script>
+    <script src="/assets/plezzy-wasm-loader.js" defer></script>
+    <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261219_plezzy_music_v105"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-eZDzgBVB.css">
+
+    <!-- Consolidated & Cached Custom Stylesheet -->
+    <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261219_plezzy_music_v105">
+  </head>
+  <body class="text-[#67645e] antialiased selection:bg-[#f82793] selection:text-white selection:text-white">
+    <!-- ══════════════════════════════════════════════════════════════
+         PLEZZY 21+ AGE VERIFICATION MODAL (SINGLE DEDICATED SCREEN)
+         ══════════════════════════════════════════════════════════════ -->
+    <div id="plezzy-age-gate-overlay" style="display: flex; position: fixed; inset: 0; z-index: 999999; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
+      <div style="position: relative; width: 92% !important; max-width: 380px !important; margin: 0 auto !important; border-radius: 28px; overflow: hidden; padding: 36px 24px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 45px rgba(248,39,147,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; background: linear-gradient(135deg, #fba18c 0%, #ff5297 45%, #e60067 100%); flex-shrink: 0;">
+
+        <div style="position: absolute; top: -45px; left: -45px; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%); pointer-events: none;"></div>
+        <div style="position: absolute; bottom: -50px; right: -35px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,180,0.32) 0%, transparent 70%); pointer-events: none;"></div>
+
+        <div style="position: relative; z-index: 2; margin-bottom: 2px; display: flex; align-items: center; justify-content: center;">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 28C14 20 18 14 24 14C29 14 34 18 32 24C30 30 20 34 16 34C14 34 12 32 14 28C16 22 22 17 28 20C32 22 32 26 29 28" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div style="position: relative; z-index: 2; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 32px; font-weight: 800; color: #ffffff; letter-spacing: -0.04em; margin-bottom: 6px; text-shadow: 0 2px 12px rgba(0,0,0,0.18); line-height: 1;">plezzy</div>
+
+        <h2 style="position: relative; z-index: 2; margin: 0 0 18px 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 21px; font-weight: 700; color: #ffffff; letter-spacing: -0.02em;">Are you over 21?</h2>
+
+        <button type="button" id="plezzy-age-confirm-btn" onclick="verifyPlezzyAge()" style="position: relative; z-index: 2; width: 100%; max-width: 250px; padding: 13px 22px; border-radius: 9999px; background: #ffffff; color: #e60067; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13.5px; font-weight: 700; border: none; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.18); transition: transform 0.2s ease, box-shadow 0.2s ease; outline: none;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">Yes I'm 21+ years old</button>
+
+        <a href="https://www.google.com" style="position: relative; z-index: 2; margin-top: 13px; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.9); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; transition: color 0.15s ease;">Exit</a>
+
+        <p style="position: relative; z-index: 2; margin: 18px 0 0 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.82); max-width: 280px;">By entering the website, you are agreeing to the Terms of Use and Privacy Policy.</p>
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        try {
+          var isVerified = localStorage.getItem("plezzy_age_verified") === "true";
+          var overlay = document.getElementById("plezzy-age-gate-overlay");
+          if (isVerified && overlay) {
+            overlay.style.display = "none";
+          } else if (overlay) {
+            overlay.style.display = "flex";
+            document.documentElement.style.overflow = "hidden";
+            document.body.style.overflow = "hidden";
+          }
+        } catch(e) {}
+      })();
+
+      function verifyPlezzyAge() {
+        try {
+          localStorage.setItem("plezzy_age_verified", "true");
+        } catch(e) {}
+        var overlay = document.getElementById("plezzy-age-gate-overlay");
+        if (overlay) {
+          overlay.style.opacity = "0";
+          overlay.style.transition = "opacity 0.25s ease";
+          setTimeout(function() {
+            overlay.style.display = "none";
+            document.documentElement.style.overflow = "";
+            document.body.style.overflow = "";
+          }, 250);
+        }
+      }
+    </script>
+
+    <div id="plezzy-fixed-foil-bg"></div>
+    <div id="root"></div>
+    <script>
+      (function() {
+        var CATALOG_VERSION = 'plezzy_v9_20261028_mobile_collage';
+        try {
+          if (localStorage.getItem('plezzy_catalog_version') !== CATALOG_VERSION) {
+            localStorage.removeItem('plezzy_catalog');
+            localStorage.removeItem('plezzy_catalog_modified');
+            localStorage.setItem('plezzy_catalog_version', CATALOG_VERSION);
+          }
+        } catch(e) {}
+      })();
+    </script>
+  </body>
+</html>
