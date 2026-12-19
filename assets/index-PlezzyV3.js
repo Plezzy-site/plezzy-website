@@ -12007,49 +12007,10 @@ function _F() {
   };
 
   // Video & Newsletter Interactive State
-  const [isVideoPlaying, setIsVideoPlaying] = G.useState(false);
-  const [isVideoMuted, setIsVideoMuted] = G.useState(true);
   const [newsletterEmail, setNewsletterEmail] = G.useState("");
   const [newsletterSubmitted, setNewsletterSubmitted] = G.useState(false);
   const [isSubmittingNewsletter, setIsSubmittingNewsletter] = G.useState(false);
   const [newsletterMessage, setNewsletterMessage] = G.useState("");
-
-  // Lazy-load and smart auto-play video only when visible in viewport (saves 11MB initial bandwidth)
-  G.useEffect(() => {
-    const vid = document.getElementById("plezzy-campaign-video");
-    if (!vid || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          vid.play().then(() => setIsVideoPlaying(true)).catch(() => {});
-        } else {
-          vid.pause();
-          setIsVideoPlaying(false);
-        }
-      });
-    }, { rootMargin: "250px" });
-    observer.observe(vid);
-    return () => observer.disconnect();
-  }, []);
-
-  const toggleVideoPlay = () => {
-    const vid = document.getElementById("plezzy-campaign-video");
-    if (!vid) return;
-    if (vid.paused) {
-      vid.play();
-      setIsVideoPlaying(true);
-    } else {
-      vid.pause();
-      setIsVideoPlaying(false);
-    }
-  };
-
-  const toggleVideoMute = () => {
-    const vid = document.getElementById("plezzy-campaign-video");
-    if (!vid) return;
-    vid.muted = !vid.muted;
-    setIsVideoMuted(vid.muted);
-  };
   // Hotspots for Thoughtful Architecture
   const hotspots = [
     { id: 0, title: "magnetic dock", desc: "Hermetic gold-plated magnetic charging pins for seamless, waterproof seal.", pos: "bottom: 14%; left: 48%;" },
@@ -12807,7 +12768,7 @@ function _F() {
                         } else {
                           if (isPdp) handleBackToHome();
                           setTimeout(() => {
-                            const el = document.getElementById("editorial-collection-split") || document.getElementById("campaign-video");
+                            const el = document.getElementById("editorial-collection-split");
                             if (el) el.scrollIntoView({ behavior: "smooth" });
                           }, 50);
                         }
@@ -12817,18 +12778,18 @@ function _F() {
                       num: "05",
                       label: "Our Story",
                       tag: "Modern Intimacy",
-                      href: "/#campaign-video",
+                      href: "/#campaign-statement",
                       action: (e) => {
                         if (e) try { e.preventDefault(); } catch (err) { }
                         try { s(); } catch (err) { }
                         setIsMobileNavOpen(false);
                         setIsNavClosing(false);
                         if (window.location.pathname !== "/" && window.location.pathname !== "/") {
-                          window.location.href = "/#campaign-video";
+                          window.location.href = "/#campaign-statement";
                         } else {
                           if (isPdp) handleBackToHome();
                           setTimeout(() => {
-                            const el = document.getElementById("campaign-video");
+                            const el = document.getElementById("campaign-statement");
                             if (el) el.scrollIntoView({ behavior: "smooth" });
                           }, 50);
                         }
@@ -14590,100 +14551,6 @@ function _F() {
 
 
             // ══════════════════════════════════════════════════════════════
-            // SECTION 7: FULL-WIDTH CINEMATIC CAMPAIGN VIDEO
-            // ══════════════════════════════════════════════════════════════
-            v.jsx("section", {
-              id: "campaign-video",
-              className: "w-full select-none py-0 my-0 relative",
-              children: v.jsxs("div", {
-                id: "campaign-video-frame",
-                className: "relative w-full overflow-hidden bg-black select-none border-y border-white/10 shadow-2xl",
-                style: { width: "100%", minHeight: "100vh", height: "100vh" },
-                children: [
-
-                  // Native Video Element (Optimized: Lazy Buffering & Lightweight Poster)
-                  v.jsx("video", {
-                    id: "plezzy-campaign-video",
-                    src: "/plezzy-hero-video.mp4?v=20260925",
-                    preload: "none",
-                    poster: "/assets/plezzy-hero-banner.jpg?v=20261205_hero_tulip_v95",
-                    autoPlay: false,
-                    loop: true,
-                    muted: true,
-                    playsInline: true,
-                    className: "w-full h-full object-cover absolute inset-0 select-none",
-                    style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }
-                  }),
-
-                  // Video Subtle Overlay Gradient
-                  v.jsx("div", {
-                    className: "absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 pointer-events-none"
-                  }),
-
-                  // Top-Left Editorial Label
-                  v.jsx("div", {
-                    className: "absolute top-6 sm:top-10 left-6 sm:left-10 z-10",
-                    children: v.jsx("span", {
-                      className: "text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] px-4 py-2 rounded-full bg-black/65 backdrop-blur-md text-white border border-white/20 shadow-md",
-                      children: "PLEZZY — THE EVERYDAY EDIT"
-                    })
-                  }),
-
-                  // Bottom-Right Audio / Play Controls
-                  v.jsxs("div", {
-                    className: "absolute bottom-6 sm:bottom-10 right-6 sm:right-10 z-10 flex items-center gap-2.5",
-                    children: [
-                      // Play/Pause Button
-                      v.jsx("button", {
-                        onClick: toggleVideoPlay,
-                        className: "p-2.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white hover:bg-black/90 transition-all cursor-pointer shadow-md",
-                        title: isVideoPlaying ? "Pause video" : "Play video",
-                        children: isVideoPlaying ? (
-                          v.jsxs("svg", {
-                            width: "16", height: "16", viewBox: "0 0 24 24", fill: "currentColor", children: [
-                              v.jsx("rect", { x: "6", y: "4", width: "4", height: "16" }),
-                              v.jsx("rect", { x: "14", y: "4", width: "4", height: "16" })
-                            ]
-                          })
-                        ) : (
-                          v.jsx("svg", {
-                            width: "16", height: "16", viewBox: "0 0 24 24", fill: "currentColor", children: [
-                              v.jsx("polygon", { points: "5 3 19 12 5 21 5 3" })
-                            ]
-                          })
-                        )
-                      }),
-
-                      // Mute/Unmute Button
-                      v.jsx("button", {
-                        onClick: toggleVideoMute,
-                        className: "p-2.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white hover:bg-black/90 transition-all cursor-pointer shadow-md",
-                        title: isVideoMuted ? "Unmute audio" : "Mute audio",
-                        children: isVideoMuted ? (
-                          v.jsxs("svg", {
-                            width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", children: [
-                              v.jsx("polygon", { points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5", fill: "currentColor" }),
-                              v.jsx("line", { x1: "23", y1: "9", x2: "17", y2: "15" }),
-                              v.jsx("line", { x1: "17", y1: "9", x2: "23", y2: "15" })
-                            ]
-                          })
-                        ) : (
-                          v.jsxs("svg", {
-                            width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", children: [
-                              v.jsx("polygon", { points: "11 5 6 9 2 9 2 15 6 15 11 19 11 5", fill: "currentColor" }),
-                              v.jsx("path", { d: "M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" })
-                            ]
-                          })
-                        )
-                      })
-                    ]
-                  })
-
-                ]
-              })
-            }),
-
-            // ══════════════════════════════════════════════════════════════
             // SECTION 8: SOCIAL / COMMUNITY ("PLEZZY IN THE WILD")
             // ══════════════════════════════════════════════════════════════
             v.jsx("section", {
@@ -15088,7 +14955,7 @@ function _F() {
                         className: "space-y-2 text-white/60",
                         children: [
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Our Story & Ethos" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-video"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "The Pleasure Journal" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("community"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "The Pleasure Journal" }) }),
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Body-Safe Standards" }) }),
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Careers & Press" }) })
                         ]
