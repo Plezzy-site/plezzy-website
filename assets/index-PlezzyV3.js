@@ -8507,9 +8507,43 @@ const PLEZZY_INTIMATE_TRACKS = [
     duration: "5:01",
     mood: "Warm Slow-Groove Flow",
     lyricNote: "Unscripted saxophone warmth layered over velvet electric guitar loops — built to slow the room down.",
-    description: "An improvised, hypnotic Red Bull Studios Paris session blending sensual alto sax with silk-smooth guitar grooves.",
-    pairedProductId: "plz-elixir",
-    pairingNote: "Slow, unhurried rhythm built for mindful skin contact and pinpoint sensory play."
+    description: "An improvised, hypnotic Red Bull Studios Paris session blending sensual alto sax with silk-smooth guitar grooves."
+  },
+  {
+    id: "snooze",
+    youtubeId: "LDY_XyxBu8A",
+    title: "Snooze",
+    artist: "SZA",
+    category: "slow-burn",
+    categoryLabel: "Velvet Slow Burn R&B",
+    duration: "3:22",
+    mood: "Intimate Late-Night R&B",
+    lyricNote: "\"I can't lose when I'm with you — how can I snooze and miss the moment?\"",
+    description: "Warm analog synths and effortlessly sensual harmonies crafted for deep late-night devotion."
+  },
+  {
+    id: "pillowtalk",
+    youtubeId: "C_3d6GntKbk",
+    title: "PILLOWTALK",
+    artist: "ZAYN",
+    category: "dark-pulse",
+    categoryLabel: "Nocturnal Velvet Drop",
+    duration: "3:26",
+    mood: "Electric After-Hours Heat",
+    lyricNote: "\"Climbing the walls, falling in love — our dirty, electric paradise.\"",
+    description: "Sultry falsetto verses colliding with heavy nocturnal bass drops and raw late-night magnetism."
+  },
+  {
+    id: "call-out-my-name",
+    youtubeId: "M4ZoCHID9GI",
+    title: "Call Out My Name",
+    artist: "The Weeknd",
+    category: "slow-burn",
+    categoryLabel: "Dark Soul Ballad",
+    duration: "3:58",
+    mood: "Deep Midnight Tension",
+    lyricNote: "\"Call out my name when I kiss you so gently...\"",
+    description: "Sweeping, brooding soul orchestration anchored by resonant bass swells and haunting vocal vulnerability."
   },
   {
     id: "apocalypse",
@@ -8521,9 +8555,7 @@ const PLEZZY_INTIMATE_TRACKS = [
     duration: "4:50",
     mood: "Dim-Lit Slow Haze",
     lyricNote: "\"Come out and haunt me... I know you want me.\"",
-    description: "Weightless reverberating guitars and whispered vocals crafted for late-night closeness and lingering touch.",
-    pairedProductId: "plz-dual-wand",
-    pairingNote: "Gentle acoustic waves and soft hazy atmosphere in sync."
+    description: "Weightless reverberating guitars and whispered vocals crafted for late-night closeness and lingering touch."
   },
   {
     id: "no-ordinary-love",
@@ -8535,9 +8567,7 @@ const PLEZZY_INTIMATE_TRACKS = [
     duration: "7:20",
     mood: "Silk Candlelight Classic",
     lyricNote: "\"I gave you all the love I got... this is no ordinary love.\"",
-    description: "An iconic seven-minute slow burn of silky basslines, atmospheric synths, and Sade's intoxicating poise.",
-    pairedProductId: "plz-velvet-solstice",
-    pairingNote: "Sustained deep resonance tuned for unhurried, deeply absorbing evenings."
+    description: "An iconic seven-minute slow burn of silky basslines, atmospheric synths, and Sade's intoxicating poise."
   },
   {
     id: "best-part",
@@ -8549,9 +8579,7 @@ const PLEZZY_INTIMATE_TRACKS = [
     duration: "3:30",
     mood: "Soft Morning Afterglow",
     lyricNote: "\"If life is a movie, you're the best part.\"",
-    description: "Warm stripped-back guitar chords and honeyed dual harmonies for tender, unguarded moments together.",
-    pairedProductId: "plz-lovers-suite",
-    pairingNote: "A soothing partner-focused soundtrack for shared discovery."
+    description: "Warm stripped-back guitar chords and honeyed dual harmonies for tender, unguarded moments together."
   },
   {
     id: "belong-to-you",
@@ -8563,9 +8591,7 @@ const PLEZZY_INTIMATE_TRACKS = [
     duration: "3:15",
     mood: "Whisper-Soft Intimacy",
     lyricNote: "\"Soft silhouettes under satin light — every breath stays close.\"",
-    description: "Intimate, whisper-close vocals and sparse acoustic strums designed for quiet rituals behind closed doors.",
-    pairedProductId: "plz-pebble",
-    pairingNote: "Whisper-quiet acoustic frequencies meet understated acoustic intimacy."
+    description: "Intimate, whisper-close vocals and sparse acoustic strums designed for quiet rituals behind closed doors."
   },
   {
     id: "fade-into-you",
@@ -8577,9 +8603,19 @@ const PLEZZY_INTIMATE_TRACKS = [
     duration: "4:55",
     mood: "Hypnotic Dream Haze",
     lyricNote: "\"I want to hold the hand inside you...\"",
-    description: "Languid acoustic strums and slide guitar drift seamlessly into a dreamlike, deeply romantic trance.",
-    pairedProductId: "plz-rose-petal",
-    pairingNote: "Hypnotic repetitive cadence ideal for rhythmic relaxation."
+    description: "Languid acoustic strums and slide guitar drift seamlessly into a dreamlike, deeply romantic trance."
+  },
+  {
+    id: "lovely",
+    youtubeId: "V1Pl8CzNzCw",
+    title: "lovely",
+    artist: "Billie Eilish & Khalid",
+    category: "ambient",
+    categoryLabel: "Atmospheric Duet",
+    duration: "3:21",
+    mood: "Still Midnight Strings",
+    lyricNote: "Suspended violin swells and hushed dual harmonies suspended in quiet stillness.",
+    description: "Minimalist piano chords and soaring strings woven between hushed, intimate vocal harmonies."
   },
   {
     id: "i-feel-like-im-drowning",
@@ -8591,9 +8627,7 @@ const PLEZZY_INTIMATE_TRACKS = [
     duration: "3:05",
     mood: "Smoky Crimson Tension",
     lyricNote: "Heavy guitar reverb drops into rich sub-bass pressure built for midnight chemistry.",
-    description: "Minimalist blues guitar bends anchored by deep, slow sub-bass pulses that set a bold, seductive pace.",
-    pairedProductId: "plz-cherry-wand",
-    pairingNote: "Deep low-frequency resonance paired with commanding bass grooves."
+    description: "Minimalist blues guitar bends anchored by deep, slow sub-bass pulses that set a bold, seductive pace."
   },
   {
     id: "love-is-a-bitch",
@@ -8605,13 +8639,11 @@ const PLEZZY_INTIMATE_TRACKS = [
     duration: "2:56",
     mood: "Dark Velvet Chemistry",
     lyricNote: "Tense acoustic anticipation breaking into warm, hypnotic electronic drops.",
-    description: "A sultry, razor-sharp buildup with rich low-end groove crafted for bold night-in sessions.",
-    pairedProductId: "plz-ritual-set",
-    pairingNote: "Confident crimson energy matched with sleek, zero-friction allure."
+    description: "A sultry, razor-sharp buildup with rich low-end groove crafted for bold night-in sessions."
   }
 ];
 
-function PlezzyMusicPage({ onBackToHome, onSelectProduct, onNavigateToCollections, prods = [] }) {
+function PlezzyMusicPage({ onBackToHome }) {
   const { playClickFeedback: s } = Pn();
   const [activeTrack, setActiveTrack] = G.useState(PLEZZY_INTIMATE_TRACKS[0]);
   const [selectedFilter, setSelectedFilter] = G.useState("all");
@@ -8729,7 +8761,6 @@ function PlezzyMusicPage({ onBackToHome, onSelectProduct, onNavigateToCollection
     return t.category === selectedFilter;
   });
 
-  const pairedProd = (prods || []).find((p) => p.id === activeTrack.pairedProductId) || (prods || [])[0];
   const ytOrigin = typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : "";
 
   return v.jsxs("div", {
@@ -8826,33 +8857,33 @@ function PlezzyMusicPage({ onBackToHome, onSelectProduct, onNavigateToCollection
                 children: v.jsx("span", {
                   className: "font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em]",
                   style: { color: "#ff72bc" },
-                  children: "PLEZZY SOUNDROOM • INTIMATE SESSIONS"
+                  children: "PLEZZY SOUNDROOM • LOVE MUSIC"
                 })
               }),
               v.jsxs("h1", {
                 className: "font-extrabold tracking-tight text-white uppercase leading-none",
                 style: {
                   fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
-                  fontSize: "clamp(2.35rem, 6vw, 4.5rem)",
+                  fontSize: "clamp(2.5rem, 6.2vw, 4.75rem)",
                   letterSpacing: "-0.04em"
                 },
                 children: [
-                  "MUSIC FOR ",
+                  "LOVE ",
                   v.jsx("span", {
                     className: "font-serif italic font-normal lowercase",
                     style: {
                       fontFamily: "'Cormorant Garamond', Georgia, serif",
                       color: "#f82793",
-                      fontSize: "clamp(2.7rem, 6.5vw, 5rem)"
+                      fontSize: "clamp(2.9rem, 6.8vw, 5.2rem)"
                     },
-                    children: "slow burn."
+                    children: "music."
                   })
                 ]
               }),
               v.jsx("p", {
                 className: "text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed",
                 style: { color: "rgba(255,255,255,0.72)" },
-                children: "A handpicked playlist of sensual R&B, dreamy candlelight ambience, and deep nocturnal grooves streamed live from YouTube — designed to pair effortlessly with every PLEZZY ritual."
+                children: "A curated playlist of slow-burn R&B, dreamy candlelight ambience, and deep nocturnal grooves streamed straight from YouTube — designed to set the mood."
               })
             ]
           }),
@@ -8896,7 +8927,7 @@ function PlezzyMusicPage({ onBackToHome, onSelectProduct, onNavigateToCollection
                             v.jsx("span", {
                               className: "font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.25em] block",
                               style: { color: "#ff72bc" },
-                              children: "NOW PLAYING"
+                              children: "NOW PLAYING IN LOVE MUSIC"
                             }),
                             v.jsxs("h2", {
                               className: "font-bold text-base sm:text-xl text-white leading-tight",
@@ -9080,114 +9111,51 @@ function PlezzyMusicPage({ onBackToHome, onSelectProduct, onNavigateToCollection
                 }),
 
                 v.jsxs("div", {
-                  className: "mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 p-4 sm:p-6 rounded-2xl",
+                  className: "mt-5 p-4 sm:p-6 rounded-2xl text-left space-y-3",
                   style: {
                     backgroundColor: "rgba(255,255,255,0.03)",
                     border: "1px solid rgba(255,255,255,0.1)"
                   },
                   children: [
                     v.jsxs("div", {
-                      className: "lg:col-span-7 flex flex-col justify-between text-left space-y-3",
+                      className: "flex flex-wrap items-center justify-between gap-2",
                       children: [
                         v.jsxs("div", {
+                          className: "flex flex-wrap items-center gap-2",
                           children: [
-                            v.jsxs("div", {
-                              className: "flex flex-wrap items-center gap-2 mb-2",
-                              children: [
-                                v.jsx("span", {
-                                  className: "font-mono text-[10px] font-bold uppercase tracking-[0.2em]",
-                                  style: { color: "#ff72bc" },
-                                  children: "SENSORY NOTE"
-                                }),
-                                v.jsx("span", { style: { color: "rgba(255,255,255,0.35)" }, children: "•" }),
-                                v.jsx("span", {
-                                  className: "font-mono text-[10px] uppercase tracking-wider",
-                                  style: { color: "rgba(255,255,255,0.65)" },
-                                  children: activeTrack.mood
-                                })
-                              ]
+                            v.jsx("span", {
+                              className: "font-mono text-[10px] font-bold uppercase tracking-[0.2em]",
+                              style: { color: "#ff72bc" },
+                              children: "MOOD & LYRIC NOTE"
                             }),
-                            v.jsx("blockquote", {
-                              className: "font-serif italic text-base sm:text-lg text-white leading-relaxed pl-4 py-2 my-2 rounded-r-xl",
-                              style: {
-                                fontFamily: "'Cormorant Garamond', Georgia, serif",
-                                borderLeft: "2px solid #f82793",
-                                backgroundColor: "rgba(0,0,0,0.35)"
-                              },
-                              children: activeTrack.lyricNote
+                            v.jsx("span", { style: { color: "rgba(255,255,255,0.35)" }, children: "•" }),
+                            v.jsx("span", {
+                              className: "font-mono text-[10px] uppercase tracking-wider",
+                              style: { color: "rgba(255,255,255,0.65)" },
+                              children: activeTrack.mood
                             })
                           ]
                         }),
-                        v.jsx("p", {
-                          className: "text-xs sm:text-sm leading-relaxed",
-                          style: { color: "rgba(255,255,255,0.74)" },
-                          children: activeTrack.description
+                        v.jsx("span", {
+                          className: "font-mono text-[10px] uppercase tracking-widest",
+                          style: { color: "rgba(255,255,255,0.5)" },
+                          children: activeTrack.categoryLabel
                         })
                       ]
                     }),
-
-                    pairedProd && v.jsxs("div", {
-                      className: "lg:col-span-5 p-4 sm:p-5 rounded-2xl flex flex-col justify-between text-left",
+                    v.jsx("blockquote", {
+                      className: "font-serif italic text-base sm:text-xl text-white leading-relaxed pl-4 py-2 my-1 rounded-r-xl",
                       style: {
-                        background: "linear-gradient(145deg, rgba(248, 39, 147, 0.1) 0%, rgba(16, 12, 22, 0.92) 100%)",
-                        border: "1px solid rgba(248, 39, 147, 0.35)"
+                        fontFamily: "'Cormorant Garamond', Georgia, serif",
+                        borderLeft: "2px solid #f82793",
+                        backgroundColor: "rgba(0,0,0,0.35)"
                       },
-                      children: [
-                        v.jsxs("div", {
-                          children: [
-                            v.jsx("span", {
-                              className: "font-mono text-[9px] font-bold uppercase tracking-[0.24em] block mb-2.5",
-                              style: { color: "#ff72bc" },
-                              children: "PLEZZY RITUAL PAIRING"
-                            }),
-                            v.jsxs("div", {
-                              className: "flex items-center gap-3.5",
-                              children: [
-                                v.jsx("img", {
-                                  src: (pairedProd.images && pairedProd.images[0] && pairedProd.images[0].src) || pairedProd.image,
-                                  alt: pairedProd.name,
-                                  className: "rounded-xl object-cover shrink-0",
-                                  style: { width: "58px", height: "58px", border: "1px solid rgba(255,255,255,0.18)" }
-                                }),
-                                v.jsxs("div", {
-                                  className: "min-w-0",
-                                  children: [
-                                    v.jsx("h4", {
-                                      className: "font-extrabold text-base text-white truncate",
-                                      children: pairedProd.name
-                                    }),
-                                    v.jsxs("p", {
-                                      className: "text-[11px] font-mono",
-                                      style: { color: "rgba(255,255,255,0.68)" },
-                                      children: ["Rs. ", Number(pairedProd.priceINR || pairedProd.price || 2499).toLocaleString("en-IN")]
-                                    })
-                                  ]
-                                })
-                              ]
-                            }),
-                            v.jsx("p", {
-                              className: "text-xs leading-relaxed mt-3",
-                              style: { color: "rgba(255,255,255,0.72)" },
-                              children: activeTrack.pairingNote
-                            })
-                          ]
-                        }),
-                        v.jsxs("button", {
-                          type: "button",
-                          onClick: () => {
-                            if (onSelectProduct) onSelectProduct(pairedProd);
-                          },
-                          className: "mt-4 w-full py-2.5 px-4 rounded-full font-mono text-[11px] font-bold uppercase tracking-widest flex items-center justify-center gap-2 transition-all cursor-pointer",
-                          style: {
-                            backgroundColor: "#ffffff",
-                            color: "#0e0c12"
-                          },
-                          children: [
-                            v.jsx("span", { children: "EXPLORE PAIRING" }),
-                            v.jsx("span", { children: "→" })
-                          ]
-                        })
-                      ]
+                      children: activeTrack.lyricNote
+                    }),
+                    v.jsx("p", {
+                      className: "text-xs sm:text-sm leading-relaxed",
+                      style: { color: "rgba(255,255,255,0.74)" },
+                      children: activeTrack.description
                     })
                   ]
                 })
@@ -9209,12 +9177,12 @@ function PlezzyMusicPage({ onBackToHome, onSelectProduct, onNavigateToCollection
                       v.jsx("span", {
                         className: "font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] block mb-1",
                         style: { color: "#f82793" },
-                        children: "PLEZZY JUKEBOX • SELECT A TRACK"
+                        children: "LOVE MUSIC JUKEBOX • SELECT A TRACK"
                       }),
                       v.jsx("h2", {
                         className: "font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-white",
                         style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" },
-                        children: "CURATED INTIMATE PLAYLIST"
+                        children: "LOVE MUSIC PLAYLIST"
                       })
                     ]
                   }),
@@ -9251,7 +9219,6 @@ function PlezzyMusicPage({ onBackToHome, onSelectProduct, onNavigateToCollection
                 className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6",
                 children: filteredTracks.map((track) => {
                   const isCurrent = activeTrack.id === track.id;
-                  const cardPaired = (prods || []).find((p) => p.id === track.pairedProductId);
                   return v.jsxs("div", {
                     key: track.id,
                     onClick: () => handleSelectTrack(track),
@@ -9348,19 +9315,10 @@ function PlezzyMusicPage({ onBackToHome, onSelectProduct, onNavigateToCollection
                         className: "mt-4 pt-3 flex items-center justify-between gap-2",
                         style: { borderTop: "1px solid rgba(255,255,255,0.1)" },
                         children: [
-                          v.jsxs("div", {
-                            className: "min-w-0",
-                            children: [
-                              v.jsx("span", {
-                                className: "font-mono text-[9px] uppercase tracking-widest block",
-                                style: { color: "rgba(255,255,255,0.45)" },
-                                children: "PAIRS WITH"
-                              }),
-                              v.jsx("span", {
-                                className: "font-mono text-[11px] font-bold text-white truncate block",
-                                children: (cardPaired && cardPaired.name) || "PLEZZY Essential"
-                              })
-                            ]
+                          v.jsx("span", {
+                            className: "font-mono text-[10px] uppercase tracking-wider truncate",
+                            style: { color: "rgba(255,255,255,0.62)" },
+                            children: track.mood
                           }),
                           v.jsx("span", {
                             className: "px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider shrink-0",
@@ -13706,7 +13664,7 @@ function _F() {
                     },
                     {
                       num: "05",
-                      label: "Intimate Sounds",
+                      label: "Love Music",
                       tag: "Curated YouTube Mixes",
                       href: "/music",
                       action: (e) => {
@@ -13832,16 +13790,7 @@ function _F() {
         })
       ) : isMusicView ? (
         v.jsx(PlezzyMusicPage, {
-          prods,
-          onBackToHome: handleBackToHome,
-          onSelectProduct: (p) => {
-            setIsMusicView(false);
-            handleSelectProduct(p);
-          },
-          onNavigateToCollections: () => {
-            setIsMusicView(false);
-            window.location.href = "/collections";
-          }
+          onBackToHome: handleBackToHome
         })
       ) : (isCollectionsView && !isPdp) ? (
         v.jsx(PlezzyCollectionsPage, {
@@ -15909,7 +15858,7 @@ function _F() {
                         children: [
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Our Story & Ethos" }) }),
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("community"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "The Pleasure Journal" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: navigateToMusic, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Intimate Sounds" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: navigateToMusic, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Love Music" }) }),
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Body-Safe Standards" }) }),
                           v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Careers & Press" }) })
                         ]
