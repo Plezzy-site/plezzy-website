@@ -54,64 +54,49 @@
 
 <body class="text-[#67645e] antialiased selection:bg-[#f82793] selection:text-white selection:text-white">
   <!-- ══════════════════════════════════════════════════════════════
-         PLEZZY 21+ AGE VERIFICATION MODAL (SINGLE DEDICATED SCREEN)
+         PLEZZY 21+ MINIMALIST ENTRY LANDING PAGE
          ══════════════════════════════════════════════════════════════ -->
   <div id="plezzy-age-gate-overlay"
-    style="display: flex; position: fixed; inset: 0; z-index: 999999; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); align-items: center; justify-content: center; padding: 16px; box-sizing: border-box;">
-    <div
-      style="position: relative; width: 92% !important; max-width: 380px !important; margin: 0 auto !important; border-radius: 28px; overflow: hidden; padding: 36px 24px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.5), 0 0 45px rgba(248,39,147,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; background: linear-gradient(135deg, #fba18c 0%, #ff5297 45%, #e60067 100%); flex-shrink: 0;">
+    style="display: flex; position: fixed; inset: 0; z-index: 999999; width: 100%; height: 100dvh; min-height: 100vh; background-color: #000000; background-image: radial-gradient(ellipse 70% 42% at 50% 24%, rgba(248, 39, 147, 0.08) 0%, transparent 70%); flex-direction: column; justify-content: space-between; padding: max(22px, env(safe-area-inset-top)) clamp(20px, 4vw, 52px) max(26px, env(safe-area-inset-bottom)); box-sizing: border-box; overflow: hidden; font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, BlinkMacSystemFont, sans-serif; user-select: none;">
 
-      <!-- Background organic shapes -->
-      <div
-        style="position: absolute; top: -45px; left: -45px; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%); pointer-events: none;">
+    <!-- Top Metadata Row -->
+    <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; width: 100%; flex-shrink: 0;">
+      <div style="font-size: clamp(12px, 1.1vw, 15px); letter-spacing: -0.01em; line-height: 1.35; white-space: nowrap;">
+        <span style="color: #f3eee8; font-weight: 700;">21+</span>
+        <span style="color: rgba(243, 238, 232, 0.56); font-weight: 400; margin-left: 3px;">only</span>
       </div>
-      <div
-        style="position: absolute; bottom: -50px; right: -35px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,180,0.32) 0%, transparent 70%); pointer-events: none;">
-      </div>
+      <p style="margin: 0; font-size: clamp(10.5px, 1vw, 13.5px); color: rgba(243, 238, 232, 0.56); line-height: 1.4; text-align: right; max-width: 66vw;">
+        By entering you agree to the Terms of Use &amp; Privacy Policy
+      </p>
+    </div>
 
-      <!-- Stylized fluid heart monogram -->
-      <div
-        style="position: relative; z-index: 2; margin-bottom: 2px; display: flex; align-items: center; justify-content: center;">
-        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M16 28C14 20 18 14 24 14C29 14 34 18 32 24C30 30 20 34 16 34C14 34 12 32 14 28C16 22 22 17 28 20C32 22 32 26 29 28"
-            stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+    <!-- Bottom Architectural Wordmark, Tagline & CTA -->
+    <div style="width: 100%; flex-shrink: 0; margin-top: auto;">
+      <div aria-label="plezzy." style="color: #f3eee8; font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 800; font-size: clamp(4.6rem, 21vw, 18.5rem); line-height: 0.82; letter-spacing: -0.055em; text-align: left; white-space: nowrap; display: flex; align-items: baseline;">
+        <span>plezzy</span><span style="display: inline-block; width: 0.145em; height: 0.145em; background-color: #f82793; margin-left: 0.055em; flex-shrink: 0; box-shadow: 0 0 28px rgba(248, 39, 147, 0.45);"></span>
       </div>
 
-      <!-- Brand Name: plezzy -->
-      <div
-        style="position: relative; z-index: 2; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 32px; font-weight: 800; color: #ffffff; letter-spacing: -0.04em; margin-bottom: 6px; text-shadow: 0 2px 12px rgba(0,0,0,0.18); line-height: 1;">
-        plezzy</div>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; width: 100%; margin-top: clamp(18px, 2.8vw, 36px);">
+        <p style="margin: 0; color: #f3eee8; font-weight: 500; font-size: clamp(1.2rem, 2.4vw, 2.2rem); line-height: 1.18; letter-spacing: -0.025em; text-align: left;">
+          Everyday essentials,<br>done well.
+        </p>
 
-      <!-- Heading: Are you over 21? -->
-      <h2
-        style="position: relative; z-index: 2; margin: 0 0 18px 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 21px; font-weight: 700; color: #ffffff; letter-spacing: -0.02em;">
-        Are you over 21?</h2>
-
-      <!-- Primary Pill Button: Yes I'm 21+ years old -->
-      <button type="button" id="plezzy-age-confirm-btn" onclick="verifyPlezzyAge()"
-        style="position: relative; z-index: 2; width: 100%; max-width: 250px; padding: 13px 22px; border-radius: 9999px; background: #ffffff; color: #e60067; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13.5px; font-weight: 700; border: none; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.18); transition: transform 0.2s ease, box-shadow 0.2s ease; outline: none;"
-        onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">Yes I'm 21+ years
-        old</button>
-
-      <!-- Secondary Link: Exit -->
-      <a href="https://www.google.com"
-        style="position: relative; z-index: 2; margin-top: 13px; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.9); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; transition: color 0.15s ease;">Exit</a>
-
-      <!-- Legal Disclaimer -->
-      <p
-        style="position: relative; z-index: 2; margin: 18px 0 0 0; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 10.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.82); max-width: 280px;">
-        By entering the website, you are agreeing to the Terms of Use and Privacy Policy.</p>
+        <button type="button" id="plezzy-age-confirm-btn" onclick="verifyPlezzyAge()"
+          style="background-color: #f3eee8; color: #000000; border: none; border-radius: 0px; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; font-size: clamp(15px, 1.35vw, 20px); font-weight: 700; letter-spacing: -0.015em; padding: clamp(15px, 1.8vw, 24px) clamp(34px, 4.5vw, 70px); cursor: pointer; outline: none; transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease; white-space: nowrap;"
+          onmouseover="this.style.backgroundColor='#f82793';this.style.color='#ffffff';this.style.transform='translateY(-2px)'"
+          onmouseout="this.style.backgroundColor='#f3eee8';this.style.color='#000000';this.style.transform='translateY(0)'">
+          Shop now
+        </button>
+      </div>
     </div>
   </div>
 
   <script>
     (function () {
       try {
-        var isVerified = localStorage.getItem("plezzy_age_verified") === "true";
+        var isEntered = localStorage.getItem("plezzy_landing_entered_v1") === "true";
         var overlay = document.getElementById("plezzy-age-gate-overlay");
-        if (isVerified && overlay) {
+        if (isEntered && overlay) {
           overlay.style.display = "none";
         } else if (overlay) {
           overlay.style.display = "flex";
@@ -124,16 +109,17 @@
     function verifyPlezzyAge() {
       try {
         localStorage.setItem("plezzy_age_verified", "true");
+        localStorage.setItem("plezzy_landing_entered_v1", "true");
       } catch (e) { }
       var overlay = document.getElementById("plezzy-age-gate-overlay");
       if (overlay) {
         overlay.style.opacity = "0";
-        overlay.style.transition = "opacity 0.25s ease";
+        overlay.style.transition = "opacity 0.28s ease";
         setTimeout(function () {
           overlay.style.display = "none";
           document.documentElement.style.overflow = "";
           document.body.style.overflow = "";
-        }, 250);
+        }, 280);
       }
     }
   </script>
