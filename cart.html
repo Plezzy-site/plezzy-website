@@ -70,31 +70,32 @@
       </p>
     </div>
 
-    <!-- Bottom Architectural Wordmark, Tagline & CTA -->
-    <div style="width: 100%; flex-shrink: 0; margin-top: auto;">
-      <div aria-label="plezzy." style="color: #f3eee8; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: clamp(4.2rem, 16vw, 13.25rem); line-height: 1; letter-spacing: -0.025em; text-align: left; white-space: nowrap; margin-bottom: clamp(22px, 3.8vh, 42px);">
+    <!-- Middle Editorial Wordmark & Tagline (Lifted Above) -->
+    <div style="width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: clamp(16px, 4vh, 48px);">
+      <div aria-label="plezzy." style="color: #f3eee8; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: clamp(4.2rem, 16vw, 13.25rem); line-height: 1; letter-spacing: -0.025em; text-align: left; white-space: nowrap; margin-bottom: clamp(18px, 3vh, 36px);">
         <span>plezzy</span><span style="display: inline-block; width: 0.15em; height: 0.15em; background-color: #f82793; margin-left: 0.04em; vertical-align: baseline;"></span>
       </div>
 
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; width: 100%;">
-        <p style="margin: 0; color: #f3eee8; font-weight: 400; font-size: clamp(1.15rem, 2.15vw, 1.95rem); line-height: 1.24; letter-spacing: -0.02em; text-align: left;">
-          Everyday essentials,<br>done well.
-        </p>
+      <p style="margin: 0; color: #f3eee8; font-weight: 400; font-size: clamp(1.15rem, 2.15vw, 1.95rem); line-height: 1.24; letter-spacing: -0.02em; text-align: left;">
+        Everyday essentials,<br>done well.
+      </p>
+    </div>
 
-        <button type="button" id="plezzy-age-confirm-btn" onclick="verifyPlezzyAge()"
-          style="background-color: #f3eee8; color: #000000; border: none; border-radius: 0px; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: clamp(14px, 1.25vw, 18px); font-weight: 700; letter-spacing: -0.01em; padding: clamp(14px, 1.6vw, 22px) clamp(32px, 4.2vw, 64px); cursor: pointer; outline: none; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; white-space: nowrap;"
-          onmouseover="this.style.backgroundColor='#f82793';this.style.color='#ffffff';this.style.transform='translateY(-2px)'"
-          onmouseout="this.style.backgroundColor='#f3eee8';this.style.color='#000000';this.style.transform='translateY(0)'">
-          Shop now
-        </button>
-      </div>
+    <!-- Bottom Centered CTA -->
+    <div style="width: 100%; flex-shrink: 0; display: flex; justify-content: center; align-items: center; padding-bottom: clamp(8px, 2vh, 24px);">
+      <button type="button" id="plezzy-age-confirm-btn" onclick="verifyPlezzyAge()"
+        style="background-color: #f3eee8; color: #000000; border: none; border-radius: 0px; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: clamp(14px, 1.25vw, 18px); font-weight: 700; letter-spacing: -0.01em; padding: clamp(14px, 1.6vw, 22px) clamp(38px, 5vw, 76px); cursor: pointer; outline: none; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; white-space: nowrap;"
+        onmouseover="this.style.backgroundColor='#f82793';this.style.color='#ffffff';this.style.transform='translateY(-2px)'"
+        onmouseout="this.style.backgroundColor='#f3eee8';this.style.color='#000000';this.style.transform='translateY(0)'">
+        Shop now
+      </button>
     </div>
   </div>
 
   <script>
     (function () {
       try {
-        var isEntered = localStorage.getItem("plezzy_landing_entered_v2") === "true";
+        var isEntered = localStorage.getItem("plezzy_landing_entered_v3") === "true";
         var overlay = document.getElementById("plezzy-age-gate-overlay");
         if (isEntered && overlay) {
           overlay.style.display = "none";
@@ -109,7 +110,7 @@
     function verifyPlezzyAge() {
       try {
         localStorage.setItem("plezzy_age_verified", "true");
-        localStorage.setItem("plezzy_landing_entered_v2", "true");
+        localStorage.setItem("plezzy_landing_entered_v3", "true");
       } catch (e) { }
       var overlay = document.getElementById("plezzy-age-gate-overlay");
       if (overlay) {
