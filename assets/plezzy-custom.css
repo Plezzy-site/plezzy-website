@@ -4370,3 +4370,27 @@ header.sticky,
 .search-hover-popup-card {
   border: 1px solid rgba(14, 12, 18, 0.14) !important;
 }
+
+/* ── HOMEPAGE LOVE MUSIC SHOWCASE SECTION ──────────────────────── */
+.plezzy-love-music-preview-card:hover {
+  border-color: #f82793 !important;
+}
+@media (max-width: 640px) {
+  #love-music-home {
+    padding-top: 8px !important;
+    padding-bottom: 16px !important;
+  }
+  .plezzy-love-music-cta {
+    width: 100% !important;
+  }
+  .plezzy-love-music-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .plezzy-love-music-preview-card {
+    padding: 10px !important;
+  }
+  .plezzy-love-music-preview-card h3 {
+    font-size: 13.5px !important;
+  }
+}

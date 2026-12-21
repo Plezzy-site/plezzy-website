@@ -8645,7 +8645,16 @@ const PLEZZY_INTIMATE_TRACKS = [
 
 function PlezzyMusicPage({ onBackToHome }) {
   const { playClickFeedback: s } = Pn();
-  const [activeTrack, setActiveTrack] = G.useState(PLEZZY_INTIMATE_TRACKS[0]);
+  const [activeTrack, setActiveTrack] = G.useState(() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get("track");
+      if (q) {
+        const found = PLEZZY_INTIMATE_TRACKS.find((t) => t.id === q);
+        if (found) return found;
+      }
+    } catch (e) { }
+    return PLEZZY_INTIMATE_TRACKS[0];
+  });
   const [selectedFilter, setSelectedFilter] = G.useState("all");
   const [isPlaying, setIsPlaying] = G.useState(true);
   const [isMuted, setIsMuted] = G.useState(false);
@@ -12868,7 +12877,7 @@ function _F() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const navigateToMusic = (e) => {
+  const navigateToMusic = (e, trackId = null) => {
     if (e) try { e.preventDefault(); } catch (err) { }
     try { s(); } catch (err) { }
     setSelectedProd(null);
@@ -12880,9 +12889,10 @@ function _F() {
     setIsAdminView(false);
     setIsMobileNavOpen(false);
     setIsNavClosing(false);
+    const targetUrl = trackId ? `/music?track=${encodeURIComponent(trackId)}` : "/music";
     try {
       if (!window.location.pathname.includes("music")) {
-        window.location.href = "/music";
+        window.location.href = targetUrl;
         return;
       }
     } catch (err) { }
@@ -15290,8 +15300,8 @@ function _F() {
             // ══════════════════════════════════════════════════════════════
             v.jsx("section", {
               id: "editorial-collection-split",
-              className: "w-full select-none relative overflow-hidden bg-white py-0 mb-12 sm:mb-20 lg:mb-24",
-              style: { width: "100%", marginBottom: "clamp(48px, 6vw, 96px)" },
+              className: "w-full select-none relative overflow-hidden bg-white py-0 mb-8 sm:mb-14 lg:mb-16",
+              style: { width: "100%", marginBottom: "clamp(32px, 4.5vw, 64px)" },
               children: v.jsxs("div", {
                 className: "split-grid-container w-full grid grid-cols-1 md:grid-cols-2 gap-0 relative",
                 children: [
@@ -15449,6 +15459,177 @@ function _F() {
             }),
 
 
+
+            // ══════════════════════════════════════════════════════════════
+            // SECTION 5: LOVE MUSIC EDITORIAL SOUNDROOM PREVIEW (LINKS TO /music)
+            // ══════════════════════════════════════════════════════════════
+            v.jsx("section", {
+              id: "love-music-home",
+              className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 select-none",
+              children: v.jsxs("div", {
+                className: "rounded-3xl p-5 sm:p-8 lg:p-10 bg-[#faf8fb] border border-black/12",
+                style: {
+                  border: "1px solid rgba(14, 12, 18, 0.12)",
+                  boxShadow: "none"
+                },
+                children: [
+                  v.jsxs("div", {
+                    className: "flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-black/10 text-left",
+                    children: [
+                      v.jsxs("div", {
+                        className: "space-y-2 max-w-2xl",
+                        children: [
+                          v.jsx("span", {
+                            className: "inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-[0.22em]",
+                            style: {
+                              backgroundColor: "rgba(248, 39, 147, 0.08)",
+                              border: "1px solid rgba(248, 39, 147, 0.3)",
+                              color: "#d6006f"
+                            },
+                            children: `PLEZZY SOUNDROOM • ${PLEZZY_INTIMATE_TRACKS.length} TRACKS`
+                          }),
+                          v.jsxs("h2", {
+                            className: "font-extrabold tracking-tight text-[#0e0c12] uppercase leading-none pt-1",
+                            style: {
+                              fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
+                              fontSize: "clamp(1.85rem, 4vw, 3rem)",
+                              letterSpacing: "-0.035em"
+                            },
+                            children: [
+                              "LOVE ",
+                              v.jsx("span", {
+                                className: "font-serif italic font-normal lowercase",
+                                style: {
+                                  fontFamily: "'Cormorant Garamond', Georgia, serif",
+                                  color: "#f82793",
+                                  fontSize: "clamp(2.15rem, 4.4vw, 3.35rem)"
+                                },
+                                children: "music."
+                              })
+                            ]
+                          }),
+                          v.jsx("p", {
+                            className: "text-xs sm:text-sm text-[#5a5662] leading-relaxed",
+                            children: "Set the mood with curated slow-burn R&B, candlelight ambient grooves, and deep nocturnal mixes streamed straight from YouTube."
+                          })
+                        ]
+                      }),
+
+                      v.jsxs("a", {
+                        href: "/music",
+                        onClick: (e) => navigateToMusic(e),
+                        className: "plezzy-love-music-cta inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#f82793] hover:bg-[#d41c7b] text-white font-extrabold text-xs uppercase tracking-[0.14em] transition-all shrink-0 cursor-pointer self-start md:self-end",
+                        style: { boxShadow: "none" },
+                        children: [
+                          v.jsx("span", { children: "OPEN LOVE MUSIC" }),
+                          v.jsx("span", { children: "→" })
+                        ]
+                      })
+                    ]
+                  }),
+
+                  v.jsx("div", {
+                    className: "plezzy-love-music-preview-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4",
+                    children: PLEZZY_INTIMATE_TRACKS.slice(0, 4).map((track) =>
+                      v.jsxs("a", {
+                        key: track.id,
+                        href: `/music?track=${track.id}`,
+                        onClick: (e) => navigateToMusic(e, track.id),
+                        className: "plezzy-love-music-preview-card group rounded-2xl p-3.5 bg-white border border-black/12 hover:border-[#f82793] transition-all flex flex-col justify-between text-left cursor-pointer",
+                        style: {
+                          border: "1px solid rgba(14, 12, 18, 0.12)",
+                          boxShadow: "none",
+                          textDecoration: "none"
+                        },
+                        children: [
+                          v.jsxs("div", {
+                            children: [
+                              v.jsxs("div", {
+                                className: "relative aspect-video rounded-xl overflow-hidden bg-black mb-3 border border-black/10",
+                                children: [
+                                  v.jsx("img", {
+                                    src: `https://img.youtube.com/vi/${track.youtubeId}/hqdefault.jpg`,
+                                    alt: `${track.title} — ${track.artist}`,
+                                    loading: "lazy",
+                                    className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                  }),
+                                  v.jsx("span", {
+                                    className: "absolute top-2.5 left-2.5 flex items-center justify-center rounded-full text-[11px] font-bold",
+                                    style: {
+                                      width: "30px",
+                                      height: "30px",
+                                      backgroundColor: "#ffffff",
+                                      border: "1px solid rgba(14, 12, 18, 0.16)",
+                                      color: "#f82793",
+                                      boxShadow: "none"
+                                    },
+                                    children: "▶"
+                                  }),
+                                  v.jsx("span", {
+                                    className: "absolute bottom-2 right-2 font-mono text-[10px] px-2 py-0.5 rounded text-white",
+                                    style: { backgroundColor: "rgba(14, 12, 18, 0.85)" },
+                                    children: track.duration
+                                  })
+                                ]
+                              }),
+                              v.jsx("span", {
+                                className: "font-mono text-[9.5px] font-bold uppercase tracking-widest block mb-1",
+                                style: { color: "#d6006f" },
+                                children: track.categoryLabel
+                              }),
+                              v.jsx("h3", {
+                                className: "font-extrabold text-base text-[#0e0c12] group-hover:text-[#f82793] transition-colors leading-tight truncate",
+                                children: track.title
+                              }),
+                              v.jsx("p", {
+                                className: "text-xs text-[#5a5662] font-medium mt-0.5 truncate",
+                                children: track.artist
+                              })
+                            ]
+                          }),
+                          v.jsxs("div", {
+                            className: "mt-3 pt-2.5 flex items-center justify-between gap-2",
+                            style: { borderTop: "1px solid rgba(14, 12, 18, 0.08)" },
+                            children: [
+                              v.jsx("span", {
+                                className: "font-mono text-[10px] uppercase tracking-wider text-[#67645e] truncate",
+                                children: track.mood
+                              }),
+                              v.jsx("span", {
+                                className: "px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider shrink-0",
+                                style: {
+                                  backgroundColor: "#f4f2f6",
+                                  color: "#0e0c12",
+                                  border: "1px solid rgba(14, 12, 18, 0.14)"
+                                },
+                                children: "PLAY ↗"
+                              })
+                            ]
+                          })
+                        ]
+                      })
+                    )
+                  }),
+
+                  v.jsx("div", {
+                    className: "mt-6 flex justify-center",
+                    children: v.jsxs("a", {
+                      href: "/music",
+                      onClick: (e) => navigateToMusic(e),
+                      className: "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-white hover:bg-[#f82793] text-[#0e0c12] hover:text-white font-extrabold text-xs uppercase tracking-[0.14em] transition-all cursor-pointer",
+                      style: {
+                        border: "1.5px solid rgba(14, 12, 18, 0.18)",
+                        boxShadow: "none"
+                      },
+                      children: [
+                        v.jsx("span", { children: `EXPLORE ALL ${PLEZZY_INTIMATE_TRACKS.length} TRACKS IN LOVE MUSIC` }),
+                        v.jsx("span", { children: "→" })
+                      ]
+                    })
+                  })
+                ]
+              })
+            }),
 
             // ══════════════════════════════════════════════════════════════
             // SECTION 8: SOCIAL / COMMUNITY ("PLEZZY IN THE WILD")
