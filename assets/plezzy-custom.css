@@ -98,7 +98,7 @@
         position: relative !important;
       }
       @media (max-width: 768px) {
-        button, a, input, select {
+        input, select {
           min-height: 44px;
         }
         body {
@@ -1304,11 +1304,35 @@
       }
       @media (max-width: 640px) {
         .pdp-fixed-stage {
-          height: min(440px, 58vh) !important;
+          height: min(420px, 56vh) !important;
+          padding: 0 2px !important;
         }
         .pdp-stage-media {
-          max-width: 100% !important;
-          border-radius: 20px !important;
+          max-width: calc(100% - 76px) !important;
+          max-height: 100% !important;
+          border-radius: 18px !important;
+        }
+        .pdp-stage-prev {
+          left: 4px !important;
+          width: 34px !important;
+          height: 34px !important;
+          background-color: rgba(255, 255, 255, 0.94) !important;
+        }
+        .pdp-stage-next {
+          right: 4px !important;
+          width: 34px !important;
+          height: 34px !important;
+          background-color: rgba(255, 255, 255, 0.94) !important;
+        }
+        .pdp-stage-zoom {
+          width: 32px !important;
+          height: 32px !important;
+        }
+        .pdp-thumbnails-grid {
+          gap: 0.45rem !important;
+        }
+        .pdp-thumb-btn {
+          border-radius: 10px !important;
         }
       }
 
@@ -4030,6 +4054,43 @@
         margin-left: auto !important;
         margin-right: auto !important;
       }
+      @media (max-width: 768px) {
+        #plezzy-circular-categories-row {
+          padding-top: 74px !important;
+          padding-bottom: 12px !important;
+          justify-content: flex-start !important;
+        }
+        #plezzy-circular-categories-row > div {
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+          justify-content: flex-start !important;
+        }
+        #plezzy-circular-categories-row > div > div {
+          justify-content: flex-start !important;
+          width: 100% !important;
+          max-width: 100% !important;
+          padding: 4px 16px !important;
+          gap: 14px !important;
+          margin-left: 0 !important;
+          margin-right: 0 !important;
+          scroll-snap-type: x proximity !important;
+        }
+        #plezzy-circular-categories-row a {
+          scroll-snap-align: start !important;
+        }
+      }
+      @media (max-width: 480px) {
+        #plezzy-circular-categories-row a > div:first-child {
+          width: 64px !important;
+          height: 64px !important;
+          min-width: 64px !important;
+          min-height: 64px !important;
+        }
+        #plezzy-circular-categories-row a > span {
+          font-size: 11px !important;
+          margin-top: 6px !important;
+        }
+      }
 /* ══════════════════════════════════════════════════════════════
    HIGH-PERFORMANCE RENDERING & SMOOTH SCROLLING ENGINE
    ══════════════════════════════════════════════════════════════ */
@@ -4183,5 +4244,66 @@ header.sticky,
 }
 .plezzy-wave-bar.is-playing {
   animation: plezzySoundWave 0.95s ease-in-out infinite;
+}
+
+/* ── MOBILE RESPONSIVE REFINEMENTS (MENU, LOVE MUSIC & FOOTER) ──── */
+@media (max-width: 640px) {
+  .plezzy-menu-header {
+    padding: 14px 18px !important;
+    min-height: 68px !important;
+  }
+  .plezzy-menu-nav-container {
+    padding: 12px 20px 28px !important;
+  }
+  .plezzy-menu-nav-link {
+    padding: 12px 0 !important;
+  }
+  .plezzy-menu-nav-label {
+    font-size: clamp(1.45rem, 6.4vw, 1.9rem) !important;
+  }
+  .plezzy-music-page {
+    padding-top: 76px !important;
+    padding-bottom: 56px !important;
+  }
+  .plezzy-music-topbar {
+    gap: 8px !important;
+    padding-bottom: 14px !important;
+    margin-bottom: 20px !important;
+  }
+  .plezzy-music-filters {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    padding-bottom: 4px !important;
+    max-width: 100% !important;
+  }
+  .plezzy-music-filters::-webkit-scrollbar {
+    display: none !important;
+  }
+  .plezzy-music-filters button {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+  .plezzy-music-card {
+    padding: 14px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #footer-nav-grid {
+    gap: 1.5rem 1.25rem !important;
+  }
+  #footer-nav-grid ul li button,
+  #footer-nav-grid ul li a {
+    min-height: 28px !important;
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+    line-height: 1.35 !important;
+  }
+  .plezzy-trust-card {
+    padding: 12px !important;
+  }
 }
 

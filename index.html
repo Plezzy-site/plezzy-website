@@ -40,8 +40,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="/assets/Swiss-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/index-eZDzgBVB.css" as="style">
-  <link rel="preload" href="/assets/plezzy-custom.css?v=20261219_love_music_v106" as="style">
-  <link rel="modulepreload" href="/assets/index-PlezzyV3.js?v=20261219_love_music_v106">
+  <link rel="preload" href="/assets/plezzy-custom.css?v=20261221_mobile_opt_v108" as="style">
+  <link rel="modulepreload" href="/assets/index-PlezzyV3.js?v=20261221_mobile_opt_v108">
 
   <!-- Non-Blocking Google Fonts -->
   <link
@@ -54,12 +54,12 @@
   </noscript>
 
   <link rel="stylesheet" crossorigin href="/assets/index-eZDzgBVB.css">
-  <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261219_love_music_v106">
+  <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261221_mobile_opt_v108">
   <script src="/assets/plezzy-wasm-loader.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261219_love_music_v106"></script>
+  <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261221_mobile_opt_v108"></script>
 
   <!-- Consolidated & Cached Custom Stylesheet -->
-  <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261219_love_music_v106">
+  <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261221_mobile_opt_v108">
 </head>
 
 <body class="text-[#67645e] antialiased selection:bg-[#f82793] selection:text-white selection:text-white">
@@ -75,104 +75,300 @@
       0% { transform: translate3d(-50%, 0, 0); }
       100% { transform: translate3d(0, 0, 0); }
     }
+    #plezzy-age-gate-overlay,
+    #plezzy-age-gate-overlay * {
+      box-sizing: border-box;
+    }
+    .plezzy-land-ticker-top {
+      width: 100%;
+      overflow: hidden;
+      background-color: #0c0910;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 0;
+      flex-shrink: 0;
+    }
+    .plezzy-land-ticker-bottom {
+      width: 100%;
+      overflow: hidden;
+      background-color: #f82793;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px 0;
+      flex-shrink: 0;
+    }
     .plezzy-land-track-fwd {
       display: flex;
       width: max-content;
       animation: plezzyLandMarqueeFwd 28s linear infinite;
+      font-size: clamp(11px, 0.95vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #f3eee8;
+      white-space: nowrap;
     }
     .plezzy-land-track-rev {
       display: flex;
       width: max-content;
       animation: plezzyLandMarqueeRev 24s linear infinite;
+      font-size: clamp(11px, 0.95vw, 13px);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .plezzy-land-badge-row {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(14px, 2vh, 22px) clamp(20px, 4.2vw, 56px) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .plezzy-land-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: clamp(5px, 0.65vw, 9px) clamp(12px, 1.25vw, 18px);
+      border: 1px solid rgba(248, 39, 147, 0.8);
+      background-color: rgba(248, 39, 147, 0.14);
+      font-size: clamp(15px, 1.45vw, 20px);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .plezzy-land-main {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(12px, 2vh, 24px) clamp(20px, 4.2vw, 56px);
+      min-height: 0;
+    }
+    .plezzy-land-echo-top {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(243, 238, 232, 0.28);
+      font-weight: 700;
+      font-size: clamp(1.45rem, 5.2vw, 4.3rem);
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+      margin-left: -0.03em;
+      white-space: nowrap;
+    }
+    .plezzy-land-hero {
+      margin: 0;
+      color: #f3eee8;
+      font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 700;
+      font-size: clamp(3.3rem, 13.5vw, 10.75rem);
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      text-align: left;
+      white-space: nowrap;
+      margin-left: -0.055em;
+    }
+    .plezzy-land-dot {
+      display: inline-block;
+      width: 0.15em;
+      height: 0.15em;
+      background-color: #f82793;
+      margin-left: 0.04em;
+      vertical-align: baseline;
+    }
+    .plezzy-land-echo-bot {
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(248, 39, 147, 0.45);
+      font-weight: 700;
+      font-size: clamp(1.45rem, 5.2vw, 4.3rem);
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+      margin-left: -0.03em;
+      margin-top: 0.06em;
+      white-space: nowrap;
+    }
+    .plezzy-land-tagline {
+      margin: clamp(16px, 2.8vh, 32px) 0 0 0;
+      color: #f3eee8;
+      font-weight: 400;
+      font-size: clamp(1.15rem, 2.05vw, 1.85rem);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      text-align: left;
+    }
+    .plezzy-land-cta-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: clamp(20px, 3.2vh, 36px);
+    }
+    #plezzy-age-confirm-btn {
+      padding: clamp(12px, 1.35vw, 17px) clamp(32px, 4.2vw, 56px);
+      background-color: #f82793;
+      color: #ffffff;
+      border: none;
+      border-radius: 0;
+      font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: clamp(15px, 1.35vw, 18px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+      transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
+    }
+    #plezzy-age-confirm-btn:hover {
+      background-color: #ff47a4;
+      transform: translateY(-1px);
+    }
+    #plezzy-age-confirm-btn:active {
+      transform: scale(0.97);
+    }
+    .plezzy-land-legal {
+      margin: 0;
+      font-size: clamp(10.5px, 0.95vw, 13px);
+      color: rgba(243, 238, 232, 0.65);
+      line-height: 1.4;
+      text-align: center;
+      max-width: 92vw;
+    }
+    @media (max-width: 640px) {
+      .plezzy-land-ticker-top,
+      .plezzy-land-ticker-bottom {
+        padding: 8px 0;
+      }
+      .plezzy-land-track-fwd,
+      .plezzy-land-track-rev {
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+      }
+      .plezzy-land-badge-row {
+        padding: 16px 20px 0;
+      }
+      .plezzy-land-badge {
+        padding: 6px 13px;
+        font-size: 14px;
+      }
+      .plezzy-land-main {
+        padding: 12px 20px;
+      }
+      .plezzy-land-echo-top,
+      .plezzy-land-echo-bot {
+        font-size: clamp(1.35rem, 6.8vw, 2.2rem);
+        margin-left: -0.025em;
+      }
+      .plezzy-land-hero {
+        font-size: clamp(3.15rem, 17.5vw, 5.2rem);
+        margin-left: -0.055em;
+      }
+      .plezzy-land-tagline {
+        margin-top: 16px;
+        font-size: clamp(1.18rem, 5.2vw, 1.5rem);
+        line-height: 1.25;
+      }
+      .plezzy-land-cta-wrap {
+        margin-top: clamp(22px, 4.2vh, 34px);
+        gap: 10px;
+      }
+      #plezzy-age-confirm-btn {
+        width: 100%;
+        max-width: 320px;
+        min-height: 50px;
+        padding: 14px 24px;
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .plezzy-land-legal {
+        font-size: 11px;
+        max-width: 300px;
+      }
+    }
+    @media (max-height: 690px) {
+      .plezzy-land-badge-row { padding-top: 10px; }
+      .plezzy-land-main { padding-top: 8px; padding-bottom: 8px; }
+      .plezzy-land-tagline { margin-top: 12px; }
+      .plezzy-land-cta-wrap { margin-top: 16px; gap: 8px; }
+      #plezzy-age-confirm-btn { min-height: 46px; padding: 12px 24px; }
     }
   </style>
   <div id="plezzy-age-gate-overlay"
-    style="display: flex; position: fixed; inset: 0; z-index: 999999; width: 100%; height: 100dvh; min-height: 100vh; background-color: #000000; flex-direction: column; justify-content: space-between; box-sizing: border-box; overflow: hidden; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; user-select: none;">
+    style="display: flex; position: fixed; inset: 0; z-index: 999999; width: 100%; height: 100dvh; min-height: 100vh; background-color: #000000; flex-direction: column; justify-content: space-between; overflow: hidden; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; user-select: none;">
 
     <!-- Top Ticker Strip -->
-    <div style="width: 100%; overflow: hidden; background-color: #0c0910; border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding: 10px 0; flex-shrink: 0;">
-      <div class="plezzy-land-track-fwd" style="font-size: clamp(11px, 0.95vw, 13px); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #f3eee8; white-space: nowrap;">
+    <div class="plezzy-land-ticker-top">
+      <div class="plezzy-land-track-fwd">
         <span style="padding-right: 28px;">21+ only <span style="color:#f82793; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#f82793; margin: 0 10px;">✦</span> Shop now <span style="color:#f82793; margin: 0 10px;">✦</span> 21+ only <span style="color:#f82793; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#f82793; margin: 0 10px;">✦</span> Shop now <span style="color:#f82793; margin: 0 10px;">✦</span></span>
         <span style="padding-right: 28px;" aria-hidden="true">21+ only <span style="color:#f82793; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#f82793; margin: 0 10px;">✦</span> Shop now <span style="color:#f82793; margin: 0 10px;">✦</span> 21+ only <span style="color:#f82793; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#f82793; margin: 0 10px;">✦</span> Shop now <span style="color:#f82793; margin: 0 10px;">✦</span></span>
       </div>
     </div>
 
     <!-- Top 21+ Badge Bar -->
-    <div style="width: 100%; padding: clamp(14px, 2vh, 22px) clamp(22px, 4.2vw, 56px) 0; display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; flex-shrink: 0;">
-      <div style="display: inline-flex; align-items: center; padding: clamp(5px, 0.65vw, 9px) clamp(12px, 1.25vw, 18px); border: 1px solid rgba(248, 39, 147, 0.8); background-color: rgba(248, 39, 147, 0.14); font-size: clamp(15px, 1.45vw, 20px); font-weight: 700; color: #ffffff; letter-spacing: -0.015em; line-height: 1.2;">
-        21+
-      </div>
+    <div class="plezzy-land-badge-row">
+      <div class="plezzy-land-badge">21+</div>
     </div>
 
     <!-- Middle Layered Wordmark, Tagline, Centered CTA & Disclaimer -->
-    <div style="width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: clamp(12px, 2vh, 24px) clamp(22px, 4.2vw, 56px); box-sizing: border-box;">
+    <div class="plezzy-land-main">
       <div style="width: 100%;">
-        <div aria-hidden="true" style="color: transparent; -webkit-text-stroke: 1px rgba(243, 238, 232, 0.28); font-weight: 700; font-size: clamp(1.7rem, 5.2vw, 4.3rem); line-height: 0.9; letter-spacing: -0.025em; margin-left: -0.03em; white-space: nowrap;">
-          plezzy
-        </div>
-        <h1 aria-label="plezzy" style="margin: 0; color: #f3eee8; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: clamp(3.9rem, 13.5vw, 10.75rem); line-height: 0.96; letter-spacing: -0.025em; text-align: left; white-space: nowrap; margin-left: -0.06em;">
-          <span>plezzy</span><span style="display: inline-block; width: 0.15em; height: 0.15em; background-color: #f82793; margin-left: 0.04em; vertical-align: baseline;"></span>
-        </h1>
-        <div aria-hidden="true" style="color: transparent; -webkit-text-stroke: 1px rgba(248, 39, 147, 0.45); font-weight: 700; font-size: clamp(1.7rem, 5.2vw, 4.3rem); line-height: 0.9; letter-spacing: -0.025em; margin-left: -0.03em; margin-top: 0.06em; white-space: nowrap;">
-          plezzy
-        </div>
+        <div aria-hidden="true" class="plezzy-land-echo-top">plezzy</div>
+        <h1 aria-label="plezzy" class="plezzy-land-hero"><span>plezzy</span><span class="plezzy-land-dot"></span></h1>
+        <div aria-hidden="true" class="plezzy-land-echo-bot">plezzy</div>
       </div>
 
-      <p style="margin: clamp(18px, 3vh, 32px) 0 0 0; color: #f3eee8; font-weight: 400; font-size: clamp(1.15rem, 2.05vw, 1.85rem); line-height: 1.24; letter-spacing: -0.02em; text-align: left;">
-        Everyday essentials,<br>done well.
-      </p>
+      <p class="plezzy-land-tagline">Everyday essentials,<br>done well.</p>
 
-      <div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: clamp(20px, 3.2vh, 36px);">
-        <button type="button" id="plezzy-age-confirm-btn" onclick="verifyPlezzyAge()"
-          style="background-color: #f3eee8; color: #000000; border: none; border-radius: 0px; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: clamp(14px, 1.2vw, 18px); font-weight: 700; letter-spacing: -0.01em; padding: clamp(14px, 1.4vw, 20px) clamp(40px, 5vw, 76px); cursor: pointer; outline: none; transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease; white-space: nowrap;"
-          onmouseover="this.style.backgroundColor='#f82793';this.style.color='#ffffff';this.style.transform='translateY(-2px)'"
-          onmouseout="this.style.backgroundColor='#f3eee8';this.style.color='#000000';this.style.transform='translateY(0)'">
-          Shop now
-        </button>
-        <p style="margin: 0; font-size: clamp(10.5px, 0.95vw, 13px); color: rgba(243, 238, 232, 0.65); line-height: 1.4; text-align: center;">
-          By entering you agree to the Terms of Use &amp; Privacy Policy
-        </p>
+      <div class="plezzy-land-cta-wrap">
+        <button type="button" id="plezzy-age-confirm-btn" onclick="verifyPlezzyAge()">Shop now</button>
+        <p class="plezzy-land-legal">By entering you agree to the Terms of Use &amp; Privacy Policy</p>
       </div>
     </div>
 
     <!-- Bottom Ticker Strip -->
-    <div style="width: 100%; overflow: hidden; background-color: #f82793; border-top: 1px solid rgba(255, 255, 255, 0.22); padding: 10px 0; flex-shrink: 0;">
-      <div class="plezzy-land-track-rev" style="font-size: clamp(11px, 0.95vw, 13px); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #ffffff; white-space: nowrap;">
-        <span style="padding-right: 28px;">plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦</span>
-        <span style="padding-right: 28px;" aria-hidden="true">plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦ plezzy ✦ Shop now ✦</span>
+    <div class="plezzy-land-ticker-bottom">
+      <div class="plezzy-land-track-rev">
+        <span style="padding-right: 28px;">plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span></span>
+        <span style="padding-right: 28px;" aria-hidden="true">plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span></span>
       </div>
     </div>
   </div>
-
   <script>
-    (function () {
+    (function() {
       try {
-        var isEntered = localStorage.getItem("plezzy_landing_entered_v6") === "true";
+        var isEntered = localStorage.getItem("plezzy_landing_entered_v7") === "true";
         var overlay = document.getElementById("plezzy-age-gate-overlay");
-        if (isEntered && overlay) {
-          overlay.style.display = "none";
-        } else if (overlay) {
-          overlay.style.display = "flex";
-          document.documentElement.style.overflow = "hidden";
-          document.body.style.overflow = "hidden";
+        if (overlay) {
+          if (isEntered) {
+            overlay.style.display = "none";
+          } else {
+            overlay.style.display = "flex";
+            document.documentElement.style.overflow = "hidden";
+            document.body.style.overflow = "hidden";
+          }
         }
-      } catch (e) { }
+      } catch (e) {}
     })();
 
     function verifyPlezzyAge() {
       try {
-        localStorage.setItem("plezzy_age_verified", "true");
-        localStorage.setItem("plezzy_landing_entered_v6", "true");
-      } catch (e) { }
+        localStorage.setItem("plezzy_landing_entered_v7", "true");
+      } catch (e) {}
       var overlay = document.getElementById("plezzy-age-gate-overlay");
       if (overlay) {
+        overlay.style.transition = "opacity 0.35s ease";
         overlay.style.opacity = "0";
-        overlay.style.transition = "opacity 0.28s ease";
-        setTimeout(function () {
+        setTimeout(function() {
           overlay.style.display = "none";
           document.documentElement.style.overflow = "";
           document.body.style.overflow = "";
-        }, 280);
+        }, 350);
       }
     }
   </script>

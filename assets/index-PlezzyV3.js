@@ -8764,7 +8764,7 @@ function PlezzyMusicPage({ onBackToHome }) {
   const ytOrigin = typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : "";
 
   return v.jsxs("div", {
-    className: "relative w-full min-h-screen text-white pt-24 sm:pt-28 pb-24 select-none overflow-x-hidden",
+    className: "plezzy-music-page relative w-full min-h-screen text-white pt-24 sm:pt-28 pb-24 select-none overflow-x-hidden",
     style: { backgroundColor: "#08060c" },
     children: [
       v.jsxs("div", {
@@ -8801,13 +8801,13 @@ function PlezzyMusicPage({ onBackToHome }) {
         children: [
 
           v.jsxs("div", {
-            className: "flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 sm:mb-10",
+            className: "plezzy-music-topbar flex flex-wrap items-center justify-between gap-2 sm:gap-3 pb-5 sm:pb-6 mb-6 sm:mb-10",
             style: { borderBottom: "1px solid rgba(255, 255, 255, 0.12)" },
             children: [
               v.jsxs("button", {
                 type: "button",
                 onClick: onBackToHome,
-                className: "inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-widest transition-all cursor-pointer",
+                className: "inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest transition-all cursor-pointer",
                 style: {
                   backgroundColor: "rgba(255,255,255,0.06)",
                   border: "1px solid rgba(255,255,255,0.18)",
@@ -8819,7 +8819,7 @@ function PlezzyMusicPage({ onBackToHome }) {
                 ]
               }),
               v.jsxs("div", {
-                className: "flex items-center gap-2.5 px-3.5 py-1.5 rounded-full",
+                className: "flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full",
                 style: {
                   backgroundColor: isPlaying ? "rgba(248, 39, 147, 0.14)" : "rgba(255,255,255,0.06)",
                   border: isPlaying ? "1px solid rgba(248, 39, 147, 0.45)" : "1px solid rgba(255,255,255,0.15)"
@@ -8836,9 +8836,9 @@ function PlezzyMusicPage({ onBackToHome }) {
                     }
                   }),
                   v.jsx("span", {
-                    className: "font-mono text-[10px] sm:text-xs font-bold uppercase tracking-widest",
+                    className: "font-mono text-[9.5px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest",
                     style: { color: isPlaying ? "#ff6db7" : "rgba(255,255,255,0.75)" },
-                    children: isPlaying ? "STREAMING FROM YOUTUBE" : "PLAYBACK PAUSED"
+                    children: isPlaying ? "YOUTUBE LIVE" : "PAUSED"
                   })
                 ]
               })
@@ -8846,7 +8846,7 @@ function PlezzyMusicPage({ onBackToHome }) {
           }),
 
           v.jsxs("div", {
-            className: "text-center max-w-3xl mx-auto mb-10 sm:mb-14 space-y-4",
+            className: "text-center max-w-3xl mx-auto mb-7 sm:mb-14 space-y-3 sm:space-y-4",
             children: [
               v.jsx("div", {
                 className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full",
@@ -9004,20 +9004,20 @@ function PlezzyMusicPage({ onBackToHome }) {
                 }),
 
                 v.jsxs("div", {
-                  className: "mt-4 p-3 sm:p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 sm:gap-4",
+                  className: "plezzy-music-transport mt-3 sm:mt-4 p-3 sm:p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4",
                   style: {
                     backgroundColor: "rgba(10, 8, 14, 0.92)",
                     border: "1px solid rgba(255,255,255,0.14)"
                   },
                   children: [
                     v.jsxs("div", {
-                      className: "flex items-center gap-2 sm:gap-3",
+                      className: "w-full sm:w-auto flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3",
                       children: [
                         v.jsx("button", {
                           type: "button",
                           onClick: playPrevTrack,
                           title: "Previous Track",
-                          className: "flex items-center justify-center rounded-full text-white transition-all cursor-pointer",
+                          className: "flex items-center justify-center rounded-full text-white transition-all cursor-pointer shrink-0",
                           style: {
                             width: "40px",
                             height: "40px",
@@ -9029,10 +9029,10 @@ function PlezzyMusicPage({ onBackToHome }) {
                         v.jsxs("button", {
                           type: "button",
                           onClick: togglePlayPause,
-                          className: "px-5 sm:px-7 py-2.5 rounded-full font-mono text-xs sm:text-sm font-extrabold uppercase tracking-[0.18em] flex items-center gap-2 transition-all cursor-pointer",
+                          className: "flex-1 sm:flex-initial justify-center px-5 sm:px-7 py-2.5 rounded-full font-mono text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.18em] flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap",
                           style: isPlaying
-                            ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "0 6px 24px rgba(248, 39, 147, 0.48)", border: "none" }
-                            : { backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(248, 39, 147, 0.55)" },
+                            ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "0 6px 24px rgba(248, 39, 147, 0.48)", border: "none", maxWidth: "220px" }
+                            : { backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(248, 39, 147, 0.55)", maxWidth: "220px" },
                           children: [
                             v.jsx("span", { children: isPlaying ? "⏸" : "▶" }),
                             v.jsx("span", { children: isPlaying ? "PAUSE TRACK" : "PLAY TRACK" })
@@ -9042,7 +9042,7 @@ function PlezzyMusicPage({ onBackToHome }) {
                           type: "button",
                           onClick: playNextTrack,
                           title: "Next Track",
-                          className: "flex items-center justify-center rounded-full text-white transition-all cursor-pointer",
+                          className: "flex items-center justify-center rounded-full text-white transition-all cursor-pointer shrink-0",
                           style: {
                             width: "40px",
                             height: "40px",
@@ -9076,12 +9076,12 @@ function PlezzyMusicPage({ onBackToHome }) {
                     }),
 
                     v.jsxs("div", {
-                      className: "flex items-center gap-2",
+                      className: "w-full sm:w-auto grid grid-cols-2 sm:flex items-center justify-center sm:justify-end gap-2",
                       children: [
                         v.jsxs("button", {
                           type: "button",
                           onClick: toggleMute,
-                          className: "px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all",
+                          className: "px-3.5 py-2 sm:py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all",
                           style: isMuted
                             ? { backgroundColor: "rgba(248, 39, 147, 0.22)", border: "1px solid #f82793", color: "#ffb0d9" }
                             : { backgroundColor: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.18)", color: "#ffffff" },
@@ -9094,7 +9094,7 @@ function PlezzyMusicPage({ onBackToHome }) {
                           type: "button",
                           onClick: restartTrack,
                           title: "Restart track",
-                          className: "px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-all",
+                          className: "px-3.5 py-2 sm:py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all",
                           style: {
                             backgroundColor: "rgba(255,255,255,0.08)",
                             border: "1px solid rgba(255,255,255,0.18)",
@@ -9102,7 +9102,7 @@ function PlezzyMusicPage({ onBackToHome }) {
                           },
                           children: [
                             v.jsx("span", { children: "↺" }),
-                            v.jsx("span", { className: "hidden sm:inline", children: "REPLAY" })
+                            v.jsx("span", { children: "REPLAY" })
                           ]
                         })
                       ]
@@ -9188,7 +9188,7 @@ function PlezzyMusicPage({ onBackToHome }) {
                   }),
 
                   v.jsx("div", {
-                    className: "flex flex-wrap items-center gap-2",
+                    className: "plezzy-music-filters flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar",
                     children: [
                       { id: "all", label: `All Tracks (${PLEZZY_INTIMATE_TRACKS.length})` },
                       { id: "slow-burn", label: "Slow Burn R&B" },
@@ -13989,6 +13989,7 @@ function _F() {
                               }),
                               v.jsx("button", {
                                 type: "button",
+                                className: "pdp-stage-zoom",
                                 onClick: () => {
                                   try {
                                     const imgUrl = (cur.images && cur.images[activeThumb]) ? cur.images[activeThumb].src : cur.image;
@@ -14050,6 +14051,7 @@ function _F() {
                           // Left Arrow Button (Locked Fixed Position on Outer Stage)
                           cur.images && cur.images.length > 1 && v.jsx("button", {
                             type: "button",
+                            className: "pdp-stage-prev",
                             onClick: () => scrollToSlide(activeThumb - 1),
                             disabled: activeThumb === 0,
                             style: {
@@ -14081,6 +14083,7 @@ function _F() {
                           // Right Arrow Button (Locked Fixed Position on Outer Stage)
                           cur.images && cur.images.length > 1 && v.jsx("button", {
                             type: "button",
+                            className: "pdp-stage-next",
                             onClick: () => scrollToSlide(activeThumb + 1),
                             disabled: activeThumb === cur.images.length - 1,
                             style: {
@@ -15908,7 +15911,7 @@ function _F() {
                     ]
                   }),
                   v.jsxs("div", {
-                    className: "flex items-center gap-4",
+                    className: "flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-4 text-center",
                     children: [
                       v.jsx("span", { children: "plezzy © 2026 • modern pleasure essentials, done well." }),
                       v.jsx("span", { className: "text-white/20", children: "•" }),
