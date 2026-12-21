@@ -184,18 +184,29 @@ INSERT INTO `products` (
   `price_inr`, `original_inr`, `price_usd`, `rating`, `reviews_count`, `image`,
   `images_json`, `shades_json`, `categories_json`, `desc1`, `desc2`, `accordions_json`, `availability`
 ) VALUES (
-  'plz-pebble', 'pocket-muse', 'Pocket Muse', 'Ultra-smooth palm-sculpted pebble with whisper acoustic dampening',
-  'STANDARD', '30% OFF', 'palm acoustic resonance & velvety tactile wellness', 'An ultra-smooth, palm-sculpted tactile pebble with whisper acoustic dampening and water-resistant finish.',
+  'plz-pebble', 'panty-vibrator', 'Panty Vibrator', 'Wearable wireless remote stimulator with adjustable heart-buckle harness',
+  'STANDARD', '30% OFF', 'hands-free remote-controlled wearable pleasure', 'Your little secret, worn close — frosted translucent pink silicone with adjustable black heart-buckle straps and wireless remote.',
   2499, 3499, '$30.00',
-  4.9, 348, '/assets/products/pocket-pebble-main.jpg?v=20261104_bento_new_images_v31',
-  '[{"src":"/assets/products/pocket-pebble-main.jpg?v=20261104_bento_new_images_v31","label":"Studio Portrait with Hibiscus"},{"src":"/assets/products/pocket-pebble-macro.jpg","label":"Sculptural Form & Specular Finish"},{"src":"/assets/products/pocket-pebble-detail.jpg","label":"Tactile Texture & Droplet Detail"}]', '[{"name":"sunburst yellow","color":"#F7C948","desc":"warm velvety saffron","badge":"signature"},{"name":"obsidian noir","color":"#1A1A1A","desc":"deep matte obsidian","badge":"core"}]', '["STANDARD","HIM","HER"]',
-  'The pocket muse is an intentional sensory wellness object designed to rest naturally within the palm. Encased in velvety, hypoallergenic medical-grade silicone with water-resistant acoustic dampening, it delivers deeply calming acoustic frequencies for discreet daily wellness.', 'Engineered with magnetic rapid charging and an intuitive one-touch control interface. Crafted to elevate intimate sensory rituals with quiet confidence.', '[{"title":"Benefits & Sensory Ritual","content":"Ultra-quiet acoustic dampening (<28dB) delivers deep physical relaxation and sensory harmony. Waterproof construction allows for warm bath relaxation and effortless cleansing."},{"title":"Application & Care","content":"Press and hold power button for 2 seconds to awaken. Cycle through 8 calibrated harmonic wave patterns. Clean with warm water and mild soap after each use."},{"title":"Materials & Engineering Specs","content":"100% body-safe hypoallergenic liquid silicone unibody. IPX7 waterproof submersible seal. Magnetic USB rapid charging with 80+ minutes of continuous ritual time."},{"title":"Stealth Delivery & 1-Year Guarantee","content":"Dispatched in plain, unbranded protective packaging with no identifiable exterior markings. Backed by an unconditional 1-year replacement warranty."}]',
+  4.9, 348, '/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113',
+  '[{"src":"/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113","label":"Wearable Panty Vibrator & Elastic Harness Silhouette"},{"src":"/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v113","label":"Your Little Secret, Worn Close — Wearable, Adjustable Straps & Hands-Free Fun"},{"src":"/assets/products/panty-vibrator-remote.jpg?v=20261221_panty_vibrator_v113","label":"You Hold The Remote — Wireless Remote, Wearable & USB Charger"},{"src":"/assets/products/panty-vibrator-buckle.jpg?v=20261221_panty_vibrator_v113","label":"Details You''ll Fall For — Signature Heart Buckle Adjuster"},{"src":"/assets/products/panty-vibrator-ergonomic.jpg?v=20261221_panty_vibrator_v113","label":"Your Plus One — Dual-Contour Frosted Silicone Curve"},{"src":"/assets/products/panty-vibrator-controls.jpg?v=20261221_panty_vibrator_v113","label":"Turn Me On — One-Touch Control & Magnetic Charging Contacts"}]', '[{"name":"Blush & Noir","color":"#F46894","desc":"Frosted pink silicone pad with jet-black heart-buckle harness","badge":"Signature"}]', '["STANDARD","HER","HIM","COUPLES"]',
+  'Designed as your discreet plus-one anywhere you go, Panty Vibrator pairs a body-hugging dual-contour frosted pink silicone pad with an ultra-soft adjustable black elastic harness and signature heart-shaped buckle. Slip it on under any outfit for secret, hands-free sensations that stay comfortably in place.', 'Hold total control yourself or hand the sleek wireless pebble remote to a partner across the room. Engineered with a recessed one-touch power control, twin magnetic USB charging contacts, whisper-quiet acoustics, and customizable straps.', '[{"title":"Benefits & Hands-Free Ritual","content":"Wearable dual-curve silicone pad nestles effortlessly inside the adjustable harness for targeted hands-free stimulation. Enjoy discreet pleasure solo or hand over the wireless remote for spontaneous partner play."},{"title":"What''s In The Box & Remote Guide","content":"Includes the wearable frosted-pink Panty Vibrator with integrated black adjustable heart-buckle harness straps, wireless pebble remote control, and magnetic USB charging cable. Hold the center button on the pad or remote to power on and cycle modes."},{"title":"Materials, Fit & Charging Specs","content":"Crafted with velvety body-safe frosted silicone over a luminous pink core, paired with breathable stretch elastic and matte black heart-buckle hardware for a custom fit. Recharges cleanly via the 2-pin magnetic USB cable."},{"title":"Stealth Delivery & 1-Year Guarantee","content":"Dispatched in 100% plain, unbranded outer packaging with neutral billing descriptor and zero external markings. Backed by an unconditional 1-year replacement warranty."}]',
   'in_stock'
 ) ON DUPLICATE KEY UPDATE
+  `slug` = VALUES(`slug`),
   `name` = VALUES(`name`),
+  `subtitle` = VALUES(`subtitle`),
+  `category` = VALUES(`category`),
+  `role` = VALUES(`role`),
+  `tagline` = VALUES(`tagline`),
   `price_inr` = VALUES(`price_inr`),
   `original_inr` = VALUES(`original_inr`),
   `image` = VALUES(`image`),
+  `images_json` = VALUES(`images_json`),
+  `shades_json` = VALUES(`shades_json`),
+  `categories_json` = VALUES(`categories_json`),
+  `desc1` = VALUES(`desc1`),
+  `desc2` = VALUES(`desc2`),
+  `accordions_json` = VALUES(`accordions_json`),
   `availability` = VALUES(`availability`);
 
 INSERT INTO `products` (

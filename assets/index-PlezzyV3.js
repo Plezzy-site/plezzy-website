@@ -4539,7 +4539,7 @@ function PlezzyAdminPanel({ prods, setProds, onBackToStore, onSelectProduct, def
       : (savedProd.name ? savedProd.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : ("plz-" + Date.now().toString().slice(-4)));
 
     const numPrice = Number(savedProd.priceINR) || 2499;
-    const defaultImg = savedProd.image || "/assets/products/pocket-pebble-main.jpg?v=20261104_bento_new_images_v31";
+    const defaultImg = savedProd.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113";
 
     const finalized = {
       ...savedProd,
@@ -6598,64 +6598,70 @@ function PlezzyCommunitySlideshow() {
 const allCatalogProducts = [
   {
     "id": "plz-pebble",
-    "slug": "pocket-muse",
-    "name": "Pocket Muse",
-    "subtitle": "Ultra-smooth palm-sculpted pebble with whisper acoustic dampening",
-    "category": "MASSAGERS",
+    "slug": "panty-vibrator",
+    "name": "Panty Vibrator",
+    "subtitle": "Wearable wireless remote stimulator with adjustable heart-buckle harness",
+    "category": "STANDARD",
     "badge": "30% OFF",
-    "role": "palm acoustic resonance & velvety tactile wellness",
-    "tagline": "An ultra-smooth, palm-sculpted tactile pebble with whisper acoustic dampening and water-resistant finish.",
+    "role": "hands-free remote-controlled wearable pleasure",
+    "tagline": "Your little secret, worn close — frosted translucent pink silicone with adjustable black heart-buckle straps and wireless remote.",
     "priceINR": 2499,
     "priceUSD": "$30.00",
     "rating": 4.9,
     "reviewsCount": 348,
-    "image": "/assets/products/pocket-pebble-main.jpg?v=20261104_bento_new_images_v31",
+    "image": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113",
     "images": [
       {
-        "src": "/assets/products/pocket-pebble-main.jpg?v=20261104_bento_new_images_v31",
-        "label": "Studio Portrait with Hibiscus"
+        "src": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113",
+        "label": "Wearable Panty Vibrator & Elastic Harness Silhouette"
       },
       {
-        "src": "/assets/products/pocket-pebble-macro.jpg",
-        "label": "Sculptural Form & Specular Finish"
+        "src": "/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v113",
+        "label": "Your Little Secret, Worn Close — Wearable, Adjustable Straps & Hands-Free Fun"
       },
       {
-        "src": "/assets/products/pocket-pebble-detail.jpg",
-        "label": "Tactile Texture & Droplet Detail"
+        "src": "/assets/products/panty-vibrator-remote.jpg?v=20261221_panty_vibrator_v113",
+        "label": "You Hold The Remote — Wireless Remote, Wearable & USB Charger"
+      },
+      {
+        "src": "/assets/products/panty-vibrator-buckle.jpg?v=20261221_panty_vibrator_v113",
+        "label": "Details You'll Fall For — Signature Heart Buckle Adjuster"
+      },
+      {
+        "src": "/assets/products/panty-vibrator-ergonomic.jpg?v=20261221_panty_vibrator_v113",
+        "label": "Your Plus One — Dual-Contour Frosted Silicone Curve"
+      },
+      {
+        "src": "/assets/products/panty-vibrator-controls.jpg?v=20261221_panty_vibrator_v113",
+        "label": "Turn Me On — One-Touch Control & Magnetic Charging Contacts"
       }
     ],
     "shades": [
       {
-        "name": "Sunburst Yellow",
-        "color": "#F7C948",
-        "desc": "Warm Velvety Saffron",
+        "name": "Blush & Noir",
+        "color": "#F46894",
+        "desc": "Frosted pink silicone pad with jet-black heart-buckle harness",
         "badge": "Signature"
-      },
-      {
-        "name": "Obsidian Noir",
-        "color": "#1A1A1A",
-        "desc": "Deep Matte Obsidian",
-        "badge": "Core"
       }
     ],
-    "desc1": "The Pocket Muse is an intentional sensory wellness object designed to rest naturally within the palm. Encased in velvety, hypoallergenic medical-grade silicone with water-resistant acoustic dampening, it delivers deeply calming acoustic frequencies for discreet daily wellness.",
-    "desc2": "Engineered with magnetic rapid charging and an intuitive one-touch control interface. Crafted to elevate intimate sensory rituals with quiet confidence.",
+    "desc1": "Designed as your discreet plus-one anywhere you go, Panty Vibrator pairs a body-hugging dual-contour frosted pink silicone pad with an ultra-soft adjustable black elastic harness and signature heart-shaped buckle. Slip it on under any outfit for secret, hands-free sensations that stay comfortably in place.",
+    "desc2": "Hold total control yourself or hand the sleek wireless pebble remote to a partner across the room. Engineered with a recessed one-touch power control, twin magnetic USB charging contacts, whisper-quiet acoustics, and customizable straps.",
     "accordions": [
       {
-        "title": "Benefits & Sensory Ritual",
-        "content": "Ultra-quiet acoustic dampening (<28dB) delivers deep physical relaxation and sensory harmony. Waterproof construction allows for warm bath relaxation and effortless cleansing."
+        "title": "Benefits & Hands-Free Ritual",
+        "content": "Wearable dual-curve silicone pad nestles effortlessly inside the adjustable harness for targeted hands-free stimulation. Enjoy discreet pleasure solo or hand over the wireless remote for spontaneous partner play."
       },
       {
-        "title": "Application & Care",
-        "content": "Press and hold power button for 2 seconds to awaken. Cycle through 8 calibrated harmonic wave patterns. Clean with warm water and mild soap after each use."
+        "title": "What's In The Box & Remote Guide",
+        "content": "Includes the wearable frosted-pink Panty Vibrator with integrated black adjustable heart-buckle harness straps, wireless pebble remote control, and magnetic USB charging cable. Hold the center button on the pad or remote to power on and cycle modes."
       },
       {
-        "title": "Materials & Engineering Specs",
-        "content": "100% body-safe hypoallergenic liquid silicone unibody. IPX7 waterproof submersible seal. Magnetic USB rapid charging with 80+ minutes of continuous ritual time."
+        "title": "Materials, Fit & Charging Specs",
+        "content": "Crafted with velvety body-safe frosted silicone over a luminous pink core, paired with breathable stretch elastic and matte black heart-buckle hardware for a custom fit. Recharges cleanly via the 2-pin magnetic USB cable."
       },
       {
         "title": "Stealth Delivery & 1-Year Guarantee",
-        "content": "Dispatched in plain, unbranded protective packaging with no identifiable exterior markings. Backed by an unconditional 1-year replacement warranty."
+        "content": "Dispatched in 100% plain, unbranded outer packaging with neutral billing descriptor and zero external markings. Backed by an unconditional 1-year replacement warranty."
       }
     ],
     "availability": "in_stock",
@@ -6666,7 +6672,7 @@ const allCatalogProducts = [
       "FOR HER",
       "FOR HIM",
       "FOR COUPLES",
-      "MASSAGERS"
+      "STANDARD"
     ],
     "badgeType": "discount",
     "originalINR": 3499
@@ -7947,7 +7953,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
       v.jsx("div", {
         className: "plezzy-collections-grid",
         children: displayedProducts.map((p, idx) => {
-          const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/pocket-pebble-main.jpg?v=20261104_bento_new_images_v31";
+          const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113";
           const cartItem = (cart || []).find(it => it.id === p.id || it.productId === p.id || it.slug === p.slug || it.slug === p.id);
           const qtyInCart = cartItem ? (cartItem.quantity || 1) : 0;
           const priceStr = "Rs. " + (p.priceINR || p.price || 2499).toLocaleString("en-IN");
@@ -10716,10 +10722,10 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
         deliveryAddress: "Flat 402, Royal Palms, C-Scheme, Jaipur - 302001",
         items: [
           {
-            id: "pocket-muse",
-            name: "Pocket Muse",
-            selectedColor: "Sunburst Yellow",
-            image: "/assets/products/pocket-pebble-main.jpg",
+            id: "panty-vibrator",
+            name: "Panty Vibrator",
+            selectedColor: "Blush & Noir",
+            image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113",
             priceINR: 2499,
             quantity: 1
           },
@@ -10778,14 +10784,14 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
     } catch (e) { }
     return [
       {
-        id: "pocket-muse",
-        name: "Pocket Muse",
-        color: "Sunburst Yellow",
+        id: "panty-vibrator",
+        name: "Panty Vibrator",
+        color: "Blush & Noir",
         priceINR: 2499,
-        originalINR: 3570,
+        originalINR: 3499,
         rating: 4.9,
         reviewsCount: 348,
-        image: "/assets/products/pocket-pebble-main.jpg"
+        image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113"
       },
       {
         id: "cloud-kiss",
@@ -12261,7 +12267,7 @@ function _F() {
       if (window.location.pathname.includes("/products/")) {
         const slug = window.location.pathname.split("/products/")[1];
         if (slug) return slug.replace(/\/$/, "");
-        return "pocket-pebble";
+        return "panty-vibrator";
       }
     } catch (e) { }
     return null;
@@ -12398,64 +12404,71 @@ function _F() {
   const defaultProds = [
     {
       "id": "plz-pebble",
-      "slug": "pocket-muse",
-      "name": "Pocket Muse",
-      "subtitle": "SENSORY ERGONOMIC PEBBLE \u2022 POCKET MUSE",
-      "category": "Sensory Essentials",
-      "badge": "Curated Essential",
-      "role": "palm acoustic resonance & velvety tactile wellness",
-      "tagline": "An ultra-smooth, palm-sculpted tactile pebble with whisper acoustic dampening and water-resistant finish.",
+      "slug": "panty-vibrator",
+      "name": "Panty Vibrator",
+      "subtitle": "WEARABLE WIRELESS REMOTE VIBRATOR \u2022 PANTY VIBRATOR",
+      "category": "Wearable Pleasure",
+      "badge": "30% OFF",
+      "role": "hands-free remote-controlled wearable pleasure",
+      "tagline": "Your little secret, worn close — frosted translucent pink silicone with adjustable black heart-buckle straps and wireless remote.",
       "priceINR": 2499,
+      "originalINR": 3499,
       "priceUSD": "$30.00",
       "rating": 4.9,
       "reviewsCount": 348,
-      "image": "/assets/products/pocket-pebble-main.jpg?v=20261104_bento_new_images_v31",
+      "image": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113",
       "images": [
         {
-          "src": "/assets/products/pocket-pebble-main.jpg?v=20261104_bento_new_images_v31",
-          "label": "Studio Portrait with Hibiscus"
+          "src": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113",
+          "label": "Wearable Panty Vibrator & Elastic Harness Silhouette"
         },
         {
-          "src": "/assets/products/pocket-pebble-macro.jpg",
-          "label": "Sculptural Form & Specular Finish"
+          "src": "/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v113",
+          "label": "Your Little Secret, Worn Close — Wearable, Adjustable Straps & Hands-Free Fun"
         },
         {
-          "src": "/assets/products/pocket-pebble-detail.jpg",
-          "label": "Tactile Texture & Droplet Detail"
+          "src": "/assets/products/panty-vibrator-remote.jpg?v=20261221_panty_vibrator_v113",
+          "label": "You Hold The Remote — Wireless Remote, Wearable & USB Charger"
+        },
+        {
+          "src": "/assets/products/panty-vibrator-buckle.jpg?v=20261221_panty_vibrator_v113",
+          "label": "Details You'll Fall For — Signature Heart Buckle Adjuster"
+        },
+        {
+          "src": "/assets/products/panty-vibrator-ergonomic.jpg?v=20261221_panty_vibrator_v113",
+          "label": "Your Plus One — Dual-Contour Frosted Silicone Curve"
+        },
+        {
+          "src": "/assets/products/panty-vibrator-controls.jpg?v=20261221_panty_vibrator_v113",
+          "label": "Turn Me On — One-Touch Control & Magnetic Charging Contacts"
         }
       ],
       "shades": [
         {
-          "name": "Sunburst Yellow",
-          "color": "#F7C948",
-          "desc": "Warm Velvety Saffron",
+          "name": "Blush & Noir",
+          "color": "#F46894",
+          "desc": "Frosted pink silicone pad with jet-black heart-buckle harness",
           "badge": "Signature"
-        },
-        {
-          "name": "Obsidian Noir",
-          "color": "#1A1A1A",
-          "desc": "Deep Matte Obsidian",
-          "badge": "Core"
         }
       ],
-      "desc1": "The Pocket Muse is an intentional sensory wellness object designed to rest naturally within the palm. Encased in velvety, hypoallergenic medical-grade silicone with water-resistant acoustic dampening, it delivers deeply calming acoustic frequencies for discreet daily wellness.",
-      "desc2": "Engineered with magnetic rapid charging and an intuitive one-touch control interface. Crafted to elevate intimate sensory rituals with quiet confidence.",
+      "desc1": "Designed as your discreet plus-one anywhere you go, Panty Vibrator pairs a body-hugging dual-contour frosted pink silicone pad with an ultra-soft adjustable black elastic harness and signature heart-shaped buckle. Slip it on under any outfit for secret, hands-free sensations that stay comfortably in place.",
+      "desc2": "Hold total control yourself or hand the sleek wireless pebble remote to a partner across the room. Engineered with a recessed one-touch power control, twin magnetic USB charging contacts, whisper-quiet acoustics, and customizable straps.",
       "accordions": [
         {
-          "title": "Benefits & Sensory Ritual",
-          "content": "Ultra-quiet acoustic dampening (<28dB) delivers deep physical relaxation and sensory harmony. Waterproof construction allows for warm bath relaxation and effortless cleansing."
+          "title": "Benefits & Hands-Free Ritual",
+          "content": "Wearable dual-curve silicone pad nestles effortlessly inside the adjustable harness for targeted hands-free stimulation. Enjoy discreet pleasure solo or hand over the wireless remote for spontaneous partner play."
         },
         {
-          "title": "Application & Care",
-          "content": "Press and hold power button for 2 seconds to awaken. Cycle through 8 calibrated harmonic wave patterns. Clean with warm water and mild soap after each use."
+          "title": "What's In The Box & Remote Guide",
+          "content": "Includes the wearable frosted-pink Panty Vibrator with integrated black adjustable heart-buckle harness straps, wireless pebble remote control, and magnetic USB charging cable. Hold the center button on the pad or remote to power on and cycle modes."
         },
         {
-          "title": "Materials & Engineering Specs",
-          "content": "100% body-safe hypoallergenic liquid silicone unibody. IPX7 waterproof submersible seal. Magnetic USB rapid charging with 80+ minutes of continuous ritual time."
+          "title": "Materials, Fit & Charging Specs",
+          "content": "Crafted with velvety body-safe frosted silicone over a luminous pink core, paired with breathable stretch elastic and matte black heart-buckle hardware for a custom fit. Recharges cleanly via the 2-pin magnetic USB cable."
         },
         {
           "title": "Stealth Delivery & 1-Year Guarantee",
-          "content": "Dispatched in plain, unbranded protective packaging with no identifiable exterior markings. Backed by an unconditional 1-year replacement warranty."
+          "content": "Dispatched in 100% plain, unbranded outer packaging with neutral billing descriptor and zero external markings. Backed by an unconditional 1-year replacement warranty."
         }
       ],
       "availability": "in_stock",
@@ -12924,7 +12937,7 @@ function _F() {
   const activeTarget = selectedProd || t;
   if (activeTarget) {
     if (typeof activeTarget === "string") {
-      if (activeTarget === "plz-pebble" || activeTarget === "pocket-muse" || activeTarget === "pocket-pebble" || activeTarget.includes("muse") || activeTarget === "std-1" || activeTarget.includes("pearl") || activeTarget.includes("pebble")) cur = prods.find(p => p.id === "plz-pebble") || prods[0];
+      if (activeTarget === "plz-pebble" || activeTarget === "panty-vibrator" || activeTarget.includes("panty") || activeTarget === "pocket-muse" || activeTarget === "pocket-pebble" || activeTarget === "std-1") cur = prods.find(p => p.id === "plz-pebble") || prods[0];
       else if (activeTarget === "plz-dual-wand" || activeTarget === "cloud-kiss" || activeTarget === "astral-wave-wand" || activeTarget.includes("cloud") || activeTarget.includes("kiss") || activeTarget === "std-2" || activeTarget.includes("puff") || activeTarget.includes("astral")) cur = prods.find(p => p.id === "plz-dual-wand") || prods[1];
       else if (activeTarget === "plz-elixir" || activeTarget === "bellarina" || activeTarget.includes("bellarina") || activeTarget === "banana-espresso" || activeTarget === "nectar-elixir" || activeTarget === "lux-2") cur = prods.find(p => p.id === "plz-elixir") || prods[2];
       else if (activeTarget === "plz-ritual-set" || activeTarget === "booty-call" || activeTarget.includes("booty")) cur = prods.find(p => p.id === "plz-ritual-set") || prods[0];
@@ -12989,7 +13002,7 @@ function _F() {
 
     i({
       id: product.id || "plz-pebble",
-      slug: product.slug || product.id || "pocket-muse",
+      slug: product.slug || product.id || "panty-vibrator",
       name: prodName,
       price: prodPrice,
       priceINR: prodPrice,
@@ -14357,7 +14370,28 @@ function _F() {
                           // 4 Quick Value Bento Feature Boxes (Crisp Light Tiles)
                           v.jsxs("div", {
                             className: "grid grid-cols-2 gap-3 pt-1.5",
-                            children: [
+                            children: (cur.id === "plz-pebble" ? [
+                              {
+                                icon: "🎀",
+                                color: "#f82793",
+                                title: "Wearable Heart Harness"
+                              },
+                              {
+                                icon: "📡",
+                                color: "#7c3aed",
+                                title: "Wireless Pebble Remote"
+                              },
+                              {
+                                icon: "🤫",
+                                color: "#d97706",
+                                title: "Hands-Free Secret Fit"
+                              },
+                              {
+                                icon: "⚡",
+                                color: "#0284c7",
+                                title: "Magnetic Rapid USB"
+                              }
+                            ] : [
                               {
                                 icon: "🔇",
                                 color: "#d97706",
@@ -14378,7 +14412,7 @@ function _F() {
                                 color: "#7c3aed",
                                 title: "Magnetic Rapid USB"
                               }
-                            ].map((pill, pIdx) => v.jsxs("div", {
+                            ]).map((pill, pIdx) => v.jsxs("div", {
                               key: pIdx,
                               className: "flex items-center gap-2.5 transition-all hover:border-[#f82793]/40 group cursor-default select-none shadow-xs",
                               style: {
@@ -14921,7 +14955,7 @@ function _F() {
                   },
                   children: [
                     { id: "her", name: "Her", query: "her", image: "/assets/products/carmine-resonance-wand-main.jpg" },
-                    { id: "him", name: "Him", query: "him", image: "/assets/products/pocket-pebble-main.jpg" },
+                    { id: "him", name: "Him", query: "him", image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113" },
                     { id: "lubes", name: "Lubes", query: "lubes", image: "/assets/products/nectar-elixir-main.jpg" },
                     { id: "couples", name: "Couples", query: "couples", image: "/assets/suede-panel-contents.jpg" },
                     { id: "digital-guides", name: "Digital Guides", query: "guides", image: "/assets/category-digital-guides.svg" },
@@ -15107,7 +15141,7 @@ function _F() {
                   children: (() => {
                     const baseProds = prods.slice(0, 4);
                     return baseProds.map((p, idx) => {
-                      const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/pocket-pebble-main.jpg?v=20261104_bento_new_images_v31";
+                      const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v113";
                       const comparePrices = [3499, 4999, 1899, 4299];
                       const compPrice = comparePrices[idx % comparePrices.length];
                       const priceStr = "Rs. " + (p.priceINR || 2499).toLocaleString("en-IN");
