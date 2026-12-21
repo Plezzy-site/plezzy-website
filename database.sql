@@ -128,6 +128,7 @@ CREATE TABLE IF NOT EXISTS `otp_verifications` (
   `email` VARCHAR(191) NOT NULL,
   `name` VARCHAR(191) DEFAULT NULL,
   `otp_code` VARCHAR(10) NOT NULL,
+  `magic_token_hash` VARCHAR(128) DEFAULT NULL,
   `expires_at` DATETIME NOT NULL,
   `is_verified` TINYINT(1) NOT NULL DEFAULT 0,
   `ip_address` VARCHAR(64) DEFAULT NULL,

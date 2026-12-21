@@ -16,6 +16,7 @@ cloudflared.exe
 *.log
 .env
 .env.*
+api/mail.local.php
 
 # Backups & Historical edits
 *bak*

@@ -4,6 +4,11 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteBase /
 
+  # Protect sensitive runtime config, local secrets, OTP stores, and SQL schema
+  RewriteRule ^api/mail\.local\.php$ - [F,L]
+  RewriteRule ^data/.*\.json$ - [F,L]
+  RewriteRule ^(database\.sql|\.env.*)$ - [F,L]
+
   # 1. 301 Redirect any direct browser request for /index.html to clean root /
   RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html [NC]
   RewriteRule ^index\.html$ / [R=301,L]
