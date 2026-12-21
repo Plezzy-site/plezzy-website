@@ -4539,7 +4539,7 @@ function PlezzyAdminPanel({ prods, setProds, onBackToStore, onSelectProduct, def
       : (savedProd.name ? savedProd.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : ("plz-" + Date.now().toString().slice(-4)));
 
     const numPrice = Number(savedProd.priceINR) || 2499;
-    const defaultImg = savedProd.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v114";
+    const defaultImg = savedProd.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115";
 
     const finalized = {
       ...savedProd,
@@ -6609,30 +6609,30 @@ const allCatalogProducts = [
     "priceUSD": "$30.00",
     "rating": 4.9,
     "reviewsCount": 348,
-    "image": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v114",
+    "image": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115",
     "images": [
       {
-        "src": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v114",
+        "src": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115",
         "label": "Wearable Panty Vibrator & Elastic Harness Silhouette"
       },
       {
-        "src": "/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v114",
+        "src": "/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v115",
         "label": "Your Little Secret, Worn Close — Wearable, Adjustable Straps & Hands-Free Fun"
       },
       {
-        "src": "/assets/products/panty-vibrator-remote.jpg?v=20261221_panty_vibrator_v114",
+        "src": "/assets/products/panty-vibrator-remote.jpg?v=20261221_panty_vibrator_v115",
         "label": "You Hold The Remote — Wireless Remote, Wearable & USB Charger"
       },
       {
-        "src": "/assets/products/panty-vibrator-buckle.jpg?v=20261221_panty_vibrator_v114",
+        "src": "/assets/products/panty-vibrator-buckle.jpg?v=20261221_panty_vibrator_v115",
         "label": "Details You'll Fall For — Signature Heart Buckle Adjuster"
       },
       {
-        "src": "/assets/products/panty-vibrator-ergonomic.jpg?v=20261221_panty_vibrator_v114",
+        "src": "/assets/products/panty-vibrator-ergonomic.jpg?v=20261221_panty_vibrator_v115",
         "label": "Your Plus One — Dual-Contour Frosted Silicone Curve"
       },
       {
-        "src": "/assets/products/panty-vibrator-controls.jpg?v=20261221_panty_vibrator_v114",
+        "src": "/assets/products/panty-vibrator-controls.jpg?v=20261221_panty_vibrator_v115",
         "label": "Turn Me On — One-Touch Control & Magnetic Charging Contacts"
       }
     ],
@@ -7953,7 +7953,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
       v.jsx("div", {
         className: "plezzy-collections-grid",
         children: displayedProducts.map((p, idx) => {
-          const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v114";
+          const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115";
           const cartItem = (cart || []).find(it => it.id === p.id || it.productId === p.id || it.slug === p.slug || it.slug === p.id);
           const qtyInCart = cartItem ? (cartItem.quantity || 1) : 0;
           const priceStr = "Rs. " + (p.priceINR || p.price || 2499).toLocaleString("en-IN");
@@ -10725,7 +10725,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
             id: "panty-vibrator",
             name: "Panty Vibrator",
             selectedColor: "Blush & Noir",
-            image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v114",
+            image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115",
             priceINR: 2499,
             quantity: 1
           },
@@ -10791,7 +10791,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
         originalINR: 3499,
         rating: 4.9,
         reviewsCount: 348,
-        image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v114"
+        image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115"
       },
       {
         id: "cloud-kiss",
@@ -12416,30 +12416,30 @@ function _F() {
       "priceUSD": "$30.00",
       "rating": 4.9,
       "reviewsCount": 348,
-      "image": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v114",
+      "image": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115",
       "images": [
         {
-          "src": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v114",
+          "src": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115",
           "label": "Wearable Panty Vibrator & Elastic Harness Silhouette"
         },
         {
-          "src": "/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v114",
+          "src": "/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v115",
           "label": "Your Little Secret, Worn Close — Wearable, Adjustable Straps & Hands-Free Fun"
         },
         {
-          "src": "/assets/products/panty-vibrator-remote.jpg?v=20261221_panty_vibrator_v114",
+          "src": "/assets/products/panty-vibrator-remote.jpg?v=20261221_panty_vibrator_v115",
           "label": "You Hold The Remote — Wireless Remote, Wearable & USB Charger"
         },
         {
-          "src": "/assets/products/panty-vibrator-buckle.jpg?v=20261221_panty_vibrator_v114",
+          "src": "/assets/products/panty-vibrator-buckle.jpg?v=20261221_panty_vibrator_v115",
           "label": "Details You'll Fall For — Signature Heart Buckle Adjuster"
         },
         {
-          "src": "/assets/products/panty-vibrator-ergonomic.jpg?v=20261221_panty_vibrator_v114",
+          "src": "/assets/products/panty-vibrator-ergonomic.jpg?v=20261221_panty_vibrator_v115",
           "label": "Your Plus One — Dual-Contour Frosted Silicone Curve"
         },
         {
-          "src": "/assets/products/panty-vibrator-controls.jpg?v=20261221_panty_vibrator_v114",
+          "src": "/assets/products/panty-vibrator-controls.jpg?v=20261221_panty_vibrator_v115",
           "label": "Turn Me On — One-Touch Control & Magnetic Charging Contacts"
         }
       ],
@@ -14955,7 +14955,7 @@ function _F() {
                   },
                   children: [
                     { id: "her", name: "Her", query: "her", image: "/assets/products/carmine-resonance-wand-main.jpg" },
-                    { id: "him", name: "Him", query: "him", image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v114" },
+                    { id: "him", name: "Him", query: "him", image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115" },
                     { id: "lubes", name: "Lubes", query: "lubes", image: "/assets/products/nectar-elixir-main.jpg" },
                     { id: "couples", name: "Couples", query: "couples", image: "/assets/suede-panel-contents.jpg" },
                     { id: "digital-guides", name: "Digital Guides", query: "guides", image: "/assets/category-digital-guides.svg" },
@@ -15141,7 +15141,7 @@ function _F() {
                   children: (() => {
                     const baseProds = prods.slice(0, 4);
                     return baseProds.map((p, idx) => {
-                      const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v114";
+                      const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115";
                       const comparePrices = [3499, 4999, 1899, 4299];
                       const compPrice = comparePrices[idx % comparePrices.length];
                       const priceStr = "Rs. " + (p.priceINR || 2499).toLocaleString("en-IN");
