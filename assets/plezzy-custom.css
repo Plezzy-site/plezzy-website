@@ -17,33 +17,33 @@
       }
       .plezzy-guarantee-inner-card {
         border-radius: 24px !important;
-        border: none !important;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(225, 230, 240, 0.22) 40%, rgba(200, 205, 220, 0.12) 75%, rgba(255, 255, 255, 0.20) 100%) !important;
-        box-shadow: 0 10px 32px -4px rgba(0, 0, 0, 0.6), 0 0 20px rgba(220, 225, 235, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.4) !important;
-        backdrop-filter: blur(20px) saturate(180%) !important;
-        -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-        color: #ffffff !important;
+        border: 1px solid rgba(14, 12, 18, 0.08) !important;
+        background: linear-gradient(145deg, #ffffff 0%, #faf8fb 100%) !important;
+        box-shadow: 0 10px 30px -8px rgba(14, 12, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+        backdrop-filter: blur(20px) saturate(140%) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+        color: #0e0c12 !important;
         transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
       }
       .plezzy-guarantee-inner-card:hover {
         transform: translateY(-4px) !important;
-        border: none !important;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.24) 0%, rgba(235, 240, 250, 0.30) 40%, rgba(210, 215, 230, 0.18) 75%, rgba(255, 255, 255, 0.28) 100%) !important;
-        box-shadow: 0 16px 44px -4px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 255, 255, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.55) !important;
+        border-color: rgba(248, 39, 147, 0.35) !important;
+        background: linear-gradient(145deg, #ffffff 0%, #fff5fa 100%) !important;
+        box-shadow: 0 18px 40px -10px rgba(248, 39, 147, 0.16), 0 8px 24px -6px rgba(14, 12, 18, 0.08) !important;
       }
       .plezzy-guarantee-icon-wrap {
-        border: none !important;
-        background: rgba(255, 255, 255, 0.14) !important;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3), 0 0 12px rgba(255, 255, 255, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.4) !important;
+        border: 1px solid rgba(248, 39, 147, 0.18) !important;
+        background: rgba(248, 39, 147, 0.07) !important;
+        box-shadow: 0 4px 16px rgba(248, 39, 147, 0.1), inset 0 1px 2px rgba(255, 255, 255, 0.85) !important;
       }
       .plezzy-guarantee-title {
-        color: #ffffff !important;
+        color: #0e0c12 !important;
         font-weight: 800 !important;
         font-size: 14.5px !important;
         letter-spacing: -0.01em !important;
       }
       .plezzy-guarantee-desc {
-        color: rgba(255, 255, 255, 0.88) !important;
+        color: #5a5662 !important;
         font-size: 11.5px !important;
         font-weight: 500 !important;
       }
@@ -919,40 +919,40 @@
         box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.06);
       }
 
-      /* ── SLEEK OBSIDIAN & SILVER PDP LUXURY FRAMES ─────────────────────────────── */
+      /* ── CRISP PEARL WHITE & SILVER PDP LUXURY FRAMES ─────────────────────────── */
       .plezzy-nav-box {
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(220, 225, 235, 0.03) 100%) !important;
+        background: linear-gradient(145deg, #ffffff 0%, #faf8fb 100%) !important;
         backdrop-filter: blur(20px) !important;
         -webkit-backdrop-filter: blur(20px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border: 1px solid rgba(14, 12, 18, 0.1) !important;
         border-radius: 24px !important;
-        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
-        color: #ffffff !important;
+        box-shadow: 0 10px 28px -8px rgba(14, 12, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+        color: #0e0c12 !important;
       }
       .plezzy-pdp-card {
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(220, 225, 235, 0.04) 50%, rgba(14, 12, 18, 0.96) 100%) !important;
+        background: linear-gradient(145deg, #ffffff 0%, #faf8fb 100%) !important;
         backdrop-filter: blur(28px) !important;
         -webkit-backdrop-filter: blur(28px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.15) !important;
+        border: 1px solid rgba(14, 12, 18, 0.1) !important;
         border-radius: 32px !important;
-        box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.35) !important;
-        color: #ffffff !important;
+        box-shadow: 0 20px 50px -12px rgba(14, 12, 18, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+        color: #0e0c12 !important;
       }
       .plezzy-split-frame {
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(220, 225, 235, 0.03) 100%) !important;
+        background: linear-gradient(145deg, #ffffff 0%, #faf8fb 100%) !important;
         backdrop-filter: blur(20px) !important;
         -webkit-backdrop-filter: blur(20px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border: 1px solid rgba(14, 12, 18, 0.1) !important;
         border-radius: 32px !important;
         overflow: hidden !important;
-        box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+        box-shadow: 0 14px 36px -10px rgba(14, 12, 18, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
         transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        color: #ffffff !important;
+        color: #0e0c12 !important;
       }
       .plezzy-split-frame:hover {
         transform: translateY(-4px) !important;
-        border-color: rgba(255, 255, 255, 0.25) !important;
-        box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.8), 0 0 30px rgba(248, 39, 147, 0.15) !important;
+        border-color: rgba(248, 39, 147, 0.35) !important;
+        box-shadow: 0 22px 48px -12px rgba(14, 12, 18, 0.12), 0 0 28px rgba(248, 39, 147, 0.12) !important;
       }
 
       /* ── IngredientsSlider ─────────────────────────────────── */
@@ -1432,10 +1432,10 @@
       }
       /* Whole website main background is pure clean white */
       html, body {
-        background-color: #000000 !important;
-        background: #000000 !important;
+        background-color: #ffffff !important;
+        background: #ffffff !important;
         background-image: none !important;
-        color: #111111 !important;
+        color: #0e0c12 !important;
         margin: 0;
         padding: 0;
       }
@@ -1453,30 +1453,32 @@
         position: relative;
         z-index: 1;
         isolation: isolate;
-        background-color: #000000 !important;
-        background: #000000 !important;
+        background-color: #ffffff !important;
+        background: #ffffff !important;
         background-image: none !important;
       }
-      /* Glass translucent style header bar across all views */
+      /* Frosted translucent white editorial header bar across all views */
       header,
       header.fixed,
       header.sticky,
       header.header-pdp,
       header.nav-scrolled {
-        background: rgba(15, 14, 18, 0.88) !important;
-        background-color: rgba(15, 14, 18, 0.88) !important;
+        background: rgba(255, 255, 255, 0.88) !important;
+        background-color: rgba(255, 255, 255, 0.88) !important;
         backdrop-filter: blur(24px) saturate(180%) !important;
         -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-        box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.18) !important;
+        border-bottom: 1px solid rgba(14, 12, 18, 0.08) !important;
+        box-shadow: 0 4px 20px 0 rgba(14, 12, 18, 0.06) !important;
+        color: #0e0c12 !important;
+        text-shadow: none !important;
         padding-top: env(safe-area-inset-top, 0px) !important;
         transition: all 0.25s ease !important;
       }
       .dark header,
       .dark header.nav-scrolled,
       .dark header.header-pdp {
-        background: rgba(12, 10, 16, 0.55) !important;
-        background-color: rgba(12, 10, 16, 0.55) !important;
+        background: rgba(255, 255, 255, 0.88) !important;
+        background-color: rgba(255, 255, 255, 0.88) !important;
       }
 
       /* ════════════════════════════════════════════════════════
@@ -1613,9 +1615,9 @@
         border-radius: 24px !important;
         overflow: hidden !important;
         cursor: pointer !important;
-        background-color: #0c0a0e !important;
-        border: 1px solid rgba(255, 255, 255, 0.22) !important;
-        box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.45) !important;
+        background-color: #ffffff !important;
+        border: 1px solid rgba(14, 12, 18, 0.09) !important;
+        box-shadow: 0 12px 32px -10px rgba(14, 12, 18, 0.1) !important;
         transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease !important;
         display: flex !important;
         flex-direction: column !important;
@@ -1624,8 +1626,8 @@
 
       .plezzy-bento-card:hover {
         transform: translateY(-5px) !important;
-        box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.55), 0 0 20px rgba(248, 39, 147, 0.18) !important;
-        border-color: rgba(248, 39, 147, 0.5) !important;
+        box-shadow: 0 22px 48px -12px rgba(14, 12, 18, 0.14), 0 0 24px rgba(248, 39, 147, 0.15) !important;
+        border-color: rgba(248, 39, 147, 0.45) !important;
       }
 
       .plezzy-bento-card-5 {
@@ -1640,7 +1642,7 @@
         position: relative !important;
         width: 100% !important;
         height: 340px !important;
-        background-color: #111111 !important;
+        background-color: #f6f4f7 !important;
         overflow: hidden !important;
       }
 
@@ -1688,29 +1690,30 @@
       }
 
       .plezzy-bento-rating {
-        background: rgba(0, 0, 0, 0.55) !important;
+        background: rgba(255, 255, 255, 0.92) !important;
         backdrop-filter: blur(12px) !important;
         -webkit-backdrop-filter: blur(12px) !important;
-        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+        border: 1px solid rgba(14, 12, 18, 0.1) !important;
         border-radius: 9999px !important;
         padding: 4px 10px !important;
         display: flex !important;
         align-items: center !important;
         gap: 5px !important;
-        color: #ffffff !important;
+        color: #0e0c12 !important;
         font-size: 11px !important;
-        font-weight: 600 !important;
+        font-weight: 700 !important;
         font-family: 'Plus Jakarta Sans', sans-serif !important;
+        box-shadow: 0 2px 10px rgba(14, 12, 18, 0.1) !important;
       }
 
       .plezzy-bento-bottom-panel {
         position: relative !important;
         z-index: 2 !important;
         width: 100% !important;
-        background-color: #0c0a0e !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+        background-color: #ffffff !important;
+        border-top: 1px solid rgba(14, 12, 18, 0.08) !important;
         padding: 14px 18px 16px 18px !important;
-        color: #ffffff !important;
+        color: #0e0c12 !important;
         box-sizing: border-box !important;
         display: flex !important;
         flex-direction: column !important;
@@ -1725,7 +1728,7 @@
         font-family: 'Swiss', 'Plus Jakarta Sans', sans-serif !important;
         font-size: 18px !important;
         font-weight: 800 !important;
-        color: #ffffff !important;
+        color: #0e0c12 !important;
         line-height: 1.2 !important;
         margin: 0 !important;
         text-shadow: none !important;
@@ -1743,7 +1746,7 @@
         align-items: center !important;
         justify-content: space-between !important;
         gap: 10px !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-top: 1px solid rgba(14, 12, 18, 0.08) !important;
         padding-top: 10px !important;
         margin-top: 2px !important;
       }
@@ -1755,18 +1758,16 @@
       }
 
       .plezzy-bento-price {
-        color: #ffffff !important;
+        color: #0e0c12 !important;
         font-weight: 800 !important;
         font-size: 16px !important;
         font-family: 'Swiss', 'Plus Jakarta Sans', sans-serif !important;
       }
 
       .plezzy-bento-compare {
-        color: rgba(255, 255, 255, 0.45) !important;
+        color: rgba(14, 12, 18, 0.42) !important;
         font-size: 12.5px !important;
         text-decoration: line-through !important;
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-      }
         font-family: 'Plus Jakarta Sans', sans-serif !important;
       }
 
@@ -1817,7 +1818,7 @@
 
       .plezzy-divider-line-inner {
         width: 100% !important;
-        border-top: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+        border-top: 1.5px solid rgba(14, 12, 18, 0.12) !important;
       }
 
       .plezzy-divider-btn {
@@ -1825,16 +1826,16 @@
         z-index: 2 !important;
         padding: 12px 32px !important;
         border-radius: 9999px !important;
-        border: 1.5px solid rgba(255, 255, 255, 0.4) !important;
-        background-color: #000000 !important;
-        color: #ffffff !important;
+        border: 1.5px solid rgba(14, 12, 18, 0.2) !important;
+        background-color: #ffffff !important;
+        color: #0e0c12 !important;
         font-family: 'Plus Jakarta Sans', sans-serif !important;
         font-size: 12.5px !important;
         font-weight: 800 !important;
         letter-spacing: 0.18em !important;
         text-transform: none !important;
         cursor: pointer !important;
-        box-shadow: 0 4px 14px rgba(74, 14, 23, 0.1) !important;
+        box-shadow: 0 4px 14px rgba(14, 12, 18, 0.08) !important;
         transition: all 0.3s ease !important;
       }
 
@@ -2228,7 +2229,7 @@
         align-items: flex-start !important;
         gap: 5.5px !important;
         cursor: pointer !important;
-        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75)) !important;
+        filter: none !important;
         transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease !important;
       }
 
@@ -2245,11 +2246,11 @@
 
       .plezzy-bar {
         height: 2px !important;
-        background-color: #ffffff !important;
+        background-color: #0e0c12 !important;
         border-radius: 2px !important;
         transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
         transform-origin: left center !important;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6) !important;
+        box-shadow: none !important;
       }
 
       .plezzy-bar-1 { width: 24px !important; }
@@ -2259,19 +2260,19 @@
       .plezzy-hamburger-btn:hover .plezzy-bar-1 {
         width: 27px !important;
         background-color: #f82793 !important;
-        box-shadow: 0 0 12px rgba(248, 39, 147, 0.5) !important;
+        box-shadow: 0 0 10px rgba(248, 39, 147, 0.4) !important;
       }
 
       .plezzy-hamburger-btn:hover .plezzy-bar-2 {
         width: 19px !important;
-        background-color: #ffffff !important;
+        background-color: #0e0c12 !important;
         transform: translateX(4px) !important;
       }
 
       .plezzy-hamburger-btn:hover .plezzy-bar-3 {
         width: 27px !important;
         background-color: #f82793 !important;
-        box-shadow: 0 0 12px rgba(248, 39, 147, 0.5) !important;
+        box-shadow: 0 0 10px rgba(248, 39, 147, 0.4) !important;
       }
 
       
@@ -2971,7 +2972,7 @@
         max-width: 100% !important;
         margin-top: 0 !important;
         margin-bottom: clamp(48px, 6vw, 96px) !important;
-        background-color: #000000 !important;
+        background-color: #ffffff !important;
         overflow: hidden !important;
       }
       .split-grid-container {
@@ -3043,10 +3044,10 @@
         background: transparent !important;
       }
       footer {
-        background: rgba(14, 12, 16, 0.75) !important;
+        background: #faf9fb !important;
         backdrop-filter: blur(20px) !important;
         -webkit-backdrop-filter: blur(20px) !important;
-        border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+        border-top: 1px solid rgba(14, 12, 18, 0.08) !important;
       }
     
     
@@ -3099,8 +3100,8 @@
       @media (max-width: 768px) {
         /* Global Mobile Foundation & Touch Optimizations */
         html, body, #root, .plezzy-app-container, #plezzy-editorial-products-grid, .plezzy-editorial-grid-section, .plezzy-bento-grid {
-          background-color: #000000 !important;
-          background: #000000 !important;
+          background-color: #ffffff !important;
+          background: #ffffff !important;
           background-image: none !important;
         }
         html {
@@ -3117,17 +3118,18 @@
           -webkit-tap-highlight-color: transparent !important;
         }
 
-        /* 1. Header & Navigation - Black Translucent (Matching Desktop) */
+        /* 1. Header & Navigation - Frosted White Glass (Matching Desktop) */
         header.header-pdp,
         header.nav-scrolled,
         header {
           height: 60px !important;
-          background: rgba(15, 14, 18, 0.88) !important;
-          background-color: rgba(15, 14, 18, 0.88) !important;
+          background: rgba(255, 255, 255, 0.9) !important;
+          background-color: rgba(255, 255, 255, 0.9) !important;
           backdrop-filter: blur(24px) saturate(180%) !important;
           -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-          box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.35) !important;
+          border-bottom: 1px solid rgba(14, 12, 18, 0.08) !important;
+          box-shadow: 0 4px 20px 0 rgba(14, 12, 18, 0.06) !important;
+          color: #0e0c12 !important;
         }
         header nav {
           height: 60px !important;
@@ -3154,9 +3156,9 @@
         }
         .plezzy-bar {
           height: 2.5px !important;
-          background-color: #ffffff !important;
+          background-color: #0e0c12 !important;
           border-radius: 2px !important;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+          box-shadow: none !important;
           transform-origin: left center !important;
           transition: all 0.25s ease !important;
         }
@@ -3164,8 +3166,8 @@
         .plezzy-bar-2,
         .plezzy-bar-3 {
           width: 22px !important;
-          background-color: #ffffff !important;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+          background-color: #0e0c12 !important;
+          box-shadow: none !important;
           transform: none !important;
         }
         .plezzy-hamburger-btn:hover .plezzy-bar,
@@ -3286,15 +3288,15 @@
           justify-content: flex-start !important;
           position: relative !important;
           overflow: hidden !important;
-          background-color: #0c0a0e !important;
-          border: 1px solid rgba(255, 255, 255, 0.18) !important;
+          background-color: #ffffff !important;
+          border: 1px solid rgba(14, 12, 18, 0.1) !important;
         }
         .plezzy-bento-image-wrap {
           position: relative !important;
           width: 100% !important;
           aspect-ratio: 1 / 1 !important;
           height: auto !important;
-          background-color: #111111 !important;
+          background-color: #f6f4f7 !important;
           overflow: hidden !important;
         }
         .plezzy-bento-bg-img {
@@ -3336,8 +3338,8 @@
           position: relative !important;
           z-index: 2 !important;
           width: 100% !important;
-          background-color: #0c0a0e !important;
-          border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+          background-color: #ffffff !important;
+          border-top: 1px solid rgba(14, 12, 18, 0.08) !important;
           padding: 10px 10px 12px 10px !important;
           display: flex !important;
           flex-direction: column !important;
@@ -3355,7 +3357,7 @@
           white-space: nowrap !important;
           overflow: hidden !important;
           text-overflow: ellipsis !important;
-          color: #ffffff !important;
+          color: #0e0c12 !important;
           text-shadow: none !important;
         }
         .plezzy-bento-product-desc {
@@ -3380,12 +3382,12 @@
           font-size: 13px !important;
           font-weight: 800 !important;
           line-height: 1 !important;
-          color: #ffffff !important;
+          color: #0e0c12 !important;
         }
         .plezzy-bento-compare {
           font-size: 10.5px !important;
           font-weight: 500 !important;
-          color: rgba(255, 255, 255, 0.45) !important;
+          color: rgba(14, 12, 18, 0.42) !important;
           text-decoration: line-through !important;
           line-height: 1 !important;
         }
@@ -3692,13 +3694,13 @@
         gap: 6px !important;
       }
 
-      /* Dark Luxury Capsule Filter Button (Matching Site Style - No White Bar) */
+      /* Crisp Pearl Filter Button (White Editorial Style) */
       .plezzy-filter-trigger-btn {
-        background: rgba(255, 255, 255, 0.08) !important;
-        background-color: rgba(255, 255, 255, 0.08) !important;
-        color: #ffffff !important;
-        border: 1px solid rgba(255, 255, 255, 0.2) !important;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+        background: rgba(255, 255, 255, 0.92) !important;
+        background-color: rgba(255, 255, 255, 0.92) !important;
+        color: #0e0c12 !important;
+        border: 1px solid rgba(14, 12, 18, 0.16) !important;
+        box-shadow: 0 4px 16px rgba(14, 12, 18, 0.08) !important;
         border-radius: 9999px !important;
         height: 38px !important;
         padding: 0 16px !important;
@@ -3720,19 +3722,19 @@
         -webkit-backdrop-filter: blur(12px) !important;
       }
       .plezzy-filter-trigger-btn svg {
-        stroke: #ffffff !important;
+        stroke: #0e0c12 !important;
         transition: stroke 0.25s ease !important;
       }
       .plezzy-filter-trigger-btn:hover {
-        background: rgba(248, 39, 147, 0.18) !important;
-        background-color: rgba(248, 39, 147, 0.18) !important;
+        background: #f82793 !important;
+        background-color: #f82793 !important;
         border-color: #f82793 !important;
         color: #ffffff !important;
-        box-shadow: 0 6px 24px rgba(248, 39, 147, 0.4) !important;
+        box-shadow: 0 6px 24px rgba(248, 39, 147, 0.35) !important;
         transform: translateY(-1px) scale(1.02) !important;
       }
       .plezzy-filter-trigger-btn:hover svg {
-        stroke: #f82793 !important;
+        stroke: #ffffff !important;
       }
       .plezzy-filter-trigger-btn:active {
         transform: scale(0.97) !important;
@@ -3811,12 +3813,12 @@
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        background: rgba(255, 255, 255, 0.08) !important;
-        border: 1.5px solid rgba(255, 255, 255, 0.4) !important;
-        color: #ffffff !important;
+        background: rgba(14, 12, 18, 0.04) !important;
+        border: 1.5px solid rgba(14, 12, 18, 0.16) !important;
+        color: #0e0c12 !important;
         cursor: pointer !important;
         transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+        box-shadow: 0 2px 10px rgba(14, 12, 18, 0.06) !important;
       }
       #plezzy-header-search-btn svg,
       #plezzy-header-search-btn-mobile svg,
@@ -4153,11 +4155,11 @@ header.sticky,
   gap: 16px;
   padding: 22px 20px;
   border-radius: 20px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: #ffffff;
+  border: 1px solid rgba(14, 12, 18, 0.09);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px -6px rgba(14, 12, 18, 0.07);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
@@ -4174,9 +4176,9 @@ header.sticky,
 }
 .plezzy-trust-card:hover {
   transform: translateY(-4px);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.035) 100%);
-  border-color: rgba(248, 39, 147, 0.45);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6), 0 0 28px rgba(248, 39, 147, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  background: #fff9fc;
+  border-color: rgba(248, 39, 147, 0.4);
+  box-shadow: 0 16px 36px -8px rgba(248, 39, 147, 0.14);
 }
 .plezzy-trust-card:hover::before {
   opacity: 1;
@@ -4189,22 +4191,22 @@ header.sticky,
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: radial-gradient(circle at center, rgba(248, 39, 147, 0.24) 0%, rgba(248, 39, 147, 0.06) 100%);
-  border: 1px solid rgba(248, 39, 147, 0.35);
-  box-shadow: 0 0 18px rgba(248, 39, 147, 0.25);
+  background: radial-gradient(circle at center, rgba(248, 39, 147, 0.14) 0%, rgba(248, 39, 147, 0.04) 100%);
+  border: 1px solid rgba(248, 39, 147, 0.25);
+  box-shadow: 0 4px 12px rgba(248, 39, 147, 0.12);
   color: #f82793;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .plezzy-trust-card:hover .plezzy-trust-icon-box {
   transform: scale(1.1);
   border-color: #f82793;
-  box-shadow: 0 0 24px rgba(248, 39, 147, 0.5);
-  background: radial-gradient(circle at center, rgba(248, 39, 147, 0.35) 0%, rgba(248, 39, 147, 0.12) 100%);
+  box-shadow: 0 6px 18px rgba(248, 39, 147, 0.28);
+  background: radial-gradient(circle at center, rgba(248, 39, 147, 0.22) 0%, rgba(248, 39, 147, 0.08) 100%);
 }
 .plezzy-trust-card-title {
   font-size: 14px;
   font-weight: 700;
-  color: #ffffff;
+  color: #0e0c12;
   letter-spacing: 0.015em;
   margin-bottom: 5px;
   transition: color 0.25s ease;
@@ -4214,26 +4216,27 @@ header.sticky,
 }
 .plezzy-trust-card-desc {
   font-size: 11.5px;
-  color: rgba(255, 255, 255, 0.62);
+  color: #5a5662;
   line-height: 1.55;
   font-weight: 400;
 }
 
-/* ── PLEZZY INTIMATE SOUNDS / YOUTUBE MUSIC PLAYER ───────────────── */
+/* ── PLEZZY INTIMATE SOUNDS / YOUTUBE MUSIC PLAYER (LIGHT EDITORIAL) */
 .plezzy-music-card {
-  background: linear-gradient(155deg, rgba(24, 18, 28, 0.92) 0%, rgba(10, 8, 14, 0.96) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: #ffffff;
+  border: 1px solid rgba(14, 12, 18, 0.1);
+  box-shadow: 0 8px 24px -8px rgba(14, 12, 18, 0.08);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
 }
 .plezzy-music-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(248, 39, 147, 0.65);
-  box-shadow: 0 18px 40px -10px rgba(248, 39, 147, 0.25);
+  border-color: rgba(248, 39, 147, 0.55);
+  box-shadow: 0 18px 38px -10px rgba(248, 39, 147, 0.16);
 }
 .plezzy-music-card.is-active {
   border-color: #f82793;
-  background: linear-gradient(155deg, rgba(42, 16, 36, 0.95) 0%, rgba(14, 10, 18, 0.98) 100%);
-  box-shadow: 0 18px 48px -10px rgba(248, 39, 147, 0.38);
+  background: linear-gradient(155deg, #fff6fa 0%, #ffffff 100%);
+  box-shadow: 0 18px 42px -10px rgba(248, 39, 147, 0.22);
 }
 @keyframes plezzySoundWave {
   0%, 100% { transform: scaleY(0.35); }
@@ -4305,5 +4308,14 @@ header.sticky,
   .plezzy-trust-card {
     padding: 12px !important;
   }
+}
+
+/* Crisp Hairline Edge for Cart Capsule on Frosted White Header */
+.plezzy-header-cart-btn {
+  border: 1.5px solid rgba(14, 12, 18, 0.15) !important;
+  box-shadow: 0 2px 10px rgba(14, 12, 18, 0.08) !important;
+}
+.plezzy-header-cart-btn:hover {
+  border-color: #f82793 !important;
 }
 

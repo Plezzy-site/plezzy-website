@@ -6510,12 +6510,12 @@ function PlezzyCommunitySlideshow() {
                 children: "COMMUNITY SPOTLIGHT"
               }),
               v.jsx("h2", {
-                className: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight",
+                className: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0e0c12] leading-tight",
                 style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif", letterSpacing: "-0.03em" },
                 children: "PLEZZY IN THE WILD"
               }),
               v.jsx("p", {
-                className: "text-xs sm:text-sm text-white/70 font-medium tracking-wide",
+                className: "text-xs sm:text-sm text-[#5a5662] font-medium tracking-wide",
                 children: "See how the PLEZZY community makes it their own. Tag @plezzy to be featured."
               })
             ]
@@ -6528,7 +6528,7 @@ function PlezzyCommunitySlideshow() {
               // Play/Pause pill
               v.jsxs("button", {
                 onClick: () => setIsPaused(p => !p),
-                className: "px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md shadow-sm flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95",
+                className: "px-4 py-2 rounded-full bg-black/5 hover:bg-black/10 text-[#0e0c12] border border-black/10 backdrop-blur-md shadow-sm flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95",
                 "aria-label": isPaused ? "Resume animation" : "Pause animation",
                 children: [
                   v.jsx("span", {
@@ -7550,18 +7550,18 @@ function PlezzyGuaranteeSection({ className = "" }) {
   return v.jsx("div", {
     className: "w-full " + (className || ""),
     children: v.jsxs("div", {
-      className: "plezzy-guarantee-card w-full max-w-6xl mx-auto rounded-3xl bg-[#121016]/90 backdrop-blur-2xl p-6 sm:p-10 md:p-12 shadow-2xl relative overflow-hidden select-none",
+      className: "plezzy-guarantee-card w-full max-w-6xl mx-auto rounded-3xl bg-white border border-black/10 backdrop-blur-2xl p-6 sm:p-10 md:p-12 shadow-xl relative overflow-hidden select-none",
       style: {
         borderRadius: "32px",
         overflow: "hidden",
-        border: "none",
-        background: "radial-gradient(circle at 50% 0%, rgba(248,39,147,0.12) 0%, rgba(18,16,22,0.95) 70%)",
-        boxShadow: "0 24px 60px -12px rgba(0,0,0,0.85), 0 0 40px rgba(248,39,147,0.15)"
+        border: "1px solid rgba(14, 12, 18, 0.08)",
+        background: "radial-gradient(circle at 50% 0%, rgba(248,39,147,0.08) 0%, #ffffff 72%)",
+        boxShadow: "0 18px 50px -12px rgba(14, 12, 18, 0.08), 0 0 32px rgba(248, 39, 147, 0.06)"
       },
       children: [
         // Decorative ambient top glow
         v.jsx("div", {
-          className: "absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-36 bg-[#f82793]/15 blur-3xl rounded-full pointer-events-none"
+          className: "absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-36 bg-[#f82793]/10 blur-3xl rounded-full pointer-events-none"
         }),
 
         // Header
@@ -7573,14 +7573,14 @@ function PlezzyGuaranteeSection({ className = "" }) {
               children: "OUR PROMISE TO YOU"
             }),
             v.jsx("h2", {
-              className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white",
+              className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0e0c12]",
               style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
               children: "Plezzy's Guarantee"
             })
           ]
         }),
 
-        // 4 Bento Trust Cards (2 cols mobile, 4 cols desktop) - BORDERLESS LUMINOUS TILES
+        // 4 Bento Trust Cards (2 cols mobile, 4 cols desktop)
         v.jsx("div", {
           className: "plezzy-guarantee-grid text-center relative z-10",
           children: items.map(item => v.jsxs("div", {
@@ -7588,34 +7588,34 @@ function PlezzyGuaranteeSection({ className = "" }) {
             className: "plezzy-guarantee-inner-card flex flex-col items-center p-4 sm:p-6 rounded-2xl transition-all duration-300 group shadow-md",
             style: {
               borderRadius: "24px",
-              border: "none",
-              background: "linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(225, 230, 240, 0.22) 40%, rgba(200, 205, 220, 0.12) 75%, rgba(255, 255, 255, 0.20) 100%)",
-              boxShadow: "0 10px 32px -4px rgba(0, 0, 0, 0.6), 0 0 20px rgba(220, 225, 235, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.4)",
+              border: "1px solid rgba(14, 12, 18, 0.08)",
+              background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
+              boxShadow: "0 8px 24px -6px rgba(14, 12, 18, 0.07)",
               backdropFilter: "blur(20px)",
-              color: "#ffffff"
+              color: "#0e0c12"
             },
             children: [
               v.jsx("div", {
                 className: "plezzy-guarantee-icon-wrap w-18 h-18 sm:w-22 sm:h-22 md:w-24 md:h-24 rounded-full flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-105 transition-all duration-300",
                 style: {
                   borderRadius: "9999px",
-                  border: "none",
-                  background: "rgba(255, 255, 255, 0.14)",
-                  boxShadow: "0 4px 16px rgba(0, 0, 0, 0.3), 0 0 12px rgba(255, 255, 255, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.4)"
+                  border: "1px solid rgba(248, 39, 147, 0.18)",
+                  background: "rgba(248, 39, 147, 0.07)",
+                  boxShadow: "0 4px 14px rgba(248, 39, 147, 0.1)"
                 },
                 children: item.icon
               }),
               v.jsx("h4", {
                 className: "plezzy-guarantee-title text-xs sm:text-sm md:text-base font-extrabold leading-snug tracking-tight max-w-[170px]",
                 style: {
-                  color: "#ffffff"
+                  color: "#0e0c12"
                 },
                 children: item.title
               }),
               v.jsx("span", {
                 className: "plezzy-guarantee-desc text-[10px] sm:text-[11px] md:text-xs tracking-wide mt-1.5 sm:mt-2",
                 style: {
-                  color: "rgba(255, 255, 255, 0.88)"
+                  color: "#5a5662"
                 },
                 children: item.desc
               })
@@ -7866,18 +7866,18 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
   };
 
   return v.jsxs("div", {
-    className: "plezzy-collections-page w-full min-h-screen text-white pt-28 sm:pt-36 pb-24 px-4 sm:px-6 md:px-8 max-w-[1240px] mx-auto select-none",
+    className: "plezzy-collections-page w-full min-h-screen text-[#0e0c12] pt-28 sm:pt-36 pb-24 px-4 sm:px-6 md:px-8 max-w-[1240px] mx-auto select-none",
     children: [
       // ── PROMOTIONAL CAMPAIGN BANNER SECTION (ABOVE COLLECTIONS) ───────────
       v.jsx("div", {
-        className: "w-full mb-6 sm:mb-8 rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative group cursor-pointer",
+        className: "w-full mb-6 sm:mb-8 rounded-2xl sm:rounded-3xl overflow-hidden border border-black/10 shadow-xl relative group cursor-pointer",
         onClick: () => {
           try { s(); } catch (err) { }
           const cardProd = (catalogList || []).find(p => p.id === "plz-cards-guide") || { id: "plz-cards-guide" };
           onSelectProduct(cardProd);
         },
         children: v.jsx("div", {
-          className: "relative w-full aspect-[1024/327] bg-[#0c0a0e] overflow-hidden",
+          className: "relative w-full aspect-[1024/327] bg-[#f6f4f7] overflow-hidden",
           children: v.jsx("img", {
             src: "/assets/kink-edition-banner.jpg?v=20261105_kink_banner_v1",
             alt: "Hottest New Launch - Kink Edition 69 Cards",
@@ -7891,12 +7891,12 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
         className: "text-center pt-2 pb-6 sm:pb-8 max-w-2xl mx-auto space-y-2",
         children: [
           v.jsx("h1", {
-            className: "text-3xl sm:text-4xl md:text-5xl font-light tracking-[-0.02em] text-white uppercase",
+            className: "text-3xl sm:text-4xl md:text-5xl font-light tracking-[-0.02em] text-[#0e0c12] uppercase",
             style: { fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif" },
             children: "The Collection"
           }),
           v.jsx("p", {
-            className: "text-neutral-400 text-xs sm:text-[13px] font-light leading-relaxed max-w-lg mx-auto",
+            className: "text-[#5a5662] text-xs sm:text-[13px] font-light leading-relaxed max-w-lg mx-auto",
             children: "Tactile sensory stones, dual-resonance wand sculptures, and botanical hydration formulations. Engineered with body-safe liquid silicone for quiet everyday pleasure."
           })
         ]
@@ -7917,7 +7917,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
           children: v.jsx("div", {
           className: "overflow-x-auto no-scrollbar py-1 w-full flex justify-center",
           children: v.jsx("div", {
-            className: "flex items-center gap-1.5 sm:gap-2 p-1.5 bg-black/60 backdrop-blur-xl border border-white/20 rounded-full shadow-lg w-max mx-auto",
+            className: "flex items-center gap-1.5 sm:gap-2 p-1.5 bg-white/90 backdrop-blur-xl border border-black/10 rounded-full shadow-lg w-max mx-auto",
             children: filterTabs.map(tab => {
               const isActive = activeCategory === tab;
               return v.jsx("button", {
@@ -7933,8 +7933,8 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                 },
                 className: "px-3.5 sm:px-4 py-1.5 rounded-full text-[10.5px] sm:text-[11px] uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer " +
                   (isActive
-                    ? "bg-[#f82793] text-white shadow-md shadow-[#f82793]/40 scale-102 font-bold"
-                    : "bg-transparent text-white/70 hover:text-white hover:bg-white/10 font-medium"),
+                    ? "bg-[#f82793] text-white shadow-md shadow-[#f82793]/35 scale-102 font-bold"
+                    : "bg-transparent text-[#4b4852] hover:text-[#0e0c12] hover:bg-black/5 font-medium"),
                 children: tab
               });
             })
@@ -8127,24 +8127,24 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
       isFilterOpen && v.jsxs("div", {
         className: "fixed inset-0 z-[99999] flex flex-col justify-end sm:items-center sm:justify-center p-0 sm:p-4 select-none",
         children: [
-          // Frosted dark luxury backdrop
+          // Frosted light luxury backdrop
           v.jsx("div", {
-            className: "fixed inset-0 bg-black/80 backdrop-blur-md cursor-pointer transition-opacity animate-in fade-in duration-200",
+            className: "fixed inset-0 bg-black/45 backdrop-blur-sm cursor-pointer transition-opacity animate-in fade-in duration-200",
             onClick: () => setIsFilterOpen(false)
           }),
 
           // Bottom sheet on mobile, centered modal on desktop
           v.jsxs("div", {
-            className: "relative w-full max-w-lg bg-[#0e0c12] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col max-h-[85vh] sm:max-h-[90vh] overflow-y-auto no-scrollbar text-white z-10 animate-in slide-in-from-bottom duration-300",
+            className: "relative w-full max-w-lg bg-white border-t sm:border border-black/10 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col max-h-[85vh] sm:max-h-[90vh] overflow-y-auto no-scrollbar text-[#0e0c12] z-10 animate-in slide-in-from-bottom duration-300",
             children: [
               // Mobile pull indicator bar
               v.jsx("div", {
-                className: "w-12 h-1 rounded-full bg-white/20 mx-auto mb-4 sm:hidden shrink-0"
+                className: "w-12 h-1 rounded-full bg-black/15 mx-auto mb-4 sm:hidden shrink-0"
               }),
 
               // Modal Header
               v.jsxs("div", {
-                className: "flex items-center justify-between pb-4 border-b border-white/10 shrink-0",
+                className: "flex items-center justify-between pb-4 border-b border-black/10 shrink-0",
                 children: [
                   v.jsxs("div", {
                     className: "flex items-center gap-2.5",
@@ -8177,7 +8177,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                           setOffersOnly(false);
                           setSortBy("featured");
                         },
-                        className: "text-[11px] text-white/50 hover:text-white uppercase tracking-wider transition-colors cursor-pointer",
+                        className: "text-[11px] text-[#67645e] hover:text-[#0e0c12] uppercase tracking-wider transition-colors cursor-pointer",
                         children: "Reset All"
                       }),
                       v.jsx("button", {
@@ -8186,7 +8186,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                           try { s(); } catch (err) { }
                           setIsFilterOpen(false);
                         },
-                        className: "w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer text-sm",
+                        className: "w-7 h-7 rounded-full bg-black/5 hover:bg-black/10 text-[#0e0c12] flex items-center justify-center transition-colors cursor-pointer text-sm",
                         children: "✕"
                       })
                     ]
@@ -8203,7 +8203,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                     className: "space-y-2",
                     children: [
                       v.jsx("label", {
-                        className: "text-[10px] font-mono text-neutral-400 uppercase tracking-widest block",
+                        className: "text-[10px] font-mono text-[#67645e] uppercase tracking-widest block",
                         children: "SORT BY"
                       }),
                       v.jsx("div", {
@@ -8225,7 +8225,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                             className: "px-3 py-2.5 rounded-xl text-xs font-sans font-medium transition-all text-left " +
                               (isSel
                                 ? "bg-[#f82793] text-white font-bold shadow-lg shadow-[#f82793]/35 scale-101 border border-transparent"
-                                : "bg-white/[0.04] border border-white/10 text-white/80 hover:bg-white/[0.08] hover:text-white"),
+                                : "bg-[#faf8fb] border border-black/10 text-[#222222] hover:bg-black/5 hover:text-[#0e0c12]"),
                             children: opt.label
                           });
                         })
@@ -8238,7 +8238,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                     className: "space-y-2",
                     children: [
                       v.jsx("label", {
-                        className: "text-[10px] font-mono text-neutral-400 uppercase tracking-widest block",
+                        className: "text-[10px] font-mono text-[#67645e] uppercase tracking-widest block",
                         children: "PRICE RANGE"
                       }),
                       v.jsx("div", {
@@ -8260,7 +8260,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                             className: "px-3 py-2.5 rounded-xl text-xs font-sans font-medium transition-all text-left " +
                               (isSel
                                 ? "bg-[#f82793] text-white font-bold shadow-lg shadow-[#f82793]/35 scale-101 border border-transparent"
-                                : "bg-white/[0.04] border border-white/10 text-white/80 hover:bg-white/[0.08] hover:text-white"),
+                                : "bg-[#faf8fb] border border-black/10 text-[#222222] hover:bg-black/5 hover:text-[#0e0c12]"),
                             children: opt.label
                           });
                         })
@@ -8273,7 +8273,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                     className: "space-y-2",
                     children: [
                       v.jsx("label", {
-                        className: "text-[10px] font-mono text-neutral-400 uppercase tracking-widest block",
+                        className: "text-[10px] font-mono text-[#67645e] uppercase tracking-widest block",
                         children: "OFFERS & SPECIALS"
                       }),
                       v.jsxs("button", {
@@ -8283,18 +8283,18 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                           setOffersOnly(prev => !prev);
                         },
                         className: "w-full flex items-center justify-between p-3 rounded-xl transition-all cursor-pointer " +
-                          (offersOnly ? "bg-white/10 border border-[#f82793] shadow-md shadow-[#f82793]/20" : "bg-white/[0.04] border border-white/10 hover:bg-white/[0.08]"),
+                          (offersOnly ? "bg-[#fff5fa] border border-[#f82793] shadow-md shadow-[#f82793]/15" : "bg-[#faf8fb] border border-black/10 hover:bg-black/5"),
                         children: [
                           v.jsxs("div", {
                             className: "flex items-center gap-2.5",
                             children: [
-                              v.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-[#FEE871] shadow-sm shadow-[#FEE871]/50" }),
-                              v.jsx("span", { className: "text-xs font-medium text-white", children: "30% OFF Deals Only" })
+                              v.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-[#f82793]" }),
+                              v.jsx("span", { className: "text-xs font-medium text-[#0e0c12]", children: "30% OFF Deals Only" })
                             ]
                           }),
                           v.jsx("span", {
                             className: "text-[10px] font-bold font-mono px-2 py-0.5 rounded-md " +
-                              (offersOnly ? "bg-[#f82793] text-white" : "bg-white/10 text-white/50"),
+                              (offersOnly ? "bg-[#f82793] text-white" : "bg-black/5 text-[#67645e]"),
                             children: offersOnly ? "ACTIVE" : "OFF"
                           })
                         ]
@@ -8306,7 +8306,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
 
               // Modal Footer: Show Products CTA
               v.jsx("div", {
-                className: "pt-3 border-t border-white/10 shrink-0",
+                className: "pt-3 border-t border-black/10 shrink-0",
                 children: v.jsxs("button", {
                   type: "button",
                   onClick: () => {
@@ -8330,12 +8330,12 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
         children: v.jsxs("div", {
           className: "rounded-2xl p-3 px-4 flex items-center justify-between gap-3 border shadow-2xl",
           style: {
-            background: "rgba(18, 16, 22, 0.96)",
+            background: "rgba(255, 255, 255, 0.96)",
             backdropFilter: "blur(24px)",
             WebkitBackdropFilter: "blur(24px)",
-            borderColor: "rgba(248, 39, 147, 0.45)",
-            boxShadow: "0 16px 40px -10px rgba(0, 0, 0, 0.6), 0 0 25px rgba(248, 39, 147, 0.28)",
-            color: "#ffffff"
+            borderColor: "rgba(248, 39, 147, 0.35)",
+            boxShadow: "0 16px 40px -10px rgba(14, 12, 18, 0.16), 0 0 24px rgba(248, 39, 147, 0.14)",
+            color: "#0e0c12"
           },
           children: [
             v.jsxs("div", {
@@ -8349,7 +8349,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                   className: "text-left leading-tight",
                   children: [
                     v.jsx("p", {
-                      className: "text-[10px] text-white/60 font-mono uppercase tracking-wider",
+                      className: "text-[10px] text-[#5a5662] font-mono uppercase tracking-wider",
                       children: "Total Payable"
                     }),
                     v.jsx("p", {
@@ -8764,8 +8764,8 @@ function PlezzyMusicPage({ onBackToHome }) {
   const ytOrigin = typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : "";
 
   return v.jsxs("div", {
-    className: "plezzy-music-page relative w-full min-h-screen text-white pt-24 sm:pt-28 pb-24 select-none overflow-x-hidden",
-    style: { backgroundColor: "#08060c" },
+    className: "plezzy-music-page relative w-full min-h-screen text-[#0e0c12] pt-24 sm:pt-28 pb-24 select-none overflow-x-hidden",
+    style: { backgroundColor: "#ffffff" },
     children: [
       v.jsxs("div", {
         style: { position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 },
@@ -8778,7 +8778,7 @@ function PlezzyMusicPage({ onBackToHome }) {
               transform: "translateX(-50%)",
               width: "960px",
               height: "540px",
-              background: "radial-gradient(circle at center, rgba(248, 39, 147, 0.22) 0%, rgba(168, 22, 108, 0.08) 48%, transparent 78%)",
+              background: "radial-gradient(circle at center, rgba(248, 39, 147, 0.08) 0%, rgba(248, 39, 147, 0.02) 48%, transparent 78%)",
               filter: "blur(95px)"
             }
           }),
@@ -8789,7 +8789,7 @@ function PlezzyMusicPage({ onBackToHome }) {
               right: "-60px",
               width: "460px",
               height: "460px",
-              background: "radial-gradient(circle at center, rgba(248, 39, 147, 0.14) 0%, transparent 70%)",
+              background: "radial-gradient(circle at center, rgba(248, 39, 147, 0.06) 0%, transparent 70%)",
               filter: "blur(110px)"
             }
           })
@@ -8802,16 +8802,16 @@ function PlezzyMusicPage({ onBackToHome }) {
 
           v.jsxs("div", {
             className: "plezzy-music-topbar flex flex-wrap items-center justify-between gap-2 sm:gap-3 pb-5 sm:pb-6 mb-6 sm:mb-10",
-            style: { borderBottom: "1px solid rgba(255, 255, 255, 0.12)" },
+            style: { borderBottom: "1px solid rgba(14, 12, 18, 0.1)" },
             children: [
               v.jsxs("button", {
                 type: "button",
                 onClick: onBackToHome,
                 className: "inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest transition-all cursor-pointer",
                 style: {
-                  backgroundColor: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.18)",
-                  color: "#ffffff"
+                  backgroundColor: "#faf8fb",
+                  border: "1px solid rgba(14, 12, 18, 0.14)",
+                  color: "#0e0c12"
                 },
                 children: [
                   v.jsx("span", { children: "←" }),
@@ -8821,8 +8821,8 @@ function PlezzyMusicPage({ onBackToHome }) {
               v.jsxs("div", {
                 className: "flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full",
                 style: {
-                  backgroundColor: isPlaying ? "rgba(248, 39, 147, 0.14)" : "rgba(255,255,255,0.06)",
-                  border: isPlaying ? "1px solid rgba(248, 39, 147, 0.45)" : "1px solid rgba(255,255,255,0.15)"
+                  backgroundColor: isPlaying ? "rgba(248, 39, 147, 0.09)" : "#faf8fb",
+                  border: isPlaying ? "1px solid rgba(248, 39, 147, 0.35)" : "1px solid rgba(14, 12, 18, 0.12)"
                 },
                 children: [
                   v.jsx("span", {
@@ -8831,13 +8831,13 @@ function PlezzyMusicPage({ onBackToHome }) {
                       width: "8px",
                       height: "8px",
                       borderRadius: "9999px",
-                      backgroundColor: isPlaying ? "#f82793" : "rgba(255,255,255,0.45)",
+                      backgroundColor: isPlaying ? "#f82793" : "rgba(14, 12, 18, 0.35)",
                       boxShadow: isPlaying ? "0 0 12px #f82793" : "none"
                     }
                   }),
                   v.jsx("span", {
                     className: "font-mono text-[9.5px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest",
-                    style: { color: isPlaying ? "#ff6db7" : "rgba(255,255,255,0.75)" },
+                    style: { color: isPlaying ? "#d6006f" : "#5a5662" },
                     children: isPlaying ? "YOUTUBE LIVE" : "PAUSED"
                   })
                 ]
@@ -8851,17 +8851,17 @@ function PlezzyMusicPage({ onBackToHome }) {
               v.jsx("div", {
                 className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full",
                 style: {
-                  backgroundColor: "rgba(248, 39, 147, 0.12)",
-                  border: "1px solid rgba(248, 39, 147, 0.4)"
+                  backgroundColor: "rgba(248, 39, 147, 0.08)",
+                  border: "1px solid rgba(248, 39, 147, 0.3)"
                 },
                 children: v.jsx("span", {
                   className: "font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em]",
-                  style: { color: "#ff72bc" },
+                  style: { color: "#d6006f" },
                   children: "PLEZZY SOUNDROOM • LOVE MUSIC"
                 })
               }),
               v.jsxs("h1", {
-                className: "font-extrabold tracking-tight text-white uppercase leading-none",
+                className: "font-extrabold tracking-tight text-[#0e0c12] uppercase leading-none",
                 style: {
                   fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
                   fontSize: "clamp(2.5rem, 6.2vw, 4.75rem)",
@@ -8882,7 +8882,7 @@ function PlezzyMusicPage({ onBackToHome }) {
               }),
               v.jsx("p", {
                 className: "text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed",
-                style: { color: "rgba(255,255,255,0.72)" },
+                style: { color: "#5a5662" },
                 children: "A curated playlist of slow-burn R&B, dreamy candlelight ambience, and deep nocturnal grooves streamed straight from YouTube — designed to set the mood."
               })
             ]
@@ -8893,11 +8893,11 @@ function PlezzyMusicPage({ onBackToHome }) {
             id: "plezzy-music-stage",
             className: "mb-14 sm:mb-20",
             children: v.jsxs("div", {
-              className: "rounded-3xl p-3 sm:p-5 md:p-6 shadow-2xl",
+              className: "rounded-3xl p-3 sm:p-5 md:p-6 shadow-xl",
               style: {
-                background: "linear-gradient(160deg, rgba(22, 16, 28, 0.94) 0%, rgba(10, 8, 14, 0.98) 100%)",
-                border: "1.5px solid rgba(248, 39, 147, 0.45)",
-                boxShadow: "0 30px 90px -15px rgba(0, 0, 0, 0.95), 0 0 50px rgba(248, 39, 147, 0.16)"
+                background: "linear-gradient(160deg, #ffffff 0%, #faf8fb 100%)",
+                border: "1.5px solid rgba(248, 39, 147, 0.25)",
+                boxShadow: "0 24px 60px -15px rgba(14, 12, 18, 0.12), 0 0 40px rgba(248, 39, 147, 0.08)"
               },
               children: [
 
@@ -8912,8 +8912,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                           style: {
                             width: "42px",
                             height: "42px",
-                            backgroundColor: "rgba(248, 39, 147, 0.16)",
-                            border: "1px solid rgba(248, 39, 147, 0.55)"
+                            backgroundColor: "rgba(248, 39, 147, 0.1)",
+                            border: "1px solid rgba(248, 39, 147, 0.35)"
                           },
                           children: v.jsx("span", {
                             className: isPlaying ? "animate-spin" : "",
@@ -8926,17 +8926,17 @@ function PlezzyMusicPage({ onBackToHome }) {
                           children: [
                             v.jsx("span", {
                               className: "font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.25em] block",
-                              style: { color: "#ff72bc" },
+                              style: { color: "#d6006f" },
                               children: "NOW PLAYING IN LOVE MUSIC"
                             }),
                             v.jsxs("h2", {
-                              className: "font-bold text-base sm:text-xl text-white leading-tight",
+                              className: "font-bold text-base sm:text-xl text-[#0e0c12] leading-tight",
                               children: [
                                 activeTrack.title,
                                 " ",
                                 v.jsxs("span", {
                                   className: "font-normal text-sm",
-                                  style: { color: "rgba(255,255,255,0.68)" },
+                                  style: { color: "#5a5662" },
                                   children: ["— ", activeTrack.artist]
                                 })
                               ]
@@ -8955,9 +8955,9 @@ function PlezzyMusicPage({ onBackToHome }) {
                           rel: "noopener noreferrer",
                           className: "px-3.5 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-widest transition-all flex items-center gap-1.5 cursor-pointer",
                           style: {
-                            backgroundColor: "rgba(248, 39, 147, 0.16)",
-                            border: "1px solid rgba(248, 39, 147, 0.55)",
-                            color: "#ffffff"
+                            backgroundColor: "rgba(248, 39, 147, 0.08)",
+                            border: "1px solid rgba(248, 39, 147, 0.35)",
+                            color: "#d6006f"
                           },
                           children: [
                             v.jsx("span", { children: "OPEN YOUTUBE" }),
@@ -8967,18 +8967,18 @@ function PlezzyMusicPage({ onBackToHome }) {
                         v.jsx("span", {
                           className: "px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-widest hidden sm:inline-block",
                           style: {
-                            backgroundColor: "rgba(255,255,255,0.06)",
-                            border: "1px solid rgba(255,255,255,0.16)",
-                            color: "rgba(255,255,255,0.85)"
+                            backgroundColor: "#f3f0f5",
+                            border: "1px solid rgba(14, 12, 18, 0.1)",
+                            color: "#0e0c12"
                           },
                           children: activeTrack.categoryLabel
                         }),
                         v.jsx("span", {
                           className: "px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest",
                           style: {
-                            backgroundColor: "rgba(255,255,255,0.06)",
-                            border: "1px solid rgba(255,255,255,0.16)",
-                            color: "#ffffff"
+                            backgroundColor: "#f3f0f5",
+                            border: "1px solid rgba(14, 12, 18, 0.1)",
+                            color: "#0e0c12"
                           },
                           children: activeTrack.duration
                         })
@@ -8989,7 +8989,7 @@ function PlezzyMusicPage({ onBackToHome }) {
 
                 v.jsx("div", {
                   className: "relative w-full aspect-video rounded-2xl overflow-hidden bg-black",
-                  style: { border: "1px solid rgba(255,255,255,0.12)", pointerEvents: "auto" },
+                  style: { border: "1px solid rgba(14, 12, 18, 0.12)", pointerEvents: "auto" },
                   children: v.jsx("iframe", {
                     ref: iframeRef,
                     src: `https://www.youtube.com/embed/${activeTrack.youtubeId}?enablejsapi=1&autoplay=1&rel=0&playsinline=1&origin=${ytOrigin}`,
@@ -9006,8 +9006,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                 v.jsxs("div", {
                   className: "plezzy-music-transport mt-3 sm:mt-4 p-3 sm:p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4",
                   style: {
-                    backgroundColor: "rgba(10, 8, 14, 0.92)",
-                    border: "1px solid rgba(255,255,255,0.14)"
+                    backgroundColor: "#faf8fb",
+                    border: "1px solid rgba(14, 12, 18, 0.1)"
                   },
                   children: [
                     v.jsxs("div", {
@@ -9017,12 +9017,12 @@ function PlezzyMusicPage({ onBackToHome }) {
                           type: "button",
                           onClick: playPrevTrack,
                           title: "Previous Track",
-                          className: "flex items-center justify-center rounded-full text-white transition-all cursor-pointer shrink-0",
+                          className: "flex items-center justify-center rounded-full text-[#0e0c12] transition-all cursor-pointer shrink-0",
                           style: {
                             width: "40px",
                             height: "40px",
-                            backgroundColor: "rgba(255,255,255,0.08)",
-                            border: "1px solid rgba(255,255,255,0.2)"
+                            backgroundColor: "#ffffff",
+                            border: "1px solid rgba(14, 12, 18, 0.14)"
                           },
                           children: "⏮"
                         }),
@@ -9031,8 +9031,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                           onClick: togglePlayPause,
                           className: "flex-1 sm:flex-initial justify-center px-5 sm:px-7 py-2.5 rounded-full font-mono text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.18em] flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap",
                           style: isPlaying
-                            ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "0 6px 24px rgba(248, 39, 147, 0.48)", border: "none", maxWidth: "220px" }
-                            : { backgroundColor: "rgba(255,255,255,0.12)", color: "#ffffff", border: "1px solid rgba(248, 39, 147, 0.55)", maxWidth: "220px" },
+                            ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "0 6px 24px rgba(248, 39, 147, 0.35)", border: "none", maxWidth: "220px" }
+                            : { backgroundColor: "#0e0c12", color: "#ffffff", border: "none", maxWidth: "220px" },
                           children: [
                             v.jsx("span", { children: isPlaying ? "⏸" : "▶" }),
                             v.jsx("span", { children: isPlaying ? "PAUSE TRACK" : "PLAY TRACK" })
@@ -9042,12 +9042,12 @@ function PlezzyMusicPage({ onBackToHome }) {
                           type: "button",
                           onClick: playNextTrack,
                           title: "Next Track",
-                          className: "flex items-center justify-center rounded-full text-white transition-all cursor-pointer shrink-0",
+                          className: "flex items-center justify-center rounded-full text-[#0e0c12] transition-all cursor-pointer shrink-0",
                           style: {
                             width: "40px",
                             height: "40px",
-                            backgroundColor: "rgba(255,255,255,0.08)",
-                            border: "1px solid rgba(255,255,255,0.2)"
+                            backgroundColor: "#ffffff",
+                            border: "1px solid rgba(14, 12, 18, 0.14)"
                           },
                           children: "⏭"
                         })
@@ -9069,7 +9069,7 @@ function PlezzyMusicPage({ onBackToHome }) {
                         }),
                         v.jsx("span", {
                           className: "text-[10px] tracking-widest uppercase",
-                          style: { color: "rgba(255,255,255,0.75)" },
+                          style: { color: "#5a5662" },
                           children: activeTrack.mood
                         })
                       ]
@@ -9083,8 +9083,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                           onClick: toggleMute,
                           className: "px-3.5 py-2 sm:py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all",
                           style: isMuted
-                            ? { backgroundColor: "rgba(248, 39, 147, 0.22)", border: "1px solid #f82793", color: "#ffb0d9" }
-                            : { backgroundColor: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.18)", color: "#ffffff" },
+                            ? { backgroundColor: "rgba(248, 39, 147, 0.12)", border: "1px solid #f82793", color: "#d6006f" }
+                            : { backgroundColor: "#ffffff", border: "1px solid rgba(14, 12, 18, 0.14)", color: "#0e0c12" },
                           children: [
                             v.jsx("span", { children: isMuted ? "🔇" : "🔊" }),
                             v.jsx("span", { children: isMuted ? "UNMUTE" : "MUTE" })
@@ -9096,9 +9096,9 @@ function PlezzyMusicPage({ onBackToHome }) {
                           title: "Restart track",
                           className: "px-3.5 py-2 sm:py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all",
                           style: {
-                            backgroundColor: "rgba(255,255,255,0.08)",
-                            border: "1px solid rgba(255,255,255,0.18)",
-                            color: "#ffffff"
+                            backgroundColor: "#ffffff",
+                            border: "1px solid rgba(14, 12, 18, 0.14)",
+                            color: "#0e0c12"
                           },
                           children: [
                             v.jsx("span", { children: "↺" }),
@@ -9113,8 +9113,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                 v.jsxs("div", {
                   className: "mt-5 p-4 sm:p-6 rounded-2xl text-left space-y-3",
                   style: {
-                    backgroundColor: "rgba(255,255,255,0.03)",
-                    border: "1px solid rgba(255,255,255,0.1)"
+                    backgroundColor: "#faf8fb",
+                    border: "1px solid rgba(14, 12, 18, 0.08)"
                   },
                   children: [
                     v.jsxs("div", {
@@ -9125,36 +9125,36 @@ function PlezzyMusicPage({ onBackToHome }) {
                           children: [
                             v.jsx("span", {
                               className: "font-mono text-[10px] font-bold uppercase tracking-[0.2em]",
-                              style: { color: "#ff72bc" },
+                              style: { color: "#d6006f" },
                               children: "MOOD & LYRIC NOTE"
                             }),
-                            v.jsx("span", { style: { color: "rgba(255,255,255,0.35)" }, children: "•" }),
+                            v.jsx("span", { style: { color: "rgba(14, 12, 18, 0.25)" }, children: "•" }),
                             v.jsx("span", {
                               className: "font-mono text-[10px] uppercase tracking-wider",
-                              style: { color: "rgba(255,255,255,0.65)" },
+                              style: { color: "#5a5662" },
                               children: activeTrack.mood
                             })
                           ]
                         }),
                         v.jsx("span", {
                           className: "font-mono text-[10px] uppercase tracking-widest",
-                          style: { color: "rgba(255,255,255,0.5)" },
+                          style: { color: "#7a7682" },
                           children: activeTrack.categoryLabel
                         })
                       ]
                     }),
                     v.jsx("blockquote", {
-                      className: "font-serif italic text-base sm:text-xl text-white leading-relaxed pl-4 py-2 my-1 rounded-r-xl",
+                      className: "font-serif italic text-base sm:text-xl text-[#0e0c12] leading-relaxed pl-4 py-2 my-1 rounded-r-xl",
                       style: {
                         fontFamily: "'Cormorant Garamond', Georgia, serif",
                         borderLeft: "2px solid #f82793",
-                        backgroundColor: "rgba(0,0,0,0.35)"
+                        backgroundColor: "#ffffff"
                       },
                       children: activeTrack.lyricNote
                     }),
                     v.jsx("p", {
                       className: "text-xs sm:text-sm leading-relaxed",
-                      style: { color: "rgba(255,255,255,0.74)" },
+                      style: { color: "#4b4852" },
                       children: activeTrack.description
                     })
                   ]
@@ -9169,7 +9169,7 @@ function PlezzyMusicPage({ onBackToHome }) {
             children: [
               v.jsxs("div", {
                 className: "flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 pb-6",
-                style: { borderBottom: "1px solid rgba(255,255,255,0.12)" },
+                style: { borderBottom: "1px solid rgba(14, 12, 18, 0.1)" },
                 children: [
                   v.jsxs("div", {
                     className: "text-left",
@@ -9180,7 +9180,7 @@ function PlezzyMusicPage({ onBackToHome }) {
                         children: "LOVE MUSIC JUKEBOX • SELECT A TRACK"
                       }),
                       v.jsx("h2", {
-                        className: "font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-white",
+                        className: "font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-[#0e0c12]",
                         style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" },
                         children: "LOVE MUSIC PLAYLIST"
                       })
@@ -9206,8 +9206,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                         },
                         className: "px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer",
                         style: isSel
-                          ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "0 4px 18px rgba(248, 39, 147, 0.45)", border: "1px solid transparent" }
-                          : { backgroundColor: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.75)", border: "1px solid rgba(255,255,255,0.14)" },
+                          ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "0 4px 18px rgba(248, 39, 147, 0.35)", border: "1px solid transparent" }
+                          : { backgroundColor: "#faf8fb", color: "#4b4852", border: "1px solid rgba(14, 12, 18, 0.12)" },
                         children: f.label
                       });
                     })
@@ -9291,21 +9291,21 @@ function PlezzyMusicPage({ onBackToHome }) {
 
                           v.jsx("span", {
                             className: "font-mono text-[10px] uppercase tracking-widest block mb-1",
-                            style: { color: "#ff72bc" },
+                            style: { color: "#d6006f" },
                             children: track.categoryLabel
                           }),
                           v.jsx("h3", {
-                            className: "font-extrabold text-lg sm:text-xl text-white leading-tight",
+                            className: "font-extrabold text-lg sm:text-xl text-[#0e0c12] leading-tight",
                             children: track.title
                           }),
                           v.jsx("p", {
                             className: "text-xs font-medium mt-0.5",
-                            style: { color: "rgba(255,255,255,0.72)" },
+                            style: { color: "#5a5662" },
                             children: track.artist
                           }),
                           v.jsx("p", {
                             className: "text-xs mt-2.5 leading-relaxed line-clamp-2",
-                            style: { color: "rgba(255,255,255,0.62)" },
+                            style: { color: "#67645e" },
                             children: track.description
                           })
                         ]
@@ -9313,18 +9313,18 @@ function PlezzyMusicPage({ onBackToHome }) {
 
                       v.jsxs("div", {
                         className: "mt-4 pt-3 flex items-center justify-between gap-2",
-                        style: { borderTop: "1px solid rgba(255,255,255,0.1)" },
+                        style: { borderTop: "1px solid rgba(14, 12, 18, 0.08)" },
                         children: [
                           v.jsx("span", {
                             className: "font-mono text-[10px] uppercase tracking-wider truncate",
-                            style: { color: "rgba(255,255,255,0.62)" },
+                            style: { color: "#67645e" },
                             children: track.mood
                           }),
                           v.jsx("span", {
                             className: "px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider shrink-0",
                             style: isCurrent
                               ? { backgroundColor: "#f82793", color: "#ffffff" }
-                              : { backgroundColor: "rgba(255,255,255,0.08)", color: "#ffffff", border: "1px solid rgba(255,255,255,0.18)" },
+                              : { backgroundColor: "#f3f0f5", color: "#0e0c12", border: "1px solid rgba(14, 12, 18, 0.12)" },
                             children: isCurrent ? "ACTIVE" : "PLAY ▶"
                           })
                         ]
@@ -9658,12 +9658,12 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                 ]
               }),
               v.jsxs("h1", {
-                className: "text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-2.5",
+                className: "text-2xl sm:text-3xl font-bold tracking-tight text-[#0e0c12] flex items-center gap-2.5",
                 style: { fontFamily: "'Swiss', 'Plus Jakarta Sans', sans-serif" },
                 children: [
                   "Shopping Bag",
                   v.jsxs("span", {
-                    className: "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15",
+                    className: "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f3f0f5] text-[#4b4852] border border-black/10",
                     children: [totalItemsCount, " ", totalItemsCount === 1 ? "item" : "items"]
                   })
                 ]
@@ -9673,9 +9673,9 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
 
           // Stealth Delivery Assurance Badge
           v.jsxs("div", {
-            className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-white/90 self-start sm:self-auto",
+            className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#faf8fb] border border-black/10 text-[11px] font-medium text-[#0e0c12] self-start sm:self-auto",
             children: [
-              v.jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-400 animate-pulse" }),
+              v.jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-500 animate-pulse" }),
               "🔒 100% Plain Unbranded Box • Discreet Billing"
             ]
           })
@@ -10208,7 +10208,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
 
                 // Guarantee Banner & Continue Shopping
                 v.jsxs("div", {
-                  className: "pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 text-xs text-white/60",
+                  className: "pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-black/10 text-xs text-[#5a5662]",
                   children: [
                     v.jsx("a", {
                       href: "/collections",
@@ -10218,7 +10218,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                           onNavigateToCollections();
                         }
                       },
-                      className: "hover:text-[#f82793] transition-colors font-medium flex items-center gap-1.5 cursor-pointer text-white/80 hover:text-white",
+                      className: "hover:text-[#f82793] transition-colors font-medium flex items-center gap-1.5 cursor-pointer text-[#0e0c12]",
                       children: "← Continue Browsing Collections"
                     }),
                     v.jsx("button", {
@@ -10227,7 +10227,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                         try { s(); } catch (err) { }
                         if (clearCart) clearCart();
                       },
-                      className: "text-white/50 hover:text-rose-400 transition-colors cursor-pointer",
+                      className: "text-[#67645e] hover:text-rose-600 transition-colors cursor-pointer",
                       children: "Clear Bag"
                     })
                   ]
@@ -10438,7 +10438,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
 
                 // Trust Badges Line
                 v.jsxs("div", {
-                  className: "flex items-center justify-center gap-3 text-[10.5px] text-white/50 font-medium tracking-wide text-center pt-1",
+                  className: "flex items-center justify-center gap-3 text-[10.5px] text-[#67645e] font-medium tracking-wide text-center pt-1",
                   children: [
                     v.jsx("span", { children: "🔒 256-Bit SSL" }),
                     v.jsx("span", { children: "•" }),
@@ -10933,12 +10933,12 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                 ]
               }),
               v.jsxs("h1", {
-                className: "text-2xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-3",
+                className: "text-2xl sm:text-3xl font-bold tracking-tight text-[#0e0c12] flex items-center gap-3",
                 style: { fontFamily: "'Swiss', 'Plus Jakarta Sans', sans-serif" },
                 children: [
                   "Your Account",
                   v.jsx("span", {
-                    className: "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15",
+                    className: "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f3f0f5] text-[#4b4852] border border-black/10",
                     children: "VIP Discreet Member"
                   })
                 ]
@@ -10948,9 +10948,9 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
 
           // Privacy Guarantee Pill
           v.jsxs("div", {
-            className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-white/90 self-start sm:self-auto",
+            className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#faf8fb] border border-black/10 text-[11px] font-medium text-[#0e0c12] self-start sm:self-auto",
             children: [
-              v.jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-400 animate-pulse" }),
+              v.jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-500 animate-pulse" }),
               "🔒 100% Confidential Profile • Zero Ad Tracking"
             ]
           })
@@ -13141,19 +13141,19 @@ function _F() {
   const filteredSearchProducts = searchQuery.trim() === "" ? prods : prods.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) || p.category.toLowerCase().includes(searchQuery.toLowerCase()));
 
   return v.jsxs("div", {
-    className: "plezzy-app-container w-full min-h-screen bg-black text-[#67645e] font-sans antialiased selection:bg-[#67645e] selection:text-white transition-colors duration-300 pb-28", style: { fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif', backgroundColor: "#000000" }, children: [
+    className: "plezzy-app-container w-full min-h-screen bg-white text-[#0e0c12] font-sans antialiased selection:bg-[#f82793] selection:text-white transition-colors duration-300 pb-28", style: { fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif', backgroundColor: "#ffffff" }, children: [
 
-      // 1. COMBINED FIXED HEADER (Glass Translucent Style)
+      // 1. COMBINED FIXED HEADER (Frosted White Editorial Glass Style)
       !isAdminView && v.jsxs("header", {
         className: "fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 header-pdp nav-scrolled",
         style: {
-          backgroundColor: "rgba(12, 10, 16, 0.45)",
+          backgroundColor: "rgba(255, 255, 255, 0.88)",
           backdropFilter: "blur(20px) saturate(180%)",
           WebkitBackdropFilter: "blur(20px) saturate(180%)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.12)",
-          boxShadow: "0 8px 32px 0 rgba(0, 0, 0, 0.35)",
-          color: "#ffffff",
-          textShadow: "0 1px 8px rgba(0,0,0,0.55)"
+          borderBottom: "1px solid rgba(14, 12, 18, 0.08)",
+          boxShadow: "0 4px 20px 0 rgba(14, 12, 18, 0.06)",
+          color: "#0e0c12",
+          textShadow: "none"
         },
         children: [
           // Top announcement bar removed for ultra-modern borderless aesthetic
@@ -13168,7 +13168,7 @@ function _F() {
                 className: "flex items-center gap-2 sm:gap-3.5 z-10", children: [
                   v.jsxs("button", {
                     onClick: handleOpenNav,
-                    className: "plezzy-hamburger-btn text-white flex flex-col justify-center items-start gap-[5px] cursor-pointer bg-transparent border-0 outline-none focus:outline-none",
+                    className: "plezzy-hamburger-btn text-[#0e0c12] flex flex-col justify-center items-start gap-[5px] cursor-pointer bg-transparent border-0 outline-none focus:outline-none",
                     "aria-label": "Open Navigation Menu",
                     title: "Open Menu",
                     children: [
@@ -13218,7 +13218,7 @@ function _F() {
 
               // Right Links: SEARCH (desktop only), SIGN IN, Modern Frosted Cart Capsule (INR removed per user request)
               v.jsxs("div", {
-                className: "flex items-center gap-2 sm:gap-3.5 z-10 text-xs font-bold uppercase tracking-wider text-white", children: [
+                className: "flex items-center gap-2 sm:gap-3.5 z-10 text-xs font-bold uppercase tracking-wider text-[#0e0c12]", children: [
 
                   // Account: Floating Dropdown Menu (Matches Reference Image Exactly)
                   v.jsxs("div", {
@@ -13232,7 +13232,7 @@ function _F() {
                           try { s(); } catch (err) { }
                           setIsAccountDropdownOpen(prev => !prev);
                         },
-                        className: "plezzy-header-account-btn flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer border border-white/10 hover:border-white/30 hover:bg-white/10 focus:outline-none text-white",
+                        className: "plezzy-header-account-btn flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer border border-black/15 hover:border-black/30 hover:bg-black/5 focus:outline-none text-[#0e0c12]",
                         "aria-label": "Account",
                         title: "Account",
                         children: [
@@ -13255,7 +13255,7 @@ function _F() {
                             children: "Account"
                           }),
                           v.jsx("span", {
-                            className: `hidden sm:inline text-[10px] text-white/70 transition-transform duration-200 ${isAccountDropdownOpen ? "rotate-180" : ""}`,
+                            className: `hidden sm:inline text-[10px] text-black/60 transition-transform duration-200 ${isAccountDropdownOpen ? "rotate-180" : ""}`,
                             children: "▾"
                           })
                         ]
@@ -13480,7 +13480,7 @@ function _F() {
                         children: totCount
                       }),
                       totCount > 0 && v.jsxs("span", {
-                        className: "font-mono text-[11px] font-bold text-white/90 hidden sm:inline ml-0.5",
+                        className: "font-mono text-[11px] font-bold hidden sm:inline ml-0.5",
                         children: ["• ", r(totalAmountINR)]
                       })
                     ]
@@ -13491,30 +13491,30 @@ function _F() {
             ]
           }),
 
-          // Search Drawer (Black Translucent Style)
+          // Search Drawer (Crisp Light Editorial Style)
           isSearchOpen && v.jsx("div", {
-            className: "w-full border-b p-4 sm:p-6 shadow-2xl animate-in fade-in duration-150 relative z-30 plezzy-search-drawer", style: { backgroundColor: "rgba(18, 16, 22, 0.95)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", borderColor: "rgba(255, 255, 255, 0.12)", color: "#ffffff" }, children:
+            className: "w-full border-b p-4 sm:p-6 shadow-xl animate-in fade-in duration-150 relative z-30 plezzy-search-drawer", style: { backgroundColor: "rgba(255, 255, 255, 0.96)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", borderColor: "rgba(14, 12, 18, 0.1)", color: "#0e0c12" }, children:
               v.jsxs("div", {
                 className: "max-w-3xl mx-auto space-y-4", children: [
                   v.jsxs("div", {
                     className: "flex items-center justify-between gap-3", children: [
-                      v.jsx("input", { type: "text", value: searchQuery, onChange: e => setSearchQuery(e.target.value), placeholder: "search essentials, textures, shades...", autoFocus: true, className: "flex-1 rounded-full px-5 py-2.5 text-xs focus:outline-none", style: { backgroundColor: "rgba(255, 255, 255, 0.08)", borderColor: "rgba(255, 255, 255, 0.25)", color: "#ffffff", border: "1px solid rgba(255, 255, 255, 0.25)" } }),
-                      v.jsx("button", { onClick: () => setIsSearchOpen(false), className: "text-xs font-bold uppercase tracking-wider cursor-pointer", style: { color: "#aaaaaa" }, children: "CLOSE" })
+                      v.jsx("input", { type: "text", value: searchQuery, onChange: e => setSearchQuery(e.target.value), placeholder: "search essentials, textures, shades...", autoFocus: true, className: "flex-1 rounded-full px-5 py-2.5 text-xs focus:outline-none", style: { backgroundColor: "#faf8fb", color: "#0e0c12", border: "1px solid rgba(14, 12, 18, 0.16)" } }),
+                      v.jsx("button", { onClick: () => setIsSearchOpen(false), className: "text-xs font-bold uppercase tracking-wider cursor-pointer", style: { color: "#5a5662" }, children: "CLOSE" })
                     ]
                   }),
                   v.jsx("div", {
                     className: "grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-h-60 overflow-y-auto no-scrollbar", children:
                       filteredSearchProducts.map(p => v.jsxs("button", {
-                        key: p.id, onClick: () => handleSelectProduct(p), className: "flex items-center gap-3 p-2.5 rounded-xl border hover:border-white transition-all text-left cursor-pointer", style: { backgroundColor: "#222222", borderColor: "#333" }, children: [
+                        key: p.id, onClick: () => handleSelectProduct(p), className: "flex items-center gap-3 p-2.5 rounded-xl border hover:border-[#f82793] transition-all text-left cursor-pointer", style: { backgroundColor: "#faf8fb", borderColor: "rgba(14, 12, 18, 0.1)" }, children: [
                           v.jsx("div", {
-                            style: { width: "48px", height: "48px", minWidth: "48px", minHeight: "48px", borderRadius: "8px", backgroundColor: "#2a2a2a", padding: "3px", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flexShrink: 0 }, children:
+                            style: { width: "48px", height: "48px", minWidth: "48px", minHeight: "48px", borderRadius: "8px", backgroundColor: "#ffffff", padding: "3px", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flexShrink: 0, border: "1px solid rgba(14, 12, 18, 0.08)" }, children:
                               v.jsx("img", { src: p.image, alt: p.name, style: { width: "100%", height: "100%", objectFit: "contain" }, className: "editorial-bw-img" })
                           }),
                           v.jsxs("div", {
                             className: "flex-1", children: [
-                              v.jsx("p", { className: "text-xs font-bold", style: { color: "#ffffff" }, children: p.name }),
-                              v.jsx("p", { className: "text-[10px]", style: { color: "#888888" }, children: p.subtitle }),
-                              v.jsxs("p", { className: "text-[11px] font-medium", style: { color: "#cccccc" }, children: ["\u20B9", p.priceINR.toLocaleString('en-IN')] })
+                              v.jsx("p", { className: "text-xs font-bold", style: { color: "#0e0c12" }, children: p.name }),
+                              v.jsx("p", { className: "text-[10px]", style: { color: "#67645e" }, children: p.subtitle }),
+                              v.jsxs("p", { className: "text-[11px] font-semibold", style: { color: "#f82793" }, children: ["\u20B9", p.priceINR.toLocaleString('en-IN')] })
                             ]
                           })
                         ]
@@ -13808,20 +13808,20 @@ function _F() {
         })
       ) : isPdp ? (
         // ═══════════════════════════════════════════════════════════════════════
-        // SLEEK LUXURY SILVER PRODUCT DETAIL PAGE (BESPOKE OBSIDIAN & SILVER)
+        // CRISP PEARL WHITE EDITORIAL PRODUCT DETAIL PAGE
         // ═══════════════════════════════════════════════════════════════════════
         v.jsxs("div", {
-          className: "w-full min-h-screen bg-[#0a0810] text-white animate-in fade-in duration-300 pt-24 sm:pt-32 pb-24 relative overflow-x-hidden select-none",
+          className: "w-full min-h-screen bg-white text-[#0e0c12] animate-in fade-in duration-300 pt-24 sm:pt-32 pb-24 relative overflow-x-hidden select-none",
           children: [
-            // Ambient luxury lighting
+            // Ambient subtle luxury lighting
             v.jsx("div", {
-              className: "absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[450px] bg-gradient-to-b from-[#f82793]/12 via-white/[0.04] to-transparent blur-3xl pointer-events-none rounded-full"
+              className: "absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[450px] bg-gradient-to-b from-[#f82793]/7 via-transparent to-transparent blur-3xl pointer-events-none rounded-full"
             }),
             v.jsx("div", {
-              className: "absolute top-1/3 -left-48 w-96 h-96 bg-[#f82793]/10 blur-[130px] rounded-full pointer-events-none"
+              className: "absolute top-1/3 -left-48 w-96 h-96 bg-[#f82793]/6 blur-[130px] rounded-full pointer-events-none"
             }),
             v.jsx("div", {
-              className: "absolute top-2/3 -right-48 w-96 h-96 bg-white/[0.06] blur-[130px] rounded-full pointer-events-none"
+              className: "absolute top-2/3 -right-48 w-96 h-96 bg-[#f82793]/5 blur-[130px] rounded-full pointer-events-none"
             }),
 
             // ── TOP LUXURY NAVIGATION & PRODUCT SWITCHER BAR ─────────────────────
@@ -13830,11 +13830,11 @@ function _F() {
               children: v.jsxs("div", {
                 className: "flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 sm:px-5 sm:py-3 rounded-2xl w-full",
                 style: {
-                  background: "linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(220, 225, 235, 0.03) 100%)",
+                  background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
                   backdropFilter: "blur(20px)",
                   WebkitBackdropFilter: "blur(20px)",
-                  border: "1px solid rgba(255, 255, 255, 0.12)",
-                  boxShadow: "0 8px 32px -4px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.25)"
+                  border: "1px solid rgba(14, 12, 18, 0.1)",
+                  boxShadow: "0 8px 24px -6px rgba(14, 12, 18, 0.08)"
                 },
                 children: [
                   // Left: Back button + Breadcrumbs
@@ -13853,26 +13853,26 @@ function _F() {
                             handleBackToHome(e);
                           }
                         },
-                        className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 hover:bg-[#f82793] text-white text-xs font-extrabold uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-md cursor-pointer",
+                        className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/5 hover:bg-[#f82793] text-[#0e0c12] hover:text-white text-xs font-extrabold uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xs cursor-pointer",
                         style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                         children: [
                           v.jsx("span", { className: "text-sm", children: "←" }),
                           "ALL PRODUCTS"
                         ]
                       }),
-                      v.jsx("div", { className: "h-4 w-px bg-white/15 hidden sm:block" }),
+                      v.jsx("div", { className: "h-4 w-px bg-black/15 hidden sm:block" }),
                       v.jsxs("div", {
-                        className: "hidden sm:flex items-center gap-2 text-xs font-bold text-white/50 tracking-wider uppercase",
+                        className: "hidden sm:flex items-center gap-2 text-xs font-bold text-[#67645e] tracking-wider uppercase",
                         children: [
                           v.jsx("span", {
-                            className: "hover:text-white cursor-pointer transition-colors",
+                            className: "hover:text-[#0e0c12] cursor-pointer transition-colors",
                             onClick: navigateToCollections,
                             children: "THE COLLECTION"
                           }),
-                          v.jsx("span", { className: "text-white/20", children: "/" }),
-                          v.jsx("span", { className: "text-white/70", children: cur.category }),
-                          v.jsx("span", { className: "text-white/20", children: "/" }),
-                          v.jsx("span", { className: "font-extrabold text-white", children: cur.name })
+                          v.jsx("span", { className: "text-black/25", children: "/" }),
+                          v.jsx("span", { className: "text-[#5a5662]", children: cur.category }),
+                          v.jsx("span", { className: "text-black/25", children: "/" }),
+                          v.jsx("span", { className: "font-extrabold text-[#0e0c12]", children: cur.name })
                         ]
                       })
                     ]
@@ -13883,7 +13883,7 @@ function _F() {
                     className: "flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5",
                     children: [
                       v.jsx("span", {
-                        className: "hidden lg:inline-block text-[11px] font-extrabold uppercase tracking-wider text-white/40 pr-1",
+                        className: "hidden lg:inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#7a7682] pr-1",
                         children: "SELECT:"
                       }),
                       prods.map(p => v.jsx("button", {
@@ -13891,8 +13891,8 @@ function _F() {
                         onClick: () => handleSelectProduct(p),
                         className: "px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer " +
                           (p.id === cur.id
-                            ? "bg-[#f82793] text-white shadow-md shadow-[#f82793]/40 scale-105"
-                            : "bg-white/5 text-white/70 hover:bg-white/15 hover:text-white border border-white/10"),
+                            ? "bg-[#f82793] text-white shadow-md shadow-[#f82793]/35 scale-105"
+                            : "bg-black/[0.04] text-[#4b4852] hover:bg-black/10 hover:text-[#0e0c12] border border-black/10"),
                         style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                         children: p.name
                       }))
@@ -14220,7 +14220,7 @@ function _F() {
 
                       // Photo Caption
                       v.jsxs("p", {
-                        className: "text-center text-[11px] font-mono tracking-[0.2em] uppercase text-white/50 pt-0.5",
+                        className: "text-center text-[11px] font-mono tracking-[0.2em] uppercase text-[#67645e] pt-0.5",
                         children: [
                           "ANGLE ", activeThumb + 1, " OF ", (cur.images ? cur.images.length : 1), " • ", ((cur.images && cur.images[activeThumb]) ? cur.images[activeThumb].label : cur.name)
                         ]
@@ -14228,7 +14228,7 @@ function _F() {
                     ]
                   }),
 
-                  // ── RIGHT: SLEEK SILVER BUY BOX (5 Cols, Sticky) ─────────────
+                  // ── RIGHT: CRISP PEARL WHITE BUY BOX (5 Cols, Sticky) ─────────────
                   v.jsxs("div", {
                     className: "lg:col-span-5 text-left space-y-4 lg:sticky lg:top-24 w-full",
                     children: [
@@ -14237,9 +14237,9 @@ function _F() {
                         style: {
                           borderRadius: "32px",
                           overflow: "hidden",
-                          background: "linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(220, 225, 235, 0.04) 50%, rgba(14, 12, 18, 0.96) 100%)",
-                          border: "1px solid rgba(255, 255, 255, 0.15)",
-                          boxShadow: "0 24px 60px -12px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.35)",
+                          background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
+                          border: "1px solid rgba(14, 12, 18, 0.1)",
+                          boxShadow: "0 20px 50px -12px rgba(14, 12, 18, 0.1)",
                           backdropFilter: "blur(28px)",
                           WebkitBackdropFilter: "blur(28px)"
                         },
@@ -14254,9 +14254,9 @@ function _F() {
                                 children: cur.category
                               }),
                               v.jsxs("span", {
-                                className: "text-[10.5px] font-bold uppercase tracking-wider text-[#22c55e] flex items-center gap-1.5",
+                                className: "text-[10.5px] font-bold uppercase tracking-wider text-[#16a34a] flex items-center gap-1.5",
                                 children: [
-                                  v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#22c55e] animate-pulse" }),
+                                  v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#16a34a] animate-pulse" }),
                                   "IN STOCK • READY TO SHIP"
                                 ]
                               })
@@ -14265,14 +14265,14 @@ function _F() {
 
                           // Title: Heavy Luxury Typography
                           v.jsx("h1", {
-                            className: "text-3xl sm:text-4xl lg:text-[42px] text-white tracking-tight leading-none",
+                            className: "text-3xl sm:text-4xl lg:text-[42px] text-[#0e0c12] tracking-tight leading-none",
                             style: { fontFamily: "'Rektorat Heavy', Swiss, -apple-system, sans-serif", fontWeight: 800 },
                             children: cur.name
                           }),
 
                           // Subtitle
                           v.jsx("p", {
-                            className: "text-xs sm:text-[12.5px] font-bold tracking-[0.14em] text-white/70 uppercase leading-snug pt-0.5",
+                            className: "text-xs sm:text-[12.5px] font-bold tracking-[0.14em] text-[#5a5662] uppercase leading-snug pt-0.5",
                             style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                             children: cur.subtitle
                           }),
@@ -14282,11 +14282,11 @@ function _F() {
                             className: "flex items-center gap-2 pt-0.5",
                             children: [
                               v.jsx("div", {
-                                className: "flex text-[#FEE871] text-xs",
+                                className: "flex text-[#d97706] text-xs",
                                 children: "★★★★★"
                               }),
                               v.jsxs("span", {
-                                className: "text-xs text-white/60 font-medium",
+                                className: "text-xs text-[#5a5662] font-medium",
                                 children: [
                                   (cur.rating || 4.9).toFixed(1),
                                   " • 348+ Verified Rituals"
@@ -14300,7 +14300,7 @@ function _F() {
                             className: "flex flex-wrap items-baseline gap-2.5 sm:gap-3 pt-1",
                             children: [
                               v.jsxs("span", {
-                                className: "text-3xl sm:text-4xl font-extrabold text-white tracking-tight",
+                                className: "text-3xl sm:text-4xl font-extrabold text-[#0e0c12] tracking-tight",
                                 style: { fontFamily: "'Rektorat Heavy', Swiss, sans-serif" },
                                 children: [
                                   "₹",
@@ -14308,11 +14308,11 @@ function _F() {
                                 ]
                               }),
                               v.jsxs("span", {
-                                className: "text-base sm:text-lg font-medium text-white/45",
+                                className: "text-base sm:text-lg font-medium text-[#7a7682]",
                                 style: {
                                   textDecoration: "line-through",
                                   textDecorationThickness: "2px",
-                                  textDecorationColor: "rgba(255, 255, 255, 0.75)"
+                                  textDecorationColor: "rgba(14, 12, 18, 0.45)"
                                 },
                                 children: [
                                   "₹",
@@ -14325,7 +14325,7 @@ function _F() {
                                 children: "(30% OFF)"
                               }),
                               v.jsx("span", {
-                                className: "w-full text-xs font-semibold text-[#22c55e] flex items-center gap-1 mt-0.5",
+                                className: "w-full text-xs font-semibold text-[#16a34a] flex items-center gap-1 mt-0.5",
                                 children: "⚡ Tax Inclusive • Free Discreet Express Delivery"
                               })
                             ]
@@ -14333,26 +14333,26 @@ function _F() {
 
                           // Description Paragraphs
                           v.jsxs("div", {
-                            className: "space-y-2 text-[13px] text-white/80 leading-relaxed pt-1",
+                            className: "space-y-2 text-[13px] text-[#3a3642] leading-relaxed pt-1",
                             style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                             children: [
                               v.jsx("p", { children: cur.desc1 }),
-                              cur.desc2 && v.jsx("p", { className: "text-xs text-white/60", children: cur.desc2 })
+                              cur.desc2 && v.jsx("p", { className: "text-xs text-[#5a5662]", children: cur.desc2 })
                             ]
                           }),
 
-                          // 4 Quick Value Bento Feature Boxes (Slightly Rounded Rectangles, Larger Size)
+                          // 4 Quick Value Bento Feature Boxes (Crisp Light Tiles)
                           v.jsxs("div", {
                             className: "grid grid-cols-2 gap-3 pt-1.5",
                             children: [
                               {
                                 icon: "🔇",
-                                color: "#FEE871",
+                                color: "#d97706",
                                 title: "<28dB Whisper Core"
                               },
                               {
                                 icon: "💧",
-                                color: "#38bdf8",
+                                color: "#0284c7",
                                 title: "IPX7 100% Waterproof"
                               },
                               {
@@ -14362,21 +14362,19 @@ function _F() {
                               },
                               {
                                 icon: "⚡",
-                                color: "#a855f7",
+                                color: "#7c3aed",
                                 title: "Magnetic Rapid USB"
                               }
                             ].map((pill, pIdx) => v.jsxs("div", {
                               key: pIdx,
-                              className: "flex items-center gap-2.5 transition-all hover:bg-white/10 group cursor-default select-none shadow-sm",
+                              className: "flex items-center gap-2.5 transition-all hover:border-[#f82793]/40 group cursor-default select-none shadow-xs",
                               style: {
                                 borderRadius: "12px",
                                 padding: "12px 14px",
                                 minHeight: "48px",
-                                background: "linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(220, 225, 235, 0.03) 100%)",
-                                border: "1px solid rgba(255, 255, 255, 0.14)",
-                                backdropFilter: "blur(12px)",
-                                WebkitBackdropFilter: "blur(12px)",
-                                boxShadow: "0 2px 8px rgba(0, 0, 0, 0.35)"
+                                background: "#ffffff",
+                                border: "1px solid rgba(14, 12, 18, 0.1)",
+                                boxShadow: "0 2px 10px rgba(14, 12, 18, 0.04)"
                               },
                               children: [
                                 v.jsx("span", {
@@ -14385,7 +14383,7 @@ function _F() {
                                   children: pill.icon
                                 }),
                                 v.jsx("span", {
-                                  className: "text-xs sm:text-[12.5px] font-semibold text-white/90 truncate tracking-wide",
+                                  className: "text-xs sm:text-[12.5px] font-semibold text-[#0e0c12] truncate tracking-wide",
                                   style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                   children: pill.title
                                 })
@@ -14394,28 +14392,28 @@ function _F() {
                           }),
 
                           // Divider
-                          v.jsx("div", { className: "border-b border-white/10 my-2" }),
+                          v.jsx("div", { className: "border-b border-black/10 my-2" }),
 
                           // Color / Shade Selector
                           cur.shades && cur.shades.length > 0 && v.jsxs("div", {
                             className: "space-y-2",
                             children: [
                               v.jsxs("div", {
-                                className: "flex items-center justify-between text-xs sm:text-sm text-white",
+                                className: "flex items-center justify-between text-xs sm:text-sm text-[#0e0c12]",
                                 style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                 children: [
                                   v.jsxs("div", {
                                     className: "flex items-center gap-1.5",
                                     children: [
-                                      v.jsx("span", { className: "text-white/60", children: "Finish / Shade:" }),
+                                      v.jsx("span", { className: "text-[#5a5662]", children: "Finish / Shade:" }),
                                       v.jsx("span", {
-                                        className: "font-bold text-white border-b border-[#f82793] pb-0.5",
+                                        className: "font-bold text-[#0e0c12] border-b border-[#f82793] pb-0.5",
                                         children: currentShadeObj.name + (currentShadeObj.desc ? " — " + currentShadeObj.desc : "")
                                       })
                                     ]
                                   }),
                                   currentShadeObj.badge && v.jsx("span", {
-                                    className: "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-white border border-white/15",
+                                    className: "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/5 text-[#0e0c12] border border-black/10",
                                     children: currentShadeObj.badge
                                   })
                                 ]
@@ -14429,8 +14427,8 @@ function _F() {
                                   onClick: () => { try { s(); } catch (e) { } setSelectedColor(sh.name); },
                                   className: "rounded-full transition-all cursor-pointer relative overflow-hidden flex items-center justify-center " +
                                     (selectedColor === sh.name
-                                      ? "ring-2 ring-offset-2 ring-offset-[#0e0c12] ring-white scale-110 shadow-lg shadow-white/20"
-                                      : "border border-white/30 hover:scale-105 opacity-80 hover:opacity-100"),
+                                      ? "ring-2 ring-offset-2 ring-offset-white ring-[#0e0c12] scale-110 shadow-md"
+                                      : "border border-black/25 hover:scale-105 opacity-85 hover:opacity-100"),
                                   style: { width: "32px", height: "32px", minWidth: "32px", minHeight: "32px", backgroundColor: sh.color },
                                   title: sh.name + " - " + sh.desc,
                                   children: [
@@ -14448,18 +14446,16 @@ function _F() {
                               v.jsxs("div", {
                                 className: "flex items-center gap-3",
                                 children: [
-                                  // Quantity Pill Stepper (Fixed spacing, robust dimensions & luxury tactile feedback)
+                                  // Quantity Pill Stepper
                                   v.jsxs("div", {
-                                    className: "flex items-center justify-between rounded-full select-none shadow-md shrink-0",
+                                    className: "flex items-center justify-between rounded-full select-none shadow-xs shrink-0",
                                     style: {
                                       width: "128px",
                                       minWidth: "128px",
                                       height: "46px",
                                       padding: "0 10px",
-                                      background: "rgba(255, 255, 255, 0.08)",
-                                      border: "1px solid rgba(255, 255, 255, 0.16)",
-                                      backdropFilter: "blur(12px)",
-                                      WebkitBackdropFilter: "blur(12px)",
+                                      background: "#ffffff",
+                                      border: "1px solid rgba(14, 12, 18, 0.14)",
                                       borderRadius: "9999px"
                                     },
                                     children: [
@@ -14467,7 +14463,7 @@ function _F() {
                                         type: "button",
                                         onClick: () => { try { s(); } catch (e) { } setQty(Math.max(0, qty - 1)); },
                                         disabled: qty === 0,
-                                        className: "flex items-center justify-center rounded-full text-white/70 hover:text-white hover:bg-white/15 cursor-pointer transition-all active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent",
+                                        className: "flex items-center justify-center rounded-full text-[#4b4852] hover:text-[#0e0c12] hover:bg-black/5 cursor-pointer transition-all active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent",
                                         style: {
                                           width: "32px",
                                           height: "32px",
@@ -14481,7 +14477,7 @@ function _F() {
                                         children: "−"
                                       }),
                                       v.jsx("span", {
-                                        className: "font-mono font-bold text-white text-center select-none",
+                                        className: "font-mono font-bold text-[#0e0c12] text-center select-none",
                                         style: {
                                           fontSize: "15px",
                                           minWidth: "24px",
@@ -14492,7 +14488,7 @@ function _F() {
                                       v.jsx("button", {
                                         type: "button",
                                         onClick: () => { try { s(); } catch (e) { } setQty(qty + 1); },
-                                        className: "flex items-center justify-center rounded-full text-white/70 hover:text-white hover:bg-white/15 cursor-pointer transition-all active:scale-90",
+                                        className: "flex items-center justify-center rounded-full text-[#4b4852] hover:text-[#0e0c12] hover:bg-black/5 cursor-pointer transition-all active:scale-90",
                                         style: {
                                           width: "32px",
                                           height: "32px",
@@ -14512,10 +14508,10 @@ function _F() {
                                   v.jsx("button", {
                                     onClick: () => cur.availability !== "sold_out" && qty > 0 && handleAdd(cur, selectedColor, qty),
                                     disabled: cur.availability === "sold_out" || qty === 0,
-                                    className: "flex-1 py-3 px-6 rounded-full text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase transition-all shadow-xl flex items-center justify-center gap-2 " +
+                                    className: "flex-1 py-3 px-6 rounded-full text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase transition-all shadow-lg flex items-center justify-center gap-2 " +
                                       (cur.availability === "sold_out" || qty === 0
-                                        ? "bg-white/10 text-white/40 cursor-not-allowed"
-                                        : "bg-[#f82793] hover:bg-[#ff3b9e] text-white shadow-[#f82793]/40 cursor-pointer hover:shadow-2xl hover:scale-[1.02] active:scale-[0.98]"),
+                                        ? "bg-black/10 text-black/40 cursor-not-allowed"
+                                        : "bg-[#f82793] hover:bg-[#d41c7b] text-white shadow-[#f82793]/35 cursor-pointer hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"),
                                     style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                     children: cur.availability === "sold_out"
                                       ? "SOLD OUT — NOTIFY ME"
@@ -14540,8 +14536,8 @@ function _F() {
                                 disabled: cur.availability === "sold_out" || qty === 0,
                                 className: "w-full py-3 px-6 rounded-full text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 " +
                                   (cur.availability === "sold_out" || qty === 0
-                                    ? "bg-white/5 text-white/30 border border-white/10 cursor-not-allowed"
-                                    : "bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 cursor-pointer shadow-md hover:scale-[1.01] active:scale-[0.99]"),
+                                    ? "bg-black/5 text-black/35 border border-black/10 cursor-not-allowed"
+                                    : "bg-[#0e0c12] hover:bg-[#221d2b] text-white cursor-pointer shadow-md hover:scale-[1.01] active:scale-[0.99]"),
                                 style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                 children: "⚡ INSTANT CHECKOUT • BUY NOW"
                               }),
@@ -14553,9 +14549,9 @@ function _F() {
                                 className: "w-full py-3 px-6 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98]",
                                 style: {
                                   fontFamily: "Swiss, -apple-system, sans-serif",
-                                  backgroundColor: wishlisted ? "rgba(248, 39, 147, 0.12)" : "transparent",
-                                  border: wishlisted ? "1px solid rgba(248, 39, 147, 0.5)" : "1px solid rgba(255,255,255,0.18)",
-                                  color: wishlisted ? "#f82793" : "rgba(255,255,255,0.75)"
+                                  backgroundColor: wishlisted ? "rgba(248, 39, 147, 0.08)" : "#ffffff",
+                                  border: wishlisted ? "1px solid rgba(248, 39, 147, 0.45)" : "1px solid rgba(14, 12, 18, 0.16)",
+                                  color: wishlisted ? "#f82793" : "#4b4852"
                                 },
                                 children: [
                                   v.jsx("span", {
@@ -14573,18 +14569,18 @@ function _F() {
 
                               // Discreet Shipping & Guarantee Notice
                               v.jsx("div", {
-                                className: "p-3 rounded-2xl bg-white/[0.04] border border-white/10 text-center",
+                                className: "p-3 rounded-2xl bg-[#f7f5f8] border border-black/10 text-center",
                                 children: v.jsx("p", {
-                                  className: "text-[11px] text-white/70 font-medium leading-relaxed",
+                                  className: "text-[11px] text-[#4b4852] font-medium leading-relaxed",
                                   children: "🔒 100% Plain Unbranded Box • Zero External Markers • 30-Day Guarantee • Free Replacement"
                                 })
                               })
                             ]
                           }),
 
-                          // Collapsible Silver Product Accordions
+                          // Collapsible Product Accordions
                           v.jsx("div", {
-                            className: "pt-2 border-t border-white/10 space-y-1",
+                            className: "pt-2 border-t border-black/10 space-y-1",
                             children: (cur.accordions || [
                               { title: "Sensory Acoustics & Vibration Modes", content: "Engineered with whisper-quiet multi-tonal resonance (<28dB) across 10 rhythmic speeds, offering deep cellular relaxation without sensory fatigue." },
                               { title: "Material Purity & Medical Liquid Silicone", content: "100% hypoallergenic, phthalate-free, medical-grade liquid silicone that quickly warms to body temperature. Velvet-touch and effortlessly body-safe." },
@@ -14592,22 +14588,22 @@ function _F() {
                               { title: "Discreet Delivery & 30-Day Guarantee", content: "Shipped in plain unbranded cardboard packaging with zero product keywords on label. Protected by Plezzy's unconditional 30-day warranty." }
                             ]).map((acc, idx) => v.jsxs("div", {
                               key: idx,
-                              className: "border-b border-white/10 py-2.5 text-left",
+                              className: "border-b border-black/10 py-2.5 text-left",
                               children: [
                                 v.jsxs("button", {
                                   onClick: () => setOpenAccordion(openAccordion === idx ? null : idx),
-                                  className: "w-full flex items-center justify-between text-xs sm:text-[13px] font-bold text-white hover:text-[#f82793] transition-colors py-1 cursor-pointer",
+                                  className: "w-full flex items-center justify-between text-xs sm:text-[13px] font-bold text-[#0e0c12] hover:text-[#f82793] transition-colors py-1 cursor-pointer",
                                   style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                   children: [
                                     v.jsx("span", { children: acc.title }),
                                     v.jsx("span", {
-                                      className: "text-base font-normal text-white/50",
+                                      className: "text-base font-normal text-[#67645e]",
                                       children: openAccordion === idx ? "−" : "+"
                                     })
                                   ]
                                 }),
                                 openAccordion === idx && v.jsx("p", {
-                                  className: "text-xs text-white/70 leading-relaxed pt-1.5 pb-2 animate-in fade-in duration-150",
+                                  className: "text-xs text-[#5a5662] leading-relaxed pt-1.5 pb-2 animate-in fade-in duration-150",
                                   style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                   children: acc.content
                                 })
@@ -14628,12 +14624,12 @@ function _F() {
             v.jsx("div", {
               className: "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-14 relative z-10 w-full",
               children: v.jsx("div", {
-                className: "relative w-full rounded-[32px] overflow-hidden group select-none shadow-2xl",
+                className: "relative w-full rounded-[32px] overflow-hidden group select-none shadow-xl",
                 style: {
                   borderRadius: "32px",
                   overflow: "hidden",
-                  boxShadow: "0 24px 60px -12px rgba(0, 0, 0, 0.85)",
-                  background: "linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(18, 14, 24, 0.95) 100%)"
+                  boxShadow: "0 20px 50px -12px rgba(14, 12, 18, 0.14)",
+                  background: "#faf8fb"
                 },
                 children: v.jsx("img", {
                   src: cur.bannerImage || "/assets/products/pdp-editorial-banner.jpg",
@@ -14649,7 +14645,7 @@ function _F() {
               })
             }),
 
-            // ── FRAME 2: ARCHITECTURAL PERFORMANCE PILLARS (4 SLEEK SILVER BENTO TILES) ──────
+            // ── FRAME 2: ARCHITECTURAL PERFORMANCE PILLARS (4 CRISP WHITE BENTO TILES) ──────
             v.jsx("div", {
               className: "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10 w-full",
               children: v.jsxs("div", {
@@ -14664,7 +14660,7 @@ function _F() {
                         children: "ENGINEERED FOR MODERN INTIMACY"
                       }),
                       v.jsx("h3", {
-                        className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white",
+                        className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0e0c12]",
                         style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
                         children: "Thoughtful by Design."
                       })
@@ -14695,23 +14691,21 @@ function _F() {
                       }
                     ].map((feat, idx) => v.jsxs("div", {
                       key: idx,
-                      className: "p-6 rounded-3xl space-y-2.5 transition-all duration-300 hover:-translate-y-1.5 shadow-xl group flex flex-col justify-between",
+                      className: "p-6 rounded-3xl space-y-2.5 transition-all duration-300 hover:-translate-y-1.5 shadow-md group flex flex-col justify-between",
                       style: {
-                        background: "linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(220, 225, 235, 0.03) 100%)",
-                        backdropFilter: "blur(20px)",
-                        WebkitBackdropFilter: "blur(20px)",
-                        border: "1px solid rgba(255, 255, 255, 0.12)",
-                        boxShadow: "0 14px 36px -4px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.25)"
+                        background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
+                        border: "1px solid rgba(14, 12, 18, 0.09)",
+                        boxShadow: "0 10px 28px -8px rgba(14, 12, 18, 0.08)"
                       },
                       children: [
                         v.jsxs("div", {
                           className: "space-y-2",
                           children: [
                             v.jsx("span", { className: "text-3xl inline-block group-hover:scale-110 transition-transform", children: feat.icon }),
-                            v.jsx("h4", { className: "text-sm font-extrabold uppercase tracking-wider text-white pt-1", children: feat.title })
+                            v.jsx("h4", { className: "text-sm font-extrabold uppercase tracking-wider text-[#0e0c12] pt-1", children: feat.title })
                           ]
                         }),
-                        v.jsx("p", { className: "text-xs text-white/70 leading-relaxed pt-1", children: feat.desc })
+                        v.jsx("p", { className: "text-xs text-[#5a5662] leading-relaxed pt-1", children: feat.desc })
                       ]
                     }))
                   })
@@ -14734,7 +14728,7 @@ function _F() {
                         children: "VERIFIED CLIENT RITUALS"
                       }),
                       v.jsx("h3", {
-                        className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white",
+                        className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0e0c12]",
                         style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
                         children: "what intimacy feels like."
                       })
@@ -14744,13 +14738,11 @@ function _F() {
                     className: "grid grid-cols-1 md:grid-cols-3 gap-5 text-left items-stretch",
                     children: reviews.map(rev => v.jsxs("div", {
                       key: rev.id,
-                      className: "p-6 rounded-3xl space-y-3 shadow-lg flex flex-col justify-between",
+                      className: "p-6 rounded-3xl space-y-3 shadow-md flex flex-col justify-between",
                       style: {
-                        background: "linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(220, 225, 235, 0.03) 100%)",
-                        backdropFilter: "blur(20px)",
-                        WebkitBackdropFilter: "blur(20px)",
-                        border: "1px solid rgba(255, 255, 255, 0.12)",
-                        boxShadow: "0 10px 30px -4px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.2)"
+                        background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
+                        border: "1px solid rgba(14, 12, 18, 0.09)",
+                        boxShadow: "0 10px 28px -8px rgba(14, 12, 18, 0.08)"
                       },
                       children: [
                         v.jsxs("div", {
@@ -14759,24 +14751,24 @@ function _F() {
                             v.jsxs("div", {
                               className: "flex items-center justify-between",
                               children: [
-                                v.jsx("div", { className: "text-[#FEE871] text-xs", children: "★★★★★" }),
-                                v.jsx("span", { className: "text-[11px] font-mono text-white/40", children: rev.date })
+                                v.jsx("div", { className: "text-[#d97706] text-xs", children: "★★★★★" }),
+                                v.jsx("span", { className: "text-[11px] font-mono text-[#7a7682]", children: rev.date })
                               ]
                             }),
                             v.jsx("h5", {
-                              className: "text-sm font-bold text-white leading-snug",
+                              className: "text-sm font-bold text-[#0e0c12] leading-snug",
                               children: `"${rev.title}"`
                             }),
                             v.jsx("p", {
-                              className: "text-xs text-white/70 leading-relaxed",
+                              className: "text-xs text-[#5a5662] leading-relaxed",
                               children: rev.text
                             })
                           ]
                         }),
                         v.jsxs("div", {
-                          className: "flex items-center gap-1.5 pt-2 text-[11px] font-semibold text-white/60 border-t border-white/10",
+                          className: "flex items-center gap-1.5 pt-2 text-[11px] font-semibold text-[#5a5662] border-t border-black/10",
                           children: [
-                            v.jsx("span", { className: "text-[#22c55e]", children: "✓" }),
+                            v.jsx("span", { className: "text-[#16a34a]", children: "✓" }),
                             rev.author,
                             " • Verified Buyer"
                           ]
@@ -14795,7 +14787,7 @@ function _F() {
 
             // ── FRAME 5: STICKY BOTTOM ATB BAR (SLIDES UP ON SCROLL) ─────────────
             showStickyBar && v.jsx("div", {
-              className: "sticky-atb-bar py-3 px-4 sm:px-6 lg:px-8 shadow-2xl animate-in slide-in-from-bottom duration-300",
+              className: "sticky-atb-bar py-3 px-4 sm:px-6 lg:px-8 shadow-xl animate-in slide-in-from-bottom duration-300",
               style: {
                 position: "fixed",
                 bottom: 0,
@@ -14804,10 +14796,10 @@ function _F() {
                 width: "100%",
                 zIndex: 50,
                 boxSizing: "border-box",
-                background: "rgba(14, 12, 18, 0.94)",
+                background: "rgba(255, 255, 255, 0.94)",
                 backdropFilter: "blur(24px)",
                 WebkitBackdropFilter: "blur(24px)",
-                borderTop: "1px solid rgba(255, 255, 255, 0.14)"
+                borderTop: "1px solid rgba(14, 12, 18, 0.1)"
               },
               children: v.jsxs("div", {
                 className: "max-w-7xl mx-auto flex items-center justify-between gap-4",
@@ -14824,8 +14816,8 @@ function _F() {
                           borderRadius: "12px",
                           overflow: "hidden",
                           flexShrink: 0,
-                          backgroundColor: "#1f1a26",
-                          border: "1px solid rgba(255, 255, 255, 0.15)"
+                          backgroundColor: "#f6f4f7",
+                          border: "1px solid rgba(14, 12, 18, 0.1)"
                         },
                         children: v.jsx("img", {
                           src: activeImgUrl,
@@ -14837,12 +14829,12 @@ function _F() {
                         className: "text-left min-w-0",
                         children: [
                           v.jsx("p", {
-                            className: "text-xs font-extrabold text-white truncate",
+                            className: "text-xs font-extrabold text-[#0e0c12] truncate",
                             style: { fontFamily: "'Rektorat Heavy', Swiss, sans-serif" },
                             children: cur.name
                           }),
                           v.jsx("p", {
-                            className: "text-[10px] text-white/60 truncate mt-0.5",
+                            className: "text-[10px] text-[#5a5662] truncate mt-0.5",
                             children: currentShadeObj.name + " • ₹" + (cur.priceINR ? cur.priceINR.toLocaleString('en-IN') : "2,499")
                           })
                         ]
@@ -14883,7 +14875,7 @@ function _F() {
               id: "plezzy-circular-categories-row",
               className: "w-full select-none relative z-20 flex justify-center items-center text-center",
               style: {
-                background: "#000000",
+                background: "#ffffff",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
@@ -14949,7 +14941,7 @@ function _F() {
                             justifyContent: "center"
                           },
                           children: v.jsx("div", {
-                            className: "w-full h-full rounded-full overflow-hidden bg-[#18151f] p-[2px] flex items-center justify-center",
+                            className: "w-full h-full rounded-full overflow-hidden bg-[#f6f4f7] p-[2px] flex items-center justify-center",
                             children: v.jsx("img", {
                               src: cat.image,
                               alt: cat.name,
@@ -14962,7 +14954,7 @@ function _F() {
                         }),
                         // Label Underneath
                         v.jsx("span", {
-                          className: "mt-2.5 text-xs sm:text-[13px] font-bold text-white transition-colors duration-200 group-hover:text-[#f82793] text-center tracking-tight",
+                          className: "mt-2.5 text-xs sm:text-[13px] font-bold text-[#0e0c12] transition-colors duration-200 group-hover:text-[#f82793] text-center tracking-tight",
                           style: {
                             fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif"
                           },
@@ -15295,7 +15287,7 @@ function _F() {
             // ══════════════════════════════════════════════════════════════
             v.jsx("section", {
               id: "editorial-collection-split",
-              className: "w-full select-none relative overflow-hidden bg-black py-0 mb-12 sm:mb-20 lg:mb-24",
+              className: "w-full select-none relative overflow-hidden bg-white py-0 mb-12 sm:mb-20 lg:mb-24",
               style: { width: "100%", marginBottom: "clamp(48px, 6vw, 96px)" },
               children: v.jsxs("div", {
                 className: "split-grid-container w-full grid grid-cols-1 md:grid-cols-2 gap-0 relative",
@@ -15490,23 +15482,23 @@ function _F() {
               id: "newsletter",
               className: "max-w-3xl mx-auto px-4 sm:px-8 py-16 text-center select-none",
               children: v.jsxs("div", {
-                className: "p-8 sm:p-14 rounded-3xl bg-[#121016]/80 backdrop-blur-2xl border border-white/12 shadow-2xl space-y-4",
+                className: "p-8 sm:p-14 rounded-3xl bg-[#faf8fb] backdrop-blur-2xl border border-black/10 shadow-xl space-y-4",
                 children: [
                   v.jsx("h3", {
-                    className: "text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase",
+                    className: "text-2xl sm:text-3xl font-extrabold text-[#0e0c12] tracking-tight uppercase",
                     style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" },
                     children: "STAY IN THE LOOP."
                   }),
                   v.jsx("p", {
-                    className: "text-xs sm:text-sm text-white/70 max-w-md mx-auto leading-relaxed",
+                    className: "text-xs sm:text-sm text-[#5a5662] max-w-md mx-auto leading-relaxed",
                     children: "New drops, private offers and things worth knowing."
                   }),
                   newsletterSubmitted ? (
                     v.jsxs("div", {
-                      className: "p-5 rounded-2xl bg-[#1a1420] border border-[#f82793]/40 text-white text-xs animate-in zoom-in-95 duration-300 space-y-1.5 max-w-md mx-auto text-center shadow-lg shadow-[#f82793]/15",
+                      className: "p-5 rounded-2xl bg-[#fff5fa] border border-[#f82793]/35 text-[#0e0c12] text-xs animate-in zoom-in-95 duration-300 space-y-1.5 max-w-md mx-auto text-center shadow-md shadow-[#f82793]/10",
                       children: [
                         v.jsx("p", { className: "font-extrabold text-sm text-[#f82793]", children: "✓ YOU'RE ON THE VIP LIST" }),
-                        v.jsx("p", { className: "text-white/80 text-xs", children: newsletterMessage || "Welcome to the PLEZZY ritual. Check your inbox for your 10% VIP gift code (PLEZZY10)." })
+                        v.jsx("p", { className: "text-[#4b4852] text-xs", children: newsletterMessage || "Welcome to the PLEZZY ritual. Check your inbox for your 10% VIP gift code (PLEZZY10)." })
                       ]
                     })
                   ) : (
@@ -15547,7 +15539,7 @@ function _F() {
                           value: newsletterEmail,
                           onChange: (e) => setNewsletterEmail(e.target.value),
                           placeholder: "Email address",
-                          className: "w-full sm:flex-1 bg-white/10 border border-white/20 rounded-full px-5 py-3 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-[#f82793] backdrop-blur-sm"
+                          className: "w-full sm:flex-1 bg-white border border-black/15 rounded-full px-5 py-3 text-xs text-[#0e0c12] placeholder:text-black/40 focus:outline-none focus:border-[#f82793]"
                         }),
                         v.jsx("button", {
                           type: "submit",
@@ -15559,7 +15551,7 @@ function _F() {
                     })
                   ),
                   v.jsx("p", {
-                    className: "text-[10px] text-white/40 pt-1",
+                    className: "text-[10px] text-[#7a7682] pt-1",
                     children: "100% confidential. No sensitive billing markers. Unsubscribe anytime."
                   })
                 ]
@@ -15581,10 +15573,10 @@ function _F() {
               style: {
                 borderRadius: "32px",
                 overflow: "hidden",
-                background: "radial-gradient(circle at 50% 50%, rgba(248,39,147,0.18) 0%, rgba(14,12,18,0.92) 75%)",
-                boxShadow: "0 24px 64px -12px rgba(0,0,0,0.85), 0 0 45px rgba(248,39,147,0.22)"
+                background: "radial-gradient(circle at 50% 50%, rgba(248,39,147,0.09) 0%, #faf8fb 76%)",
+                boxShadow: "0 20px 50px -12px rgba(14, 12, 18, 0.08), 0 0 36px rgba(248, 39, 147, 0.08)"
               },
-              className: "mx-3 sm:mx-8 my-12 rounded-3xl backdrop-blur-2xl border border-white/20 py-20 sm:py-28 px-6 text-center overflow-hidden relative select-none",
+              className: "mx-3 sm:mx-8 my-12 rounded-3xl backdrop-blur-2xl border border-black/10 py-20 sm:py-28 px-6 text-center overflow-hidden relative select-none",
               children:
                 v.jsxs("div", {
                   className: "relative z-10 space-y-4 max-w-4xl mx-auto", children: [
@@ -15617,13 +15609,13 @@ function _F() {
       // TOPICALS STRUCTURED 5-COLUMN FOOTER (Hidden in Admin Mode)
       // ══════════════════════════════════════════════════════════════
       !isAdminView && v.jsx("footer", {
-        className: "w-full bg-[#08070b]/95 backdrop-blur-3xl border-t border-white/[0.08] pt-14 pb-10 px-4 sm:px-8 mt-14 relative z-10 select-none text-white", children:
+        className: "w-full bg-[#faf9fb] backdrop-blur-3xl border-t border-black/10 pt-14 pb-10 px-4 sm:px-8 mt-14 relative z-10 select-none text-[#0e0c12]", children:
           v.jsxs("div", {
             className: "max-w-7xl mx-auto space-y-12", children: [
 
               // 1. Discreet Brand Trust & Reassurance Strip
               v.jsx("div", {
-                className: "border-b border-white/[0.08] pb-12",
+                className: "border-b border-black/10 pb-12",
                 children: v.jsxs("div", {
                   className: "space-y-6",
                   children: [
@@ -15634,10 +15626,10 @@ function _F() {
                           className: "flex items-center gap-2.5",
                           children: [
                             v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#f82793] shadow-[0_0_10px_#f82793]" }),
-                            v.jsx("span", { className: "text-xs font-mono uppercase tracking-[0.24em] text-white/80 font-bold", children: "The Plezzy Discretion Standards" })
+                            v.jsx("span", { className: "text-xs font-mono uppercase tracking-[0.24em] text-[#0e0c12] font-bold", children: "The Plezzy Discretion Standards" })
                           ]
                         }),
-                        v.jsx("span", { className: "hidden sm:inline-block text-[11.5px] text-white/40 tracking-wider font-medium", children: "Standard on Every Order • 100% Confidential" })
+                        v.jsx("span", { className: "hidden sm:inline-block text-[11.5px] text-[#67645e] tracking-wider font-medium", children: "Standard on Every Order • 100% Confidential" })
                       ]
                     }),
                     v.jsxs("div", {
@@ -15769,19 +15761,19 @@ function _F() {
                   v.jsxs("div", {
                     className: "space-y-3.5", children: [
                       v.jsxs("h5", {
-                        className: "font-bold text-xs text-white tracking-[0.16em] uppercase flex items-center gap-2",
+                        className: "font-bold text-xs text-[#0e0c12] tracking-[0.16em] uppercase flex items-center gap-2",
                         children: [
                           v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#f82793]" }),
                           "The Editions"
                         ]
                       }),
                       v.jsx("ul", {
-                        className: "space-y-2 text-white/60",
+                        className: "space-y-2 text-[#5a5662]",
                         children: prods.slice(0, 5).map(p => v.jsx("li", {
                           key: p.id,
                           children: v.jsx("button", {
                             onClick: () => handleSelectProduct(p),
-                            className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer text-left normal-case text-xs text-white/65 leading-relaxed block",
+                            className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer text-left normal-case text-xs text-[#4b4852] leading-relaxed block",
                             children: p.name
                           })
                         }))
@@ -15793,20 +15785,20 @@ function _F() {
                   v.jsxs("div", {
                     className: "space-y-3.5", children: [
                       v.jsxs("h5", {
-                        className: "font-bold text-xs text-white tracking-[0.16em] uppercase flex items-center gap-2",
+                        className: "font-bold text-xs text-[#0e0c12] tracking-[0.16em] uppercase flex items-center gap-2",
                         children: [
                           v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#f82793]" }),
                           "Sets & Rituals"
                         ]
                       }),
                       v.jsxs("ul", {
-                        className: "space-y-2 text-white/60",
+                        className: "space-y-2 text-[#5a5662]",
                         children: [
                           prods.slice(5).map(p => v.jsx("li", {
                             key: p.id,
                             children: v.jsx("button", {
                               onClick: () => handleSelectProduct(p),
-                              className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer text-left normal-case text-xs text-white/65 leading-relaxed block",
+                              className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer text-left normal-case text-xs text-[#4b4852] leading-relaxed block",
                               children: p.name
                             })
                           })),
@@ -15814,7 +15806,7 @@ function _F() {
                             className: "pt-1",
                             children: v.jsx("button", {
                               onClick: handleShopClick,
-                              className: "text-[#f82793] hover:text-[#ff479d] font-bold transition-colors cursor-pointer text-xs flex items-center gap-1",
+                              className: "text-[#f82793] hover:text-[#d41c7b] font-bold transition-colors cursor-pointer text-xs flex items-center gap-1",
                               children: "All Editions & Bundles →"
                             })
                           })
@@ -15827,20 +15819,20 @@ function _F() {
                   v.jsxs("div", {
                     className: "space-y-3.5", children: [
                       v.jsxs("h5", {
-                        className: "font-bold text-xs text-white tracking-[0.16em] uppercase flex items-center gap-2",
+                        className: "font-bold text-xs text-[#0e0c12] tracking-[0.16em] uppercase flex items-center gap-2",
                         children: [
-                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white/30" }),
+                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-black/25" }),
                           "Concierge & Help"
                         ]
                       }),
                       v.jsxs("ul", {
-                        className: "space-y-2 text-white/60",
+                        className: "space-y-2 text-[#5a5662]",
                         children: [
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("contact"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Contact Concierge" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "FAQs & Ritual Guides" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Discreet Stealth Shipping" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Returns & Exchanges" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("tracking"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Track Your Order" }) })
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("contact"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Contact Concierge" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "FAQs & Ritual Guides" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Discreet Stealth Shipping" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Returns & Exchanges" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("tracking"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Track Your Order" }) })
                         ]
                       })
                     ]
@@ -15850,20 +15842,20 @@ function _F() {
                   v.jsxs("div", {
                     className: "space-y-3.5", children: [
                       v.jsxs("h5", {
-                        className: "font-bold text-xs text-white tracking-[0.16em] uppercase flex items-center gap-2",
+                        className: "font-bold text-xs text-[#0e0c12] tracking-[0.16em] uppercase flex items-center gap-2",
                         children: [
-                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white/30" }),
+                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-black/25" }),
                           "About Plezzy"
                         ]
                       }),
                       v.jsxs("ul", {
-                        className: "space-y-2 text-white/60",
+                        className: "space-y-2 text-[#5a5662]",
                         children: [
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Our Story & Ethos" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("community"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "The Pleasure Journal" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: navigateToMusic, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Love Music" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Body-Safe Standards" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Careers & Press" }) })
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Our Story & Ethos" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("community"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "The Pleasure Journal" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: navigateToMusic, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Love Music" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Body-Safe Standards" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Careers & Press" }) })
                         ]
                       })
                     ]
@@ -15873,21 +15865,21 @@ function _F() {
                   v.jsxs("div", {
                     className: "space-y-3.5", children: [
                       v.jsxs("h5", {
-                        className: "font-bold text-xs text-white tracking-[0.16em] uppercase flex items-center gap-2",
+                        className: "font-bold text-xs text-[#0e0c12] tracking-[0.16em] uppercase flex items-center gap-2",
                         children: [
-                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-white/30" }),
+                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-black/25" }),
                           "Connect & Legal"
                         ]
                       }),
                       v.jsxs("ul", {
-                        className: "space-y-2 text-white/60",
+                        className: "space-y-2 text-[#5a5662]",
                         children: [
-                          v.jsx("li", { children: v.jsx("a", { href: "https://instagram.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all normal-case text-xs text-white/65 flex items-center gap-1.5", children: ["Instagram", v.jsx("span", { className: "text-[10px] text-white/30", children: "↗" })] }) }),
-                          v.jsx("li", { children: v.jsx("a", { href: "https://tiktok.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all normal-case text-xs text-white/65 flex items-center gap-1.5", children: ["TikTok", v.jsx("span", { className: "text-[10px] text-white/30", children: "↗" })] }) }),
-                          v.jsx("li", { children: v.jsx("a", { href: "https://youtube.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all normal-case text-xs text-white/65 flex items-center gap-1.5", children: ["YouTube", v.jsx("span", { className: "text-[10px] text-white/30", children: "↗" })] }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Privacy Policy" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Terms of Service" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-white/65 block", children: "Shipping & Refunds" }) })
+                          v.jsx("li", { children: v.jsx("a", { href: "https://instagram.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4b4852] flex items-center gap-1.5", children: ["Instagram", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
+                          v.jsx("li", { children: v.jsx("a", { href: "https://tiktok.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4b4852] flex items-center gap-1.5", children: ["TikTok", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
+                          v.jsx("li", { children: v.jsx("a", { href: "https://youtube.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4b4852] flex items-center gap-1.5", children: ["YouTube", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Privacy Policy" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Terms of Service" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Shipping & Refunds" }) })
                         ]
                       })
                     ]
@@ -15898,26 +15890,26 @@ function _F() {
 
               // 3. Bottom Bar: Currency + Discreet Guarantee + Copyright + Discreet Admin Link
               v.jsxs("div", {
-                className: "pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-white/40",
+                className: "pt-8 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#67645e]",
                 children: [
                   v.jsxs("div", {
                     className: "flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center",
                     children: [
-                      v.jsx("span", { className: "font-bold text-white/90", children: "India (INR ₹)" }),
-                      v.jsx("span", { className: "text-white/20", children: "•" }),
+                      v.jsx("span", { className: "font-bold text-[#0e0c12]", children: "India (INR ₹)" }),
+                      v.jsx("span", { className: "text-black/25", children: "•" }),
                       v.jsx("span", { children: "All taxes included" }),
-                      v.jsx("span", { className: "text-white/20", children: "•" }),
-                      v.jsx("span", { className: "text-[#f82793]/90 font-medium", children: "100% discreet packaging guaranteed" })
+                      v.jsx("span", { className: "text-black/25", children: "•" }),
+                      v.jsx("span", { className: "text-[#f82793] font-semibold", children: "100% discreet packaging guaranteed" })
                     ]
                   }),
                   v.jsxs("div", {
                     className: "flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-4 text-center",
                     children: [
                       v.jsx("span", { children: "plezzy © 2026 • modern pleasure essentials, done well." }),
-                      v.jsx("span", { className: "text-white/20", children: "•" }),
+                      v.jsx("span", { className: "text-black/25", children: "•" }),
                       v.jsxs("button", {
                         onClick: navigateToAdmin,
-                        className: "hover:text-[#f82793] text-white/35 transition-colors cursor-pointer flex items-center gap-1 font-mono text-[10.5px]",
+                        className: "hover:text-[#f82793] text-[#67645e] transition-colors cursor-pointer flex items-center gap-1 font-mono text-[10.5px]",
                         title: "Admin Management Portal",
                         children: [
                           v.jsx("span", { children: "🔒" }),
@@ -16009,7 +16001,7 @@ function wF() {
   const totalItemCount = n.reduce((acc, it) => acc + (it.quantity || 1), 0);
 
   return v.jsxs("div", {
-    className: "fixed inset-0 z-50 overflow-hidden bg-black/70 backdrop-blur-sm animate-in fade-in duration-200",
+    className: "fixed inset-0 z-50 overflow-hidden bg-black/45 backdrop-blur-sm animate-in fade-in duration-200",
     style: { zIndex: 99999 },
     children: [
       // Backdrop click to close
@@ -16025,12 +16017,12 @@ function wF() {
         children: v.jsxs("div", {
           className: "w-screen max-w-md sm:max-w-lg shadow-2xl flex flex-col justify-between overflow-hidden",
           style: {
-            background: "rgba(14, 14, 16, 0.98)",
+            background: "rgba(255, 255, 255, 0.98)",
             backdropFilter: "blur(32px)",
             WebkitBackdropFilter: "blur(32px)",
-            borderLeft: "1.5px solid rgba(255, 255, 255, 0.16)",
-            color: "#ffffff",
-            boxShadow: "-20px 0 60px rgba(0, 0, 0, 0.85)",
+            borderLeft: "1px solid rgba(14, 12, 18, 0.1)",
+            color: "#0e0c12",
+            boxShadow: "-20px 0 60px rgba(14, 12, 18, 0.15)",
             height: "100%",
             maxHeight: "100dvh"
           },
@@ -16043,18 +16035,18 @@ function wF() {
 
                 // 1. Header Row
                 v.jsxs("div", {
-                  className: "flex items-center justify-between pb-4 border-b border-white/15",
+                  className: "flex items-center justify-between pb-4 border-b border-black/10",
                   children: [
                     v.jsxs("div", {
                       className: "flex items-center gap-2.5",
                       children: [
                         v.jsx("h3", {
-                          className: "text-lg sm:text-xl font-bold tracking-tight text-white",
+                          className: "text-lg sm:text-xl font-bold tracking-tight text-[#0e0c12]",
                           style: { fontFamily: "'Playfair Display', Georgia, serif" },
                           children: "Your Bag"
                         }),
                         v.jsxs("span", {
-                          className: "px-2.5 py-0.5 rounded-full text-xs font-black bg-white/15 text-white border border-white/20",
+                          className: "px-2.5 py-0.5 rounded-full text-xs font-black bg-[#f6f4f7] text-[#0e0c12] border border-black/10",
                           children: [totalItemCount, " item", totalItemCount === 1 ? "" : "s"]
                         })
                       ]
@@ -16065,12 +16057,12 @@ function wF() {
                       children: [
                         n.length > 0 && v.jsx("button", {
                           onClick: handleClearBag,
-                          className: "text-[11px] font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-colors cursor-pointer underline",
+                          className: "text-[11px] font-bold uppercase tracking-wider text-[#67645e] hover:text-[#0e0c12] transition-colors cursor-pointer underline",
                           children: "Clear All"
                         }),
                         v.jsx("button", {
                           onClick: () => { w(); t(false); },
-                          className: "w-8 h-8 rounded-full border border-white/20 bg-white/10 flex items-center justify-center text-white hover:bg-white hover:text-black transition-all cursor-pointer",
+                          className: "w-8 h-8 rounded-full border border-black/15 bg-black/5 flex items-center justify-center text-[#0e0c12] hover:bg-[#0e0c12] hover:text-white transition-all cursor-pointer",
                           "aria-label": "Close cart drawer",
                           children: v.jsx("span", { className: "text-base font-bold leading-none", children: "✕" })
                         })
@@ -16081,34 +16073,34 @@ function wF() {
 
                 // 2. Free Stealth Shipping Progress Card
                 v.jsxs("div", {
-                  className: "rounded-2xl border border-white/15 bg-white/[0.06] p-3.5 sm:p-4 space-y-2.5 text-xs text-white",
+                  className: "rounded-2xl border border-black/10 bg-[#faf8fb] p-3.5 sm:p-4 space-y-2.5 text-xs text-[#0e0c12]",
                   children: [
                     v.jsxs("div", {
                       className: "flex justify-between items-center font-bold tracking-wide",
                       children: [
                         v.jsx("span", {
-                          className: h ? "text-emerald-400 font-extrabold flex items-center gap-1.5" : "text-neutral-200",
+                          className: h ? "text-emerald-600 font-extrabold flex items-center gap-1.5" : "text-[#0e0c12]",
                           children: h ? "✓ Free discreet express shipping unlocked!" : `Add ${p(L)} more for free stealth delivery`
                         }),
                         v.jsxs("span", {
-                          className: "font-mono font-bold text-neutral-300 text-[11px]",
+                          className: "font-mono font-bold text-[#5a5662] text-[11px]",
                           children: [N, "%"]
                         })
                       ]
                     }),
                     // Progress Bar Fill
                     v.jsx("div", {
-                      className: "w-full h-2 rounded-full bg-black/50 overflow-hidden border border-white/10",
+                      className: "w-full h-2 rounded-full bg-black/10 overflow-hidden",
                       children: v.jsx("div", {
                         className: "h-full rounded-full transition-all duration-500",
                         style: {
                           width: `${N}%`,
-                          background: h ? "linear-gradient(90deg, #10b981 0%, #34d399 100%)" : "linear-gradient(90deg, #d1d5db 0%, #ffffff 100%)"
+                          background: h ? "linear-gradient(90deg, #10b981 0%, #059669 100%)" : "linear-gradient(90deg, #f82793 0%, #10b981 100%)"
                         }
                       })
                     }),
                     v.jsx("p", {
-                      className: "text-[10.5px] text-neutral-400",
+                      className: "text-[10.5px] text-[#67645e]",
                       children: "📦 Plain unbranded packaging • Dispatched within 24 hours"
                     })
                   ]
@@ -16122,16 +16114,16 @@ function wF() {
                       className: "py-16 sm:py-20 text-center space-y-4",
                       children: [
                         v.jsx("div", {
-                          className: "w-16 h-16 rounded-full bg-white/5 border border-white/15 flex items-center justify-center mx-auto text-2xl",
+                          className: "w-16 h-16 rounded-full bg-[#faf8fb] border border-black/10 flex items-center justify-center mx-auto text-2xl",
                           children: "🛍️"
                         }),
                         v.jsx("p", {
-                          className: "text-sm text-neutral-300 font-medium",
+                          className: "text-sm text-[#5a5662] font-medium",
                           children: "Your shopping bag is currently empty."
                         }),
                         v.jsx("button", {
                           onClick: () => t(false),
-                          className: "px-6 py-2.5 rounded-full bg-white text-black font-extrabold text-xs uppercase tracking-wider hover:bg-neutral-200 transition-all cursor-pointer shadow-lg",
+                          className: "px-6 py-2.5 rounded-full bg-[#0e0c12] text-white font-extrabold text-xs uppercase tracking-wider hover:bg-[#f82793] transition-all cursor-pointer shadow-lg",
                           children: "Explore The Collection"
                         })
                       ]
@@ -16143,12 +16135,12 @@ function wF() {
                       const itemColor = item.selectedColor || item.color || "signature";
                       return v.jsxs("div", {
                         key: itemId,
-                        className: "p-3.5 sm:p-4 rounded-2xl bg-white/[0.04] border border-white/12 hover:border-white/25 transition-all flex gap-3.5 sm:gap-4 items-center group",
+                        className: "p-3.5 sm:p-4 rounded-2xl bg-[#faf8fb] border border-black/10 hover:border-[#f82793]/40 transition-all flex gap-3.5 sm:gap-4 items-center group",
                         children: [
                           // Thumbnail
                           v.jsx("div", {
                             onClick: () => handleNavigateToProduct(item),
-                            className: "w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-white/10 border border-white/15 overflow-hidden shrink-0 flex items-center justify-center p-1 cursor-pointer",
+                            className: "w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-white border border-black/10 overflow-hidden shrink-0 flex items-center justify-center p-1 cursor-pointer",
                             children: v.jsx("img", {
                               src: item.image,
                               alt: item.name,
@@ -16165,13 +16157,13 @@ function wF() {
                                 children: [
                                   v.jsx("h4", {
                                     onClick: () => handleNavigateToProduct(item),
-                                    className: "font-bold text-xs sm:text-sm text-white hover:text-neutral-300 cursor-pointer truncate",
+                                    className: "font-bold text-xs sm:text-sm text-[#0e0c12] hover:text-[#f82793] cursor-pointer truncate",
                                     children: item.name
                                   }),
                                   // Remove Item Button
                                   v.jsx("button", {
                                     onClick: () => { w(); i(itemId, itemColor); },
-                                    className: "w-6 h-6 rounded-full flex items-center justify-center text-neutral-400 hover:text-red-400 hover:bg-red-500/20 transition-all cursor-pointer",
+                                    className: "w-6 h-6 rounded-full flex items-center justify-center text-[#67645e] hover:text-rose-600 hover:bg-rose-50 transition-all cursor-pointer",
                                     title: "Remove item",
                                     children: v.jsx("span", { className: "text-xs font-bold", children: "✕" })
                                   })
@@ -16180,10 +16172,10 @@ function wF() {
 
                               // Shade Pill
                               v.jsxs("div", {
-                                className: "inline-flex items-center gap-1.5 text-[11px] text-neutral-300 bg-white/5 px-2 py-0.5 rounded-full border border-white/10",
+                                className: "inline-flex items-center gap-1.5 text-[11px] text-[#5a5662] bg-white px-2 py-0.5 rounded-full border border-black/10",
                                 children: [
-                                  v.jsx("span", { className: "text-neutral-400", children: "shade:" }),
-                                  v.jsx("span", { className: "font-semibold text-white", children: itemColor })
+                                  v.jsx("span", { className: "text-[#7a7682]", children: "shade:" }),
+                                  v.jsx("span", { className: "font-semibold text-[#0e0c12]", children: itemColor })
                                 ]
                               }),
 
@@ -16192,21 +16184,21 @@ function wF() {
                                 className: "flex items-center justify-between pt-1",
                                 children: [
                                   v.jsxs("div", {
-                                    className: "inline-flex items-center rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5",
+                                    className: "inline-flex items-center rounded-full border border-black/15 bg-white px-2.5 py-0.5",
                                     children: [
                                       v.jsx("button", {
                                         onClick: () => { w(); r(itemId, item.quantity - 1); },
-                                        className: "text-neutral-300 hover:text-white px-1.5 py-0.5 text-xs font-bold cursor-pointer",
+                                        className: "text-[#4b4852] hover:text-[#0e0c12] px-1.5 py-0.5 text-xs font-bold cursor-pointer",
                                         title: "Decrease quantity",
                                         children: "−"
                                       }),
                                       v.jsx("span", {
-                                        className: "px-2 font-mono font-bold text-xs text-white",
+                                        className: "px-2 font-mono font-bold text-xs text-[#0e0c12]",
                                         children: item.quantity
                                       }),
                                       v.jsx("button", {
                                         onClick: () => { w(); r(itemId, item.quantity + 1); },
-                                        className: "text-neutral-300 hover:text-white px-1.5 py-0.5 text-xs font-bold cursor-pointer",
+                                        className: "text-[#4b4852] hover:text-[#0e0c12] px-1.5 py-0.5 text-xs font-bold cursor-pointer",
                                         title: "Increase quantity",
                                         children: "+"
                                       })
@@ -16214,7 +16206,7 @@ function wF() {
                                   }),
 
                                   v.jsx("span", {
-                                    className: "font-bold text-xs sm:text-sm text-white font-mono",
+                                    className: "font-bold text-xs sm:text-sm text-[#0e0c12] font-mono",
                                     children: p(itemPrice * item.quantity)
                                   })
                                 ]
@@ -16232,21 +16224,21 @@ function wF() {
 
             // BOTTOM FIXED CHECKOUT & PROMO FOOTER (Hidden in Admin Mode)
             !isAdminView && n.length > 0 && v.jsxs("div", {
-              className: "border-t border-white/15 bg-black/60 px-5 sm:px-7 py-4 sm:py-5 space-y-3.5 backdrop-blur-xl",
+              className: "border-t border-black/10 bg-[#faf8fb]/95 px-5 sm:px-7 py-4 sm:py-5 space-y-3.5 backdrop-blur-xl",
               children: [
 
                 // Stealth Packaging Toggle Pill
                 v.jsxs("label", {
-                  className: "flex items-center gap-2.5 p-2 rounded-xl bg-white/[0.04] border border-white/10 cursor-pointer select-none",
+                  className: "flex items-center gap-2.5 p-2 rounded-xl bg-white border border-black/10 cursor-pointer select-none",
                   children: [
                     v.jsx("input", {
                       type: "checkbox",
                       checked: stealthBoxChecked,
                       onChange: (e) => setStealthBoxChecked(e.target.checked),
-                      className: "accent-emerald-500 rounded cursor-pointer"
+                      className: "accent-emerald-600 rounded cursor-pointer"
                     }),
                     v.jsx("span", {
-                      className: "text-[11px] text-neutral-300 font-medium leading-tight",
+                      className: "text-[11px] text-[#4b4852] font-medium leading-tight",
                       children: "🔒 Plain Eco-Protective Box (Zero exterior brand markings)"
                     })
                   ]
@@ -16262,11 +16254,11 @@ function wF() {
                       placeholder: "Promo code (e.g. PLEZZY10)",
                       value: M,
                       onChange: (P) => T(P.target.value),
-                      className: "flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs text-white placeholder:text-neutral-400 outline-none uppercase font-bold tracking-wider focus:border-white transition-colors"
+                      className: "flex-1 rounded-full border border-black/15 bg-white px-4 py-2 text-xs text-[#0e0c12] placeholder:text-[#7a7682] outline-none uppercase font-bold tracking-wider focus:border-[#f82793] transition-colors"
                     }),
                     v.jsx("button", {
                       type: "submit",
-                      className: "px-4 py-2 rounded-full bg-white/15 hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-wider border border-white/20 transition-all cursor-pointer",
+                      className: "px-4 py-2 rounded-full bg-[#0e0c12] hover:bg-[#f82793] text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer",
                       children: "Apply"
                     })
                   ]
@@ -16274,17 +16266,17 @@ function wF() {
 
                 // Quick Promo Suggestions
                 !x && v.jsxs("div", {
-                  className: "flex items-center gap-2 text-[10.5px] text-neutral-400",
+                  className: "flex items-center gap-2 text-[10.5px] text-[#67645e]",
                   children: [
                     v.jsx("span", { children: "Tap to apply:" }),
                     v.jsx("button", {
                       onClick: () => handleQuickPromo("PLEZZY10"),
-                      className: "px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-200 font-mono font-bold border border-white/15 cursor-pointer",
+                      className: "px-2 py-0.5 rounded-full bg-white hover:bg-[#fff0f7] text-[#0e0c12] font-mono font-bold border border-black/15 cursor-pointer",
                       children: "PLEZZY10 (-10%)"
                     }),
                     v.jsx("button", {
                       onClick: () => handleQuickPromo("SECRET20"),
-                      className: "px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-neutral-200 font-mono font-bold border border-white/15 cursor-pointer",
+                      className: "px-2 py-0.5 rounded-full bg-white hover:bg-[#fff0f7] text-[#0e0c12] font-mono font-bold border border-black/15 cursor-pointer",
                       children: "SECRET20 (-20%)"
                     })
                   ]
@@ -16292,18 +16284,18 @@ function wF() {
 
                 // Promo Feedback (Error or Applied Code)
                 y && v.jsxs("p", {
-                  className: "text-[11px] font-bold text-rose-400 flex items-center gap-1",
+                  className: "text-[11px] font-bold text-rose-600 flex items-center gap-1",
                   children: ["⚠️ ", y]
                 }),
                 x && v.jsxs("div", {
-                  className: "flex items-center justify-between text-xs text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-xl",
+                  className: "flex items-center justify-between text-xs text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl",
                   children: [
                     v.jsxs("span", {
                       children: ["✓ Code ", typeof x === 'object' ? x.code : x, " applied (-", p(a), ")"]
                     }),
                     v.jsx("button", {
                       onClick: S,
-                      className: "text-neutral-400 hover:text-white underline text-[11px] cursor-pointer",
+                      className: "text-[#67645e] hover:text-[#0e0c12] underline text-[11px] cursor-pointer",
                       children: "Remove"
                     })
                   ]
@@ -16311,17 +16303,17 @@ function wF() {
 
                 // Cost Summary Rows
                 v.jsxs("div", {
-                  className: "space-y-1.5 text-xs text-neutral-300 border-t border-white/10 pt-3",
+                  className: "space-y-1.5 text-xs text-[#4b4852] border-t border-black/10 pt-3",
                   children: [
                     v.jsxs("div", {
                       className: "flex justify-between items-center",
                       children: [
-                        v.jsx("span", { className: "text-neutral-400", children: "Subtotal" }),
-                        v.jsx("span", { className: "text-white font-mono font-bold", children: p(s || o) })
+                        v.jsx("span", { className: "text-[#67645e]", children: "Subtotal" }),
+                        v.jsx("span", { className: "text-[#0e0c12] font-mono font-bold", children: p(s || o) })
                       ]
                     }),
                     a > 0 && v.jsxs("div", {
-                      className: "flex justify-between items-center text-emerald-400 font-bold",
+                      className: "flex justify-between items-center text-emerald-600 font-bold",
                       children: [
                         v.jsx("span", { children: "Promo Discount" }),
                         v.jsxs("span", { className: "font-mono", children: ["-", p(a)] })
@@ -16330,20 +16322,20 @@ function wF() {
                     v.jsxs("div", {
                       className: "flex justify-between items-center",
                       children: [
-                        v.jsx("span", { className: "text-neutral-400", children: "Discreet Express Shipping" }),
-                        v.jsx("span", { className: "text-white font-mono font-bold", children: h ? "FREE" : p(u) })
+                        v.jsx("span", { className: "text-[#67645e]", children: "Discreet Express Shipping" }),
+                        v.jsx("span", { className: "text-[#0e0c12] font-mono font-bold", children: h ? "FREE" : p(u) })
                       ]
                     }),
                     v.jsxs("div", {
-                      className: "flex justify-between items-baseline text-base font-extrabold text-white pt-2 border-t border-white/10",
+                      className: "flex justify-between items-baseline text-base font-extrabold text-[#0e0c12] pt-2 border-t border-black/10",
                       children: [
                         v.jsxs("div", {
                           children: [
                             v.jsx("span", { children: "Total" }),
-                            v.jsx("span", { className: "text-[10px] text-neutral-400 font-normal ml-1.5", children: "(taxes included)" })
+                            v.jsx("span", { className: "text-[10px] text-[#67645e] font-normal ml-1.5", children: "(taxes included)" })
                           ]
                         }),
-                        v.jsx("span", { className: "text-lg sm:text-xl font-bold font-mono text-white", children: p(d) })
+                        v.jsx("span", { className: "text-lg sm:text-xl font-bold font-mono text-[#0e0c12]", children: p(d) })
                       ]
                     })
                   ]
@@ -16352,7 +16344,7 @@ function wF() {
                 // Checkout Button
                 v.jsxs("button", {
                   onClick: handleCheckout,
-                  className: "w-full py-3.5 px-6 rounded-full bg-[#f82793] text-white hover:bg-[#d41c7b] shadow-xl shadow-[#f82793]/35 active:scale-98 transition-all font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-2xl cursor-pointer",
+                  className: "w-full py-3.5 px-6 rounded-full bg-[#f82793] text-white hover:bg-[#d41c7b] shadow-xl shadow-[#f82793]/35 active:scale-98 transition-all font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer",
                   children: [
                     "Proceed To Checkout",
                     v.jsx("span", { className: "font-bold font-mono", children: `• ${p(d)}` }),
@@ -16362,7 +16354,7 @@ function wF() {
 
                 // Trust & Discreet Notice
                 v.jsxs("div", {
-                  className: "text-center text-[10.5px] text-neutral-400 flex items-center justify-center gap-3 pt-0.5",
+                  className: "text-center text-[10.5px] text-[#67645e] flex items-center justify-center gap-3 pt-0.5",
                   children: [
                     v.jsx("span", { children: "🔒 256-Bit SSL" }),
                     v.jsx("span", { children: "•" }),
