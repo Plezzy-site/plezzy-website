@@ -5550,7 +5550,7 @@ function PlezzyAdminPanel({ prods, setProds, onBackToStore, onSelectProduct, def
                     borderRadius: "24px",
                     border: "1px solid #dedad2",
                     padding: "20px",
-                    boxShadow: "0 2px 10px rgba(0,0,0,0.04)",
+                    boxShadow: "none",
                     display: "flex",
                     flexDirection: "column",
                     justifyContent: "space-between",
@@ -7556,7 +7556,7 @@ function PlezzyGuaranteeSection({ className = "" }) {
         overflow: "hidden",
         border: "1px solid rgba(14, 12, 18, 0.08)",
         background: "radial-gradient(circle at 50% 0%, rgba(248,39,147,0.08) 0%, #ffffff 72%)",
-        boxShadow: "0 18px 50px -12px rgba(14, 12, 18, 0.08), 0 0 32px rgba(248, 39, 147, 0.06)"
+        boxShadow: "none"
       },
       children: [
         // Decorative ambient top glow
@@ -7590,7 +7590,7 @@ function PlezzyGuaranteeSection({ className = "" }) {
               borderRadius: "24px",
               border: "1px solid rgba(14, 12, 18, 0.08)",
               background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
-              boxShadow: "0 8px 24px -6px rgba(14, 12, 18, 0.07)",
+              boxShadow: "none",
               backdropFilter: "blur(20px)",
               color: "#0e0c12"
             },
@@ -7601,7 +7601,7 @@ function PlezzyGuaranteeSection({ className = "" }) {
                   borderRadius: "9999px",
                   border: "1px solid rgba(248, 39, 147, 0.18)",
                   background: "rgba(248, 39, 147, 0.07)",
-                  boxShadow: "0 4px 14px rgba(248, 39, 147, 0.1)"
+                  boxShadow: "none"
                 },
                 children: item.icon
               }),
@@ -8334,7 +8334,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
             backdropFilter: "blur(24px)",
             WebkitBackdropFilter: "blur(24px)",
             borderColor: "rgba(248, 39, 147, 0.35)",
-            boxShadow: "0 16px 40px -10px rgba(14, 12, 18, 0.16), 0 0 24px rgba(248, 39, 147, 0.14)",
+            boxShadow: "none",
             color: "#0e0c12"
           },
           children: [
@@ -8897,7 +8897,7 @@ function PlezzyMusicPage({ onBackToHome }) {
               style: {
                 background: "linear-gradient(160deg, #ffffff 0%, #faf8fb 100%)",
                 border: "1.5px solid rgba(248, 39, 147, 0.25)",
-                boxShadow: "0 24px 60px -15px rgba(14, 12, 18, 0.12), 0 0 40px rgba(248, 39, 147, 0.08)"
+                boxShadow: "none"
               },
               children: [
 
@@ -9031,7 +9031,7 @@ function PlezzyMusicPage({ onBackToHome }) {
                           onClick: togglePlayPause,
                           className: "flex-1 sm:flex-initial justify-center px-5 sm:px-7 py-2.5 rounded-full font-mono text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.18em] flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap",
                           style: isPlaying
-                            ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "0 6px 24px rgba(248, 39, 147, 0.35)", border: "none", maxWidth: "220px" }
+                            ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "none", border: "none", maxWidth: "220px" }
                             : { backgroundColor: "#0e0c12", color: "#ffffff", border: "none", maxWidth: "220px" },
                           children: [
                             v.jsx("span", { children: isPlaying ? "⏸" : "▶" }),
@@ -9206,7 +9206,7 @@ function PlezzyMusicPage({ onBackToHome }) {
                         },
                         className: "px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer",
                         style: isSel
-                          ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "0 4px 18px rgba(248, 39, 147, 0.35)", border: "1px solid transparent" }
+                          ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "none", border: "1px solid transparent" }
                           : { backgroundColor: "#faf8fb", color: "#4b4852", border: "1px solid rgba(14, 12, 18, 0.12)" },
                         children: f.label
                       });
@@ -9716,7 +9716,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
               style: {
                 backgroundColor: "#f82793",
                 color: "#ffffff",
-                boxShadow: "0 10px 25px -4px rgba(248, 39, 147, 0.45)"
+                boxShadow: "none"
               },
               className: "plezzy-cart-empty-btn inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#f82793] hover:bg-[#d41c7b] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer select-none",
               children: "Explore The Collection →"
@@ -9771,7 +9771,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                 }) : v.jsxs("div", {
                   style: {
                     borderColor: "#f82793",
-                    boxShadow: "0 8px 30px -4px rgba(248, 39, 147, 0.15)"
+                    boxShadow: "none"
                   },
                   className: "p-4 sm:p-5 rounded-2xl bg-white border-2 space-y-3.5 select-none transition-all w-full",
                   children: [
@@ -9888,7 +9888,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                           onClick: handleSaveAddress,
                           style: {
                             backgroundColor: "#f82793",
-                            boxShadow: "0 4px 14px 0 rgba(248, 39, 147, 0.35)"
+                            boxShadow: "none"
                           },
                           className: "px-5 py-2.5 text-xs font-bold text-white hover:bg-[#d41c7b] rounded-xl transition-all cursor-pointer shrink-0 text-center active:scale-95",
                           children: "Save"
@@ -10413,7 +10413,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                       style: {
                         backgroundColor: "#f82793",
                         color: "#ffffff",
-                        boxShadow: "0 10px 25px -4px rgba(248, 39, 147, 0.45)"
+                        boxShadow: "none"
                       },
                       className: "plezzy-cart-checkout-btn w-full py-3.5 px-6 rounded-full text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer select-none",
                       children: [
@@ -10478,7 +10478,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
             style: {
               backgroundColor: "#f82793",
               color: "#ffffff",
-              boxShadow: "0 6px 18px rgba(248, 39, 147, 0.45)"
+              boxShadow: "none"
             },
             className: "py-2.5 px-6 rounded-full text-white font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer",
             children: [
@@ -11026,7 +11026,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       minHeight: "52px",
                       borderRadius: "50%",
                       background: "linear-gradient(135deg, #111111 0%, #333333 50%, #f82793 100%)",
-                      boxShadow: "0 4px 14px rgba(248, 39, 147, 0.3)",
+                      boxShadow: "none",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -11288,7 +11288,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                               type: "submit",
                               style: {
                                 backgroundColor: "#f82793",
-                                boxShadow: "0 6px 18px rgba(248, 39, 147, 0.4)"
+                                boxShadow: "none"
                               },
                               className: "px-6 py-2.5 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#d41c7b] active:scale-95",
                               children: "Save Changes"
@@ -11555,7 +11555,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                         onClick: handleOpenAddAddress,
                         style: {
                           backgroundColor: "#f82793",
-                          boxShadow: "0 4px 14px rgba(248, 39, 147, 0.35)"
+                          boxShadow: "none"
                         },
                         className: "px-4 py-2 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#d41c7b] active:scale-95 shrink-0",
                         children: "+ Add New Address"
@@ -11794,7 +11794,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                   onClick: () => handleMoveToBag(item),
                                   style: {
                                     backgroundColor: "#f82793",
-                                    boxShadow: "0 4px 12px rgba(248, 39, 147, 0.3)"
+                                    boxShadow: "none"
                                   },
                                   className: "w-full py-2.5 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#d41c7b] active:scale-95 text-center mt-2",
                                   children: "Move To Bag →"
@@ -12092,7 +12092,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       type: "submit",
                       style: {
                         backgroundColor: "#f82793",
-                        boxShadow: "0 4px 14px rgba(248, 39, 147, 0.4)"
+                        boxShadow: "none"
                       },
                       className: "px-6 py-2 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#d41c7b]",
                       children: "Save Address"
@@ -12229,7 +12229,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
         style: {
           backgroundColor: "#111111",
           color: "#ffffff",
-          boxShadow: "0 10px 30px rgba(0, 0, 0, 0.3)"
+          boxShadow: "none"
         },
         className: "fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full text-xs font-bold flex items-center gap-2 animate-in fade-in slide-in-from-bottom-4 duration-200 pointer-events-none",
         children: toastMessage
@@ -13151,7 +13151,7 @@ function _F() {
           backdropFilter: "blur(20px) saturate(180%)",
           WebkitBackdropFilter: "blur(20px) saturate(180%)",
           borderBottom: "1px solid rgba(14, 12, 18, 0.08)",
-          boxShadow: "0 4px 20px 0 rgba(14, 12, 18, 0.06)",
+          boxShadow: "none",
           color: "#0e0c12",
           textShadow: "none"
         },
@@ -13266,12 +13266,13 @@ function _F() {
                         style: {
                           backgroundColor: "#ffffff",
                           color: "#111111",
-                          boxShadow: "0 20px 45px -10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08)",
+                          border: "1px solid rgba(14, 12, 18, 0.14)",
+                          boxShadow: "none",
                           borderRadius: "20px",
                           minWidth: "240px",
                           zIndex: 100
                         },
-                        className: "absolute right-0 top-full mt-2.5 p-2 space-y-1 animate-in fade-in zoom-in-95 duration-150 select-none shadow-2xl",
+                        className: "absolute right-0 top-full mt-2.5 p-2 space-y-1 animate-in fade-in zoom-in-95 duration-150 select-none",
                         children: !(typeof localStorage !== "undefined" && localStorage.getItem("plezzy_user_logged_in") === "true") ? [
                           // ── GUEST DROPDOWN STATE (NOT LOGGED IN) ──
                           v.jsxs("div", {
@@ -13834,7 +13835,7 @@ function _F() {
                   backdropFilter: "blur(20px)",
                   WebkitBackdropFilter: "blur(20px)",
                   border: "1px solid rgba(14, 12, 18, 0.1)",
-                  boxShadow: "0 8px 24px -6px rgba(14, 12, 18, 0.08)"
+                  boxShadow: "none"
                 },
                 children: [
                   // Left: Back button + Breadcrumbs
@@ -13950,7 +13951,7 @@ function _F() {
                                 letterSpacing: "0.18em",
                                 backgroundColor: "#f82793",
                                 color: "#ffffff",
-                                boxShadow: "0 8px 20px rgba(0, 0, 0, 0.35)"
+                                boxShadow: "none"
                               },
                               children: cur.badge || "30% OFF"
                             })
@@ -13976,7 +13977,8 @@ function _F() {
                                   padding: "6px 12px",
                                   borderRadius: "9999px",
                                   backgroundColor: "#ffffff",
-                                  boxShadow: "0 4px 16px rgba(0, 0, 0, 0.18)",
+                                  border: "1px solid rgba(14, 12, 18, 0.16)",
+                                  boxShadow: "none",
                                   color: "#0e0c12",
                                   pointerEvents: "none",
                                   userSelect: "none"
@@ -14004,9 +14006,9 @@ function _F() {
                                   alignItems: "center",
                                   justifyContent: "center",
                                   backgroundColor: "#ffffff",
-                                  boxShadow: "0 4px 16px rgba(0, 0, 0, 0.18)",
+                                  border: "1.5px solid rgba(14, 12, 18, 0.18)",
+                                  boxShadow: "none",
                                   color: "#0e0c12",
-                                  border: "none",
                                   padding: 0,
                                   cursor: "pointer"
                                 },
@@ -14064,15 +14066,15 @@ function _F() {
                               height: "40px",
                               borderRadius: "9999px",
                               backgroundColor: "#ffffff",
-                              color: "#000000",
+                              color: "#0e0c12",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              border: "none",
+                              border: "1.5px solid rgba(14, 12, 18, 0.18)",
                               padding: 0,
-                              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+                              boxShadow: "none",
                               cursor: activeThumb === 0 ? "default" : "pointer",
-                              opacity: activeThumb === 0 ? 0.3 : 1,
+                              opacity: activeThumb === 0 ? 0.35 : 1,
                               pointerEvents: activeThumb === 0 ? "none" : "auto",
                               transition: "transform 0.2s ease, opacity 0.2s ease"
                             },
@@ -14096,15 +14098,15 @@ function _F() {
                               height: "40px",
                               borderRadius: "9999px",
                               backgroundColor: "#ffffff",
-                              color: "#000000",
+                              color: "#0e0c12",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              border: "none",
+                              border: "1.5px solid rgba(14, 12, 18, 0.18)",
                               padding: 0,
-                              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.35)",
+                              boxShadow: "none",
                               cursor: activeThumb === cur.images.length - 1 ? "default" : "pointer",
-                              opacity: activeThumb === cur.images.length - 1 ? 0.3 : 1,
+                              opacity: activeThumb === cur.images.length - 1 ? 0.35 : 1,
                               pointerEvents: activeThumb === cur.images.length - 1 ? "none" : "auto",
                               transition: "transform 0.2s ease, opacity 0.2s ease"
                             },
@@ -14133,11 +14135,11 @@ function _F() {
                                 width: activeThumb === idx ? "28px" : "8px",
                                 height: "8px",
                                 borderRadius: "9999px",
-                                border: "none",
+                                border: activeThumb === idx ? "none" : "1px solid rgba(14, 12, 18, 0.2)",
                                 padding: 0,
                                 cursor: "pointer",
-                                backgroundColor: activeThumb === idx ? "#f82793" : "rgba(255, 255, 255, 0.55)",
-                                boxShadow: activeThumb === idx ? "0 2px 10px rgba(248, 39, 147, 0.55)" : "0 1px 4px rgba(0, 0, 0, 0.35)",
+                                backgroundColor: activeThumb === idx ? "#f82793" : "rgba(255, 255, 255, 0.85)",
+                                boxShadow: "none",
                                 transition: "all 0.2s ease"
                               },
                               "aria-label": `Go to slide ${idx + 1}`
@@ -14146,7 +14148,7 @@ function _F() {
                         ]
                       }),
 
-                      // Synchronized Borderless Thumbnails Row (Whole Images, Zero Borders/Padding)
+                      // Synchronized Borderless Thumbnails Row (Whole Images, Zero Shadows)
                       cur.images && cur.images.length > 1 && v.jsx("div", {
                         style: {
                           display: "flex",
@@ -14171,12 +14173,12 @@ function _F() {
                               overflow: "hidden",
                               cursor: "pointer",
                               flexShrink: 0,
-                              border: "none",
+                              border: activeThumb === idx ? "2px solid #f82793" : "1px solid rgba(14, 12, 18, 0.12)",
                               padding: 0,
                               background: "transparent",
-                              opacity: activeThumb === idx ? 1 : 0.6,
-                              transform: activeThumb === idx ? "translateY(-2px) scale(1.04)" : "none",
-                              boxShadow: activeThumb === idx ? "0 0 0 2px #f82793, 0 6px 18px rgba(248, 39, 147, 0.45)" : "none",
+                              opacity: activeThumb === idx ? 1 : 0.72,
+                              transform: activeThumb === idx ? "translateY(-2px) scale(1.03)" : "none",
+                              boxShadow: "none",
                               transition: "all 0.2s ease"
                             },
                             "aria-label": img.label || `View angle ${idx + 1}`,
@@ -14184,7 +14186,7 @@ function _F() {
                               v.jsx("img", {
                                 src: thumbSrc,
                                 alt: img.label || cur.name,
-                                style: { height: "64px", width: "auto", maxWidth: "92px", objectFit: "contain", display: "block", borderRadius: "12px" }
+                                style: { height: "64px", width: "auto", maxWidth: "92px", objectFit: "contain", display: "block", borderRadius: "10px" }
                               }),
                               isVidThumb && v.jsx("span", {
                                 style: {
@@ -14193,7 +14195,7 @@ function _F() {
                                   display: "flex",
                                   alignItems: "center",
                                   justifyContent: "center",
-                                  backgroundColor: "rgba(0, 0, 0, 0.28)",
+                                  backgroundColor: "rgba(0, 0, 0, 0.22)",
                                   pointerEvents: "none"
                                 },
                                 children: v.jsx("span", {
@@ -14201,14 +14203,15 @@ function _F() {
                                     width: "26px",
                                     height: "26px",
                                     borderRadius: "9999px",
-                                    backgroundColor: "rgba(255, 255, 255, 0.92)",
+                                    backgroundColor: "rgba(255, 255, 255, 0.94)",
+                                    border: "1px solid rgba(14, 12, 18, 0.18)",
                                     color: "#0e0c12",
                                     display: "inline-flex",
                                     alignItems: "center",
                                     justifyContent: "center",
                                     fontSize: "10px",
                                     paddingLeft: "2px",
-                                    boxShadow: "0 2px 8px rgba(0,0,0,0.35)"
+                                    boxShadow: "none"
                                   },
                                   children: "▶"
                                 })
@@ -14239,7 +14242,7 @@ function _F() {
                           overflow: "hidden",
                           background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
                           border: "1px solid rgba(14, 12, 18, 0.1)",
-                          boxShadow: "0 20px 50px -12px rgba(14, 12, 18, 0.1)",
+                          boxShadow: "none",
                           backdropFilter: "blur(28px)",
                           WebkitBackdropFilter: "blur(28px)"
                         },
@@ -14374,7 +14377,7 @@ function _F() {
                                 minHeight: "48px",
                                 background: "#ffffff",
                                 border: "1px solid rgba(14, 12, 18, 0.1)",
-                                boxShadow: "0 2px 10px rgba(14, 12, 18, 0.04)"
+                                boxShadow: "none"
                               },
                               children: [
                                 v.jsx("span", {
@@ -14624,11 +14627,11 @@ function _F() {
             v.jsx("div", {
               className: "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-14 relative z-10 w-full",
               children: v.jsx("div", {
-                className: "relative w-full rounded-[32px] overflow-hidden group select-none shadow-xl",
+                className: "relative w-full rounded-[32px] overflow-hidden group select-none border border-black/10",
                 style: {
                   borderRadius: "32px",
                   overflow: "hidden",
-                  boxShadow: "0 20px 50px -12px rgba(14, 12, 18, 0.14)",
+                  boxShadow: "none",
                   background: "#faf8fb"
                 },
                 children: v.jsx("img", {
@@ -14695,7 +14698,7 @@ function _F() {
                       style: {
                         background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
                         border: "1px solid rgba(14, 12, 18, 0.09)",
-                        boxShadow: "0 10px 28px -8px rgba(14, 12, 18, 0.08)"
+                        boxShadow: "none"
                       },
                       children: [
                         v.jsxs("div", {
@@ -14742,7 +14745,7 @@ function _F() {
                       style: {
                         background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
                         border: "1px solid rgba(14, 12, 18, 0.09)",
-                        boxShadow: "0 10px 28px -8px rgba(14, 12, 18, 0.08)"
+                        boxShadow: "none"
                       },
                       children: [
                         v.jsxs("div", {
@@ -14935,7 +14938,7 @@ function _F() {
                             minWidth: "76px",
                             minHeight: "76px",
                             background: "linear-gradient(135deg, #ff4fa7 0%, #f82793 50%, #d6006f 100%)",
-                            boxShadow: "0 4px 16px rgba(248, 39, 147, 0.35)",
+                            boxShadow: "none",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center"
@@ -15045,7 +15048,7 @@ function _F() {
               className: "w-full overflow-hidden border-y border-white/30 select-none py-3.5 relative z-10",
               style: {
                 background: "linear-gradient(135deg, #eaebed 0%, #ffffff 32%, #cfd3d8 68%, #f4f5f7 100%)",
-                boxShadow: "0 4px 18px rgba(0, 0, 0, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.95)"
+                boxShadow: "none"
               },
               children: v.jsx("div", {
                 className: "flex w-max items-center whitespace-nowrap",
@@ -15574,7 +15577,7 @@ function _F() {
                 borderRadius: "32px",
                 overflow: "hidden",
                 background: "radial-gradient(circle at 50% 50%, rgba(248,39,147,0.09) 0%, #faf8fb 76%)",
-                boxShadow: "0 20px 50px -12px rgba(14, 12, 18, 0.08), 0 0 36px rgba(248, 39, 147, 0.08)"
+                boxShadow: "none"
               },
               className: "mx-3 sm:mx-8 my-12 rounded-3xl backdrop-blur-2xl border border-black/10 py-20 sm:py-28 px-6 text-center overflow-hidden relative select-none",
               children:
@@ -16022,7 +16025,7 @@ function wF() {
             WebkitBackdropFilter: "blur(32px)",
             borderLeft: "1px solid rgba(14, 12, 18, 0.1)",
             color: "#0e0c12",
-            boxShadow: "-20px 0 60px rgba(14, 12, 18, 0.15)",
+            boxShadow: "none",
             height: "100%",
             maxHeight: "100dvh"
           },
@@ -16480,10 +16483,10 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
       style: {
         backgroundColor: "#ffffff",
         color: "#1a1a1a",
-        boxShadow: "0 25px 80px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.12)",
+        boxShadow: "none",
         opacity: 1
       },
-      className: "relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[#dddedc] p-6 sm:p-8 select-text",
+      className: "relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-black/15 p-6 sm:p-8 select-text",
       onClick: (w) => w.stopPropagation(),
       children: [
         // Close Button

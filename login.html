@@ -82,12 +82,12 @@
         width: 100%;
         max-width: 440px;
         background: #ffffff;
-        border: 1px solid rgba(14, 12, 18, 0.1);
+        border: 1.5px solid rgba(14, 12, 18, 0.14);
         backdrop-filter: blur(28px);
         -webkit-backdrop-filter: blur(28px);
         border-radius: 32px;
         padding: 40px 32px;
-        box-shadow: 0 24px 60px -15px rgba(14, 12, 18, 0.12), 0 0 40px rgba(248, 39, 147, 0.07);
+        box-shadow: none !important;
         text-align: center;
         animation: fadeInCard 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       }
@@ -183,7 +183,7 @@
       .form-input:focus {
         background: #ffffff;
         border-color: #f82793;
-        box-shadow: 0 0 0 3px rgba(248, 39, 147, 0.18);
+        box-shadow: none !important;
       }
 
       /* Primary Button */
@@ -198,7 +198,7 @@
         font-size: 14px;
         font-weight: 700;
         cursor: pointer;
-        box-shadow: 0 8px 24px rgba(230, 0, 103, 0.35);
+        box-shadow: none !important;
         transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
         display: flex;
         align-items: center;
@@ -208,7 +208,7 @@
       }
       .btn-primary:hover:not(:disabled) {
         transform: translateY(-1px) scale(1.02);
-        box-shadow: 0 12px 28px rgba(230, 0, 103, 0.45);
+        box-shadow: none !important;
       }
       .btn-primary:active:not(:disabled) {
         transform: translateY(0) scale(0.99);
@@ -241,7 +241,7 @@
       .otp-input:focus {
         border-color: #f82793;
         background: #ffffff;
-        box-shadow: 0 0 0 3px rgba(248, 39, 147, 0.2);
+        box-shadow: none !important;
         transform: translateY(-2px);
       }
 
@@ -284,7 +284,7 @@
         align-items: center;
         justify-content: center;
         margin: 0 auto 20px auto;
-        box-shadow: 0 10px 30px rgba(16, 185, 129, 0.35);
+        box-shadow: none !important;
         animation: zoomIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       }
       @keyframes zoomIn {
@@ -467,7 +467,7 @@
       cursor: pointer;
       white-space: nowrap;
       line-height: 1.2;
-      box-shadow: 0 10px 28px rgba(248, 39, 147, 0.25);
+      box-shadow: none !important;
       transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
     }
     #plezzy-age-confirm-btn:hover {
