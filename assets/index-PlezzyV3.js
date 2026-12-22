@@ -6505,18 +6505,14 @@ function PlezzyCommunitySlideshow() {
           v.jsxs("div", {
             className: "space-y-2",
             children: [
-              v.jsx("span", {
-                className: "text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.25em] text-[#f82793]",
-                children: "COMMUNITY SPOTLIGHT"
-              }),
               v.jsx("h2", {
                 className: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0e0c12] leading-tight",
                 style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif", letterSpacing: "-0.03em" },
-                children: "PLEZZY IN THE WILD"
+                children: "Plezzy in the wild"
               }),
               v.jsx("p", {
                 className: "text-xs sm:text-sm text-[#5a5662] font-medium tracking-wide",
-                children: "See how the PLEZZY community makes it their own. Tag @plezzy to be featured."
+                children: "How the community lives with their editions. Tag @plezzy to be featured."
               })
             ]
           }),
@@ -6570,7 +6566,7 @@ function PlezzyCommunitySlideshow() {
           className: `plezzy-marquee-track min-h-[500px] sm:min-h-[560px] md:min-h-[620px] ${isPaused ? "is-paused" : ""} ${isReversed ? "is-reversed" : ""}`,
           children: marqueeSlides.map((item, idx) => v.jsxs("div", {
             key: idx,
-            className: `community-slide-card shrink-0 ${item.cardClass} rounded-2xl sm:rounded-3xl overflow-hidden border border-[#dedad2] shadow-xl relative group bg-[#edebe1] transition-transform duration-300 hover:scale-[1.03] hover:shadow-2xl cursor-pointer`,
+            className: `community-slide-card shrink-0 ${item.cardClass} rounded-2xl sm:rounded-3xl overflow-hidden border border-[#dedad2] relative group bg-[#edebe1] transition-transform duration-300 hover:scale-[1.03] cursor-pointer`,
             children: [
               v.jsx("img", {
                 src: item.src,
@@ -7255,12 +7251,12 @@ const allCatalogProducts = [
         "badge": "Limited"
       }
     ],
-    "desc1": "The premier couples collection featuring both signature wands: Cloud Kiss with translucent heart inclusions, Rose Rush with targeted flex-tip resonance, and full-size Banana Espresso elixir.",
+    "desc1": "The premier couples collection featuring Cloud Kiss with translucent heart inclusions, Rose Rush precision resonance, and Bellarina tulip-petal stimulator.",
     "desc2": "Presented in an embossed magnetic-closure keepsake box.",
     "accordions": [
       {
         "title": "Suite Contents",
-        "content": "1x Cloud Kiss dual wand, 1x Rose Rush precision wand, 1x Banana Espresso elixir (100ml), 2x Magnetic fast-chargers, 2x Travel pouches."
+        "content": "1x Cloud Kiss dual wand, 1x Rose Rush precision wand, 1x Bellarina stimulator, 2x Magnetic fast-chargers, 2x Travel pouches."
       }
     ],
     "availability": "in_stock"
@@ -8861,44 +8857,21 @@ function PlezzyMusicPage({ onBackToHome }) {
           }),
 
           v.jsxs("div", {
-            className: "text-center max-w-3xl mx-auto mb-7 sm:mb-14 space-y-3 sm:space-y-4",
+            className: "text-center max-w-3xl mx-auto mb-7 sm:mb-12 space-y-3",
             children: [
-              v.jsx("div", {
-                className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full",
-                style: {
-                  backgroundColor: "rgba(248, 39, 147, 0.08)",
-                  border: "1px solid rgba(248, 39, 147, 0.3)"
-                },
-                children: v.jsx("span", {
-                  className: "font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em]",
-                  style: { color: "#d6006f" },
-                  children: "PLEZZY SOUNDROOM • LOVE MUSIC"
-                })
-              }),
-              v.jsxs("h1", {
-                className: "font-extrabold tracking-tight text-[#0e0c12] uppercase leading-none",
+              v.jsx("h1", {
+                className: "font-extrabold tracking-tight text-[#0e0c12] leading-none",
                 style: {
                   fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
-                  fontSize: "clamp(2.5rem, 6.2vw, 4.75rem)",
+                  fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
                   letterSpacing: "-0.04em"
                 },
-                children: [
-                  "LOVE ",
-                  v.jsx("span", {
-                    className: "font-serif italic font-normal lowercase",
-                    style: {
-                      fontFamily: "'Cormorant Garamond', Georgia, serif",
-                      color: "#f82793",
-                      fontSize: "clamp(2.9rem, 6.8vw, 5.2rem)"
-                    },
-                    children: "music."
-                  })
-                ]
+                children: "Love Music"
               }),
               v.jsx("p", {
                 className: "text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed",
                 style: { color: "#5a5662" },
-                children: "A curated playlist of slow-burn R&B, dreamy candlelight ambience, and deep nocturnal grooves streamed straight from YouTube — designed to set the mood."
+                children: "Twelve YouTube playlists and mixes selected for slow evenings — play straight here or queue by mood."
               })
             ]
           }),
@@ -10730,11 +10703,11 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
             quantity: 1
           },
           {
-            id: "bio-juice",
-            name: "Bio Juice Hydrating Skin Drink",
-            selectedColor: "Dewy Glow",
-            image: "/assets/products/nectar-elixir-main.jpg",
-            priceINR: 2499,
+            id: "bellarina",
+            name: "Bellarina",
+            selectedColor: "Lavender Mist",
+            image: "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96",
+            priceINR: 1299,
             quantity: 1
           }
         ]
@@ -10804,14 +10777,14 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
         image: "/assets/products/astral-wave-wand-main.jpg"
       },
       {
-        id: "bio-juice",
-        name: "Bio Juice Hydrating Skin Drink",
-        color: "Dewy Glow",
-        priceINR: 2499,
-        originalINR: 3200,
-        rating: 4.8,
-        reviewsCount: 195,
-        image: "/assets/products/nectar-elixir-main.jpg"
+        id: "bellarina",
+        name: "Bellarina",
+        color: "Lavender Mist",
+        priceINR: 1299,
+        originalINR: 1899,
+        rating: 4.9,
+        reviewsCount: 520,
+        image: "/assets/products/bellarina-main.jpg?v=20261205_bellarina_v96"
       }
     ];
   });
@@ -12927,9 +12900,9 @@ function _F() {
 
   // Verified reviews data
   const reviews = [
-    { id: 1, author: "Tara S.", verified: true, rating: 5, title: "The aesthetic alone is unmatched.", text: "It genuinely looks like a piece of modern sculpture on my bedside table. The acoustic resonance is completely different from buzzers — so deep, so quiet.", date: "2 days ago" },
-    { id: 2, author: "Pooja M.", verified: true, rating: 5, title: "So discreet and silky smooth.", text: "The liquid silicone feels like velvet against skin. The plain shipping box gave me total peace of mind. Truly feels like luxury skincare for your soul.", date: "1 week ago" },
-    { id: 3, author: "Rhea K.", verified: true, rating: 5, title: "Rhode-level design discipline.", text: "The soft blush hue and weight in hand feel so intentional. 10/10 recommendation for anyone who values understated beauty.", date: "2 weeks ago" }
+    { id: 1, author: "Tara S.", verified: true, rating: 5, title: "Quiet enough to keep beside the bed.", text: "Low, steady vibration without harsh buzzing, and the matte finish feels effortless to hold and clean.", date: "2 days ago" },
+    { id: 2, author: "Pooja M.", verified: true, rating: 5, title: "Delivered in a completely plain parcel.", text: "The outer box had no product labels or branding anywhere, and the soft silicone warms to skin temperature quickly.", date: "1 week ago" },
+    { id: 3, author: "Rhea K.", verified: true, rating: 5, title: "Simple controls, no guesswork.", text: "One button on the device handles everything cleanly, and the magnetic USB cable snaps right in to recharge.", date: "2 weeks ago" }
   ];
 
   // Active product determination
@@ -14702,43 +14675,60 @@ function _F() {
                     className: "text-center mb-8 sm:mb-12 relative z-10",
                     style: { marginBottom: "2.5rem" },
                     children: [
-                      v.jsx("span", {
-                        className: "text-[11px] sm:text-xs font-mono font-bold tracking-[0.28em] text-[#f82793] uppercase mb-2 inline-block",
-                        children: "ENGINEERED FOR MODERN INTIMACY"
-                      }),
                       v.jsx("h3", {
                         className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0e0c12]",
                         style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
-                        children: "Thoughtful by Design."
+                        children: "Thoughtful by design."
                       })
                     ]
                   }),
                   v.jsx("div", {
                     className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-left items-stretch",
-                    children: [
+                    children: (cur.id === "plz-pebble" ? [
+                      {
+                        icon: "🎀",
+                        title: "Adjustable Heart-Buckle Fit",
+                        desc: "Breathable elastic waist and bikini straps adjust securely to hold the frosted silicone pad comfortably in place."
+                      },
+                      {
+                        icon: "📡",
+                        title: "Wireless Pebble Remote",
+                        desc: "Cycle modes smoothly with one hand or pass control to a partner from across the room."
+                      },
+                      {
+                        icon: "✨",
+                        title: "Frosted Liquid Silicone",
+                        desc: "Dual-contour body-safe translucent silicone over a luminous pink core that stays gentle against skin."
+                      },
+                      {
+                        icon: "⚡",
+                        title: "Magnetic USB Recharge",
+                        desc: "Snap-on 2-pin USB charger and single recessed power button keep setup simple and travel-ready."
+                      }
+                    ] : [
                       {
                         icon: "🔇",
                         title: "Sub-28dB Acoustic Core",
-                        desc: "Whisper-quiet acoustic dampening engineered for total personal discretion and peaceful unwinding."
+                        desc: "Whisper-quiet motor engineering built for personal discretion and calm unwinding."
                       },
                       {
                         icon: "💧",
                         title: "100% IPX7 Waterproof",
-                        desc: "Hermetically sealed seamless unibody fully submersible up to 1 meter for bath and shower rituals."
+                        desc: "Hermetically sealed body fully submersible up to 1 meter for bath use and simple rinsing."
                       },
                       {
                         icon: "✨",
                         title: "Medical-Grade Silicone",
-                        desc: "100% hypoallergenic, non-porous liquid silicone with silky velvet-touch warmth against skin."
+                        desc: "Non-porous, hypoallergenic liquid silicone with a matte finish that warms quickly to skin."
                       },
                       {
                         icon: "⚡",
                         title: "Magnetic Rapid Dock",
-                        desc: "Hermetic gold-plated contact charging delivering 90+ minutes of continuous uninterrupted ritual."
+                        desc: "Sealed 2-pin magnetic USB charging delivers 90+ minutes of run time per full charge."
                       }
-                    ].map((feat, idx) => v.jsxs("div", {
+                    ]).map((feat, idx) => v.jsxs("div", {
                       key: idx,
-                      className: "p-6 rounded-3xl space-y-2.5 transition-all duration-300 hover:-translate-y-1.5 shadow-md group flex flex-col justify-between",
+                      className: "p-6 rounded-3xl space-y-2.5 transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between",
                       style: {
                         background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
                         border: "1px solid rgba(14, 12, 18, 0.09)",
@@ -14770,14 +14760,10 @@ function _F() {
                     className: "text-center mb-8 sm:mb-12 relative z-10",
                     style: { marginBottom: "2.5rem" },
                     children: [
-                      v.jsx("span", {
-                        className: "text-[11px] sm:text-xs font-mono font-bold tracking-[0.28em] text-[#f82793] uppercase mb-2 inline-block",
-                        children: "VERIFIED CLIENT RITUALS"
-                      }),
                       v.jsx("h3", {
                         className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0e0c12]",
                         style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
-                        children: "what intimacy feels like."
+                        children: "What buyers say."
                       })
                     ]
                   }),
@@ -14785,7 +14771,7 @@ function _F() {
                     className: "grid grid-cols-1 md:grid-cols-3 gap-5 text-left items-stretch",
                     children: reviews.map(rev => v.jsxs("div", {
                       key: rev.id,
-                      className: "p-6 rounded-3xl space-y-3 shadow-md flex flex-col justify-between",
+                      className: "p-6 rounded-3xl space-y-3 flex flex-col justify-between",
                       style: {
                         background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
                         border: "1px solid rgba(14, 12, 18, 0.09)",
@@ -15101,14 +15087,15 @@ function _F() {
                 },
                 children: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((loopIdx) => v.jsxs("div", {
                   key: loopIdx,
-                  className: "flex items-center gap-4 sm:gap-6 px-4 sm:px-6 shrink-0 font-mono font-extrabold text-[14.5px] sm:text-[16.5px] md:text-[17.5px] tracking-[0.16em] uppercase text-[#f82793]",
+                  className: "flex items-center gap-4 sm:gap-6 px-4 sm:px-6 shrink-0 font-bold text-[14.5px] sm:text-[16px] tracking-[0.06em] text-[#a80b5b]",
+                  style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
                   children: [
                     v.jsx("img", {
                       src: "/assets/pink-dolphin.png",
                       alt: "dolphin",
                       className: "plezzy-marquee-dolphin h-5 sm:h-6 w-auto inline-block object-contain shrink-0 select-none pointer-events-none"
                     }),
-                    v.jsx("span", { className: "font-black tracking-[0.16em]", children: "COD & Discreet Delivery" })
+                    v.jsx("span", { className: "font-bold tracking-[0.04em]", children: "COD & Discreet Delivery" })
                   ]
                 }))
               })
@@ -15128,8 +15115,8 @@ function _F() {
                     children: [
                       v.jsx("h2", {
                         className: "plezzy-editorial-title",
-                        style: { color: "#f82793", textShadow: "none" },
-                        children: "Temptations💦"
+                        style: { color: "#cc0e71", textShadow: "none" },
+                        children: "Temptations"
                       })
                     ]
                   })
@@ -15377,9 +15364,11 @@ function _F() {
                             className: "font-black uppercase tracking-tight text-white m-0",
                             style: {
                               fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
-                              fontSize: "clamp(2.75rem, 5.5vw, 4.75rem)",
-                              lineHeight: "0.95",
+                              fontSize: "clamp(1.85rem, 4.6vw, 4.5rem)",
+                              lineHeight: "0.96",
                               letterSpacing: "-0.03em",
+                              maxWidth: "100%",
+                              overflowWrap: "break-word",
                               textShadow: "0 2px 24px rgba(0,0,0,0.8)"
                             },
                             children: "LUXE"
@@ -15451,9 +15440,11 @@ function _F() {
                             className: "font-black uppercase tracking-tight text-white m-0",
                             style: {
                               fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
-                              fontSize: "clamp(2.75rem, 5.5vw, 4.75rem)",
-                              lineHeight: "0.95",
+                              fontSize: "clamp(1.75rem, 4.6vw, 4.4rem)",
+                              lineHeight: "0.96",
                               letterSpacing: "-0.03em",
+                              maxWidth: "100%",
+                              overflowWrap: "break-word",
                               textShadow: "0 2px 24px rgba(0,0,0,0.8)"
                             },
                             children: "STANDARD"
@@ -15511,40 +15502,20 @@ function _F() {
                     className: "flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-black/10 text-left",
                     children: [
                       v.jsxs("div", {
-                        className: "space-y-2 max-w-2xl",
+                        className: "space-y-1.5 max-w-2xl",
                         children: [
-                          v.jsx("span", {
-                            className: "inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-[0.22em]",
-                            style: {
-                              backgroundColor: "rgba(248, 39, 147, 0.08)",
-                              border: "1px solid rgba(248, 39, 147, 0.3)",
-                              color: "#d6006f"
-                            },
-                            children: `PLEZZY SOUNDROOM • ${PLEZZY_INTIMATE_TRACKS.length} TRACKS`
-                          }),
-                          v.jsxs("h2", {
-                            className: "font-extrabold tracking-tight text-[#0e0c12] uppercase leading-none pt-1",
+                          v.jsx("h2", {
+                            className: "font-extrabold tracking-tight text-[#0e0c12] leading-none",
                             style: {
                               fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
-                              fontSize: "clamp(1.85rem, 4vw, 3rem)",
+                              fontSize: "clamp(1.85rem, 4vw, 2.85rem)",
                               letterSpacing: "-0.035em"
                             },
-                            children: [
-                              "LOVE ",
-                              v.jsx("span", {
-                                className: "font-serif italic font-normal lowercase",
-                                style: {
-                                  fontFamily: "'Cormorant Garamond', Georgia, serif",
-                                  color: "#f82793",
-                                  fontSize: "clamp(2.15rem, 4.4vw, 3.35rem)"
-                                },
-                                children: "music."
-                              })
-                            ]
+                            children: "Love Music"
                           }),
                           v.jsx("p", {
                             className: "text-xs sm:text-sm text-[#5a5662] leading-relaxed",
-                            children: "Set the mood with curated slow-burn R&B, candlelight ambient grooves, and deep nocturnal mixes streamed straight from YouTube."
+                            children: `${PLEZZY_INTIMATE_TRACKS.length} curated YouTube tracks of slow R&B, candlelight ambience, and late-night mixes.`
                           })
                         ]
                       }),
@@ -15552,10 +15523,10 @@ function _F() {
                       v.jsxs("a", {
                         href: "/music",
                         onClick: (e) => navigateToMusic(e),
-                        className: "plezzy-love-music-cta inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#f82793] hover:bg-[#d41c7b] text-white font-extrabold text-xs uppercase tracking-[0.14em] transition-all shrink-0 cursor-pointer self-start md:self-end",
-                        style: { boxShadow: "none" },
+                        className: "plezzy-love-music-cta inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#cc0e71] hover:bg-[#a80b5b] text-white font-bold text-xs tracking-wide transition-all shrink-0 cursor-pointer self-start md:self-end",
+                        style: { backgroundColor: "#cc0e71", color: "#ffffff", boxShadow: "none" },
                         children: [
-                          v.jsx("span", { children: "OPEN LOVE MUSIC" }),
+                          v.jsx("span", { children: "Open Love Music" }),
                           v.jsx("span", { children: "→" })
                         ]
                       })
@@ -15607,8 +15578,8 @@ function _F() {
                                 ]
                               }),
                               v.jsx("span", {
-                                className: "font-mono text-[9.5px] font-bold uppercase tracking-widest block mb-1",
-                                style: { color: "#d6006f" },
+                                className: "text-[11px] font-semibold block mb-1",
+                                style: { color: "#cc0e71" },
                                 children: track.categoryLabel
                               }),
                               v.jsx("h3", {
@@ -15626,40 +15597,23 @@ function _F() {
                             style: { borderTop: "1px solid rgba(14, 12, 18, 0.08)" },
                             children: [
                               v.jsx("span", {
-                                className: "font-mono text-[10px] uppercase tracking-wider text-[#67645e] truncate",
+                                className: "text-[11px] font-medium text-[#5a5662] truncate",
                                 children: track.mood
                               }),
                               v.jsx("span", {
-                                className: "px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider shrink-0",
+                                className: "px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0",
                                 style: {
                                   backgroundColor: "#f4f2f6",
                                   color: "#0e0c12",
                                   border: "1px solid rgba(14, 12, 18, 0.14)"
                                 },
-                                children: "PLAY ↗"
+                                children: "Play"
                               })
                             ]
                           })
                         ]
                       })
                     )
-                  }),
-
-                  v.jsx("div", {
-                    className: "mt-6 flex justify-center",
-                    children: v.jsxs("a", {
-                      href: "/music",
-                      onClick: (e) => navigateToMusic(e),
-                      className: "w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-white hover:bg-[#f82793] text-[#0e0c12] hover:text-white font-extrabold text-xs uppercase tracking-[0.14em] transition-all cursor-pointer",
-                      style: {
-                        border: "1.5px solid rgba(14, 12, 18, 0.18)",
-                        boxShadow: "none"
-                      },
-                      children: [
-                        v.jsx("span", { children: `EXPLORE ALL ${PLEZZY_INTIMATE_TRACKS.length} TRACKS IN LOVE MUSIC` }),
-                        v.jsx("span", { children: "→" })
-                      ]
-                    })
                   })
                 ]
               })
@@ -15700,16 +15654,17 @@ function _F() {
               id: "newsletter",
               className: "max-w-3xl mx-auto px-4 sm:px-8 py-16 text-center select-none",
               children: v.jsxs("div", {
-                className: "p-8 sm:p-14 rounded-3xl bg-[#faf8fb] backdrop-blur-2xl border border-black/10 shadow-xl space-y-4",
+                className: "p-8 sm:p-14 rounded-3xl bg-[#faf8fb] border border-black/10 space-y-4",
+                style: { boxShadow: "none" },
                 children: [
                   v.jsx("h3", {
-                    className: "text-2xl sm:text-3xl font-extrabold text-[#0e0c12] tracking-tight uppercase",
+                    className: "text-2xl sm:text-3xl font-extrabold text-[#0e0c12] tracking-tight",
                     style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" },
-                    children: "STAY IN THE LOOP."
+                    children: "Stay in the loop"
                   }),
                   v.jsx("p", {
                     className: "text-xs sm:text-sm text-[#5a5662] max-w-md mx-auto leading-relaxed",
-                    children: "New drops, private offers and things worth knowing."
+                    children: "New editions, member offers, and essentials worth knowing."
                   }),
                   newsletterSubmitted ? (
                     v.jsxs("div", {
@@ -15753,24 +15708,27 @@ function _F() {
                         v.jsx("input", {
                           type: "email",
                           required: true,
+                          "aria-label": "Email address",
+                          autoComplete: "email",
                           disabled: isSubmittingNewsletter,
                           value: newsletterEmail,
                           onChange: (e) => setNewsletterEmail(e.target.value),
                           placeholder: "Email address",
-                          className: "w-full sm:flex-1 bg-white border border-black/15 rounded-full px-5 py-3 text-xs text-[#0e0c12] placeholder:text-black/40 focus:outline-none focus:border-[#f82793]"
+                          className: "w-full sm:flex-1 bg-white border border-black/15 rounded-full px-5 py-3 text-xs text-[#0e0c12] placeholder:text-black/45 focus:outline-none focus:border-[#cc0e71]"
                         }),
                         v.jsx("button", {
                           type: "submit",
                           disabled: isSubmittingNewsletter,
-                          className: "w-full sm:w-auto px-7 py-3 rounded-full bg-[#f82793] text-white hover:bg-[#d41c7b] font-extrabold uppercase text-xs tracking-wider transition-all duration-300 shrink-0 cursor-pointer shadow-lg shadow-[#f82793]/35 disabled:opacity-60",
-                          children: isSubmittingNewsletter ? "JOINING..." : "JOIN PLEZZY"
+                          className: "w-full sm:w-auto px-7 py-3 rounded-full bg-[#cc0e71] text-white hover:bg-[#a80b5b] font-bold text-xs tracking-wide transition-colors duration-200 shrink-0 cursor-pointer disabled:opacity-60",
+                          style: { backgroundColor: "#cc0e71", color: "#ffffff", boxShadow: "none" },
+                          children: isSubmittingNewsletter ? "Subscribing..." : "Subscribe"
                         })
                       ]
                     })
                   ),
                   v.jsx("p", {
-                    className: "text-[10px] text-[#7a7682] pt-1",
-                    children: "100% confidential. No sensitive billing markers. Unsubscribe anytime."
+                    className: "text-[11px] text-[#5a5662] pt-1",
+                    children: "Discreet updates only — we send your 10% welcome code immediately. Unsubscribe anytime."
                   })
                 ]
               })
@@ -15798,22 +15756,22 @@ function _F() {
               children:
                 v.jsxs("div", {
                   className: "relative z-10 space-y-4 max-w-4xl mx-auto", children: [
-                    v.jsx("p", {
-                      className: "text-base sm:text-xl font-light tracking-tight text-[#67645e] pb-2",
+                    v.jsxs("p", {
+                      className: "text-base sm:text-xl font-normal tracking-tight text-[#5a5662] pb-2",
                       children: [
-                        "Why so serious? Let's make flare-ups ",
-                        v.jsx("span", { className: "font-serif italic font-normal text-[#f82793]", children: "fun instead." })
+                        "No awkward scripts. ",
+                        v.jsx("span", { className: "font-semibold text-[#cc0e71]", children: "Just better nights." })
                       ]
                     }),
                     v.jsx("h2", {
                       className: "giant-wordmark select-none",
-                      style: { color: "#f82793", textShadow: "none" },
+                      style: { color: "#cc0e71", textShadow: "none" },
                       children: "plezzy"
                     }),
                     v.jsx("p", {
-                      className: "text-sm sm:text-base md:text-lg uppercase tracking-[0.28em] font-mono font-bold",
-                      style: { color: "#f82793", textShadow: "none" },
-                      children: "everyday essentials, done well."
+                      className: "text-sm sm:text-base md:text-lg tracking-[0.04em] font-semibold",
+                      style: { color: "#cc0e71", textShadow: "none" },
+                      children: "Everyday essentials, done well."
                     })
                   ]
                 })
@@ -15843,8 +15801,8 @@ function _F() {
                         v.jsxs("div", {
                           className: "flex items-center gap-2.5",
                           children: [
-                            v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#f82793] shadow-[0_0_10px_#f82793]" }),
-                            v.jsx("span", { className: "text-xs font-mono uppercase tracking-[0.24em] text-[#0e0c12] font-bold", children: "The Plezzy Discretion Standards" })
+                            v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#cc0e71]" }),
+                            v.jsx("span", { className: "text-sm font-bold text-[#0e0c12]", children: "Discretion Standards" })
                           ]
                         }),
                         v.jsx("span", { className: "hidden sm:inline-block text-[11.5px] text-[#67645e] tracking-wider font-medium", children: "Standard on Every Order • 100% Confidential" })
