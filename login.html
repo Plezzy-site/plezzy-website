@@ -37,8 +37,8 @@
       }
       body {
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        background: #ffffff;
-        color: #111111;
+        background: #fdf9fb;
+        color: #2c2128;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
@@ -82,12 +82,12 @@
         width: 100%;
         max-width: 440px;
         background: #ffffff;
-        border: 1.5px solid rgba(14, 12, 18, 0.14);
+        border: 1px solid rgba(120, 74, 96, 0.12);
         backdrop-filter: blur(28px);
         -webkit-backdrop-filter: blur(28px);
-        border-radius: 32px;
+        border-radius: 36px;
         padding: 40px 32px;
-        box-shadow: none !important;
+        box-shadow: 0 16px 42px -20px rgba(138, 72, 102, 0.16) !important;
         text-align: center;
         animation: fadeInCard 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       }
@@ -107,7 +107,7 @@
         font-size: 34px;
         font-weight: 800;
         letter-spacing: -0.04em;
-        color: #f82793;
+        color: #ad3a68;
         text-decoration: none;
         line-height: 1;
         margin-bottom: 12px;
@@ -120,11 +120,11 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 4px 12px;
+        padding: 5px 14px;
         border-radius: 9999px;
-        background: rgba(248, 39, 147, 0.08);
-        border: 1px solid rgba(248, 39, 147, 0.28);
-        color: #e0157e;
+        background: #f8eff3;
+        border: 1px solid rgba(173, 58, 104, 0.22);
+        color: #87244b;
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.04em;
@@ -191,7 +191,7 @@
         width: 100%;
         padding: 15px 24px;
         border-radius: 9999px;
-        background: linear-gradient(135deg, #fba18c 0%, #ff5297 45%, #e60067 100%);
+        background: #ad3a68;
         border: none;
         color: #ffffff;
         font-family: inherit;
@@ -199,7 +199,7 @@
         font-weight: 700;
         cursor: pointer;
         box-shadow: none !important;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -207,7 +207,8 @@
         margin-top: 24px;
       }
       .btn-primary:hover:not(:disabled) {
-        transform: translateY(-1px) scale(1.02);
+        background: #942c56;
+        transform: translateY(-1px);
         box-shadow: none !important;
       }
       .btn-primary:active:not(:disabled) {
@@ -395,34 +396,34 @@
     .plezzy-land-ticker-top {
       width: 100%;
       overflow: hidden;
-      background-color: #f6f4f7;
-      border-bottom: 1px solid rgba(14, 12, 18, 0.1);
+      background-color: #f8eff3;
+      border-bottom: 1px solid rgba(120, 74, 96, 0.1);
       padding: 10px 0;
       flex-shrink: 0;
     }
     .plezzy-land-ticker-bottom {
       width: 100%;
       overflow: hidden;
-      background-color: #cc0e71;
-      border-top: 1px solid rgba(14, 12, 18, 0.08);
+      background-color: #ad3a68;
+      border-top: 1px solid rgba(120, 74, 96, 0.1);
       padding: 10px 0;
       flex-shrink: 0;
     }
     .plezzy-land-track-fwd {
       display: flex;
       width: max-content;
-      animation: plezzyLandMarqueeFwd 28s linear infinite;
+      animation: plezzyLandMarqueeFwd 34s linear infinite;
       font-size: clamp(11px, 0.95vw, 13px);
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #0e0c12;
+      color: #2c2128;
       white-space: nowrap;
     }
     .plezzy-land-track-rev {
       display: flex;
       width: max-content;
-      animation: plezzyLandMarqueeRev 24s linear infinite;
+      animation: plezzyLandMarqueeRev 30s linear infinite;
       font-size: clamp(11px, 0.95vw, 13px);
       font-weight: 700;
       letter-spacing: 0.1em;
@@ -444,11 +445,12 @@
       display: inline-flex;
       align-items: center;
       padding: clamp(5px, 0.65vw, 9px) clamp(12px, 1.25vw, 18px);
-      border: 1px solid rgba(248, 39, 147, 0.65);
-      background-color: rgba(248, 39, 147, 0.08);
-      font-size: clamp(15px, 1.45vw, 20px);
+      border: 1px solid rgba(173, 58, 104, 0.22);
+      background-color: #f7e5ed;
+      border-radius: 9999px;
+      font-size: clamp(14px, 1.3vw, 18px);
       font-weight: 700;
-      color: #0e0c12;
+      color: #87244b;
       letter-spacing: -0.015em;
       line-height: 1.2;
     }
@@ -465,7 +467,7 @@
     }
     .plezzy-land-echo-top {
       color: transparent;
-      -webkit-text-stroke: 1px rgba(14, 12, 18, 0.22);
+      -webkit-text-stroke: 1px rgba(44, 33, 40, 0.12);
       font-weight: 700;
       font-size: clamp(1.45rem, 5.2vw, 4.3rem);
       line-height: 0.9;
@@ -475,7 +477,7 @@
     }
     .plezzy-land-hero {
       margin: 0;
-      color: #0e0c12;
+      color: #2c2128;
       font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-weight: 700;
       font-size: clamp(3.3rem, 13.5vw, 10.75rem);
@@ -489,13 +491,14 @@
       display: inline-block;
       width: 0.15em;
       height: 0.15em;
-      background-color: #f82793;
+      background-color: #d4789c;
+      border-radius: 9999px;
       margin-left: 0.04em;
       vertical-align: baseline;
     }
     .plezzy-land-echo-bot {
       color: transparent;
-      -webkit-text-stroke: 1px rgba(248, 39, 147, 0.52);
+      -webkit-text-stroke: 1px rgba(173, 58, 104, 0.30);
       font-weight: 700;
       font-size: clamp(1.45rem, 5.2vw, 4.3rem);
       line-height: 0.9;
@@ -506,7 +509,7 @@
     }
     .plezzy-land-tagline {
       margin: clamp(16px, 2.8vh, 32px) 0 0 0;
-      color: #0e0c12;
+      color: #3d3038;
       font-weight: 400;
       font-size: clamp(1.15rem, 2.05vw, 1.85rem);
       line-height: 1.24;
@@ -523,10 +526,10 @@
     }
     #plezzy-age-confirm-btn {
       padding: clamp(12px, 1.35vw, 17px) clamp(32px, 4.2vw, 56px);
-      background-color: #cc0e71;
+      background-color: #ad3a68;
       color: #ffffff;
       border: none;
-      border-radius: 0;
+      border-radius: 9999px;
       font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-size: clamp(15px, 1.35vw, 18px);
       font-weight: 700;
@@ -538,7 +541,7 @@
       transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
     }
     #plezzy-age-confirm-btn:hover {
-      background-color: #a80b5b;
+      background-color: #942c56;
       transform: translateY(-1px);
     }
     #plezzy-age-confirm-btn:active {
@@ -616,13 +619,13 @@
     }
   </style>
   <div id="plezzy-age-gate-overlay"
-    style="display: flex; position: fixed; inset: 0; z-index: 999999; width: 100%; height: 100dvh; min-height: 100vh; background-color: #ffffff; flex-direction: column; justify-content: space-between; overflow: hidden; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; user-select: none;">
+    style="display: flex; position: fixed; inset: 0; z-index: 999999; width: 100%; height: 100dvh; min-height: 100vh; background-color: #fdf9fb; flex-direction: column; justify-content: space-between; overflow: hidden; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; user-select: none;">
 
     <!-- Top Ticker Strip -->
     <div class="plezzy-land-ticker-top">
       <div class="plezzy-land-track-fwd">
-        <span style="padding-right: 28px;">21+ only <span style="color:#cc0e71; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#cc0e71; margin: 0 10px;">✦</span> Shop now <span style="color:#cc0e71; margin: 0 10px;">✦</span> 21+ only <span style="color:#cc0e71; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#cc0e71; margin: 0 10px;">✦</span> Shop now <span style="color:#cc0e71; margin: 0 10px;">✦</span></span>
-        <span style="padding-right: 28px;" aria-hidden="true">21+ only <span style="color:#cc0e71; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#cc0e71; margin: 0 10px;">✦</span> Shop now <span style="color:#cc0e71; margin: 0 10px;">✦</span> 21+ only <span style="color:#cc0e71; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#cc0e71; margin: 0 10px;">✦</span> Shop now <span style="color:#cc0e71; margin: 0 10px;">✦</span></span>
+        <span style="padding-right: 28px;">21+ only <span style="color:#ad3a68; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad3a68; margin: 0 10px;">✦</span> Shop now <span style="color:#ad3a68; margin: 0 10px;">✦</span> 21+ only <span style="color:#ad3a68; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad3a68; margin: 0 10px;">✦</span> Shop now <span style="color:#ad3a68; margin: 0 10px;">✦</span></span>
+        <span style="padding-right: 28px;" aria-hidden="true">21+ only <span style="color:#ad3a68; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad3a68; margin: 0 10px;">✦</span> Shop now <span style="color:#ad3a68; margin: 0 10px;">✦</span> 21+ only <span style="color:#ad3a68; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad3a68; margin: 0 10px;">✦</span> Shop now <span style="color:#ad3a68; margin: 0 10px;">✦</span></span>
       </div>
     </div>
 

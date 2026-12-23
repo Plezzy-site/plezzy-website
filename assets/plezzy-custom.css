@@ -4417,3 +4417,337 @@ input:focus-visible,
     font-size: 13.5px !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   VERY SOFT SILK & DUSTY-ROSE DESIGN SYSTEM OVERHAUL (v117)
+   Plush petal-ivory grounds, muted dusty-rose accents (WCAG AA >= 5.3:1),
+   warm espresso-plum ink, pillow-rounded corners, and gentle motion.
+   ═══════════════════════════════════════════════════════════════════════ */
+:root {
+  --plezzy-soft-bg: #fdf9fb;
+  --plezzy-soft-surface: #ffffff;
+  --plezzy-soft-blush: #f8eff3;
+  --plezzy-soft-blush-deep: #f4e1ea;
+  --plezzy-soft-ink: #2c2128;
+  --plezzy-soft-muted: #65545f;
+  --plezzy-soft-rose: #ad3a68;
+  --plezzy-soft-rose-hover: #942c56;
+  --plezzy-soft-rose-deep: #87244b;
+  --plezzy-soft-border: rgba(120, 74, 96, 0.11);
+  --plezzy-soft-border-hover: rgba(173, 58, 104, 0.34);
+  --plezzy-soft-glow: 0 12px 32px -18px rgba(138, 72, 102, 0.14);
+}
+
+html,
+body,
+#root,
+.plezzy-app-container,
+#plezzy-editorial-products-grid,
+.plezzy-editorial-grid-section,
+.plezzy-collections-page,
+.plezzy-cart-page,
+.plezzy-account-page,
+.plezzy-music-page {
+  background-color: var(--plezzy-soft-bg) !important;
+  background: var(--plezzy-soft-bg) !important;
+  color: var(--plezzy-soft-ink) !important;
+}
+
+#plezzy-circular-categories-row {
+  background: var(--plezzy-soft-bg) !important;
+}
+
+/* Soft Frosted Petal Header */
+header.header-pdp,
+header.nav-scrolled,
+header {
+  background: rgba(253, 249, 251, 0.88) !important;
+  background-color: rgba(253, 249, 251, 0.88) !important;
+  border-bottom: 1px solid var(--plezzy-soft-border) !important;
+  color: var(--plezzy-soft-ink) !important;
+}
+
+.plezzy-header-account-btn,
+.plezzy-header-cart-btn,
+.plezzy-header-search-btn,
+.plezzy-header-menu-btn {
+  border-color: var(--plezzy-soft-border) !important;
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  color: var(--plezzy-soft-ink) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.plezzy-header-account-btn:hover,
+.plezzy-header-cart-btn:hover,
+.plezzy-header-search-btn:hover,
+.plezzy-header-menu-btn:hover {
+  background-color: var(--plezzy-soft-blush) !important;
+  border-color: var(--plezzy-soft-border-hover) !important;
+}
+
+/* Soft Dusty-Rose Tailwind & Brand Accents (Accessible >= 5.3:1) */
+.bg-\[\#f82793\],
+[class~="bg-[#f82793]"],
+.bg-\[\#cc0e71\],
+[class~="bg-[#cc0e71]"],
+.plezzy-cart-empty-btn,
+a.plezzy-cart-empty-btn,
+.plezzy-cart-checkout-btn,
+button.plezzy-cart-checkout-btn,
+.plezzy-qty-pill {
+  background-color: var(--plezzy-soft-rose) !important;
+  background: var(--plezzy-soft-rose) !important;
+  color: #ffffff !important;
+}
+.hover\:bg-\[\#d41c7b\]:hover,
+[class~="hover:bg-[#d41c7b]"]:hover,
+.hover\:bg-\[\#a80b5b\]:hover,
+[class~="hover:bg-[#a80b5b]"]:hover,
+.plezzy-cart-empty-btn:hover,
+a.plezzy-cart-empty-btn:hover,
+.plezzy-cart-checkout-btn:hover,
+button.plezzy-cart-checkout-btn:hover {
+  background-color: var(--plezzy-soft-rose-hover) !important;
+  background: var(--plezzy-soft-rose-hover) !important;
+  color: #ffffff !important;
+}
+.text-\[\#f82793\],
+[class~="text-[#f82793]"],
+.text-\[\#cc0e71\],
+[class~="text-[#cc0e71]"] {
+  color: var(--plezzy-soft-rose-deep) !important;
+}
+.border-\[\#f82793\],
+[class~="border-[#f82793]"],
+.border-\[\#cc0e71\],
+[class~="border-[#cc0e71]"] {
+  border-color: rgba(173, 58, 104, 0.35) !important;
+}
+
+/* Soft Editorial Hero Frame */
+#hero {
+  border-radius: 0 0 32px 32px !important;
+  overflow: hidden !important;
+}
+#hero-explore-btn,
+#hero-left-content button {
+  background: rgba(255, 250, 252, 0.94) !important;
+  color: var(--plezzy-soft-ink) !important;
+  border: 1px solid rgba(120, 74, 96, 0.14) !important;
+  border-radius: 9999px !important;
+  box-shadow: var(--plezzy-soft-glow) !important;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#hero-explore-btn:hover,
+#hero-left-content button:hover {
+  background: var(--plezzy-soft-rose) !important;
+  border-color: var(--plezzy-soft-rose) !important;
+  color: #ffffff !important;
+}
+
+/* Warm Silk Ticker Strip */
+#plezzy-ticker-marquee-bar {
+  background: linear-gradient(135deg, #fbf4f7 0%, #ffffff 48%, #f7edf2 100%) !important;
+  background-color: #fbf4f7 !important;
+  border-top: 1px solid var(--plezzy-soft-border) !important;
+  border-bottom: 1px solid var(--plezzy-soft-border) !important;
+}
+#plezzy-ticker-marquee-bar .whitespace-nowrap {
+  animation: marquee 14s linear infinite !important;
+}
+#plezzy-ticker-marquee-bar div,
+#plezzy-ticker-marquee-bar span {
+  color: var(--plezzy-soft-rose-deep) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+}
+
+/* Soft Tactile Bento & Collection Cards */
+.plezzy-editorial-title {
+  color: var(--plezzy-soft-rose-deep) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+.plezzy-bento-card,
+.plezzy-collection-card {
+  border-radius: 28px !important;
+  background-color: var(--plezzy-soft-surface) !important;
+  background: var(--plezzy-soft-surface) !important;
+  border: 1px solid var(--plezzy-soft-border) !important;
+  box-shadow: var(--plezzy-soft-glow) !important;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease !important;
+}
+.plezzy-bento-card:hover,
+.plezzy-collection-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: var(--plezzy-soft-border-hover) !important;
+  box-shadow: 0 16px 38px -18px rgba(138, 72, 102, 0.18) !important;
+}
+.plezzy-bento-image-wrap {
+  background-color: var(--plezzy-soft-blush) !important;
+}
+.plezzy-bento-bottom-panel {
+  background-color: var(--plezzy-soft-surface) !important;
+  border-top: 1px solid rgba(120, 74, 96, 0.08) !important;
+  color: var(--plezzy-soft-ink) !important;
+  padding: 16px 20px 18px 20px !important;
+}
+.plezzy-bento-product-name {
+  color: var(--plezzy-soft-ink) !important;
+}
+.plezzy-bento-price {
+  color: var(--plezzy-soft-ink) !important;
+}
+.plezzy-bento-compare {
+  color: rgba(101, 84, 95, 0.6) !important;
+}
+.plezzy-bento-badge {
+  background: var(--plezzy-soft-blush-deep) !important;
+  background-color: var(--plezzy-soft-blush-deep) !important;
+  color: var(--plezzy-soft-rose-deep) !important;
+  border: 1px solid rgba(173, 58, 104, 0.2) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+  border-radius: 9999px !important;
+}
+.plezzy-bento-rating {
+  background: rgba(255, 252, 253, 0.94) !important;
+  border: 1px solid var(--plezzy-soft-border) !important;
+  color: var(--plezzy-soft-ink) !important;
+}
+.plezzy-bento-add-btn {
+  background: var(--plezzy-soft-blush) !important;
+  background-color: var(--plezzy-soft-blush) !important;
+  color: var(--plezzy-soft-rose-deep) !important;
+  border: 1px solid rgba(173, 58, 104, 0.22) !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em !important;
+}
+.plezzy-bento-add-btn svg {
+  stroke: var(--plezzy-soft-rose-deep) !important;
+}
+.plezzy-bento-add-btn:hover {
+  background: var(--plezzy-soft-rose) !important;
+  background-color: var(--plezzy-soft-rose) !important;
+  border-color: var(--plezzy-soft-rose) !important;
+  color: #ffffff !important;
+}
+.plezzy-bento-add-btn:hover svg {
+  stroke: #ffffff !important;
+}
+.plezzy-divider-line-inner {
+  border-top: 1px solid var(--plezzy-soft-border) !important;
+}
+.plezzy-divider-btn {
+  background-color: var(--plezzy-soft-surface) !important;
+  border: 1px solid var(--plezzy-soft-border) !important;
+  color: var(--plezzy-soft-ink) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  box-shadow: var(--plezzy-soft-glow) !important;
+}
+.plezzy-divider-btn:hover {
+  background-color: var(--plezzy-soft-rose) !important;
+  border-color: var(--plezzy-soft-rose) !important;
+  color: #ffffff !important;
+}
+
+/* Soft Framed Split Editorial (Luxe & Standard) */
+#editorial-collection-split {
+  background-color: var(--plezzy-soft-bg) !important;
+  padding-left: clamp(12px, 2.2vw, 32px) !important;
+  padding-right: clamp(12px, 2.2vw, 32px) !important;
+  box-sizing: border-box !important;
+}
+.split-grid-container {
+  border-radius: 32px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--plezzy-soft-border) !important;
+}
+.plezzy-split-shop-btn {
+  background: rgba(255, 251, 253, 0.94) !important;
+  color: var(--plezzy-soft-ink) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+}
+.plezzy-split-shop-btn:hover,
+.split-panel-editorial:hover .plezzy-split-shop-btn {
+  background: var(--plezzy-soft-rose) !important;
+  background-color: var(--plezzy-soft-rose) !important;
+  border-color: var(--plezzy-soft-rose) !important;
+  color: #ffffff !important;
+}
+
+/* Soft PDP Stage, Arrows & Cards */
+.pdp-stage-media {
+  border-radius: 28px !important;
+  border: 1px solid var(--plezzy-soft-border) !important;
+}
+.pdp-stage-prev,
+.pdp-stage-next,
+.pdp-stage-zoom {
+  background-color: rgba(255, 252, 253, 0.95) !important;
+  border: 1px solid var(--plezzy-soft-border) !important;
+  color: var(--plezzy-soft-ink) !important;
+  box-shadow: var(--plezzy-soft-glow) !important;
+}
+.pdp-stage-prev:hover,
+.pdp-stage-next:hover,
+.pdp-stage-zoom:hover {
+  background-color: var(--plezzy-soft-rose) !important;
+  border-color: var(--plezzy-soft-rose) !important;
+  color: #ffffff !important;
+}
+
+/* Soft Love Music, Trust & Community Cards + Blush Footer */
+.plezzy-music-card,
+.plezzy-love-music-preview-card,
+.plezzy-trust-card {
+  border-radius: 24px !important;
+  border: 1px solid var(--plezzy-soft-border) !important;
+  background-color: var(--plezzy-soft-surface) !important;
+  box-shadow: var(--plezzy-soft-glow) !important;
+}
+.plezzy-music-card:hover,
+.plezzy-love-music-preview-card:hover,
+.plezzy-trust-card:hover {
+  border-color: var(--plezzy-soft-border-hover) !important;
+  transform: translateY(-2px) !important;
+}
+.plezzy-music-card.is-active {
+  border-color: var(--plezzy-soft-rose) !important;
+  background: linear-gradient(155deg, #fbf0f5 0%, #ffffff 100%) !important;
+}
+.community-slide-card {
+  border-radius: 28px !important;
+  border-color: var(--plezzy-soft-border) !important;
+}
+footer {
+  background: #f8f2f5 !important;
+  background-color: #f8f2f5 !important;
+  border-top: 1px solid var(--plezzy-soft-border) !important;
+  color: var(--plezzy-soft-ink) !important;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--plezzy-soft-rose) !important;
+  outline-offset: 2px !important;
+}
+@media (max-width: 768px) {
+  .plezzy-bento-card,
+  .plezzy-collection-card {
+    border-radius: 22px !important;
+  }
+  .plezzy-bento-add-btn {
+    border-radius: 9999px !important;
+    min-height: 36px !important;
+    height: 36px !important;
+  }
+  .split-grid-container {
+    border-radius: 24px !important;
+  }
+}

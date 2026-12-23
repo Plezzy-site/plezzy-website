@@ -10337,7 +10337,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                               onClick: () => applyPromoCode("PLEZZY10"),
                               style: {
                                 backgroundColor: "#fff0f7",
-                                color: "#f82793",
+                                color: "#ad3a68",
                                 border: "1px dashed #f82793"
                               },
                               className: "px-2.5 py-0.5 rounded-md font-mono font-bold text-xs hover:opacity-80 transition-opacity cursor-pointer active:scale-95",
@@ -13204,7 +13204,7 @@ function _F() {
                         fontSize: "clamp(34px, 4.4vw, 50px)",
                         letterSpacing: "-0.05em",
                         lineHeight: "0.95",
-                        color: "#f82793",
+                        color: "#ad3a68",
                         textShadow: "none"
                       },
                       children: "plezzy"
@@ -14346,7 +14346,7 @@ function _F() {
                             children: (cur.id === "plz-pebble" ? [
                               {
                                 icon: "🎀",
-                                color: "#f82793",
+                                color: "#ad3a68",
                                 title: "Wearable Heart Harness"
                               },
                               {
@@ -14377,7 +14377,7 @@ function _F() {
                               },
                               {
                                 icon: "✨",
-                                color: "#f82793",
+                                color: "#ad3a68",
                                 title: "Medical Liquid Silicone"
                               },
                               {
@@ -14967,7 +14967,7 @@ function _F() {
                             height: "76px",
                             minWidth: "76px",
                             minHeight: "76px",
-                            background: "linear-gradient(135deg, #ff4fa7 0%, #f82793 50%, #d6006f 100%)",
+                            background: "linear-gradient(135deg, #f3cddb 0%, #dca0b8 55%, #c57898 100%)",
                             boxShadow: "none",
                             display: "flex",
                             alignItems: "center",
@@ -15115,7 +15115,7 @@ function _F() {
                     children: [
                       v.jsx("h2", {
                         className: "plezzy-editorial-title",
-                        style: { color: "#cc0e71", textShadow: "none" },
+                        style: { color: "#87244b", textShadow: "none" },
                         children: "Temptations"
                       })
                     ]
@@ -15350,7 +15350,7 @@ function _F() {
                         className: "split-overlay absolute inset-0",
                         style: {
                           zIndex: 1,
-                          background: "linear-gradient(to top, rgba(24,4,8,0.96) 0%, rgba(36,6,12,0.68) 35%, rgba(20,4,8,0.2) 60%, rgba(0,0,0,0.35) 100%)",
+                          background: "linear-gradient(to top, rgba(44, 24, 34, 0.84) 0%, rgba(56, 28, 40, 0.48) 38%, rgba(36, 18, 28, 0.14) 68%, rgba(0, 0, 0, 0.08) 100%)",
                           pointerEvents: "none"
                         }
                       }),
@@ -15426,7 +15426,7 @@ function _F() {
                         className: "split-overlay absolute inset-0",
                         style: {
                           zIndex: 1,
-                          background: "linear-gradient(to top, rgba(10,8,8,0.96) 0%, rgba(18,14,14,0.72) 35%, rgba(18,14,14,0.25) 60%, rgba(0,0,0,0.15) 100%)",
+                          background: "linear-gradient(to top, rgba(36, 24, 30, 0.82) 0%, rgba(44, 30, 36, 0.46) 38%, rgba(32, 22, 28, 0.14) 68%, rgba(0, 0, 0, 0.06) 100%)",
                           pointerEvents: "none"
                         }
                       }),
@@ -15492,9 +15492,9 @@ function _F() {
               id: "love-music-home",
               className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 select-none",
               children: v.jsxs("div", {
-                className: "rounded-3xl p-5 sm:p-8 lg:p-10 bg-[#faf8fb] border border-black/12",
+                className: "rounded-[32px] p-5 sm:p-8 lg:p-10 bg-[#f8eff3]",
                 style: {
-                  border: "1px solid rgba(14, 12, 18, 0.12)",
+                  border: "1px solid rgba(120, 74, 96, 0.1)",
                   boxShadow: "none"
                 },
                 children: [
@@ -15523,8 +15523,8 @@ function _F() {
                       v.jsxs("a", {
                         href: "/music",
                         onClick: (e) => navigateToMusic(e),
-                        className: "plezzy-love-music-cta inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#cc0e71] hover:bg-[#a80b5b] text-white font-bold text-xs tracking-wide transition-all shrink-0 cursor-pointer self-start md:self-end",
-                        style: { backgroundColor: "#cc0e71", color: "#ffffff", boxShadow: "none" },
+                        className: "plezzy-love-music-cta inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#ad3a68] hover:bg-[#942c56] text-white font-bold text-xs tracking-wide transition-all shrink-0 cursor-pointer self-start md:self-end",
+                        style: { backgroundColor: "#ad3a68", color: "#ffffff", boxShadow: "none" },
                         children: [
                           v.jsx("span", { children: "Open Love Music" }),
                           v.jsx("span", { children: "→" })
@@ -15565,7 +15565,7 @@ function _F() {
                                       height: "30px",
                                       backgroundColor: "#ffffff",
                                       border: "1px solid rgba(14, 12, 18, 0.16)",
-                                      color: "#f82793",
+                                      color: "#ad3a68",
                                       boxShadow: "none"
                                     },
                                     children: "▶"
@@ -15579,7 +15579,7 @@ function _F() {
                               }),
                               v.jsx("span", {
                                 className: "text-[11px] font-semibold block mb-1",
-                                style: { color: "#cc0e71" },
+                                style: { color: "#87244b" },
                                 children: track.categoryLabel
                               }),
                               v.jsx("h3", {
@@ -15652,10 +15652,10 @@ function _F() {
             // ══════════════════════════════════════════════════════════════
             v.jsx("section", {
               id: "newsletter",
-              className: "max-w-3xl mx-auto px-4 sm:px-8 py-16 text-center select-none",
+              className: "max-w-3xl mx-auto px-4 sm:px-8 py-14 text-center select-none",
               children: v.jsxs("div", {
-                className: "p-8 sm:p-14 rounded-3xl bg-[#faf8fb] border border-black/10 space-y-4",
-                style: { boxShadow: "none" },
+                className: "p-8 sm:p-14 rounded-[32px] bg-[#f8eff3] space-y-4",
+                style: { border: "1px solid rgba(120, 74, 96, 0.1)", boxShadow: "none" },
                 children: [
                   v.jsx("h3", {
                     className: "text-2xl sm:text-3xl font-extrabold text-[#0e0c12] tracking-tight",
@@ -15719,8 +15719,8 @@ function _F() {
                         v.jsx("button", {
                           type: "submit",
                           disabled: isSubmittingNewsletter,
-                          className: "w-full sm:w-auto px-7 py-3 rounded-full bg-[#cc0e71] text-white hover:bg-[#a80b5b] font-bold text-xs tracking-wide transition-colors duration-200 shrink-0 cursor-pointer disabled:opacity-60",
-                          style: { backgroundColor: "#cc0e71", color: "#ffffff", boxShadow: "none" },
+                          className: "w-full sm:w-auto px-7 py-3 rounded-full bg-[#ad3a68] text-white hover:bg-[#942c56] font-bold text-xs tracking-wide transition-colors duration-200 shrink-0 cursor-pointer disabled:opacity-60",
+                          style: { backgroundColor: "#ad3a68", color: "#ffffff", boxShadow: "none" },
                           children: isSubmittingNewsletter ? "Subscribing..." : "Subscribe"
                         })
                       ]
@@ -15747,30 +15747,31 @@ function _F() {
             v.jsx("div", {
               id: "campaign-statement",
               style: {
-                borderRadius: "32px",
+                borderRadius: "36px",
                 overflow: "hidden",
-                background: "radial-gradient(circle at 50% 50%, rgba(248,39,147,0.09) 0%, #faf8fb 76%)",
+                background: "radial-gradient(circle at 50% 50%, rgba(218, 138, 170, 0.18) 0%, #f8eff3 78%)",
+                border: "1px solid rgba(120, 74, 96, 0.1)",
                 boxShadow: "none"
               },
-              className: "mx-3 sm:mx-8 my-12 rounded-3xl backdrop-blur-2xl border border-black/10 py-20 sm:py-28 px-6 text-center overflow-hidden relative select-none",
+              className: "mx-3 sm:mx-8 my-12 rounded-[36px] py-20 sm:py-28 px-6 text-center overflow-hidden relative select-none",
               children:
                 v.jsxs("div", {
                   className: "relative z-10 space-y-4 max-w-4xl mx-auto", children: [
                     v.jsxs("p", {
-                      className: "text-base sm:text-xl font-normal tracking-tight text-[#5a5662] pb-2",
+                      className: "text-base sm:text-xl font-normal tracking-tight text-[#65545f] pb-2",
                       children: [
                         "No awkward scripts. ",
-                        v.jsx("span", { className: "font-semibold text-[#cc0e71]", children: "Just better nights." })
+                        v.jsx("span", { className: "font-semibold text-[#87244b]", children: "Just better nights." })
                       ]
                     }),
                     v.jsx("h2", {
                       className: "giant-wordmark select-none",
-                      style: { color: "#cc0e71", textShadow: "none" },
+                      style: { color: "#ad3a68", textShadow: "none" },
                       children: "plezzy"
                     }),
                     v.jsx("p", {
                       className: "text-sm sm:text-base md:text-lg tracking-[0.04em] font-semibold",
-                      style: { color: "#cc0e71", textShadow: "none" },
+                      style: { color: "#87244b", textShadow: "none" },
                       children: "Everyday essentials, done well."
                     })
                   ]
