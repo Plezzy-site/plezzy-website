@@ -672,13 +672,12 @@
         inset: 0 !important;
         width: 100% !important;
         height: 100% !important;
-        object-fit: contain !important;
-        object-position: top center !important;
+        object-fit: cover !important;
+        object-position: center center !important;
         transform: none !important;
         animation: none !important;
         z-index: 0 !important;
-        image-rendering: -webkit-optimize-contrast !important;
-        image-rendering: crisp-edges !important;
+        image-rendering: auto !important;
       }
       @media (max-width: 768px) {
         #hero {
@@ -698,7 +697,7 @@
           overflow: hidden !important;
         }
         #plezzy-hero-video-banner {
-          content: url('/assets/plezzy-hero-banner-tall.jpg?v=20261205_hero_tulip_v95') !important;
+          content: url('/assets/plezzy-hero-banner-tall.jpg?v=20261227_hero_hd_v122') !important;
           position: absolute !important;
           inset: 0 !important;
           width: 100% !important;
@@ -3205,7 +3204,7 @@
           overflow: hidden !important;
         }
         #plezzy-hero-video-banner {
-          content: url('/assets/plezzy-hero-banner-tall.jpg?v=20261205_hero_tulip_v95') !important;
+          content: url('/assets/plezzy-hero-banner-tall.jpg?v=20261227_hero_hd_v122') !important;
           position: absolute !important;
           inset: 0 !important;
           width: 100% !important;
@@ -4527,6 +4526,48 @@ button.plezzy-cart-checkout-btn:hover {
 #hero {
   border-radius: 0 0 32px 32px !important;
   overflow: hidden !important;
+}
+#hero-headline-wrap {
+  position: absolute !important;
+  top: 23% !important;
+  left: 5.66% !important;
+  z-index: 10 !important;
+  pointer-events: none !important;
+  max-width: 47% !important;
+  animation: heroContentEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+#hero-headline {
+  font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(28px, 5.15vw, 96px) !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  text-shadow: 0 2px 16px rgba(90, 20, 14, 0.12) !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+#hero-headline em {
+  font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-style: italic !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+}
+@media (max-width: 768px) {
+  #hero-headline-wrap {
+    top: 8.5% !important;
+    left: 5.96% !important;
+    max-width: 88% !important;
+  }
+  #hero-headline {
+    font-size: clamp(28px, 8.6vw, 66px) !important;
+    line-height: 1.04 !important;
+  }
 }
 #hero-explore-btn,
 #hero-left-content button {

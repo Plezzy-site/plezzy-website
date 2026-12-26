@@ -15387,20 +15387,23 @@ function _F() {
                   children: [
                     v.jsx("source", {
                       media: "(max-width: 768px)",
-                      srcSet: "/assets/plezzy-hero-banner-tall.jpg?v=20261205_hero_tulip_v95"
+                      srcSet: "/assets/plezzy-hero-banner-tall.jpg?v=20261227_hero_hd_v122"
                     }),
                     v.jsx("img", {
                       id: "plezzy-hero-video-banner",
-                      src: "/assets/plezzy-hero-banner-new.jpg?v=20261205_hero_tulip_v95",
+                      src: "/assets/plezzy-hero-banner-new.jpg?v=20261227_hero_hd_v122",
                       alt: "PLEZZY Feel Good. Feel Everything.",
+                      loading: "eager",
+                      decoding: "async",
+                      fetchPriority: "high",
                       className: "editorial-bw-img w-full h-full select-none",
                       style: {
                         position: "absolute",
                         inset: 0,
                         width: "100%",
                         height: "100%",
-                        objectFit: "contain",
-                        objectPosition: "top center",
+                        objectFit: "cover",
+                        objectPosition: "center center",
                         zIndex: 0
                       }
                     })
@@ -15416,6 +15419,21 @@ function _F() {
                     zIndex: 1,
                     pointerEvents: "none"
                   }
+                }),
+
+                // CRISP VECTOR EDITORIAL HEADLINE (FEEL GOOD. FEEL EVERYTHING.)
+                v.jsx("div", {
+                  id: "hero-headline-wrap",
+                  children: v.jsxs("h1", {
+                    id: "hero-headline",
+                    children: [
+                      "Feel ",
+                      v.jsx("em", { children: "Good." }),
+                      v.jsx("br", {}),
+                      "Feel ",
+                      v.jsx("em", { children: "Everything." })
+                    ]
+                  })
                 }),
 
                 // LOWER-LEFT EDITORIAL CTA BUTTON (EXPLORE NOW)
