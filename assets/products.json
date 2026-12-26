@@ -256,67 +256,73 @@
     "id": "plz-cherry-wand",
     "slug": "rose-rush",
     "name": "Rose Rush",
-    "subtitle": "Sculptural flexible wand in frosted silicone with deep rumbly vibrations",
+    "subtitle": "Frosted translucent curved wand with crimson core & velvety glide",
     "category": "LUX",
     "badge": "30% OFF",
-    "role": "targeted acupressure & whisper-quiet sonic depth",
-    "tagline": "Sculptural flexible wand in frosted silicone with deep rumbly vibrations for pinpoint release.",
-    "priceINR": 3499,
-    "priceUSD": "$42.00",
+    "role": "targeted curved stimulation & velvety frosted-silicone depth",
+    "tagline": "Curved frosted translucent silicone revealing a vibrant crimson core — sculpted for smooth glide, targeted pressure, and effortless solo or shared rituals.",
+    "priceINR": 2999,
+    "priceUSD": "$36.00",
     "rating": 4.9,
     "reviewsCount": 289,
-    "image": "/assets/products/carmine-resonance-wand-main.jpg?v=20261104_bento_new_images_v31",
+    "image": "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121",
     "images": [
       {
-        "src": "/assets/products/carmine-resonance-wand-main.jpg?v=20261104_bento_new_images_v31",
-        "label": "Sculptural Silhouette & Dripping Carmine Glaze"
+        "src": "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121",
+        "label": "Rose Rush — Frosted Translucent Wand with Rose & Petals"
       },
       {
-        "src": "/assets/products/carmine-resonance-wand-macro.jpg",
-        "label": "Contoured Flexible Tip on Violet Velvet"
+        "src": "/assets/products/rose-rush-hands.jpg?v=20261226_rose_rush_v121",
+        "label": "Curved Silhouette & Vivid Crimson Core"
       },
       {
-        "src": "/assets/products/carmine-resonance-wand-detail.jpg",
-        "label": "Ergonomic Neck & Glaze Texture Detail"
+        "src": "/assets/products/rose-rush-rose.jpg?v=20261226_rose_rush_v121",
+        "label": "Velvety Contoured Tip & Floral Editorial"
+      },
+      {
+        "src": "/assets/products/rose-rush-glide.jpg?v=20261226_rose_rush_v121",
+        "label": "Silky Lube-Ready Translucent Finish"
+      },
+      {
+        "src": "/assets/products/rose-rush-fresh.jpg?v=20261226_rose_rush_v121",
+        "label": "Splash-Ready Dewy Silicone Close-Up"
+      },
+      {
+        "src": "/assets/products/rose-rush-angle.jpg?v=20261226_rose_rush_v121",
+        "label": "Ergonomic Handheld Curve"
       }
     ],
     "shades": [
       {
-        "name": "carmine glaze",
-        "color": "#B82E3E",
-        "desc": "translucent cherry rose",
-        "badge": "limited"
-      },
-      {
-        "name": "noir shadow",
-        "color": "#2B2B2B",
-        "desc": "smoky matte shadow",
-        "badge": "core"
+        "name": "Crimson Frost",
+        "color": "#D42A42",
+        "desc": "Frosted translucent silicone shell with vivid crimson-rose core",
+        "badge": "Signature"
       }
     ],
-    "desc1": "The rose rush is an ergonomically sculpted resonance instrument engineered with a flexible contoured head to deliver focused, deep-tissue acoustic resonance exactly where required. Its frosted, velvet-soft silicone surface glides weightlessly.",
-    "desc2": "Equipped with an ultra-quiet high-torque magnetic motor operating below 26dB, offering 10 discrete rhythmic frequencies ranging from gentle continuous murmurs to powerful pulse waves.",
+    "desc1": "Meet Rose Rush — a sculpted, gently curved wand wrapped in velvety frosted translucent silicone that reveals a vibrant crimson-rose core inside. Engineered to follow your natural contours effortlessly, its smooth rounded tip glides seamlessly for both broad, soothing pressure and pinpointed stimulation.",
+    "desc2": "Pair with water-based lubricant for an ultra-silky, glossy glide. Built with body-safe waterproof silicone and a whisper-quiet motor inside a sleek unibody silhouette, Rose Rush brings effortless, elevated pleasure to solo nights or intimate moments with a partner.",
     "accordions": [
       {
         "title": "Benefits & Sensory Ritual",
-        "content": "Flexible ergonomic head pivots seamlessly to adapt to personal contours. Low-frequency motor produces deep sensations without irritating high-pitched buzzes."
+        "content": "Gently curved ergonomic contour adapts comfortably to body angles for targeted, deep-feeling vibration without hand fatigue."
       },
       {
         "title": "Application & Care",
-        "content": "Long-press the concave touch key to activate. Tap rhythm key to cycle through frequency curves. Completely submersible for bath relaxation."
+        "content": "Pair with a generous amount of water-based lubricant for seamless glide. Rinse thoroughly with warm water and mild toy cleanser before and after use; pat completely dry before charging."
       },
       {
         "title": "Materials & Engineering Specs",
-        "content": "100% body-safe medical silicone unibody. IPX7 waterproof. High-torque acoustic motor (<26dB). Rapid magnetic charging with up to 2 hours of ritual time."
+        "content": "Frosted translucent body-safe silicone shell over a vivid crimson-rose inner core. Seamless splash-and-shower-ready construction, quiet motor, and rechargeable design."
       },
       {
         "title": "Stealth Delivery & 1-Year Guarantee",
-        "content": "Packaged in discreet luxury matte casing. Backed by 1-year replacement warranty."
+        "content": "Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."
       }
     ],
     "availability": "in_stock",
-    "price": 3499,
-    "priceNumeric": 3499,
+    "price": 2999,
+    "priceNumeric": 2999,
     "categories": [
       "LUX",
       "HER"
@@ -649,7 +655,7 @@
         "label": "Daydream"
       },
       {
-        "src": "/assets/products/carmine-resonance-wand-main.jpg",
+        "src": "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121",
         "label": "Rose Rush"
       }
     ],

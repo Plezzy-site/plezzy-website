@@ -269,18 +269,27 @@ INSERT INTO `products` (
   `price_inr`, `original_inr`, `price_usd`, `rating`, `reviews_count`, `image`,
   `images_json`, `shades_json`, `categories_json`, `desc1`, `desc2`, `accordions_json`, `availability`
 ) VALUES (
-  'plz-cherry-wand', 'rose-rush', 'Rose Rush', 'Sculptural flexible wand in frosted silicone with deep rumbly vibrations',
-  'LUX', '30% OFF', 'targeted acupressure & whisper-quiet sonic depth', 'Sculptural flexible wand in frosted silicone with deep rumbly vibrations for pinpoint release.',
-  3499, 4299, '$42.00',
-  4.9, 289, '/assets/products/carmine-resonance-wand-main.jpg?v=20261104_bento_new_images_v31',
-  '[{"src":"/assets/products/carmine-resonance-wand-main.jpg?v=20261104_bento_new_images_v31","label":"Sculptural Silhouette & Dripping Carmine Glaze"},{"src":"/assets/products/carmine-resonance-wand-macro.jpg","label":"Contoured Flexible Tip on Violet Velvet"},{"src":"/assets/products/carmine-resonance-wand-detail.jpg","label":"Ergonomic Neck & Glaze Texture Detail"}]', '[{"name":"carmine glaze","color":"#B82E3E","desc":"translucent cherry rose","badge":"limited"},{"name":"noir shadow","color":"#2B2B2B","desc":"smoky matte shadow","badge":"core"}]', '["LUX","HER"]',
-  'The rose rush is an ergonomically sculpted resonance instrument engineered with a flexible contoured head to deliver focused, deep-tissue acoustic resonance exactly where required. Its frosted, velvet-soft silicone surface glides weightlessly.', 'Equipped with an ultra-quiet high-torque magnetic motor operating below 26dB, offering 10 discrete rhythmic frequencies ranging from gentle continuous murmurs to powerful pulse waves.', '[{"title":"Benefits & Sensory Ritual","content":"Flexible ergonomic head pivots seamlessly to adapt to personal contours. Low-frequency motor produces deep sensations without irritating high-pitched buzzes."},{"title":"Application & Care","content":"Long-press the concave touch key to activate. Tap rhythm key to cycle through frequency curves. Completely submersible for bath relaxation."},{"title":"Materials & Engineering Specs","content":"100% body-safe medical silicone unibody. IPX7 waterproof. High-torque acoustic motor (<26dB). Rapid magnetic charging with up to 2 hours of ritual time."},{"title":"Stealth Delivery & 1-Year Guarantee","content":"Packaged in discreet luxury matte casing. Backed by 1-year replacement warranty."}]',
+  'plz-cherry-wand', 'rose-rush', 'Rose Rush', 'Frosted translucent curved wand with crimson core & velvety glide',
+  'LUX', '30% OFF', 'targeted curved stimulation & velvety frosted-silicone depth', 'Curved frosted translucent silicone revealing a vibrant crimson core — sculpted for smooth glide, targeted pressure, and effortless solo or shared rituals.',
+  2999, 4299, '$36.00',
+  4.9, 289, '/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121',
+  '[{"src":"/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121","label":"Rose Rush — Frosted Translucent Wand with Rose & Petals"},{"src":"/assets/products/rose-rush-hands.jpg?v=20261226_rose_rush_v121","label":"Curved Silhouette & Vivid Crimson Core"},{"src":"/assets/products/rose-rush-rose.jpg?v=20261226_rose_rush_v121","label":"Velvety Contoured Tip & Floral Editorial"},{"src":"/assets/products/rose-rush-glide.jpg?v=20261226_rose_rush_v121","label":"Silky Lube-Ready Translucent Finish"},{"src":"/assets/products/rose-rush-fresh.jpg?v=20261226_rose_rush_v121","label":"Splash-Ready Dewy Silicone Close-Up"},{"src":"/assets/products/rose-rush-angle.jpg?v=20261226_rose_rush_v121","label":"Ergonomic Handheld Curve"}]', '[{"name":"Crimson Frost","color":"#D42A42","desc":"Frosted translucent silicone shell with vivid crimson-rose core","badge":"Signature"}]', '["LUX","HER"]',
+  'Meet Rose Rush — a sculpted, gently curved wand wrapped in velvety frosted translucent silicone that reveals a vibrant crimson-rose core inside. Engineered to follow your natural contours effortlessly, its smooth rounded tip glides seamlessly for both broad, soothing pressure and pinpointed stimulation.', 'Pair with water-based lubricant for an ultra-silky, glossy glide. Built with body-safe waterproof silicone and a whisper-quiet motor inside a sleek unibody silhouette, Rose Rush brings effortless, elevated pleasure to solo nights or intimate moments with a partner.', '[{"title":"Benefits & Sensory Ritual","content":"Gently curved ergonomic contour adapts comfortably to body angles for targeted, deep-feeling vibration without hand fatigue."},{"title":"Application & Care","content":"Pair with a generous amount of water-based lubricant for seamless glide. Rinse thoroughly with warm water and mild toy cleanser before and after use; pat completely dry before charging."},{"title":"Materials & Engineering Specs","content":"Frosted translucent body-safe silicone shell over a vivid crimson-rose inner core. Seamless splash-and-shower-ready construction, quiet motor, and rechargeable design."},{"title":"Stealth Delivery & 1-Year Guarantee","content":"Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."}]',
   'in_stock'
 ) ON DUPLICATE KEY UPDATE
   `name` = VALUES(`name`),
+  `subtitle` = VALUES(`subtitle`),
+  `role` = VALUES(`role`),
+  `tagline` = VALUES(`tagline`),
   `price_inr` = VALUES(`price_inr`),
   `original_inr` = VALUES(`original_inr`),
+  `price_usd` = VALUES(`price_usd`),
   `image` = VALUES(`image`),
+  `images_json` = VALUES(`images_json`),
+  `shades_json` = VALUES(`shades_json`),
+  `desc1` = VALUES(`desc1`),
+  `desc2` = VALUES(`desc2`),
+  `accordions_json` = VALUES(`accordions_json`),
   `availability` = VALUES(`availability`);
 
 INSERT INTO `products` (
@@ -383,7 +392,7 @@ INSERT INTO `products` (
   'LUX', 'LIMITED EDITION', 'luxury couples dual-resonance intimate box set', 'The ultimate couples gift box: Daydream, Rose Rush & botanical elixir in keepsake box.',
   6999, 9999, '$85.00',
   5, 88, '/assets/plezzy_blush_stack.jpg',
-  '[{"src":"/assets/plezzy_blush_stack.jpg","label":"Luxury Gift Suite"},{"src":"/assets/products/daydream-main.jpg?v=20261226_daydream_v118","label":"Daydream"},{"src":"/assets/products/carmine-resonance-wand-main.jpg","label":"Rose Rush"}]', '[{"name":"midnight luxury suite","color":"#B82E3E","desc":"carmine & amethyst","badge":"limited"}]', '["LUX","HER","HIM","LUBES"]',
+  '[{"src":"/assets/plezzy_blush_stack.jpg","label":"Luxury Gift Suite"},{"src":"/assets/products/daydream-main.jpg?v=20261226_daydream_v118","label":"Daydream"},{"src":"/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121","label":"Rose Rush"}]', '[{"name":"midnight luxury suite","color":"#B82E3E","desc":"carmine & amethyst","badge":"limited"}]', '["LUX","HER","HIM","LUBES"]',
   'The premier couples collection featuring both signature wands: Daydream with translucent heart inclusions, Rose Rush with targeted flex-tip resonance, and full-size Banana Espresso elixir.', 'Presented in an embossed magnetic-closure keepsake box.', '[{"title":"Suite Contents","content":"1x Daydream dual wand, 1x Rose Rush precision wand, 1x Banana Espresso elixir (100ml), 2x Magnetic fast-chargers, 2x Travel pouches."}]',
   'in_stock'
 ) ON DUPLICATE KEY UPDATE
