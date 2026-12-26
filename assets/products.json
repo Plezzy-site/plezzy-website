@@ -799,5 +799,89 @@
       }
     ],
     "availability": "in_stock"
+  },
+  {
+    "id": "plz-pompom",
+    "slug": "pompom",
+    "name": "PomPom",
+    "subtitle": "Plush candy-pink faux-fur bunny tail vibrating plug with ribbed matte silicone",
+    "category": "STANDARD",
+    "categories": [
+      "STANDARD",
+      "HER",
+      "HIM",
+      "COUPLES"
+    ],
+    "badge": "NEW LAUNCH",
+    "badgeType": "new",
+    "role": "vibrating faux-fur bunny tail plug for playful backdoor stimulation",
+    "tagline": "Ultra-fluffy pastel pink bunny tail paired with a matte black ribbed silicone vibrating plug and flared comfort base.",
+    "priceINR": 1699,
+    "originalINR": 2399,
+    "price": 1699,
+    "priceNumeric": 1699,
+    "priceUSD": "$20.00",
+    "rating": 4.9,
+    "reviewsCount": 96,
+    "image": "/assets/products/pompom-main.jpg?v=20261226_pompom_v120",
+    "images": [
+      {
+        "src": "/assets/products/pompom-main.jpg?v=20261226_pompom_v120",
+        "label": "PomPom — Plush Pink Bunny Tail & Matte Black Silicone Plug"
+      },
+      {
+        "src": "/assets/products/pompom-upright.jpg?v=20261226_pompom_v120",
+        "label": "Upright Silhouette & Fluffy Faux-Fur Puff"
+      },
+      {
+        "src": "/assets/products/pompom-palm.jpg?v=20261226_pompom_v120",
+        "label": "Ribbed Tapered Tip & Flared Comfort Base"
+      },
+      {
+        "src": "/assets/products/pompom-scale.jpg?v=20261226_pompom_v120",
+        "label": "In-Hand Size Scale Reference"
+      },
+      {
+        "src": "/assets/products/pompom-control.jpg?v=20261226_pompom_v120",
+        "label": "Discreet One-Touch Power Button on Base Collar"
+      },
+      {
+        "src": "/assets/products/pompom-hanging.jpg?v=20261226_pompom_v120",
+        "label": "Lightweight Tail Grip & Contoured Profile"
+      },
+      {
+        "src": "/assets/products/pompom-lube.jpg?v=20261226_pompom_v120",
+        "label": "Lube-Ready Matte Silicone Finish"
+      }
+    ],
+    "shades": [
+      {
+        "name": "Candy Pink & Noir",
+        "color": "#F39AC1",
+        "desc": "Plush pastel pink faux-fur tail with matte obsidian-black silicone",
+        "badge": "Signature"
+      }
+    ],
+    "desc1": "Playful, plush, and unapologetically bold — PomPom pairs an irresistibly fluffy candy-pink faux-fur bunny tail with a silky matte-black silicone vibrating plug. Sculpted with a tapered, gently ribbed tip for smooth entry, a slender comfort neck, and a wide flared base for confident wear.",
+    "desc2": "Activated with a discreet one-touch power button tucked into the matte base collar, PomPom delivers quiet, customizable vibrations to elevate solo nights, dress-up, or partner play. Pair generously with water-based lubricant for effortless glide.",
+    "accordions": [
+      {
+        "title": "Benefits & Sensory Ritual",
+        "content": "Tapered ribbed silhouette and slim ergonomic neck support comfortable, steady wear, while the soft faux-fur tail adds playful visual and tactile charm for couples or solo play."
+      },
+      {
+        "title": "Application & Care",
+        "content": "Always apply plenty of water-based lubricant before use. Press and hold the recessed button on the base collar to power on/off, and tap to cycle through vibration modes. Clean the silicone plug with warm water and mild toy cleanser; avoid soaking the faux-fur tail (spot-clean gently and air-dry completely)."
+      },
+      {
+        "title": "Materials & Engineering Specs",
+        "content": "Soft-touch matte black body-safe silicone plug with flared safety base, paired with an ultra-soft pastel pink faux-fur pom-pom tail. Discreet single-button base control and quiet rechargeable motor."
+      },
+      {
+        "title": "Stealth Delivery & 1-Year Guarantee",
+        "content": "Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."
+      }
+    ],
+    "availability": "in_stock"
   }
 ]

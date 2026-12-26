@@ -7403,6 +7403,91 @@ const allCatalogProducts = [
       }
     ],
     "availability": "in_stock"
+  },
+  {
+    "id": "plz-pompom",
+    "slug": "pompom",
+    "name": "PomPom",
+    "subtitle": "Plush candy-pink faux-fur bunny tail vibrating plug with ribbed matte silicone",
+    "category": "STANDARD",
+    "categories": [
+      "ALL",
+      "STANDARD",
+      "FOR HER",
+      "FOR HIM",
+      "FOR COUPLES"
+    ],
+    "badge": "NEW LAUNCH",
+    "badgeType": "new",
+    "role": "vibrating faux-fur bunny tail plug for playful backdoor stimulation",
+    "tagline": "Ultra-fluffy pastel pink bunny tail paired with a matte black ribbed silicone vibrating plug and flared comfort base.",
+    "priceINR": 1699,
+    "originalINR": 2399,
+    "price": 1699,
+    "priceNumeric": 1699,
+    "priceUSD": "$20.00",
+    "rating": 4.9,
+    "reviewsCount": 96,
+    "image": "/assets/products/pompom-main.jpg?v=20261226_pompom_v120",
+    "images": [
+      {
+        "src": "/assets/products/pompom-main.jpg?v=20261226_pompom_v120",
+        "label": "PomPom — Plush Pink Bunny Tail & Matte Black Silicone Plug"
+      },
+      {
+        "src": "/assets/products/pompom-upright.jpg?v=20261226_pompom_v120",
+        "label": "Upright Silhouette & Fluffy Faux-Fur Puff"
+      },
+      {
+        "src": "/assets/products/pompom-palm.jpg?v=20261226_pompom_v120",
+        "label": "Ribbed Tapered Tip & Flared Comfort Base"
+      },
+      {
+        "src": "/assets/products/pompom-scale.jpg?v=20261226_pompom_v120",
+        "label": "In-Hand Size Scale Reference"
+      },
+      {
+        "src": "/assets/products/pompom-control.jpg?v=20261226_pompom_v120",
+        "label": "Discreet One-Touch Power Button on Base Collar"
+      },
+      {
+        "src": "/assets/products/pompom-hanging.jpg?v=20261226_pompom_v120",
+        "label": "Lightweight Tail Grip & Contoured Profile"
+      },
+      {
+        "src": "/assets/products/pompom-lube.jpg?v=20261226_pompom_v120",
+        "label": "Lube-Ready Matte Silicone Finish"
+      }
+    ],
+    "shades": [
+      {
+        "name": "Candy Pink & Noir",
+        "color": "#F39AC1",
+        "desc": "Plush pastel pink faux-fur tail with matte obsidian-black silicone",
+        "badge": "Signature"
+      }
+    ],
+    "desc1": "Playful, plush, and unapologetically bold — PomPom pairs an irresistibly fluffy candy-pink faux-fur bunny tail with a silky matte-black silicone vibrating plug. Sculpted with a tapered, gently ribbed tip for smooth entry, a slender comfort neck, and a wide flared base for confident wear.",
+    "desc2": "Activated with a discreet one-touch power button tucked into the matte base collar, PomPom delivers quiet, customizable vibrations to elevate solo nights, dress-up, or partner play. Pair generously with water-based lubricant for effortless glide.",
+    "accordions": [
+      {
+        "title": "Benefits & Sensory Ritual",
+        "content": "Tapered ribbed silhouette and slim ergonomic neck support comfortable, steady wear, while the soft faux-fur tail adds playful visual and tactile charm for couples or solo play."
+      },
+      {
+        "title": "Application & Care",
+        "content": "Always apply plenty of water-based lubricant before use. Press and hold the recessed button on the base collar to power on/off, and tap to cycle through vibration modes. Clean the silicone plug with warm water and mild toy cleanser; avoid soaking the faux-fur tail (spot-clean gently and air-dry completely)."
+      },
+      {
+        "title": "Materials & Engineering Specs",
+        "content": "Soft-touch matte black body-safe silicone plug with flared safety base, paired with an ultra-soft pastel pink faux-fur pom-pom tail. Discreet single-button base control and quiet rechargeable motor."
+      },
+      {
+        "title": "Stealth Delivery & 1-Year Guarantee",
+        "content": "Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."
+      }
+    ],
+    "availability": "in_stock"
   }
 ];
 
@@ -7884,11 +7969,11 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
 
     if (c === "HER" || c === "FOR HER") {
       return pCats.includes("HER") || pCats.includes("FOR HER") || pCat.includes("HER") ||
-        ['plz-dual-wand', 'plz-cherry-wand', 'plz-velvet-solstice', 'plz-rose-petal', 'plz-pebble', 'plz-elixir', 'plz-suede-pouch', 'plz-lovers-suite', 'plz-ritual-set', 'plz-cloud-nine'].includes(pid);
+        ['plz-dual-wand', 'plz-cherry-wand', 'plz-velvet-solstice', 'plz-rose-petal', 'plz-pebble', 'plz-elixir', 'plz-suede-pouch', 'plz-lovers-suite', 'plz-ritual-set', 'plz-cloud-nine', 'plz-pompom'].includes(pid);
     }
     if (c === "HIM" || c === "FOR HIM") {
       return pCats.includes("HIM") || pCats.includes("FOR HIM") || pCat.includes("HIM") ||
-        ['plz-pebble', 'plz-suede-pouch', 'plz-cards-guide', 'plz-lovers-suite', 'plz-ritual-set'].includes(pid);
+        ['plz-pebble', 'plz-suede-pouch', 'plz-cards-guide', 'plz-lovers-suite', 'plz-ritual-set', 'plz-pompom'].includes(pid);
     }
     if (c === "LUBES" || c === "LUBE" || c === "ELIXIRS") {
       return pCats.includes("LUBES") || pCats.includes("ELIXIRS & LUBES") || pCats.includes("LUBE") ||
@@ -12843,6 +12928,90 @@ function _F() {
       "availability": "in_stock",
       "price": 1799,
       "priceNumeric": 1799
+    },
+    {
+      "id": "plz-pompom",
+      "slug": "pompom",
+      "name": "PomPom",
+      "subtitle": "Plush candy-pink faux-fur bunny tail vibrating plug with ribbed matte silicone",
+      "category": "STANDARD",
+      "categories": [
+        "STANDARD",
+        "HER",
+        "HIM",
+        "COUPLES"
+      ],
+      "badge": "NEW LAUNCH",
+      "badgeType": "new",
+      "role": "vibrating faux-fur bunny tail plug for playful backdoor stimulation",
+      "tagline": "Ultra-fluffy pastel pink bunny tail paired with a matte black ribbed silicone vibrating plug and flared comfort base.",
+      "priceINR": 1699,
+      "originalINR": 2399,
+      "priceUSD": "$20.00",
+      "rating": 4.9,
+      "reviewsCount": 96,
+      "image": "/assets/products/pompom-main.jpg?v=20261226_pompom_v120",
+      "images": [
+        {
+          "src": "/assets/products/pompom-main.jpg?v=20261226_pompom_v120",
+          "label": "PomPom — Plush Pink Bunny Tail & Matte Black Silicone Plug"
+        },
+        {
+          "src": "/assets/products/pompom-upright.jpg?v=20261226_pompom_v120",
+          "label": "Upright Silhouette & Fluffy Faux-Fur Puff"
+        },
+        {
+          "src": "/assets/products/pompom-palm.jpg?v=20261226_pompom_v120",
+          "label": "Ribbed Tapered Tip & Flared Comfort Base"
+        },
+        {
+          "src": "/assets/products/pompom-scale.jpg?v=20261226_pompom_v120",
+          "label": "In-Hand Size Scale Reference"
+        },
+        {
+          "src": "/assets/products/pompom-control.jpg?v=20261226_pompom_v120",
+          "label": "Discreet One-Touch Power Button on Base Collar"
+        },
+        {
+          "src": "/assets/products/pompom-hanging.jpg?v=20261226_pompom_v120",
+          "label": "Lightweight Tail Grip & Contoured Profile"
+        },
+        {
+          "src": "/assets/products/pompom-lube.jpg?v=20261226_pompom_v120",
+          "label": "Lube-Ready Matte Silicone Finish"
+        }
+      ],
+      "shades": [
+        {
+          "name": "Candy Pink & Noir",
+          "color": "#F39AC1",
+          "desc": "Plush pastel pink faux-fur tail with matte obsidian-black silicone",
+          "badge": "Signature"
+        }
+      ],
+      "desc1": "Playful, plush, and unapologetically bold — PomPom pairs an irresistibly fluffy candy-pink faux-fur bunny tail with a silky matte-black silicone vibrating plug. Sculpted with a tapered, gently ribbed tip for smooth entry, a slender comfort neck, and a wide flared base for confident wear.",
+      "desc2": "Activated with a discreet one-touch power button tucked into the matte base collar, PomPom delivers quiet, customizable vibrations to elevate solo nights, dress-up, or partner play. Pair generously with water-based lubricant for effortless glide.",
+      "accordions": [
+        {
+          "title": "Benefits & Sensory Ritual",
+          "content": "Tapered ribbed silhouette and slim ergonomic neck support comfortable, steady wear, while the soft faux-fur tail adds playful visual and tactile charm for couples or solo play."
+        },
+        {
+          "title": "Application & Care",
+          "content": "Always apply plenty of water-based lubricant before use. Press and hold the recessed button on the base collar to power on/off, and tap to cycle through vibration modes. Clean the silicone plug with warm water and mild toy cleanser; avoid soaking the faux-fur tail (spot-clean gently and air-dry completely)."
+        },
+        {
+          "title": "Materials & Engineering Specs",
+          "content": "Soft-touch matte black body-safe silicone plug with flared safety base, paired with an ultra-soft pastel pink faux-fur pom-pom tail. Discreet single-button base control and quiet rechargeable motor."
+        },
+        {
+          "title": "Stealth Delivery & 1-Year Guarantee",
+          "content": "Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."
+        }
+      ],
+      "availability": "in_stock",
+      "price": 1699,
+      "priceNumeric": 1699
     }
   ];
 
@@ -13093,6 +13262,7 @@ function _F() {
   if (activeTarget) {
     if (typeof activeTarget === "string") {
       if (activeTarget === "plz-pebble" || activeTarget === "panty-vibrator" || activeTarget.includes("panty") || activeTarget === "pocket-muse" || activeTarget === "pocket-pebble" || activeTarget === "std-1") cur = prods.find(p => p.id === "plz-pebble") || prods[0];
+      else if (activeTarget === "plz-pompom" || activeTarget === "pompom" || activeTarget.toLowerCase().includes("pompom") || activeTarget.toLowerCase().includes("pom-pom") || activeTarget.toLowerCase().includes("pom pom")) cur = prods.find(p => p.id === "plz-pompom") || prods[prods.length - 1];
       else if (activeTarget === "plz-cloud-nine" || activeTarget === "cloud-nine" || activeTarget.toLowerCase().includes("cloud-nine") || activeTarget.toLowerCase().includes("cloud nine")) cur = prods.find(p => p.id === "plz-cloud-nine") || prods[prods.length - 1];
       else if (activeTarget === "plz-dual-wand" || activeTarget === "daydream" || activeTarget.includes("daydream") || activeTarget === "cloud-kiss" || activeTarget === "astral-wave-wand" || activeTarget.toLowerCase().includes("cloud-kiss") || activeTarget.toLowerCase().includes("cloud kiss") || activeTarget.includes("kiss") || activeTarget === "std-2" || activeTarget.includes("puff") || activeTarget.includes("astral")) cur = prods.find(p => p.id === "plz-dual-wand") || prods[1];
       else if (activeTarget === "plz-elixir" || activeTarget === "bellarina" || activeTarget.includes("bellarina") || activeTarget === "banana-espresso" || activeTarget === "nectar-elixir" || activeTarget === "lux-2") cur = prods.find(p => p.id === "plz-elixir") || prods[2];

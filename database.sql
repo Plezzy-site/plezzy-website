@@ -450,3 +450,37 @@ INSERT INTO `products` (
   `desc2` = VALUES(`desc2`),
   `accordions_json` = VALUES(`accordions_json`),
   `availability` = VALUES(`availability`);
+
+INSERT INTO `products` (
+  `id`, `slug`, `name`, `subtitle`, `category`, `badge`, `role`, `tagline`,
+  `price_inr`, `original_inr`, `price_usd`, `rating`, `reviews_count`, `image`,
+  `images_json`, `shades_json`, `categories_json`, `desc1`, `desc2`, `accordions_json`, `availability`
+) VALUES (
+  'plz-pompom', 'pompom', 'PomPom', 'Plush candy-pink faux-fur bunny tail vibrating plug with ribbed matte silicone',
+  'STANDARD', 'NEW LAUNCH', 'vibrating faux-fur bunny tail plug for playful backdoor stimulation', 'Ultra-fluffy pastel pink bunny tail paired with a matte black ribbed silicone vibrating plug and flared comfort base.',
+  1699, 2399, '$20.00',
+  4.9, 96, '/assets/products/pompom-main.jpg?v=20261226_pompom_v120',
+  '[{"src":"/assets/products/pompom-main.jpg?v=20261226_pompom_v120","label":"PomPom — Plush Pink Bunny Tail & Matte Black Silicone Plug"},{"src":"/assets/products/pompom-upright.jpg?v=20261226_pompom_v120","label":"Upright Silhouette & Fluffy Faux-Fur Puff"},{"src":"/assets/products/pompom-palm.jpg?v=20261226_pompom_v120","label":"Ribbed Tapered Tip & Flared Comfort Base"},{"src":"/assets/products/pompom-scale.jpg?v=20261226_pompom_v120","label":"In-Hand Size Scale Reference"},{"src":"/assets/products/pompom-control.jpg?v=20261226_pompom_v120","label":"Discreet One-Touch Power Button on Base Collar"},{"src":"/assets/products/pompom-hanging.jpg?v=20261226_pompom_v120","label":"Lightweight Tail Grip & Contoured Profile"},{"src":"/assets/products/pompom-lube.jpg?v=20261226_pompom_v120","label":"Lube-Ready Matte Silicone Finish"}]', '[{"name":"Candy Pink & Noir","color":"#F39AC1","desc":"Plush pastel pink faux-fur tail with matte obsidian-black silicone","badge":"Signature"}]', '["STANDARD","HER","HIM","COUPLES"]',
+  'Playful, plush, and unapologetically bold — PomPom pairs an irresistibly fluffy candy-pink faux-fur bunny tail with a silky matte-black silicone vibrating plug. Sculpted with a tapered, gently ribbed tip for smooth entry, a slender comfort neck, and a wide flared base for confident wear.', 'Activated with a discreet one-touch power button tucked into the matte base collar, PomPom delivers quiet, customizable vibrations to elevate solo nights, dress-up, or partner play. Pair generously with water-based lubricant for effortless glide.', '[{"title":"Benefits & Sensory Ritual","content":"Tapered ribbed silhouette and slim ergonomic neck support comfortable, steady wear, while the soft faux-fur tail adds playful visual and tactile charm for couples or solo play."},{"title":"Application & Care","content":"Always apply plenty of water-based lubricant before use. Press and hold the recessed button on the base collar to power on/off, and tap to cycle through vibration modes. Clean the silicone plug with warm water and mild toy cleanser; avoid soaking the faux-fur tail (spot-clean gently and air-dry completely)."},{"title":"Materials & Engineering Specs","content":"Soft-touch matte black body-safe silicone plug with flared safety base, paired with an ultra-soft pastel pink faux-fur pom-pom tail. Discreet single-button base control and quiet rechargeable motor."},{"title":"Stealth Delivery & 1-Year Guarantee","content":"Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."}]',
+  'in_stock'
+) ON DUPLICATE KEY UPDATE
+  `slug` = VALUES(`slug`),
+  `name` = VALUES(`name`),
+  `subtitle` = VALUES(`subtitle`),
+  `category` = VALUES(`category`),
+  `badge` = VALUES(`badge`),
+  `role` = VALUES(`role`),
+  `tagline` = VALUES(`tagline`),
+  `price_inr` = VALUES(`price_inr`),
+  `original_inr` = VALUES(`original_inr`),
+  `price_usd` = VALUES(`price_usd`),
+  `rating` = VALUES(`rating`),
+  `reviews_count` = VALUES(`reviews_count`),
+  `image` = VALUES(`image`),
+  `images_json` = VALUES(`images_json`),
+  `shades_json` = VALUES(`shades_json`),
+  `categories_json` = VALUES(`categories_json`),
+  `desc1` = VALUES(`desc1`),
+  `desc2` = VALUES(`desc2`),
+  `accordions_json` = VALUES(`accordions_json`),
+  `availability` = VALUES(`availability`);
