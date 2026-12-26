@@ -7323,6 +7323,86 @@ const allCatalogProducts = [
       }
     ],
     "availability": "in_stock"
+  },
+  {
+    "id": "plz-cloud-nine",
+    "slug": "cloud-nine",
+    "name": "Cloud Nine",
+    "subtitle": "Sculpted pearl-white curved wand with rippled contour tip & chrome base",
+    "category": "STANDARD",
+    "categories": [
+      "ALL",
+      "MASSAGERS",
+      "FOR HER",
+      "STANDARD"
+    ],
+    "badge": "NEW LAUNCH",
+    "badgeType": "new",
+    "role": "ergonomic curved silicone wand with rippled precision tip",
+    "tagline": "Feather-light curved matte white silicone finished with sculpted contour ridges, effortless one-touch control, and a gleaming chrome base.",
+    "priceINR": 1799,
+    "originalINR": 2499,
+    "price": 1799,
+    "priceNumeric": 1799,
+    "priceUSD": "$22.00",
+    "rating": 4.9,
+    "reviewsCount": 124,
+    "image": "/assets/products/cloud-nine-main.jpg?v=20261226_cloud_nine_v119",
+    "images": [
+      {
+        "src": "/assets/products/cloud-nine-main.jpg?v=20261226_cloud_nine_v119",
+        "label": "Cloud Nine — Sculpted Pearl-White Curved Wand"
+      },
+      {
+        "src": "/assets/products/cloud-nine-vertical.jpg?v=20261226_cloud_nine_v119",
+        "label": "Full Silhouette & Rippled Contour Tip"
+      },
+      {
+        "src": "/assets/products/cloud-nine-angle.jpg?v=20261226_cloud_nine_v119",
+        "label": "Ergonomic Curved Neck & Tapered Handle"
+      },
+      {
+        "src": "/assets/products/cloud-nine-profile.jpg?v=20261226_cloud_nine_v119",
+        "label": "Side Profile & Mirror-Chrome Base Collar"
+      },
+      {
+        "src": "/assets/products/cloud-nine-control.jpg?v=20261226_cloud_nine_v119",
+        "label": "Effortless One-Touch Power & Mode Control"
+      },
+      {
+        "src": "/assets/products/cloud-nine-charging.jpg?v=20261226_cloud_nine_v119",
+        "label": "Tactile Button, Chrome Trim & Recessed Charging Port"
+      }
+    ],
+    "shades": [
+      {
+        "name": "Pearl Cloud",
+        "color": "#F3F1ED",
+        "desc": "Matte ivory-white silicone with polished chrome base trim",
+        "badge": "Signature"
+      }
+    ],
+    "desc1": "Meet Cloud Nine — an effortlessly sleek, gently curved wand crafted from velvety matte pearl-white silicone with a sculpted, rippled contour tip. Designed to feel balanced and intuitive in hand, its slender neck tapers into a comfortable rounded handle accented with a gleaming mirror-chrome base collar.",
+    "desc2": "Keep things delightfully simple with a single raised one-touch button to power on and glide through multiple whisper-quiet intensity patterns. Splash-ready, body-safe, and rechargeable via its discreet base port, Cloud Nine elevates everyday solo or shared rituals without the clutter.",
+    "accordions": [
+      {
+        "title": "Benefits & Sensory Ritual",
+        "content": "Gently angled head with concentric sculpted ridges focuses smooth, deep-feeling vibration right where you want it. Tapered ergonomic handle stays easy to grip and maneuver throughout your ritual."
+      },
+      {
+        "title": "Application & Care",
+        "content": "Press and hold the raised power button to turn on or off, and tap to cycle through rhythmic vibration modes. Rinse gently with warm water and mild toy cleanser before and after use; pat completely dry before recharging."
+      },
+      {
+        "title": "Materials & Engineering Specs",
+        "content": "Soft-touch matte body-safe silicone finish with polished chrome-tone base trim. Intuitive single-button control, quiet low-hum motor, water-resistant construction, and rechargeable discreet bottom charging port."
+      },
+      {
+        "title": "Stealth Delivery & 1-Year Guarantee",
+        "content": "Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."
+      }
+    ],
+    "availability": "in_stock"
   }
 ];
 
@@ -7804,7 +7884,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
 
     if (c === "HER" || c === "FOR HER") {
       return pCats.includes("HER") || pCats.includes("FOR HER") || pCat.includes("HER") ||
-        ['plz-dual-wand', 'plz-cherry-wand', 'plz-velvet-solstice', 'plz-rose-petal', 'plz-pebble', 'plz-elixir', 'plz-suede-pouch', 'plz-lovers-suite', 'plz-ritual-set'].includes(pid);
+        ['plz-dual-wand', 'plz-cherry-wand', 'plz-velvet-solstice', 'plz-rose-petal', 'plz-pebble', 'plz-elixir', 'plz-suede-pouch', 'plz-lovers-suite', 'plz-ritual-set', 'plz-cloud-nine'].includes(pid);
     }
     if (c === "HIM" || c === "FOR HIM") {
       return pCats.includes("HIM") || pCats.includes("FOR HIM") || pCat.includes("HIM") ||
@@ -12685,6 +12765,84 @@ function _F() {
       "availability": "in_stock",
       "price": 3499,
       "priceNumeric": 3499
+    },
+    {
+      "id": "plz-cloud-nine",
+      "slug": "cloud-nine",
+      "name": "Cloud Nine",
+      "subtitle": "Sculpted pearl-white curved wand with rippled contour tip & chrome base",
+      "category": "STANDARD",
+      "categories": [
+        "STANDARD",
+        "HER"
+      ],
+      "badge": "NEW LAUNCH",
+      "badgeType": "new",
+      "role": "ergonomic curved silicone wand with rippled precision tip",
+      "tagline": "Feather-light curved matte white silicone finished with sculpted contour ridges, effortless one-touch control, and a gleaming chrome base.",
+      "priceINR": 1799,
+      "originalINR": 2499,
+      "priceUSD": "$22.00",
+      "rating": 4.9,
+      "reviewsCount": 124,
+      "image": "/assets/products/cloud-nine-main.jpg?v=20261226_cloud_nine_v119",
+      "images": [
+        {
+          "src": "/assets/products/cloud-nine-main.jpg?v=20261226_cloud_nine_v119",
+          "label": "Cloud Nine — Sculpted Pearl-White Curved Wand"
+        },
+        {
+          "src": "/assets/products/cloud-nine-vertical.jpg?v=20261226_cloud_nine_v119",
+          "label": "Full Silhouette & Rippled Contour Tip"
+        },
+        {
+          "src": "/assets/products/cloud-nine-angle.jpg?v=20261226_cloud_nine_v119",
+          "label": "Ergonomic Curved Neck & Tapered Handle"
+        },
+        {
+          "src": "/assets/products/cloud-nine-profile.jpg?v=20261226_cloud_nine_v119",
+          "label": "Side Profile & Mirror-Chrome Base Collar"
+        },
+        {
+          "src": "/assets/products/cloud-nine-control.jpg?v=20261226_cloud_nine_v119",
+          "label": "Effortless One-Touch Power & Mode Control"
+        },
+        {
+          "src": "/assets/products/cloud-nine-charging.jpg?v=20261226_cloud_nine_v119",
+          "label": "Tactile Button, Chrome Trim & Recessed Charging Port"
+        }
+      ],
+      "shades": [
+        {
+          "name": "Pearl Cloud",
+          "color": "#F3F1ED",
+          "desc": "Matte ivory-white silicone with polished chrome base trim",
+          "badge": "Signature"
+        }
+      ],
+      "desc1": "Meet Cloud Nine — an effortlessly sleek, gently curved wand crafted from velvety matte pearl-white silicone with a sculpted, rippled contour tip. Designed to feel balanced and intuitive in hand, its slender neck tapers into a comfortable rounded handle accented with a gleaming mirror-chrome base collar.",
+      "desc2": "Keep things delightfully simple with a single raised one-touch button to power on and glide through multiple whisper-quiet intensity patterns. Splash-ready, body-safe, and rechargeable via its discreet base port, Cloud Nine elevates everyday solo or shared rituals without the clutter.",
+      "accordions": [
+        {
+          "title": "Benefits & Sensory Ritual",
+          "content": "Gently angled head with concentric sculpted ridges focuses smooth, deep-feeling vibration right where you want it. Tapered ergonomic handle stays easy to grip and maneuver throughout your ritual."
+        },
+        {
+          "title": "Application & Care",
+          "content": "Press and hold the raised power button to turn on or off, and tap to cycle through rhythmic vibration modes. Rinse gently with warm water and mild toy cleanser before and after use; pat completely dry before recharging."
+        },
+        {
+          "title": "Materials & Engineering Specs",
+          "content": "Soft-touch matte body-safe silicone finish with polished chrome-tone base trim. Intuitive single-button control, quiet low-hum motor, water-resistant construction, and rechargeable discreet bottom charging port."
+        },
+        {
+          "title": "Stealth Delivery & 1-Year Guarantee",
+          "content": "Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."
+        }
+      ],
+      "availability": "in_stock",
+      "price": 1799,
+      "priceNumeric": 1799
     }
   ];
 
@@ -12935,7 +13093,8 @@ function _F() {
   if (activeTarget) {
     if (typeof activeTarget === "string") {
       if (activeTarget === "plz-pebble" || activeTarget === "panty-vibrator" || activeTarget.includes("panty") || activeTarget === "pocket-muse" || activeTarget === "pocket-pebble" || activeTarget === "std-1") cur = prods.find(p => p.id === "plz-pebble") || prods[0];
-      else if (activeTarget === "plz-dual-wand" || activeTarget === "daydream" || activeTarget.includes("daydream") || activeTarget === "cloud-kiss" || activeTarget === "astral-wave-wand" || activeTarget.includes("cloud") || activeTarget.includes("kiss") || activeTarget === "std-2" || activeTarget.includes("puff") || activeTarget.includes("astral")) cur = prods.find(p => p.id === "plz-dual-wand") || prods[1];
+      else if (activeTarget === "plz-cloud-nine" || activeTarget === "cloud-nine" || activeTarget.toLowerCase().includes("cloud-nine") || activeTarget.toLowerCase().includes("cloud nine")) cur = prods.find(p => p.id === "plz-cloud-nine") || prods[prods.length - 1];
+      else if (activeTarget === "plz-dual-wand" || activeTarget === "daydream" || activeTarget.includes("daydream") || activeTarget === "cloud-kiss" || activeTarget === "astral-wave-wand" || activeTarget.toLowerCase().includes("cloud-kiss") || activeTarget.toLowerCase().includes("cloud kiss") || activeTarget.includes("kiss") || activeTarget === "std-2" || activeTarget.includes("puff") || activeTarget.includes("astral")) cur = prods.find(p => p.id === "plz-dual-wand") || prods[1];
       else if (activeTarget === "plz-elixir" || activeTarget === "bellarina" || activeTarget.includes("bellarina") || activeTarget === "banana-espresso" || activeTarget === "nectar-elixir" || activeTarget === "lux-2") cur = prods.find(p => p.id === "plz-elixir") || prods[2];
       else if (activeTarget === "plz-ritual-set" || activeTarget === "booty-call" || activeTarget.includes("booty")) cur = prods.find(p => p.id === "plz-ritual-set") || prods[0];
       else if (activeTarget === "plz-cherry-wand" || activeTarget === "rose-rush" || activeTarget === "carmine-resonance-wand" || activeTarget.includes("rose") || activeTarget.includes("rush") || activeTarget === "lux-1" || activeTarget.includes("carmine") || activeTarget.includes("cherry") || activeTarget.includes("whisper")) cur = prods.find(p => p.id === "plz-cherry-wand") || prods[3];

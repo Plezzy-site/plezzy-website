@@ -417,3 +417,36 @@ INSERT INTO `products` (
   `image` = VALUES(`image`),
   `availability` = VALUES(`availability`);
 
+INSERT INTO `products` (
+  `id`, `slug`, `name`, `subtitle`, `category`, `badge`, `role`, `tagline`,
+  `price_inr`, `original_inr`, `price_usd`, `rating`, `reviews_count`, `image`,
+  `images_json`, `shades_json`, `categories_json`, `desc1`, `desc2`, `accordions_json`, `availability`
+) VALUES (
+  'plz-cloud-nine', 'cloud-nine', 'Cloud Nine', 'Sculpted pearl-white curved wand with rippled contour tip & chrome base',
+  'STANDARD', 'NEW LAUNCH', 'ergonomic curved silicone wand with rippled precision tip', 'Feather-light curved matte white silicone finished with sculpted contour ridges, effortless one-touch control, and a gleaming chrome base.',
+  1799, 2499, '$22.00',
+  4.9, 124, '/assets/products/cloud-nine-main.jpg?v=20261226_cloud_nine_v119',
+  '[{"src":"/assets/products/cloud-nine-main.jpg?v=20261226_cloud_nine_v119","label":"Cloud Nine — Sculpted Pearl-White Curved Wand"},{"src":"/assets/products/cloud-nine-vertical.jpg?v=20261226_cloud_nine_v119","label":"Full Silhouette & Rippled Contour Tip"},{"src":"/assets/products/cloud-nine-angle.jpg?v=20261226_cloud_nine_v119","label":"Ergonomic Curved Neck & Tapered Handle"},{"src":"/assets/products/cloud-nine-profile.jpg?v=20261226_cloud_nine_v119","label":"Side Profile & Mirror-Chrome Base Collar"},{"src":"/assets/products/cloud-nine-control.jpg?v=20261226_cloud_nine_v119","label":"Effortless One-Touch Power & Mode Control"},{"src":"/assets/products/cloud-nine-charging.jpg?v=20261226_cloud_nine_v119","label":"Tactile Button, Chrome Trim & Recessed Charging Port"}]', '[{"name":"Pearl Cloud","color":"#F3F1ED","desc":"Matte ivory-white silicone with polished chrome base trim","badge":"Signature"}]', '["STANDARD","HER"]',
+  'Meet Cloud Nine — an effortlessly sleek, gently curved wand crafted from velvety matte pearl-white silicone with a sculpted, rippled contour tip. Designed to feel balanced and intuitive in hand, its slender neck tapers into a comfortable rounded handle accented with a gleaming mirror-chrome base collar.', 'Keep things delightfully simple with a single raised one-touch button to power on and glide through multiple whisper-quiet intensity patterns. Splash-ready, body-safe, and rechargeable via its discreet base port, Cloud Nine elevates everyday solo or shared rituals without the clutter.', '[{"title":"Benefits & Sensory Ritual","content":"Gently angled head with concentric sculpted ridges focuses smooth, deep-feeling vibration right where you want it. Tapered ergonomic handle stays easy to grip and maneuver throughout your ritual."},{"title":"Application & Care","content":"Press and hold the raised power button to turn on or off, and tap to cycle through rhythmic vibration modes. Rinse gently with warm water and mild toy cleanser before and after use; pat completely dry before recharging."},{"title":"Materials & Engineering Specs","content":"Soft-touch matte body-safe silicone finish with polished chrome-tone base trim. Intuitive single-button control, quiet low-hum motor, water-resistant construction, and rechargeable discreet bottom charging port."},{"title":"Stealth Delivery & 1-Year Guarantee","content":"Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."}]',
+  'in_stock'
+) ON DUPLICATE KEY UPDATE
+  `slug` = VALUES(`slug`),
+  `name` = VALUES(`name`),
+  `subtitle` = VALUES(`subtitle`),
+  `category` = VALUES(`category`),
+  `badge` = VALUES(`badge`),
+  `role` = VALUES(`role`),
+  `tagline` = VALUES(`tagline`),
+  `price_inr` = VALUES(`price_inr`),
+  `original_inr` = VALUES(`original_inr`),
+  `price_usd` = VALUES(`price_usd`),
+  `rating` = VALUES(`rating`),
+  `reviews_count` = VALUES(`reviews_count`),
+  `image` = VALUES(`image`),
+  `images_json` = VALUES(`images_json`),
+  `shades_json` = VALUES(`shades_json`),
+  `categories_json` = VALUES(`categories_json`),
+  `desc1` = VALUES(`desc1`),
+  `desc2` = VALUES(`desc2`),
+  `accordions_json` = VALUES(`accordions_json`),
+  `availability` = VALUES(`availability`);
