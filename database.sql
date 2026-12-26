@@ -214,18 +214,24 @@ INSERT INTO `products` (
   `price_inr`, `original_inr`, `price_usd`, `rating`, `reviews_count`, `image`,
   `images_json`, `shades_json`, `categories_json`, `desc1`, `desc2`, `accordions_json`, `availability`
 ) VALUES (
-  'plz-dual-wand', 'cloud-kiss', 'Cloud Kiss', 'Frosted silicone body with floating celestial hearts & dual harmonic motors',
+  'plz-dual-wand', 'daydream', 'Daydream', 'Frosted silicone body with floating celestial hearts & dual harmonic motors',
   'LUX', '30% OFF', 'dual-point harmonic resonance with floating celestial hearts', 'Translucent frosted silicone body infused with floating celestial hearts and dual harmonic motors.',
   3999, 4999, '$48.00',
-  5, 412, '/assets/products/astral-wave-wand-main.jpg?v=20261104_bento_new_images_v31',
-  '[{"src":"/assets/products/astral-wave-wand-main.jpg?v=20261104_bento_new_images_v31","label":"Translucent Dual Silhouette"},{"src":"/assets/products/astral-wave-wand-macro.jpg","label":"Frosted Silicone & Heart Particles"},{"src":"/assets/products/astral-wave-wand-detail.jpg","label":"Precision Wave Nodes & Contour"}]', '[{"name":"celestial frost","color":"#E0DBE8","desc":"frosted lavender with hearts","badge":"signature"},{"name":"amethyst mist","color":"#7B5E8C","desc":"deep violet shimmer","badge":"limited"}]', '["LUX","HER"]',
-  'The cloud kiss represents the pinnacle of sculptural intimacy design. Molded from frosted translucent medical silicone and hand-infused with iridescent micro-hearts, it houses dual synchronized acoustic motors that generate deep resonant frequencies across both contact nodes.', 'Features independent multi-speed harmonic wave modes and ergonomic dual-end curvature tailored for both focused acupressure and expansive resonance.', '[{"title":"Benefits & Sensory Ritual","content":"Dual independent resonance motors deliver simultaneous dual-zone acoustic stimulation. Ergonomically balanced to adapt gracefully to body contours."},{"title":"Application & Care","content":"Intuitive dual-button interface enables individual or synchronized control of both resonance points. Wash thoroughly with mild cleanser and store dry."},{"title":"Materials & Engineering Specs","content":"Medical-grade frosted liquid silicone with suspended non-toxic micro-elements. Dual low-frequency core motors (<29dB). Magnetic hermetic fast charge. IPX7 100% waterproof."},{"title":"Stealth Delivery & 1-Year Guarantee","content":"Shipped in discreet matte black eco-conscious packaging with complete confidentiality. Comprehensive 1-year guarantee included."}]',
+  5, 412, '/assets/products/daydream-main.jpg?v=20261226_daydream_v118',
+  '[{"src":"/assets/products/daydream-main.jpg?v=20261226_daydream_v118","label":"Daydream Dual Silhouette"},{"src":"/assets/products/daydream-angle.jpg?v=20261226_daydream_v118","label":"Frosted Heart-Infused Contour & Loop Handle"},{"src":"/assets/products/daydream-upright.jpg?v=20261226_daydream_v118","label":"Upright Handheld View"},{"src":"/assets/products/daydream-controls.jpg?v=20261226_daydream_v118","label":"Dual One-Touch Control Buttons"},{"src":"/assets/products/daydream-charging.jpg?v=20261226_daydream_v118","label":"Magnetic Waterproof Charging Contacts"},{"src":"/assets/products/daydream-editorial.jpg?v=20261226_daydream_v118","label":"Framed Editorial View"}]', '[{"name":"celestial frost","color":"#E0DBE8","desc":"frosted lavender with hearts","badge":"signature"},{"name":"amethyst mist","color":"#7B5E8C","desc":"deep violet shimmer","badge":"limited"}]', '["LUX","HER"]',
+  'Daydream represents the pinnacle of sculptural intimacy design. Molded from frosted translucent medical silicone and hand-infused with iridescent micro-hearts, it houses dual synchronized acoustic motors that generate deep resonant frequencies across both contact nodes.', 'Features independent multi-speed harmonic wave modes and ergonomic dual-end curvature tailored for both focused acupressure and expansive resonance.', '[{"title":"Benefits & Sensory Ritual","content":"Dual independent resonance motors deliver simultaneous dual-zone acoustic stimulation. Ergonomically balanced to adapt gracefully to body contours."},{"title":"Application & Care","content":"Intuitive dual-button interface enables individual or synchronized control of both resonance points. Wash thoroughly with mild cleanser and store dry."},{"title":"Materials & Engineering Specs","content":"Medical-grade frosted liquid silicone with suspended non-toxic micro-elements. Dual low-frequency core motors (<29dB). Magnetic hermetic fast charge. IPX7 100% waterproof."},{"title":"Stealth Delivery & 1-Year Guarantee","content":"Shipped in discreet matte black eco-conscious packaging with complete confidentiality. Comprehensive 1-year guarantee included."}]',
   'in_stock'
 ) ON DUPLICATE KEY UPDATE
+  `slug` = VALUES(`slug`),
   `name` = VALUES(`name`),
+  `subtitle` = VALUES(`subtitle`),
+  `tagline` = VALUES(`tagline`),
   `price_inr` = VALUES(`price_inr`),
   `original_inr` = VALUES(`original_inr`),
   `image` = VALUES(`image`),
+  `images_json` = VALUES(`images_json`),
+  `desc1` = VALUES(`desc1`),
+  `accordions_json` = VALUES(`accordions_json`),
   `availability` = VALUES(`availability`);
 
 INSERT INTO `products` (
@@ -373,18 +379,23 @@ INSERT INTO `products` (
   `price_inr`, `original_inr`, `price_usd`, `rating`, `reviews_count`, `image`,
   `images_json`, `shades_json`, `categories_json`, `desc1`, `desc2`, `accordions_json`, `availability`
 ) VALUES (
-  'plz-lovers-suite', 'the-lovers-suite', 'The Lovers Suite', 'The ultimate couples gift box: Cloud Kiss, Rose Rush & botanical elixir',
-  'LUX', 'LIMITED EDITION', 'luxury couples dual-resonance intimate box set', 'The ultimate couples gift box: Cloud Kiss, Rose Rush & botanical elixir in keepsake box.',
+  'plz-lovers-suite', 'the-lovers-suite', 'The Lovers Suite', 'The ultimate couples gift box: Daydream, Rose Rush & botanical elixir',
+  'LUX', 'LIMITED EDITION', 'luxury couples dual-resonance intimate box set', 'The ultimate couples gift box: Daydream, Rose Rush & botanical elixir in keepsake box.',
   6999, 9999, '$85.00',
   5, 88, '/assets/plezzy_blush_stack.jpg',
-  '[{"src":"/assets/plezzy_blush_stack.jpg","label":"Luxury Gift Suite"},{"src":"/assets/products/astral-wave-wand-main.jpg","label":"Cloud Kiss"},{"src":"/assets/products/carmine-resonance-wand-main.jpg","label":"Rose Rush"}]', '[{"name":"midnight luxury suite","color":"#B82E3E","desc":"carmine & amethyst","badge":"limited"}]', '["LUX","HER","HIM","LUBES"]',
-  'The premier couples collection featuring both signature wands: Cloud Kiss with translucent heart inclusions, Rose Rush with targeted flex-tip resonance, and full-size Banana Espresso elixir.', 'Presented in an embossed magnetic-closure keepsake box.', '[{"title":"Suite Contents","content":"1x Cloud Kiss dual wand, 1x Rose Rush precision wand, 1x Banana Espresso elixir (100ml), 2x Magnetic fast-chargers, 2x Travel pouches."}]',
+  '[{"src":"/assets/plezzy_blush_stack.jpg","label":"Luxury Gift Suite"},{"src":"/assets/products/daydream-main.jpg?v=20261226_daydream_v118","label":"Daydream"},{"src":"/assets/products/carmine-resonance-wand-main.jpg","label":"Rose Rush"}]', '[{"name":"midnight luxury suite","color":"#B82E3E","desc":"carmine & amethyst","badge":"limited"}]', '["LUX","HER","HIM","LUBES"]',
+  'The premier couples collection featuring both signature wands: Daydream with translucent heart inclusions, Rose Rush with targeted flex-tip resonance, and full-size Banana Espresso elixir.', 'Presented in an embossed magnetic-closure keepsake box.', '[{"title":"Suite Contents","content":"1x Daydream dual wand, 1x Rose Rush precision wand, 1x Banana Espresso elixir (100ml), 2x Magnetic fast-chargers, 2x Travel pouches."}]',
   'in_stock'
 ) ON DUPLICATE KEY UPDATE
   `name` = VALUES(`name`),
+  `subtitle` = VALUES(`subtitle`),
+  `tagline` = VALUES(`tagline`),
   `price_inr` = VALUES(`price_inr`),
   `original_inr` = VALUES(`original_inr`),
   `image` = VALUES(`image`),
+  `images_json` = VALUES(`images_json`),
+  `desc1` = VALUES(`desc1`),
+  `accordions_json` = VALUES(`accordions_json`),
   `availability` = VALUES(`availability`);
 
 INSERT INTO `products` (

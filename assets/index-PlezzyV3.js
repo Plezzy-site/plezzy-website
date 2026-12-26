@@ -6675,8 +6675,8 @@ const allCatalogProducts = [
   },
   {
     "id": "plz-dual-wand",
-    "slug": "cloud-kiss",
-    "name": "Cloud Kiss",
+    "slug": "daydream",
+    "name": "Daydream",
     "subtitle": "Frosted silicone body with floating celestial hearts & dual harmonic motors",
     "category": "MASSAGERS",
     "badge": "30% OFF",
@@ -6686,19 +6686,31 @@ const allCatalogProducts = [
     "priceUSD": "$48.00",
     "rating": 5,
     "reviewsCount": 412,
-    "image": "/assets/products/astral-wave-wand-main.jpg?v=20261104_bento_new_images_v31",
+    "image": "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
     "images": [
       {
-        "src": "/assets/products/astral-wave-wand-main.jpg?v=20261104_bento_new_images_v31",
-        "label": "Translucent Dual Silhouette"
+        "src": "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
+        "label": "Daydream Dual Silhouette"
       },
       {
-        "src": "/assets/products/astral-wave-wand-macro.jpg",
-        "label": "Frosted Silicone & Heart Particles"
+        "src": "/assets/products/daydream-angle.jpg?v=20261226_daydream_v118",
+        "label": "Frosted Heart-Infused Contour & Loop Handle"
       },
       {
-        "src": "/assets/products/astral-wave-wand-detail.jpg",
-        "label": "Precision Wave Nodes & Contour"
+        "src": "/assets/products/daydream-upright.jpg?v=20261226_daydream_v118",
+        "label": "Upright Handheld View"
+      },
+      {
+        "src": "/assets/products/daydream-controls.jpg?v=20261226_daydream_v118",
+        "label": "Dual One-Touch Control Buttons"
+      },
+      {
+        "src": "/assets/products/daydream-charging.jpg?v=20261226_daydream_v118",
+        "label": "Magnetic Waterproof Charging Contacts"
+      },
+      {
+        "src": "/assets/products/daydream-editorial.jpg?v=20261226_daydream_v118",
+        "label": "Framed Editorial View"
       }
     ],
     "shades": [
@@ -6715,7 +6727,7 @@ const allCatalogProducts = [
         "badge": "Limited"
       }
     ],
-    "desc1": "The Cloud Kiss represents the pinnacle of sculptural intimacy design. Molded from frosted translucent medical silicone and hand-infused with iridescent micro-hearts, it houses dual synchronized acoustic motors that generate deep resonant frequencies across both contact nodes.",
+    "desc1": "Daydream represents the pinnacle of sculptural intimacy design. Molded from frosted translucent medical silicone and hand-infused with iridescent micro-hearts, it houses dual synchronized acoustic motors that generate deep resonant frequencies across both contact nodes.",
     "desc2": "Features independent multi-speed harmonic wave modes and ergonomic dual-end curvature tailored for both focused acupressure and expansive resonance.",
     "accordions": [
       {
@@ -7210,7 +7222,7 @@ const allCatalogProducts = [
     "id": "plz-lovers-suite",
     "slug": "the-lovers-suite",
     "name": "The Lovers Suite",
-    "subtitle": "The ultimate couples gift box: Cloud Kiss, Rose Rush & botanical elixir",
+    "subtitle": "The ultimate couples gift box: Daydream, Rose Rush & botanical elixir",
     "category": "BUNDLES & GIFTING",
     "categories": [
       "ALL",
@@ -7220,7 +7232,7 @@ const allCatalogProducts = [
     "badge": "LIMITED EDITION",
     "badgeType": "limited",
     "role": "luxury couples dual-resonance intimate box set",
-    "tagline": "The ultimate couples gift box: Cloud Kiss, Rose Rush & botanical elixir in keepsake box.",
+    "tagline": "The ultimate couples gift box: Daydream, Rose Rush & botanical elixir in keepsake box.",
     "priceINR": 6999,
     "originalINR": 9999,
     "price": 6999,
@@ -7235,8 +7247,8 @@ const allCatalogProducts = [
         "label": "Luxury Gift Suite"
       },
       {
-        "src": "/assets/products/astral-wave-wand-main.jpg?v=20261104_bento_new_images_v31",
-        "label": "Cloud Kiss"
+        "src": "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
+        "label": "Daydream"
       },
       {
         "src": "/assets/products/carmine-resonance-wand-main.jpg?v=20261104_bento_new_images_v31",
@@ -7251,12 +7263,12 @@ const allCatalogProducts = [
         "badge": "Limited"
       }
     ],
-    "desc1": "The premier couples collection featuring Cloud Kiss with translucent heart inclusions, Rose Rush precision resonance, and Bellarina tulip-petal stimulator.",
+    "desc1": "The premier couples collection featuring Daydream with translucent heart inclusions, Rose Rush precision resonance, and Bellarina tulip-petal stimulator.",
     "desc2": "Presented in an embossed magnetic-closure keepsake box.",
     "accordions": [
       {
         "title": "Suite Contents",
-        "content": "1x Cloud Kiss dual wand, 1x Rose Rush precision wand, 1x Bellarina stimulator, 2x Magnetic fast-chargers, 2x Travel pouches."
+        "content": "1x Daydream dual wand, 1x Rose Rush precision wand, 1x Bellarina stimulator, 2x Magnetic fast-chargers, 2x Travel pouches."
       }
     ],
     "availability": "in_stock"
@@ -10726,10 +10738,10 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
         deliveryAddress: "Flat 402, Royal Palms, C-Scheme, Jaipur - 302001",
         items: [
           {
-            id: "cloud-kiss",
-            name: "Cloud Kiss",
+            id: "daydream",
+            name: "Daydream",
             selectedColor: "Celestial Frost",
-            image: "/assets/products/astral-wave-wand-main.jpg",
+            image: "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
             priceINR: 2799,
             quantity: 1
           }
@@ -10767,14 +10779,14 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
         image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115"
       },
       {
-        id: "cloud-kiss",
-        name: "Cloud Kiss",
+        id: "daydream",
+        name: "Daydream",
         color: "Celestial Frost",
         priceINR: 2799,
         originalINR: 3999,
         rating: 4.9,
         reviewsCount: 284,
-        image: "/assets/products/astral-wave-wand-main.jpg"
+        image: "/assets/products/daydream-main.jpg?v=20261226_daydream_v118"
       },
       {
         id: "bellarina",
@@ -12450,9 +12462,9 @@ function _F() {
     },
     {
       "id": "plz-dual-wand",
-      "slug": "cloud-kiss",
-      "name": "Cloud Kiss",
-      "subtitle": "DUAL HARMONIC RESONANCE WAND \u2022 CLOUD KISS",
+      "slug": "daydream",
+      "name": "Daydream",
+      "subtitle": "DUAL HARMONIC RESONANCE WAND \u2022 DAYDREAM",
       "category": "Harmonic Resonance",
       "badge": "Signature Edition",
       "role": "dual-point harmonic resonance with floating celestial hearts",
@@ -12461,19 +12473,31 @@ function _F() {
       "priceUSD": "$48.00",
       "rating": 5.0,
       "reviewsCount": 412,
-      "image": "/assets/products/astral-wave-wand-main.jpg?v=20261104_bento_new_images_v31",
+      "image": "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
       "images": [
         {
-          "src": "/assets/products/astral-wave-wand-main.jpg?v=20261104_bento_new_images_v31",
-          "label": "Translucent Dual Silhouette"
+          "src": "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
+          "label": "Daydream Dual Silhouette"
         },
         {
-          "src": "/assets/products/astral-wave-wand-macro.jpg",
-          "label": "Frosted Silicone & Heart Particles"
+          "src": "/assets/products/daydream-angle.jpg?v=20261226_daydream_v118",
+          "label": "Frosted Heart-Infused Contour & Loop Handle"
         },
         {
-          "src": "/assets/products/astral-wave-wand-detail.jpg",
-          "label": "Precision Wave Nodes & Contour"
+          "src": "/assets/products/daydream-upright.jpg?v=20261226_daydream_v118",
+          "label": "Upright Handheld View"
+        },
+        {
+          "src": "/assets/products/daydream-controls.jpg?v=20261226_daydream_v118",
+          "label": "Dual One-Touch Control Buttons"
+        },
+        {
+          "src": "/assets/products/daydream-charging.jpg?v=20261226_daydream_v118",
+          "label": "Magnetic Waterproof Charging Contacts"
+        },
+        {
+          "src": "/assets/products/daydream-editorial.jpg?v=20261226_daydream_v118",
+          "label": "Framed Editorial View"
         }
       ],
       "shades": [
@@ -12490,7 +12514,7 @@ function _F() {
           "badge": "Limited"
         }
       ],
-      "desc1": "The Cloud Kiss represents the pinnacle of sculptural intimacy design. Molded from frosted translucent medical silicone and hand-infused with iridescent micro-hearts, it houses dual synchronized acoustic motors that generate deep resonant frequencies across both contact nodes.",
+      "desc1": "Daydream represents the pinnacle of sculptural intimacy design. Molded from frosted translucent medical silicone and hand-infused with iridescent micro-hearts, it houses dual synchronized acoustic motors that generate deep resonant frequencies across both contact nodes.",
       "desc2": "Features independent multi-speed harmonic wave modes and ergonomic dual-end curvature tailored for both focused acupressure and expansive resonance.",
       "accordions": [
         {
@@ -12911,7 +12935,7 @@ function _F() {
   if (activeTarget) {
     if (typeof activeTarget === "string") {
       if (activeTarget === "plz-pebble" || activeTarget === "panty-vibrator" || activeTarget.includes("panty") || activeTarget === "pocket-muse" || activeTarget === "pocket-pebble" || activeTarget === "std-1") cur = prods.find(p => p.id === "plz-pebble") || prods[0];
-      else if (activeTarget === "plz-dual-wand" || activeTarget === "cloud-kiss" || activeTarget === "astral-wave-wand" || activeTarget.includes("cloud") || activeTarget.includes("kiss") || activeTarget === "std-2" || activeTarget.includes("puff") || activeTarget.includes("astral")) cur = prods.find(p => p.id === "plz-dual-wand") || prods[1];
+      else if (activeTarget === "plz-dual-wand" || activeTarget === "daydream" || activeTarget.includes("daydream") || activeTarget === "cloud-kiss" || activeTarget === "astral-wave-wand" || activeTarget.includes("cloud") || activeTarget.includes("kiss") || activeTarget === "std-2" || activeTarget.includes("puff") || activeTarget.includes("astral")) cur = prods.find(p => p.id === "plz-dual-wand") || prods[1];
       else if (activeTarget === "plz-elixir" || activeTarget === "bellarina" || activeTarget.includes("bellarina") || activeTarget === "banana-espresso" || activeTarget === "nectar-elixir" || activeTarget === "lux-2") cur = prods.find(p => p.id === "plz-elixir") || prods[2];
       else if (activeTarget === "plz-ritual-set" || activeTarget === "booty-call" || activeTarget.includes("booty")) cur = prods.find(p => p.id === "plz-ritual-set") || prods[0];
       else if (activeTarget === "plz-cherry-wand" || activeTarget === "rose-rush" || activeTarget === "carmine-resonance-wand" || activeTarget.includes("rose") || activeTarget.includes("rush") || activeTarget === "lux-1" || activeTarget.includes("carmine") || activeTarget.includes("cherry") || activeTarget.includes("whisper")) cur = prods.find(p => p.id === "plz-cherry-wand") || prods[3];
