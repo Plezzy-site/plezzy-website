@@ -784,7 +784,7 @@
   <script>
     (function() {
       try {
-        var isVerified = localStorage.getItem("plezzy_age_verified") === "true";
+        var isVerified = sessionStorage.getItem("plezzy_session_age_verified_v1") === "true";
         var overlay = document.getElementById("plezzy-age-gate-overlay");
         if (overlay) {
           if (isVerified) {
@@ -825,6 +825,7 @@
 
     function verifyPlezzyAge() {
       try {
+        sessionStorage.setItem("plezzy_session_age_verified_v1", "true");
         localStorage.setItem("plezzy_age_verified", "true");
         localStorage.setItem("plezzy_landing_entered_v8", "true");
       } catch (e) {}
