@@ -4792,3 +4792,115 @@ input:focus-visible,
     border-radius: 24px !important;
   }
 }
+
+/* ── v123 UI/UX Refinement Layer: Calm Motion, Hierarchy & Craft ── */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrolled header gentle separation */
+header.nav-scrolled {
+  box-shadow: 0 10px 30px -22px rgba(84, 32, 54, 0.28) !important;
+  backdrop-filter: blur(18px) saturate(1.25) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
+}
+
+/* Soft scroll-edge fade cue on mobile circular categories */
+@media (max-width: 768px) {
+  #plezzy-circular-categories-row > div > div {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 4%, black 92%, transparent 100%);
+    padding-left: 14px !important;
+    padding-right: 18px !important;
+    justify-content: flex-start !important;
+  }
+}
+
+/* Calm, readable ticker marquee with pause-on-hover */
+#plezzy-ticker-marquee-bar .whitespace-nowrap {
+  animation: marquee 28s linear infinite !important;
+}
+#plezzy-ticker-marquee-bar:hover .whitespace-nowrap {
+  animation-play-state: paused !important;
+}
+
+/* Hero CTA arrow micro-interaction */
+#hero-explore-btn .hero-btn-arrow {
+  display: inline-block;
+  margin-left: 6px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#hero-explore-btn:hover .hero-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Bento card subtitle & smooth image zoom */
+.plezzy-bento-bg-img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.plezzy-bento-card:hover .plezzy-bento-bg-img {
+  transform: scale(1.045) !important;
+}
+.plezzy-bento-subtitle {
+  font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  color: var(--plezzy-soft-muted) !important;
+  margin: -2px 0 2px 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.plezzy-bento-badge-neutral {
+  background: rgba(255, 252, 253, 0.94) !important;
+  background-color: rgba(255, 252, 253, 0.94) !important;
+  color: var(--plezzy-soft-ink) !important;
+  border: 1px solid rgba(120, 74, 96, 0.16) !important;
+}
+
+/* Editorial gallery frame captions: subtle on desktop hover, gently visible on touch */
+.community-slide-caption {
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+.community-slide-card:hover .community-slide-caption,
+.community-slide-card:focus-visible .community-slide-caption {
+  opacity: 1;
+}
+@media (hover: none) {
+  .community-slide-caption {
+    opacity: 1 !important;
+  }
+}
+
+/* Cohesive dusty-rose follow pill & Love Music preview hover */
+.plezzy-follow-cta:hover {
+  background-color: var(--plezzy-soft-rose) !important;
+  border-color: var(--plezzy-soft-rose) !important;
+  color: #ffffff !important;
+}
+.plezzy-love-music-preview-card:hover h3 {
+  color: var(--plezzy-soft-rose-deep) !important;
+}
+
+/* Subtle section breathing room consistency */
+.plezzy-bento-bottom-panel {
+  gap: 6px !important;
+}
+.plezzy-bento-product-name {
+  font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, sans-serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+}
+.plezzy-qty-pill {
+  box-shadow: 0 8px 20px -10px rgba(173, 58, 104, 0.45) !important;
+}

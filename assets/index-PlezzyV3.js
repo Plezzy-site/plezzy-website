@@ -6435,65 +6435,83 @@ function PlezzyAdminPanel({ prods, setProds, onBackToStore, onSelectProduct, def
 }
 
 
-function PlezzyCommunitySlideshow() {
+function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
   const [isPaused, setIsPaused] = G.useState(false);
   const [isReversed, setIsReversed] = G.useState(false);
 
-  // Editorial slides with staggered rhythm matching reference screenshot:
-  // Slide sequence: slide-5 (car), slide-6 (bag), slide-7 (spray), slide-1 (mirror), slide-2 (orange), slide-3 (counter), slide-4 (bedside), slide-8 (hotline)
+  // High-resolution product editorial showcase (every frame links directly to its product PDP)
   const slides = [
     {
-      src: "/assets/slideshow/slide-5.jpg",
-      alt: "sensory flush",
-      tag: "@elena.glow",
+      productId: "plz-cherry-wand",
+      src: "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121",
+      alt: "Rose Rush frosted translucent wand with rose petals",
+      tag: "Shop Rose Rush →",
       cardClass: "community-card-tall"
     },
     {
-      src: "/assets/slideshow/slide-6.jpg",
-      alt: "unboxing packaging",
-      tag: "@sarah.unboxed",
+      productId: "plz-cloud-nine",
+      src: "/assets/products/cloud-nine-main.jpg?v=20261226_cloud_nine_v119",
+      alt: "Cloud Nine sculpted pearl-white curved wand",
+      tag: "Shop Cloud Nine →",
       cardClass: "community-card-tall"
     },
     {
-      src: "/assets/slideshow/slide-7.jpg",
-      alt: "intentional care",
-      tag: "@modern.rituals",
+      productId: "plz-dual-wand",
+      src: "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
+      alt: "Daydream heart-infused dual wand",
+      tag: "Shop Daydream →",
       cardClass: "community-card-tall"
     },
     {
-      src: "/assets/slideshow/slide-1.jpg",
-      alt: "bedside ritual",
-      tag: "@alexandra.studio",
+      productId: "plz-elixir",
+      src: "/assets/products/bellarina-water.jpg",
+      alt: "Bellarina waterproof sculpted tulip stimulator",
+      tag: "Shop Bellarina →",
       cardClass: "community-card-square"
     },
     {
-      src: "/assets/slideshow/slide-2.jpg",
-      alt: "tactile application",
-      tag: "@maya.rituals",
+      productId: "plz-pompom",
+      src: "/assets/products/pompom-main.jpg?v=20261226_pompom_v120",
+      alt: "PomPom plush bunny tail vibrating plug",
+      tag: "Shop PomPom →",
       cardClass: "community-card-medium"
     },
     {
-      src: "/assets/slideshow/slide-3.jpg",
-      alt: "quiet luxury",
-      tag: "@devon_edit",
+      productId: "plz-pebble",
+      src: "/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v115",
+      alt: "Panty Vibrator wearable remote stimulator",
+      tag: "Shop Panty Vibrator →",
       cardClass: "community-card-tall"
     },
     {
-      src: "/assets/slideshow/slide-4.jpg",
-      alt: "bedside edit",
-      tag: "@chloe_intimacy",
+      productId: "plz-cherry-wand",
+      src: "/assets/products/rose-rush-rose.jpg?v=20261226_rose_rush_v121",
+      alt: "Rose Rush contoured tip floral editorial",
+      tag: "Shop Rose Rush →",
       cardClass: "community-card-square"
     },
     {
-      src: "/assets/slideshow/slide-8.jpg",
-      alt: "editorial intimacy",
-      tag: "@plezzy.space",
+      productId: "plz-ritual-set",
+      src: "/assets/products/booty-call-main.jpg",
+      alt: "Booty Call sculpted matte crimson trio",
+      tag: "Shop Booty Call →",
       cardClass: "community-card-medium"
     }
   ];
 
   // Infinite duplicate set for seamless 100% loop
   const marqueeSlides = [...slides, ...slides];
+
+  const handleSlideClick = (item) => {
+    try {
+      if (typeof onSelectProduct === "function") {
+        const match = (products || []).find(p => p.id === item.productId);
+        onSelectProduct(match || item.productId);
+        return;
+      }
+      window.location.href = `/collections?product=${encodeURIComponent(item.productId)}`;
+    } catch (e) { }
+  };
 
   return v.jsxs("div", {
     className: "w-full space-y-6 sm:space-y-8 select-none",
@@ -6506,13 +6524,13 @@ function PlezzyCommunitySlideshow() {
             className: "space-y-2",
             children: [
               v.jsx("h2", {
-                className: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0e0c12] leading-tight",
+                className: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#2c2128] leading-tight",
                 style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif", letterSpacing: "-0.03em" },
-                children: "Plezzy in the wild"
+                children: "Shot on set"
               }),
               v.jsx("p", {
-                className: "text-xs sm:text-sm text-[#5a5662] font-medium tracking-wide",
-                children: "How the community lives with their editions. Tag @plezzy to be featured."
+                className: "text-xs sm:text-sm text-[#65545f] font-medium tracking-wide",
+                children: "Explore every edition up close. Tap any frame to shop."
               })
             ]
           }),
@@ -6523,32 +6541,35 @@ function PlezzyCommunitySlideshow() {
             children: [
               // Play/Pause pill
               v.jsxs("button", {
+                type: "button",
                 onClick: () => setIsPaused(p => !p),
-                className: "px-4 py-2 rounded-full bg-black/5 hover:bg-black/10 text-[#0e0c12] border border-black/10 backdrop-blur-md shadow-sm flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95",
+                className: "plezzy-marquee-ctrl-pill px-4 py-2 rounded-full bg-white/90 hover:bg-[#fbf0f5] text-[#2c2128] border border-[#2c2128]/12 backdrop-blur-md shadow-xs flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95",
                 "aria-label": isPaused ? "Resume animation" : "Pause animation",
                 children: [
                   v.jsx("span", {
-                    className: `size-2 rounded-full ${isPaused ? "bg-amber-400" : "bg-emerald-500 animate-pulse"}`
+                    className: `size-2 rounded-full ${isPaused ? "bg-amber-400" : "bg-[#ad3a68] animate-pulse"}`
                   }),
                   isPaused ? "RESUME" : "PAUSE"
                 ]
               }),
               // Reverse / Forward direction buttons
               v.jsx("button", {
+                type: "button",
                 onClick: () => { setIsReversed(true); setIsPaused(false); },
                 "aria-label": "Scroll backwards",
                 title: "Scroll backwards",
-                className: `w-9 h-9 rounded-full ${isReversed ? "bg-[#1a1a1a] text-white" : "bg-white/90 text-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"} border border-[#dedad2] shadow-sm flex items-center justify-center transition-all cursor-pointer active:scale-90`,
+                className: `w-9 h-9 rounded-full ${isReversed ? "bg-[#ad3a68] text-white border-[#ad3a68]" : "bg-white/90 text-[#2c2128] border-[#2c2128]/12 hover:bg-[#ad3a68] hover:text-white hover:border-[#ad3a68]"} border shadow-xs flex items-center justify-center transition-all cursor-pointer active:scale-90`,
                 children: v.jsx("svg", {
                   width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round",
                   children: v.jsx("polyline", { points: "15 18 9 12 15 6" })
                 })
               }),
               v.jsx("button", {
+                type: "button",
                 onClick: () => { setIsReversed(false); setIsPaused(false); },
                 "aria-label": "Scroll forward",
                 title: "Scroll forward",
-                className: `w-9 h-9 rounded-full ${!isReversed ? "bg-[#1a1a1a] text-white" : "bg-white/90 text-[#1a1a1a] hover:bg-[#1a1a1a] hover:text-white"} border border-[#dedad2] shadow-sm flex items-center justify-center transition-all cursor-pointer active:scale-90`,
+                className: `w-9 h-9 rounded-full ${!isReversed ? "bg-[#ad3a68] text-white border-[#ad3a68]" : "bg-white/90 text-[#2c2128] border-[#2c2128]/12 hover:bg-[#ad3a68] hover:text-white hover:border-[#ad3a68]"} border shadow-xs flex items-center justify-center transition-all cursor-pointer active:scale-90`,
                 children: v.jsx("svg", {
                   width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round",
                   children: v.jsx("polyline", { points: "9 18 15 12 9 6" })
@@ -6566,19 +6587,24 @@ function PlezzyCommunitySlideshow() {
           className: `plezzy-marquee-track min-h-[500px] sm:min-h-[560px] md:min-h-[620px] ${isPaused ? "is-paused" : ""} ${isReversed ? "is-reversed" : ""}`,
           children: marqueeSlides.map((item, idx) => v.jsxs("div", {
             key: idx,
-            className: `community-slide-card shrink-0 ${item.cardClass} rounded-2xl sm:rounded-3xl overflow-hidden border border-[#dedad2] relative group bg-[#edebe1] transition-transform duration-300 hover:scale-[1.03] cursor-pointer`,
+            role: "button",
+            tabIndex: 0,
+            "aria-label": item.tag,
+            onClick: () => handleSlideClick(item),
+            onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleSlideClick(item); } },
+            className: `community-slide-card shrink-0 ${item.cardClass} rounded-2xl sm:rounded-3xl overflow-hidden border border-[#2c2128]/10 relative group bg-[#f5ebf0] transition-transform duration-300 hover:scale-[1.025] cursor-pointer`,
             children: [
               v.jsx("img", {
                 src: item.src,
                 alt: item.alt,
                 draggable: false,
-                className: "editorial-bw-img w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out select-none pointer-events-none",
+                className: "w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out select-none pointer-events-none",
                 loading: "lazy"
               }),
               v.jsx("div", {
-                className: "absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none flex items-end p-4 sm:p-5",
+                className: "community-slide-caption absolute inset-0 bg-gradient-to-t from-[#2c2128]/65 via-transparent to-transparent flex items-end p-4 sm:p-5 pointer-events-none",
                 children: v.jsx("span", {
-                  className: "text-xs font-bold text-white tracking-wide bg-black/60 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 shadow-md",
+                  className: "text-xs font-bold text-[#2c2128] tracking-wide bg-[#fffafc]/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#2c2128]/10 shadow-sm",
                   children: item.tag
                 })
               })
@@ -8511,34 +8537,34 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
 
       // Sticky Bottom Cart Bar (shows total payable and direct checkout)
       totalItemsCount > 0 && v.jsx("div", {
-        className: "fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[480px] animate-in slide-in-from-bottom-5 duration-200 select-none shadow-2xl",
+        className: "fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[480px] animate-in slide-in-from-bottom-5 duration-200 select-none",
         children: v.jsxs("div", {
-          className: "rounded-2xl p-3 px-4 flex items-center justify-between gap-3 border shadow-2xl",
+          className: "rounded-full p-2.5 pl-3 pr-2.5 flex items-center justify-between gap-3 border",
           style: {
-            background: "rgba(255, 255, 255, 0.96)",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-            borderColor: "rgba(248, 39, 147, 0.35)",
-            boxShadow: "none",
-            color: "#0e0c12"
+            background: "rgba(255, 251, 253, 0.96)",
+            backdropFilter: "blur(20px)",
+            WebkitBackdropFilter: "blur(20px)",
+            borderColor: "rgba(173, 58, 104, 0.24)",
+            boxShadow: "0 18px 42px -18px rgba(84, 32, 54, 0.28)",
+            color: "#2c2128"
           },
           children: [
             v.jsxs("div", {
               className: "flex items-center gap-3",
               children: [
-                v.jsxs("div", {
-                  className: "w-8 h-8 rounded-full bg-[#f82793] text-white flex items-center justify-center font-bold text-xs shadow-md shadow-[#f82793]/40",
+                v.jsx("div", {
+                  className: "w-9 h-9 rounded-full bg-[#ad3a68] text-white flex items-center justify-center font-bold text-xs shrink-0",
                   children: totalItemsCount
                 }),
                 v.jsxs("div", {
                   className: "text-left leading-tight",
                   children: [
                     v.jsx("p", {
-                      className: "text-[10px] text-[#5a5662] font-mono uppercase tracking-wider",
-                      children: "Total Payable"
+                      className: "text-[10px] text-[#65545f] font-semibold uppercase tracking-wider",
+                      children: "In your bag"
                     }),
                     v.jsx("p", {
-                      className: "text-sm sm:text-base font-extrabold font-mono text-[#f82793]",
+                      className: "text-sm sm:text-base font-extrabold text-[#2c2128]",
                       children: formatPrice(totalAmountINR)
                     })
                   ]
@@ -8552,9 +8578,9 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                 try { s(); } catch (err) { }
                 window.location.href = "/cart";
               },
-              className: "px-4 py-2.5 rounded-xl bg-[#f82793] hover:bg-[#d41c7b] text-white font-extrabold text-xs uppercase tracking-wider shadow-md transition-all cursor-pointer whitespace-nowrap active:scale-95 flex items-center gap-1.5",
+              className: "px-5 py-2.5 rounded-full bg-[#ad3a68] hover:bg-[#942c56] text-white font-bold text-xs tracking-wide transition-all cursor-pointer whitespace-nowrap active:scale-95 flex items-center gap-1.5",
               children: [
-                "View Bag & Checkout",
+                "View Bag",
                 v.jsx("span", { children: "→" })
               ]
             })
@@ -15274,7 +15300,7 @@ function _F() {
               id: "plezzy-circular-categories-row",
               className: "w-full select-none relative z-20 flex justify-center items-center text-center",
               style: {
-                background: "#ffffff",
+                background: "#fdf9fb",
                 display: "flex",
                 justifyContent: "center",
                 alignItems: "center",
@@ -15307,9 +15333,9 @@ function _F() {
                   },
                   children: [
                     { id: "her", name: "Her", query: "her", image: "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121" },
-                    { id: "him", name: "Him", query: "him", image: "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115" },
+                    { id: "him", name: "Him", query: "him", image: "/assets/products/booty-call-main.jpg" },
                     { id: "lubes", name: "Lubes", query: "lubes", image: "/assets/products/nectar-elixir-main.jpg" },
-                    { id: "couples", name: "Couples", query: "couples", image: "/assets/suede-panel-contents.jpg" },
+                    { id: "couples", name: "Couples", query: "couples", image: "/assets/products/pompom-main.jpg?v=20261226_pompom_v120" },
                     { id: "digital-guides", name: "Digital Guides", query: "guides", image: "/assets/category-digital-guides.svg" },
                     { id: "lifestyle", name: "Lifestyle", query: "lifestyle", image: "/assets/suede-pouch-banner.jpg" }
                   ].map((cat) =>
@@ -15317,6 +15343,7 @@ function _F() {
                       key: cat.id,
                       href: `/collections?collection=${cat.query}`,
                       onClick: (e) => {
+                        e.preventDefault();
                         try { s(); } catch (err) { }
                         window.location.href = `/collections?collection=${cat.query}`;
                       },
@@ -15325,22 +15352,22 @@ function _F() {
                         textDecoration: "none"
                       },
                       children: [
-                        // Circle Outer Ring (Pink gradient border matching user image)
+                        // Circle Outer Ring (Soft dusty-rose gradient border)
                         v.jsx("div", {
-                          className: "rounded-full p-[2.5px] transition-all duration-300 group-hover:scale-108 group-hover:shadow-[0_0_24px_rgba(248,39,147,0.65)]",
+                          className: "rounded-full p-[2.5px] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_8px_22px_-8px_rgba(173,58,104,0.38)]",
                           style: {
                             width: "76px",
                             height: "76px",
                             minWidth: "76px",
                             minHeight: "76px",
-                            background: "linear-gradient(135deg, #f3cddb 0%, #dca0b8 55%, #c57898 100%)",
+                            background: "linear-gradient(135deg, #f3cddb 0%, #dca0b8 55%, #ad3a68 100%)",
                             boxShadow: "none",
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center"
                           },
                           children: v.jsx("div", {
-                            className: "w-full h-full rounded-full overflow-hidden bg-[#f6f4f7] p-[2px] flex items-center justify-center",
+                            className: "w-full h-full rounded-full overflow-hidden bg-[#f8eff3] p-[2px] flex items-center justify-center",
                             children: v.jsx("img", {
                               src: cat.image,
                               alt: cat.name,
@@ -15353,7 +15380,7 @@ function _F() {
                         }),
                         // Label Underneath
                         v.jsx("span", {
-                          className: "mt-2.5 text-xs sm:text-[13px] font-bold text-[#0e0c12] transition-colors duration-200 group-hover:text-[#f82793] text-center tracking-tight",
+                          className: "mt-2.5 text-xs sm:text-[13px] font-semibold text-[#2c2128] transition-colors duration-200 group-hover:text-[#87244b] text-center tracking-tight whitespace-nowrap",
                           style: {
                             fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif"
                           },
@@ -15440,14 +15467,17 @@ function _F() {
                 v.jsx("div", {
                   id: "hero-left-content",
                   className: "absolute bottom-3.5 sm:bottom-6 lg:bottom-8 left-3.5 sm:left-6 lg:left-8 z-10 text-left pointer-events-auto",
-                  children: v.jsx("button", {
+                  children: v.jsxs("button", {
                     id: "hero-explore-btn",
                     onClick: () => {
                       try { s(); } catch (e) { }
                       window.location.href = "/collections";
                     },
-                    className: "hover:scale-105 active:scale-95 transition-all",
-                    children: "Explore Now"
+                    className: "hover:scale-[1.03] active:scale-[0.98] transition-all",
+                    children: [
+                      "Explore Now",
+                      v.jsx("span", { className: "hero-btn-arrow", "aria-hidden": "true", children: "→" })
+                    ]
                   })
                 })
 
@@ -15455,31 +15485,32 @@ function _F() {
             }),
 
             // ══════════════════════════════════════════════════════════════
-            // SECTION 1.5: ANIMATED INFINITE TICKER MARQUEE (Silver Metallic Bar)
+            // SECTION 1.5: ANIMATED INFINITE TICKER MARQUEE (Warm Silk Strip)
             // ══════════════════════════════════════════════════════════════
             v.jsx("div", {
               id: "plezzy-ticker-marquee-bar",
               className: "w-full overflow-hidden border-y border-white/30 select-none py-3.5 relative z-10",
               style: {
-                background: "linear-gradient(135deg, #eaebed 0%, #ffffff 32%, #cfd3d8 68%, #f4f5f7 100%)",
+                background: "linear-gradient(135deg, #fbf4f7 0%, #ffffff 48%, #f7edf2 100%)",
                 boxShadow: "none"
               },
               children: v.jsx("div", {
                 className: "flex w-max items-center whitespace-nowrap",
                 style: {
-                  animation: "marquee 8s linear infinite"
+                  animation: "marquee 28s linear infinite"
                 },
                 children: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((loopIdx) => v.jsxs("div", {
                   key: loopIdx,
-                  className: "flex items-center gap-4 sm:gap-6 px-4 sm:px-6 shrink-0 font-bold text-[14.5px] sm:text-[16px] tracking-[0.06em] text-[#a80b5b]",
+                  className: "flex items-center gap-4 sm:gap-6 px-4 sm:px-6 shrink-0 font-semibold text-[13.5px] sm:text-[14.5px] tracking-[0.04em] text-[#87244b]",
                   style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
                   children: [
                     v.jsx("img", {
                       src: "/assets/pink-dolphin.png",
-                      alt: "dolphin",
-                      className: "plezzy-marquee-dolphin h-5 sm:h-6 w-auto inline-block object-contain shrink-0 select-none pointer-events-none"
+                      alt: "",
+                      "aria-hidden": "true",
+                      className: "plezzy-marquee-dolphin h-5 sm:h-5.5 w-auto inline-block object-contain shrink-0 select-none pointer-events-none"
                     }),
-                    v.jsx("span", { className: "font-bold tracking-[0.04em]", children: "COD & Discreet Delivery" })
+                    v.jsx("span", { className: "font-semibold tracking-[0.03em]", children: "COD & Discreet Delivery" })
                   ]
                 }))
               })
@@ -15491,7 +15522,7 @@ function _F() {
               id: "plezzy-editorial-products-grid",
               className: "plezzy-editorial-grid-section select-none",
               children: [
-                // Editorial Header: "Temptations💦" (Scaled smaller than header logo plezzy)
+                // Editorial Header: "Temptations"
                 v.jsx("div", {
                   className: "text-center mb-5 sm:mb-8",
                   children: v.jsx("div", {
@@ -15506,22 +15537,34 @@ function _F() {
                   })
                 }),
 
-                // Bento Grid Container
+                // Curated 6-Product Bento Grid (real prices, dynamic badges & subtitles)
                 v.jsx("div", {
                   className: "plezzy-bento-grid",
                   children: (() => {
-                    const baseProds = prods.slice(0, 4);
+                    const featuredOrder = ["plz-cherry-wand", "plz-dual-wand", "plz-cloud-nine", "plz-pompom", "plz-elixir", "plz-pebble"];
+                    const ordered = [];
+                    featuredOrder.forEach(id => {
+                      const match = (prods || []).find(item => item.id === id);
+                      if (match) ordered.push(match);
+                    });
+                    (prods || []).forEach(item => {
+                      if (ordered.length < 6 && !ordered.some(o => o.id === item.id)) ordered.push(item);
+                    });
+                    const baseProds = ordered.slice(0, 6);
                     return baseProds.map((p, idx) => {
                       const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115";
-                      const comparePrices = [3499, 4999, 1899, 4299];
-                      const compPrice = comparePrices[idx % comparePrices.length];
-                      const priceStr = "Rs. " + (p.priceINR || 2499).toLocaleString("en-IN");
-                      const compStr = "Rs. " + compPrice.toLocaleString("en-IN");
-                      const revCount = p.reviewsCount || [348, 412, 520, 289][idx % 4];
-                      const hasDiscount = (idx % 2) === 1 || (idx % 4) === 0;
+                      const priceNum = Number(p.priceINR || p.price || 0);
+                      const origNum = Number(p.originalINR || 0);
+                      const hasRealDiscount = origNum > priceNum && priceNum > 0;
+                      const discountPct = hasRealDiscount ? Math.round(((origNum - priceNum) / origNum) * 100) : 0;
+                      const badgeLabel = p.badge || (discountPct >= 5 ? `${discountPct}% OFF` : "");
+                      const isDiscountBadge = badgeLabel.toUpperCase().includes("OFF") || badgeLabel.toUpperCase().includes("SAVE");
+                      const priceStr = "₹" + priceNum.toLocaleString("en-IN");
+                      const compStr = hasRealDiscount ? ("₹" + origNum.toLocaleString("en-IN")) : "";
+                      const revCount = p.reviewsCount || 0;
 
-                      // Dynamic Bento split: Row 1 (5 & 7 cols), Row 2 (7 & 5 cols)
-                      const colClass = (idx === 0 || idx === 3) ? "plezzy-bento-card-5" : "plezzy-bento-card-7";
+                      // Balanced alternating Bento split across 3 rows: (5,7), (7,5), (5,7)
+                      const colClass = (idx % 4 === 0 || idx % 4 === 3) ? "plezzy-bento-card-5" : "plezzy-bento-card-7";
 
                       return v.jsxs("div", {
                         key: p.id,
@@ -15546,25 +15589,25 @@ function _F() {
                               v.jsx("img", {
                                 src: mainImg,
                                 alt: p.name,
-                                loading: "lazy",
+                                loading: idx < 2 ? "eager" : "lazy",
                                 className: "plezzy-bento-bg-img"
                               }),
 
-                              // Top Row: Badges & Ratings (Overlaid only at top)
+                              // Top Row: Real Badge & Ratings
                               v.jsxs("div", {
                                 className: "plezzy-bento-top-bar",
                                 children: [
-                                  v.jsx("span", {
-                                    className: "plezzy-bento-badge",
-                                    children: "30% OFF"
-                                  }),
+                                  badgeLabel ? v.jsx("span", {
+                                    className: isDiscountBadge ? "plezzy-bento-badge" : "plezzy-bento-badge plezzy-bento-badge-neutral",
+                                    children: badgeLabel
+                                  }) : v.jsx("span", {}),
 
                                   v.jsxs("div", {
                                     className: "plezzy-bento-rating",
                                     children: [
-                                      v.jsx("span", { style: { color: "#f82793", fontSize: "12px" }, children: "★" }),
-                                      v.jsx("span", { children: (p.rating || 4.9).toFixed(1) }),
-                                      v.jsxs("span", { style: { opacity: 0.75, fontSize: "10px" }, children: ["(", revCount, ")"] })
+                                      v.jsx("span", { style: { color: "#ad3a68", fontSize: "12px" }, children: "★" }),
+                                      v.jsx("span", { children: Number(p.rating || 4.9).toFixed(1) }),
+                                      revCount > 0 && v.jsxs("span", { style: { opacity: 0.7, fontSize: "10px" }, children: ["(", revCount, ")"] })
                                     ]
                                   })
                                 ]
@@ -15572,13 +15615,17 @@ function _F() {
                             ]
                           }),
 
-                          // 2. Small Separate Section Below the Image (No overlay on the image!)
+                          // 2. Clean Info Panel Below Image
                           v.jsxs("div", {
                             className: "plezzy-bento-bottom-panel",
                             children: [
                               v.jsx("h3", {
                                 className: "plezzy-bento-product-name",
                                 children: p.name
+                              }),
+                              p.subtitle && v.jsx("p", {
+                                className: "plezzy-bento-subtitle",
+                                children: p.subtitle
                               }),
 
                               v.jsxs("div", {
@@ -15591,7 +15638,7 @@ function _F() {
                                         className: "plezzy-bento-price",
                                         children: priceStr
                                       }),
-                                      v.jsx("span", {
+                                      compStr && v.jsx("span", {
                                         className: "plezzy-bento-compare",
                                         children: compStr
                                       })
@@ -15604,7 +15651,7 @@ function _F() {
                                     return bentoQty > 0 ? (
                                       v.jsxs("div", {
                                         onClick: (e) => e.stopPropagation(),
-                                        className: "plezzy-qty-pill rounded-full bg-[#f82793] text-white flex items-center justify-between px-3 py-1.5 gap-2.5 shadow-md shadow-[#f82793]/40 select-none",
+                                        className: "plezzy-qty-pill rounded-full bg-[#ad3a68] text-white flex items-center justify-between px-3 py-1.5 gap-2.5 select-none",
                                         children: [
                                           v.jsx("button", {
                                             type: "button",
@@ -15618,7 +15665,7 @@ function _F() {
                                               }
                                             },
                                             className: "w-5 h-5 flex items-center justify-center rounded hover:bg-black/20 text-white font-extrabold text-sm cursor-pointer",
-                                            "aria-label": "Decrease",
+                                            "aria-label": "Decrease quantity",
                                             children: "−"
                                           }),
                                           v.jsx("span", {
@@ -15633,7 +15680,7 @@ function _F() {
                                               updateQuantityFn(bentoCartItem.cartItemId || bentoCartItem.id, bentoQty + 1);
                                             },
                                             className: "w-5 h-5 flex items-center justify-center rounded hover:bg-black/20 text-white font-extrabold text-sm cursor-pointer",
-                                            "aria-label": "Increase",
+                                            "aria-label": "Increase quantity",
                                             children: "+"
                                           })
                                         ]
@@ -15924,9 +15971,9 @@ function _F() {
                         key: track.id,
                         href: `/music?track=${track.id}`,
                         onClick: (e) => navigateToMusic(e, track.id),
-                        className: "plezzy-love-music-preview-card group rounded-2xl p-3.5 bg-white border border-black/12 hover:border-[#f82793] transition-all flex flex-col justify-between text-left cursor-pointer",
+                        className: "plezzy-love-music-preview-card group rounded-2xl p-3.5 bg-white border border-black/12 transition-all flex flex-col justify-between text-left cursor-pointer",
                         style: {
-                          border: "1px solid rgba(14, 12, 18, 0.12)",
+                          border: "1px solid rgba(120, 74, 96, 0.11)",
                           boxShadow: "none",
                           textDecoration: "none"
                         },
@@ -15948,7 +15995,7 @@ function _F() {
                                       width: "30px",
                                       height: "30px",
                                       backgroundColor: "#ffffff",
-                                      border: "1px solid rgba(14, 12, 18, 0.16)",
+                                      border: "1px solid rgba(120, 74, 96, 0.16)",
                                       color: "#ad3a68",
                                       boxShadow: "none"
                                     },
@@ -15956,7 +16003,7 @@ function _F() {
                                   }),
                                   v.jsx("span", {
                                     className: "absolute bottom-2 right-2 font-mono text-[10px] px-2 py-0.5 rounded text-white",
-                                    style: { backgroundColor: "rgba(14, 12, 18, 0.85)" },
+                                    style: { backgroundColor: "rgba(44, 33, 40, 0.85)" },
                                     children: track.duration
                                   })
                                 ]
@@ -15967,29 +16014,29 @@ function _F() {
                                 children: track.categoryLabel
                               }),
                               v.jsx("h3", {
-                                className: "font-extrabold text-base text-[#0e0c12] group-hover:text-[#f82793] transition-colors leading-tight truncate",
+                                className: "font-extrabold text-base text-[#2c2128] transition-colors leading-tight truncate",
                                 children: track.title
                               }),
                               v.jsx("p", {
-                                className: "text-xs text-[#5a5662] font-medium mt-0.5 truncate",
+                                className: "text-xs text-[#65545f] font-medium mt-0.5 truncate",
                                 children: track.artist
                               })
                             ]
                           }),
                           v.jsxs("div", {
                             className: "mt-3 pt-2.5 flex items-center justify-between gap-2",
-                            style: { borderTop: "1px solid rgba(14, 12, 18, 0.08)" },
+                            style: { borderTop: "1px solid rgba(120, 74, 96, 0.08)" },
                             children: [
                               v.jsx("span", {
-                                className: "text-[11px] font-medium text-[#5a5662] truncate",
+                                className: "text-[11px] font-medium text-[#65545f] truncate",
                                 children: track.mood
                               }),
                               v.jsx("span", {
                                 className: "px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0",
                                 style: {
-                                  backgroundColor: "#f4f2f6",
-                                  color: "#0e0c12",
-                                  border: "1px solid rgba(14, 12, 18, 0.14)"
+                                  backgroundColor: "#fbf0f5",
+                                  color: "#87244b",
+                                  border: "1px solid rgba(173, 58, 104, 0.18)"
                                 },
                                 children: "Play"
                               })
@@ -16004,7 +16051,7 @@ function _F() {
             }),
 
             // ══════════════════════════════════════════════════════════════
-            // SECTION 8: SOCIAL / COMMUNITY ("PLEZZY IN THE WILD")
+            // SECTION 8: EDITORIAL PRODUCT SHOWCASE ("SHOT ON SET")
             // ══════════════════════════════════════════════════════════════
             v.jsx("section", {
               id: "community",
@@ -16012,8 +16059,11 @@ function _F() {
               children: v.jsxs("div", {
                 className: "space-y-8 sm:space-y-12", children: [
 
-                  // Movable Interactive Community Slideshow (unified header + reel + indicators)
-                  v.jsx(PlezzyCommunitySlideshow, {}),
+                  // Clickable High-Res Editorial Showcase
+                  v.jsx(PlezzyCommunitySlideshow, {
+                    products: prods,
+                    onSelectProduct: handleSelectProduct
+                  }),
 
                   // Follow CTA
                   v.jsx("div", {
@@ -16022,7 +16072,7 @@ function _F() {
                         href: "https://instagram.com",
                         target: "_blank",
                         rel: "noopener noreferrer",
-                        className: "inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1a1a1a] text-white hover:bg-[#ff2a85] text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-md cursor-pointer",
+                        className: "plezzy-follow-cta inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#2c2128] text-white border border-transparent text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm cursor-pointer",
                         children: "FOLLOW @PLEZZY"
                       })
                   })
@@ -16042,20 +16092,20 @@ function _F() {
                 style: { border: "1px solid rgba(120, 74, 96, 0.1)", boxShadow: "none" },
                 children: [
                   v.jsx("h3", {
-                    className: "text-2xl sm:text-3xl font-extrabold text-[#0e0c12] tracking-tight",
+                    className: "text-2xl sm:text-3xl font-extrabold text-[#2c2128] tracking-tight",
                     style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" },
                     children: "Stay in the loop"
                   }),
                   v.jsx("p", {
-                    className: "text-xs sm:text-sm text-[#5a5662] max-w-md mx-auto leading-relaxed",
+                    className: "text-xs sm:text-sm text-[#65545f] max-w-md mx-auto leading-relaxed",
                     children: "New editions, member offers, and essentials worth knowing."
                   }),
                   newsletterSubmitted ? (
                     v.jsxs("div", {
-                      className: "p-5 rounded-2xl bg-[#fff5fa] border border-[#f82793]/35 text-[#0e0c12] text-xs animate-in zoom-in-95 duration-300 space-y-1.5 max-w-md mx-auto text-center shadow-md shadow-[#f82793]/10",
+                      className: "p-5 rounded-2xl bg-[#fffafc] border border-[#ad3a68]/30 text-[#2c2128] text-xs animate-in zoom-in-95 duration-300 space-y-1.5 max-w-md mx-auto text-center",
                       children: [
-                        v.jsx("p", { className: "font-extrabold text-sm text-[#f82793]", children: "✓ YOU'RE ON THE VIP LIST" }),
-                        v.jsx("p", { className: "text-[#4b4852] text-xs", children: newsletterMessage || "Welcome to the PLEZZY ritual. Check your inbox for your 10% VIP gift code (PLEZZY10)." })
+                        v.jsx("p", { className: "font-extrabold text-sm text-[#87244b]", children: "✓ YOU'RE ON THE VIP LIST" }),
+                        v.jsx("p", { className: "text-[#65545f] text-xs", children: newsletterMessage || "Welcome to the PLEZZY ritual. Check your inbox for your 10% VIP gift code (PLEZZY10)." })
                       ]
                     })
                   ) : (
