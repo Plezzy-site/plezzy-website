@@ -45,11 +45,11 @@
     window.__PLEZZY_DEFAULT_VIEW__ = "cart";
   </script>
   <script src="/assets/plezzy-wasm-loader.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261228_plum_orange_v131"></script>
+  <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261228_tri_blobs_v133"></script>
   <link rel="stylesheet" crossorigin href="/assets/index-eZDzgBVB.css">
 
   <!-- Consolidated & Cached Custom Stylesheet -->
-  <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261228_plum_orange_v131">
+  <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261228_tri_blobs_v133">
 </head>
 
 <body class="text-[#67645e] antialiased selection:bg-[#f82793] selection:text-white">
@@ -264,13 +264,73 @@
       background: radial-gradient(circle, rgba(255, 111, 2, 0.48) 0%, rgba(173, 20, 87, 0.38) 34%, rgba(104, 12, 52, 0.14) 58%, transparent 76%);
     }
 
+
+    /* 3-Lobed Organic Tri-Blobs (matches attached reference silhouette) */
+    .plezzy-tri-wrap {
+      position: absolute;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      pointer-events: none;
+    }
+    .plezzy-tri-wrap svg {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+      filter: drop-shadow(0 16px 34px rgba(138, 16, 70, 0.28));
+    }
+    .plezzy-tri-aura {
+      position: absolute;
+      inset: -28%;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* Tri-Blob 1 — Upper-Center/Right floating space */
+    .plezzy-tri-1 {
+      width: clamp(138px, 16.5vw, 236px);
+      height: clamp(138px, 16.5vw, 236px);
+      left: 58%;
+      top: 7%;
+    }
+    .plezzy-tri-1 .plezzy-tri-aura {
+      background: radial-gradient(circle, rgba(255, 111, 2, 0.36) 0%, rgba(173, 20, 87, 0.26) 40%, transparent 70%);
+    }
+    /* Tri-Blob 2 — Mid-Right nestled between Blobs 1, 2 & 3 */
+    .plezzy-tri-2 {
+      width: clamp(106px, 12.8vw, 186px);
+      height: clamp(106px, 12.8vw, 186px);
+      left: 69%;
+      top: 41%;
+    }
+    .plezzy-tri-2 .plezzy-tri-aura {
+      background: radial-gradient(circle, rgba(173, 20, 87, 0.38) 0%, rgba(255, 133, 40, 0.22) 44%, transparent 72%);
+    }
+    /* Tri-Blob 3 — Lower-Center/Left accent peeking above bottom ticker */
+    .plezzy-tri-3 {
+      width: clamp(106px, 12.6vw, 182px);
+      height: clamp(106px, 12.6vw, 182px);
+      left: 22%;
+      bottom: 6%;
+    }
+    .plezzy-tri-3 .plezzy-tri-aura {
+      background: radial-gradient(circle, rgba(255, 133, 40, 0.34) 0%, rgba(147, 17, 74, 0.26) 44%, transparent 72%);
+    }
+    @media (max-width: 640px) {
+      .plezzy-tri-1 { width: 108px; height: 108px; left: 52%; top: 10%; }
+      .plezzy-tri-2 { width: 92px; height: 92px; left: 72%; top: 44%; }
+      .plezzy-tri-3 { width: 88px; height: 88px; left: 10%; bottom: 7%; }
+    }
+
     /* Pre-baked seamless risograph grain texture (crisp, tiny, effortless 60fps) */
     .plezzy-blob-grain {
       position: absolute;
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background-image: url("/assets/plum-grain.png?v=20261228_plum_orange_v131");
+      background-image: url("/assets/plum-grain.png?v=20261228_tri_blobs_v133");
       background-repeat: repeat;
       background-size: 256px 256px;
       opacity: 0.72;
@@ -633,6 +693,70 @@
         <div class="plezzy-blob-aura"></div>
         <div class="plezzy-blob-core"></div>
       </div>
+      <!-- 3-Lobed Organic Tri-Blobs (Flush Orange × Plum Perfect) -->
+      <div class="plezzy-tri-wrap plezzy-tri-1" data-blob="tri1">
+        <div class="plezzy-tri-aura"></div>
+        <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="plezzyTriGrad1" x1="12%" y1="90%" x2="88%" y2="18%">
+              <stop offset="0%" stop-color="#ff9a4e"/>
+              <stop offset="22%" stop-color="#ff6f02"/>
+              <stop offset="48%" stop-color="#ad1457"/>
+              <stop offset="78%" stop-color="#790e3d"/>
+              <stop offset="100%" stop-color="#4e0927"/>
+            </linearGradient>
+            <radialGradient id="plezzyTriGlow1" cx="24%" cy="18%" r="58%">
+              <stop offset="0%" stop-color="#ff9a4e" stop-opacity="0.92"/>
+              <stop offset="40%" stop-color="#ff7d1b" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ad1457" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path data-tri-path="1" d="M 210.4 120.0 C 214.9 131.9 205.6 155.3 195.3 163.4 C 184.9 171.6 160.6 166.3 148.1 168.6 C 135.5 171.0 131.5 173.8 120.0 177.4 C 108.5 181.1 89.9 193.9 79.4 190.4 C 68.8 186.9 57.6 168.3 56.7 156.6 C 55.8 144.8 71.2 130.7 73.8 120.0 C 76.4 109.3 71.6 104.5 72.4 92.5 C 73.2 80.5 70.5 55.8 78.5 48.1 C 86.4 40.3 109.3 40.6 120.0 46.1 C 130.7 51.6 134.4 73.4 142.4 81.1 C 150.5 88.8 156.9 85.7 168.2 92.2 C 179.5 98.6 205.9 108.1 210.4 120.0 Z" fill="url(#plezzyTriGrad1)"/>
+          <path data-tri-path="1b" d="M 210.4 120.0 C 214.9 131.9 205.6 155.3 195.3 163.4 C 184.9 171.6 160.6 166.3 148.1 168.6 C 135.5 171.0 131.5 173.8 120.0 177.4 C 108.5 181.1 89.9 193.9 79.4 190.4 C 68.8 186.9 57.6 168.3 56.7 156.6 C 55.8 144.8 71.2 130.7 73.8 120.0 C 76.4 109.3 71.6 104.5 72.4 92.5 C 73.2 80.5 70.5 55.8 78.5 48.1 C 86.4 40.3 109.3 40.6 120.0 46.1 C 130.7 51.6 134.4 73.4 142.4 81.1 C 150.5 88.8 156.9 85.7 168.2 92.2 C 179.5 98.6 205.9 108.1 210.4 120.0 Z" fill="url(#plezzyTriGlow1)"/>
+        </svg>
+      </div>
+      <div class="plezzy-tri-wrap plezzy-tri-2" data-blob="tri2">
+        <div class="plezzy-tri-aura"></div>
+        <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="plezzyTriGrad2" x1="88%" y1="12%" x2="14%" y2="86%">
+              <stop offset="0%" stop-color="#ad1457"/>
+              <stop offset="32%" stop-color="#93114a"/>
+              <stop offset="60%" stop-color="#ff6f02"/>
+              <stop offset="84%" stop-color="#ff8c35"/>
+              <stop offset="100%" stop-color="#ff9a4e"/>
+            </linearGradient>
+            <radialGradient id="plezzyTriGlow2" cx="76%" cy="56%" r="54%">
+              <stop offset="0%" stop-color="#ff8528" stop-opacity="0.88"/>
+              <stop offset="45%" stop-color="#d95e02" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#4e0927" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <path data-tri-path="2" d="M 192.6 120.0 C 199.9 130.5 204.0 155.9 196.8 164.3 C 189.5 172.7 161.9 170.7 149.1 170.4 C 136.3 170.2 130.7 161.0 120.0 162.7 C 109.3 164.5 97.0 181.1 84.7 181.1 C 72.5 181.0 50.8 172.6 46.5 162.5 C 42.1 152.3 54.3 131.6 58.7 120.0 C 63.1 108.4 69.5 104.7 72.8 92.7 C 76.1 80.7 70.6 58.0 78.4 48.0 C 86.3 38.0 108.9 27.9 120.0 32.6 C 131.1 37.3 139.7 65.0 145.1 76.5 C 150.6 87.9 144.8 93.9 152.7 101.1 C 160.6 108.4 185.2 109.5 192.6 120.0 Z" fill="url(#plezzyTriGrad2)"/>
+          <path data-tri-path="2b" d="M 192.6 120.0 C 199.9 130.5 204.0 155.9 196.8 164.3 C 189.5 172.7 161.9 170.7 149.1 170.4 C 136.3 170.2 130.7 161.0 120.0 162.7 C 109.3 164.5 97.0 181.1 84.7 181.1 C 72.5 181.0 50.8 172.6 46.5 162.5 C 42.1 152.3 54.3 131.6 58.7 120.0 C 63.1 108.4 69.5 104.7 72.8 92.7 C 76.1 80.7 70.6 58.0 78.4 48.0 C 86.3 38.0 108.9 27.9 120.0 32.6 C 131.1 37.3 139.7 65.0 145.1 76.5 C 150.6 87.9 144.8 93.9 152.7 101.1 C 160.6 108.4 185.2 109.5 192.6 120.0 Z" fill="url(#plezzyTriGlow2)"/>
+        </svg>
+      </div>
+      <div class="plezzy-tri-wrap plezzy-tri-3" data-blob="tri3">
+        <div class="plezzy-tri-aura"></div>
+        <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="plezzyTriGrad3" x1="8%" y1="78%" x2="92%" y2="20%">
+              <stop offset="0%" stop-color="#ff9a4e"/>
+              <stop offset="28%" stop-color="#ff760f"/>
+              <stop offset="56%" stop-color="#c95902" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="plezzyTriBase3" x1="16%" y1="88%" x2="86%" y2="14%">
+              <stop offset="0%" stop-color="#ff8528"/>
+              <stop offset="30%" stop-color="#e66402"/>
+              <stop offset="56%" stop-color="#9c124e"/>
+              <stop offset="82%" stop-color="#680c34"/>
+              <stop offset="100%" stop-color="#4e0927"/>
+            </linearGradient>
+          </defs>
+          <path data-tri-path="3" d="M 209.9 120.0 C 209.7 131.8 191.2 147.5 180.5 154.9 C 169.7 162.3 155.6 157.9 145.6 164.3 C 135.5 170.7 132.1 187.3 120.0 193.6 C 107.9 199.8 82.9 208.3 72.8 201.8 C 62.6 195.4 58.3 168.7 59.3 155.0 C 60.3 141.4 76.6 130.5 78.6 120.0 C 80.6 109.5 71.1 103.4 71.3 91.9 C 71.6 80.4 72.1 57.6 80.2 51.1 C 88.4 44.6 109.1 48.8 120.0 52.9 C 130.9 56.9 135.5 70.2 145.7 75.4 C 156.0 80.6 171.0 76.9 181.7 84.4 C 192.4 91.8 210.1 108.2 209.9 120.0 Z" fill="url(#plezzyTriBase3)"/>
+          <path data-tri-path="3b" d="M 209.9 120.0 C 209.7 131.8 191.2 147.5 180.5 154.9 C 169.7 162.3 155.6 157.9 145.6 164.3 C 135.5 170.7 132.1 187.3 120.0 193.6 C 107.9 199.8 82.9 208.3 72.8 201.8 C 62.6 195.4 58.3 168.7 59.3 155.0 C 60.3 141.4 76.6 130.5 78.6 120.0 C 80.6 109.5 71.1 103.4 71.3 91.9 C 71.6 80.4 72.1 57.6 80.2 51.1 C 88.4 44.6 109.1 48.8 120.0 52.9 C 130.9 56.9 135.5 70.2 145.7 75.4 C 156.0 80.6 171.0 76.9 181.7 84.4 C 192.4 91.8 210.1 108.2 209.9 120.0 Z" fill="url(#plezzyTriGrad3)"/>
+        </svg>
+      </div>
       <div class="plezzy-blob-wrap plezzy-blob-cursor" data-blob="cursor">
         <div class="plezzy-blob-core"></div>
       </div>
@@ -744,6 +868,25 @@
       var targetY = vh * 0.5;
       var nx = 0, ny = 0;
       var s1 = { x: 0, y: 0 }, s2 = { x: 0, y: 0 }, s3 = { x: 0, y: 0 }, sc = { x: targetX, y: targetY };
+      var tb1 = overlay.querySelector('[data-blob="tri1"]');
+      var tb2 = overlay.querySelector('[data-blob="tri2"]');
+      var tb3 = overlay.querySelector('[data-blob="tri3"]');
+      var tp1 = overlay.querySelectorAll('[data-tri-path="1"], [data-tri-path="1b"]');
+      var tp2 = overlay.querySelectorAll('[data-tri-path="2"], [data-tri-path="2b"]');
+      var tp3 = overlay.querySelectorAll('[data-tri-path="3"], [data-tri-path="3b"]');
+      var triA = [210.4, 120.0, 214.9, 131.9, 205.6, 155.3, 195.3, 163.4, 184.9, 171.6, 160.6, 166.3, 148.1, 168.6, 135.5, 171.0, 131.5, 173.8, 120.0, 177.4, 108.5, 181.1, 89.9, 193.9, 79.4, 190.4, 68.8, 186.9, 57.6, 168.3, 56.7, 156.6, 55.8, 144.8, 71.2, 130.7, 73.8, 120.0, 76.4, 109.3, 71.6, 104.5, 72.4, 92.5, 73.2, 80.5, 70.5, 55.8, 78.5, 48.1, 86.4, 40.3, 109.3, 40.6, 120.0, 46.1, 130.7, 51.6, 134.4, 73.4, 142.4, 81.1, 150.5, 88.8, 156.9, 85.7, 168.2, 92.2, 179.5, 98.6, 205.9, 108.1, 210.4, 120.0];
+      var triB = [192.6, 120.0, 199.9, 130.5, 204.0, 155.9, 196.8, 164.3, 189.5, 172.7, 161.9, 170.7, 149.1, 170.4, 136.3, 170.2, 130.7, 161.0, 120.0, 162.7, 109.3, 164.5, 97.0, 181.1, 84.7, 181.1, 72.5, 181.0, 50.8, 172.6, 46.5, 162.5, 42.1, 152.3, 54.3, 131.6, 58.7, 120.0, 63.1, 108.4, 69.5, 104.7, 72.8, 92.7, 76.1, 80.7, 70.6, 58.0, 78.4, 48.0, 86.3, 38.0, 108.9, 27.9, 120.0, 32.6, 131.1, 37.3, 139.7, 65.0, 145.1, 76.5, 150.6, 87.9, 144.8, 93.9, 152.7, 101.1, 160.6, 108.4, 185.2, 109.5, 192.6, 120.0];
+      var triC = [209.9, 120.0, 209.7, 131.8, 191.2, 147.5, 180.5, 154.9, 169.7, 162.3, 155.6, 157.9, 145.6, 164.3, 135.5, 170.7, 132.1, 187.3, 120.0, 193.6, 107.9, 199.8, 82.9, 208.3, 72.8, 201.8, 62.6, 195.4, 58.3, 168.7, 59.3, 155.0, 60.3, 141.4, 76.6, 130.5, 78.6, 120.0, 80.6, 109.5, 71.1, 103.4, 71.3, 91.9, 71.6, 80.4, 72.1, 57.6, 80.2, 51.1, 88.4, 44.6, 109.1, 48.8, 120.0, 52.9, 130.9, 56.9, 135.5, 70.2, 145.7, 75.4, 156.0, 80.6, 171.0, 76.9, 181.7, 84.4, 192.4, 91.8, 210.1, 108.2, 209.9, 120.0];
+      function buildMorphPath(a, b, w) {
+        var d = "M " + (a[0] + (b[0] - a[0]) * w).toFixed(1) + " " + (a[1] + (b[1] - a[1]) * w).toFixed(1);
+        for (var i = 2; i < a.length; i += 6) {
+          d += " C " + (a[i] + (b[i] - a[i]) * w).toFixed(1) + " " + (a[i+1] + (b[i+1] - a[i+1]) * w).toFixed(1)
+            + " " + (a[i+2] + (b[i+2] - a[i+2]) * w).toFixed(1) + " " + (a[i+3] + (b[i+3] - a[i+3]) * w).toFixed(1)
+            + " " + (a[i+4] + (b[i+4] - a[i+4]) * w).toFixed(1) + " " + (a[i+5] + (b[i+5] - a[i+5]) * w).toFixed(1);
+        }
+        return d + " Z";
+      }
+      var st1 = { x: 0, y: 0 }, st2 = { x: 0, y: 0 }, st3 = { x: 0, y: 0 };
       var rafId = null;
       var t0 = Date.now();
 
@@ -815,6 +958,30 @@
         b2.style.transform = "translate3d(" + s2.x.toFixed(1) + "px," + s2.y.toFixed(1) + "px,0) rotate(" + r2.toFixed(2) + "deg) scale(" + sx2.toFixed(3) + "," + sy2.toFixed(3) + ")";
         b3.style.transform = "translate3d(" + s3.x.toFixed(1) + "px," + s3.y.toFixed(1) + "px,0) rotate(" + r3.toFixed(2) + "deg) scale(" + sx3.toFixed(3) + "," + sy3.toFixed(3) + ")";
         bc.style.transform = "translate3d(" + sc.x.toFixed(1) + "px," + sc.y.toFixed(1) + "px,0) scale(" + (1 + Math.sin(t * 1.1) * 0.08).toFixed(3) + ")";
+
+        if (tb1 && tb2 && tb3) {
+          var td1x = nx * -54 + Math.sin(t * 0.75 + 0.5) * 34;
+          var td1y = ny * 48 + Math.cos(t * 0.61) * 28;
+          var td2x = nx * 62 + Math.cos(t * 0.68 + 1.8) * 38;
+          var td2y = ny * -52 + Math.sin(t * 0.57 + 0.9) * 32;
+          var td3x = nx * -48 + Math.sin(t * 0.64 + 2.6) * 36;
+          var td3y = ny * -44 + Math.cos(t * 0.52 + 1.2) * 24;
+
+          st1.x += (td1x - st1.x) * 0.085; st1.y += (td1y - st1.y) * 0.085;
+          st2.x += (td2x - st2.x) * 0.075; st2.y += (td2y - st2.y) * 0.075;
+          st3.x += (td3x - st3.x) * 0.09;  st3.y += (td3y - st3.y) * 0.09;
+
+          tb1.style.transform = "translate3d(" + st1.x.toFixed(1) + "px," + st1.y.toFixed(1) + "px,0) rotate(" + (t * 9 + nx * 16).toFixed(2) + "deg) scale(" + (1 + Math.sin(t * 0.9) * 0.07).toFixed(3) + ")";
+          tb2.style.transform = "translate3d(" + st2.x.toFixed(1) + "px," + st2.y.toFixed(1) + "px,0) rotate(" + (-t * 11 + ny * 18).toFixed(2) + "deg) scale(" + (1 + Math.cos(t * 1.05) * 0.08).toFixed(3) + ")";
+          tb3.style.transform = "translate3d(" + st3.x.toFixed(1) + "px," + st3.y.toFixed(1) + "px,0) rotate(" + (t * 8 - nx * 14).toFixed(2) + "deg) scale(" + (1 + Math.sin(t * 0.8 + 1.5) * 0.07).toFixed(3) + ")";
+
+          var d1 = buildMorphPath(triA, triB, (Math.sin(t * 0.65) + 1) * 0.5);
+          var d2 = buildMorphPath(triB, triC, (Math.cos(t * 0.72 + 1.1) + 1) * 0.5);
+          var d3 = buildMorphPath(triC, triA, (Math.sin(t * 0.58 + 2.2) + 1) * 0.5);
+          for (var k = 0; k < tp1.length; k++) tp1[k].setAttribute("d", d1);
+          for (var k2 = 0; k2 < tp2.length; k2++) tp2[k2].setAttribute("d", d2);
+          for (var k3 = 0; k3 < tp3.length; k3++) tp3[k3].setAttribute("d", d3);
+        }
 
         rafId = requestAnimationFrame(tick);
       }
