@@ -4950,3 +4950,363 @@ header.nav-scrolled {
     display: none !important;
   }
 }
+
+/* ══ EQUALIZED GRIDS, IMAGE FRAMES & ADMIN UTILITIES (v125) ══ */
+
+/* ── 1. Storefront Homepage "Temptations" & Collections: Equal 4:5 Frames & Cards ── */
+.plezzy-bento-grid,
+.plezzy-collections-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+  width: 100% !important;
+}
+@media (max-width: 1024px) {
+  .plezzy-bento-grid,
+  .plezzy-collections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+@media (max-width: 640px) {
+  .plezzy-bento-grid,
+  .plezzy-collections-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+.plezzy-bento-grid .plezzy-bento-card,
+.plezzy-bento-grid .plezzy-bento-card-5,
+.plezzy-bento-grid .plezzy-bento-card-7,
+.plezzy-collections-grid .plezzy-bento-card {
+  grid-column: auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+}
+
+.plezzy-bento-grid .plezzy-bento-image-wrap,
+.plezzy-collections-grid .plezzy-bento-image-wrap {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5 !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+  background-color: #f8eff3 !important;
+}
+
+.plezzy-bento-grid .plezzy-bento-bg-img,
+.plezzy-collections-grid .plezzy-bento-bg-img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+}
+
+/* Smart framing for ultra-wide landscape catalog images inside 4:5 frames */
+.plezzy-bento-image-wrap img[src*="panty-vibrator-main"],
+.plezzy-admin-thumb img[src*="panty-vibrator-main"] {
+  object-fit: cover !important;
+  object-position: 34% center !important;
+}
+.plezzy-bento-image-wrap img[src*="plezzy-energy-journal-banner"],
+.plezzy-admin-thumb img[src*="plezzy-energy-journal-banner"] {
+  object-fit: contain !important;
+  background-color: #fbf4e9 !important;
+  padding: 10px !important;
+}
+.plezzy-admin-thumb img[src*="plezzy-energy-journal-banner"] {
+  padding: 4px !important;
+}
+
+/* Equal-height bottom info panels with pinned price/button baseline */
+.plezzy-bento-grid .plezzy-bento-bottom-panel,
+.plezzy-collections-grid .plezzy-bento-bottom-panel {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+}
+.plezzy-bento-grid .plezzy-bento-footer-row,
+.plezzy-collections-grid .plezzy-bento-footer-row {
+  margin-top: auto !important;
+  padding-top: 10px !important;
+}
+
+/* ── 2. "Shot on set" Marquee Gallery: Uniform Equal 4:5 Aligned Cards ── */
+.plezzy-marquee-track {
+  align-items: center !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 12px 0 !important;
+}
+.community-card-tall,
+.community-card-square,
+.community-card-medium {
+  width: 300px !important;
+  height: 375px !important;
+  aspect-ratio: 4 / 5 !important;
+  align-self: center !important;
+  flex-shrink: 0 !important;
+}
+.community-slide-card img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+.community-slide-card img[src*="panty-vibrator-main"] {
+  object-position: 34% center !important;
+}
+@media (max-width: 768px) {
+  .plezzy-marquee-track {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 8px 0 !important;
+  }
+  .community-card-tall,
+  .community-card-square,
+  .community-card-medium {
+    width: 220px !important;
+    height: 275px !important;
+    aspect-ratio: 4 / 5 !important;
+  }
+}
+
+/* ── 3. Circular Story Categories: Exact 1:1 Centered Frames ── */
+#plezzy-circular-categories-row img {
+  aspect-ratio: 1 / 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+/* ── 4. Admin Panel Dedicated Equal Grids & Thumbnail Frames ── */
+.plezzy-admin-kpi-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+@media (min-width: 640px) {
+  .plezzy-admin-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+@media (min-width: 1024px) {
+  .plezzy-admin-kpi-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
+
+.plezzy-admin-products-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 16px !important;
+  align-items: stretch !important;
+}
+@media (min-width: 768px) {
+  .plezzy-admin-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (min-width: 1200px) {
+  .plezzy-admin-products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+.plezzy-admin-product-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.plezzy-admin-thumb {
+  width: 84px !important;
+  height: 84px !important;
+  min-width: 84px !important;
+  min-height: 84px !important;
+  max-width: 84px !important;
+  max-height: 84px !important;
+  aspect-ratio: 1 / 1 !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+  border-radius: 16px !important;
+  background-color: #f8eff3 !important;
+  border: 1px solid #eadce3 !important;
+}
+.plezzy-admin-thumb img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+}
+
+.plezzy-admin-gallery-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+@media (min-width: 640px) {
+  .plezzy-admin-gallery-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+}
+.plezzy-admin-gallery-grid .aspect-square {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  overflow: hidden !important;
+}
+.plezzy-admin-gallery-grid .aspect-square img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+/* ── 5. Missing Tailwind Utility Polyfills (Storefront + Admin) ── */
+.w-5 { width: 1.25rem; }
+.h-5 { height: 1.25rem; }
+.w-10 { width: 2.5rem; }
+.h-10 { height: 2.5rem; }
+.w-11 { width: 2.75rem; }
+.h-11 { height: 2.75rem; }
+.w-20 { width: 5rem; }
+.h-20 { height: 5rem; }
+.top-1\.5 { top: 0.375rem; }
+.left-1\.5 { left: 0.375rem; }
+.right-1\.5 { right: 0.375rem; }
+.right-3 { right: 0.75rem; }
+.top-1\/2 { top: 50%; }
+.-translate-y-1\/2 { transform: translateY(-50%); }
+.pl-4 { padding-left: 1rem; }
+.pr-11 { padding-right: 2.75rem; }
+.pt-0\.5 { padding-top: 0.125rem; }
+.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+.py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+.mr-1 { margin-right: 0.25rem; }
+.my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+.space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+.max-w-3xl { max-width: 48rem; }
+.max-h-44 { max-height: 11rem; }
+.max-h-\[92vh\] { max-height: 92vh; }
+.min-w-\[680px\] { min-width: 680px; }
+.items-baseline { align-items: baseline; }
+.items-stretch { align-items: stretch; }
+.border-dashed { border-style: dashed; }
+.opacity-25 { opacity: 0.25; }
+.opacity-90 { opacity: 0.9; }
+.z-\[90\] { z-index: 90; }
+.text-\[15px\] { font-size: 15px; }
+.backdrop-blur-xs { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+
+/* Plezzy dusty-rose & petal-ivory color utilities */
+.text-\[\#2c2128\] { color: #2c2128; }
+.text-\[\#65545f\] { color: #65545f; }
+.text-\[\#87244b\] { color: #87244b; }
+.text-\[\#ad3a68\] { color: #ad3a68; }
+.text-\[\#146c43\] { color: #146c43; }
+.text-\[\#8a5a12\] { color: #8a5a12; }
+.text-\[\#8d7985\] { color: #8d7985; }
+.text-\[\#9b2640\] { color: #9b2640; }
+.text-\[\#9b8a94\] { color: #9b8a94; }
+
+.bg-\[\#2c2128\] { background-color: #2c2128; }
+.bg-\[\#2c2128\]\/50 { background-color: rgba(44, 33, 40, 0.5); }
+.bg-\[\#2c2128\]\/55 { background-color: rgba(44, 33, 40, 0.55); }
+.bg-\[\#2c2128\]\/75 { background-color: rgba(44, 33, 40, 0.75); }
+.bg-\[\#ad3a68\] { background-color: #ad3a68; }
+.bg-\[\#87244b\] { background-color: #87244b; }
+.bg-\[\#f8eff3\] { background-color: #f8eff3; }
+.bg-\[\#fbf0f5\] { background-color: #fbf0f5; }
+.bg-\[\#fdeef2\] { background-color: #fdeef2; }
+.bg-\[\#fdf3f7\] { background-color: #fdf3f7; }
+.bg-\[\#fdf9fb\] { background-color: #fdf9fb; }
+.bg-\[\#fef6e7\] { background-color: #fef6e7; }
+.bg-white\/95 { background-color: rgba(255, 255, 255, 0.95); }
+
+.border-\[\#2c2128\]\/10 { border-color: rgba(44, 33, 40, 0.1); }
+.border-\[\#2c2128\]\/12 { border-color: rgba(44, 33, 40, 0.12); }
+.border-\[\#e3d3dc\] { border-color: #e3d3dc; }
+.border-\[\#eadce3\] { border-color: #eadce3; }
+.border-\[\#ebd4df\] { border-color: #ebd4df; }
+.border-\[\#f0e3ea\] { border-color: #f0e3ea; }
+.border-\[\#f1e5eb\] { border-color: #f1e5eb; }
+.border-\[\#f2d69f\] { border-color: #f2d69f; }
+.border-\[\#f3e8ee\] { border-color: #f3e8ee; }
+.border-\[\#f4c3cf\] { border-color: #f4c3cf; }
+.divide-\[\#f3e8ee\] > :not([hidden]) ~ :not([hidden]) { border-color: #f3e8ee; }
+
+.hover\:bg-\[\#87244b\]:hover { background-color: #87244b; }
+.hover\:bg-\[\#ad3a68\]:hover { background-color: #ad3a68; }
+.hover\:bg-\[\#be123c\]:hover { background-color: #be123c; }
+.hover\:bg-\[\#efdbe5\]:hover { background-color: #efdbe5; }
+.hover\:bg-\[\#f0dbe5\]:hover { background-color: #f0dbe5; }
+.hover\:bg-\[\#f1dce6\]:hover { background-color: #f1dce6; }
+.hover\:bg-\[\#f8eff3\]:hover { background-color: #f8eff3; }
+.hover\:bg-\[\#fbf0f5\]:hover { background-color: #fbf0f5; }
+.hover\:bg-\[\#fdeef2\]:hover { background-color: #fdeef2; }
+.hover\:bg-\[\#fdf9fb\]:hover { background-color: #fdf9fb; }
+.hover\:border-\[\#d7b9c8\]:hover { border-color: #d7b9c8; }
+.hover\:border-\[\#f4c3cf\]:hover { border-color: #f4c3cf; }
+.hover\:border-\[\#ad3a68\]:hover { border-color: #ad3a68; }
+.hover\:text-\[\#2c2128\]:hover { color: #2c2128; }
+.hover\:text-\[\#87244b\]:hover { color: #87244b; }
+.hover\:text-\[\#9b2640\]:hover { color: #9b2640; }
+.hover\:text-\[\#ad3a68\]:hover { color: #ad3a68; }
+.hover\:opacity-80:hover { opacity: 0.8; }
+.hover\:shadow-\[0_12px_30px_-22px_rgba\(135\,36\,75\,0\.28\)\]:hover {
+  box-shadow: 0 12px 30px -22px rgba(135, 36, 75, 0.28);
+}
+.focus\:bg-white:focus { background-color: #ffffff; }
+.focus\:border-\[\#ad3a68\]:focus { border-color: #ad3a68; }
+.disabled\:opacity-30:disabled { opacity: 0.3; }
+.disabled\:opacity-60:disabled { opacity: 0.6; }
+
+@media (min-width: 640px) {
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sm\:inline-flex { display: inline-flex; }
+  .sm\:p-9 { padding: 2.25rem; }
+  .sm\:w-80 { width: 20rem; }
+}
+@media (min-width: 768px) {
+  .md\:col-span-5 { grid-column: span 5 / span 5; }
+  .md\:col-span-7 { grid-column: span 7 / span 7; }
+}
+@media (min-width: 1024px) {
+  .lg\:flex-row { flex-direction: row; }
+  .lg\:items-center { align-items: center; }
+  .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+  .lg\:w-80 { width: 20rem; }
+  .lg\:w-auto { width: auto; }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.plezzy-admin-product-card:hover {
+  border-color: #d7b9c8 !important;
+  box-shadow: 0 12px 30px -22px rgba(135, 36, 75, 0.28) !important;
+}
+.shadow-\[0_24px_60px_-28px_rgba\(135\,36\,75\,0\.22\)\] {
+  box-shadow: 0 24px 60px -28px rgba(135, 36, 75, 0.22);
+}

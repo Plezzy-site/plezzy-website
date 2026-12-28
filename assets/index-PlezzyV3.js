@@ -5547,7 +5547,7 @@ function PlezzyAdminPanel({ prods, setProds, onBackToStore, onSelectProduct }) {
 
               // KPI Summary Strip
               v.jsx("div", {
-                className: "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3",
+                className: "plezzy-admin-kpi-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3",
                 children: [
                   { label: "Total Products", val: statusCounts.all, accent: "#2c2128", bg: "#ffffff", border: "#eadce3", filter: "all" },
                   { label: "Available", val: statusCounts.in_stock, accent: "#146c43", bg: "#eaf8f1", border: "#b8e3cd", filter: "in_stock" },
@@ -5631,7 +5631,7 @@ function PlezzyAdminPanel({ prods, setProds, onBackToStore, onSelectProduct }) {
                   })
                 ]
               }) : v.jsx("div", {
-                className: "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4",
+                className: "plezzy-admin-products-grid grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4",
                 children: filteredProds.map(prod => {
                   const st = getProductStatus(prod);
                   const meta = getProductStatusMeta(st);
@@ -5644,14 +5644,14 @@ function PlezzyAdminPanel({ prods, setProds, onBackToStore, onSelectProduct }) {
 
                   return v.jsxs("article", {
                     key: prod.id,
-                    className: "bg-white rounded-3xl border border-[#eadce3] p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all hover:border-[#d7b9c8] hover:shadow-[0_12px_30px_-22px_rgba(135,36,75,0.28)]",
+                    className: "plezzy-admin-product-card bg-white rounded-3xl border border-[#eadce3] p-4 sm:p-5 flex flex-col justify-between gap-4 transition-all hover:border-[#d7b9c8] hover:shadow-[0_12px_30px_-22px_rgba(135,36,75,0.28)]",
                     children: [
                       // Top row: Photo + Meta
                       v.jsxs("div", {
                         className: "flex items-start gap-3.5",
                         children: [
                           v.jsx("div", {
-                            className: "w-20 h-20 rounded-2xl overflow-hidden bg-[#f8eff3] border border-[#eadce3] shrink-0",
+                            className: "plezzy-admin-thumb w-20 h-20 rounded-2xl overflow-hidden bg-[#f8eff3] border border-[#eadce3] shrink-0",
                             children: v.jsx("img", {
                               src: thumb,
                               alt: prod.name,
@@ -6319,7 +6319,7 @@ function PlezzyAdminPanel({ prods, setProds, onBackToStore, onSelectProduct }) {
 
                     // Gallery Strip
                     (editingProd.images || []).length > 0 && v.jsx("div", {
-                      className: "grid grid-cols-3 sm:grid-cols-5 gap-2.5 pt-1",
+                      className: "plezzy-admin-gallery-grid grid grid-cols-3 sm:grid-cols-5 gap-2.5 pt-1",
                       children: editingProd.images.map((im, idx) => v.jsxs("div", {
                         key: idx + "-" + im.src,
                         className: "relative rounded-2xl overflow-hidden border bg-white " + (idx === 0 ? "border-[#ad3a68] ring-2 ring-[#ad3a68]/20" : "border-[#eadce3]"),
@@ -6855,7 +6855,7 @@ function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
       v.jsx("div", {
         className: "plezzy-marquee-wrapper w-full",
         children: v.jsx("div", {
-          className: `plezzy-marquee-track min-h-[500px] sm:min-h-[560px] md:min-h-[620px] ${isPaused ? "is-paused" : ""} ${isReversed ? "is-reversed" : ""}`,
+          className: `plezzy-marquee-track ${isPaused ? "is-paused" : ""} ${isReversed ? "is-reversed" : ""}`,
           children: marqueeSlides.map((item, idx) => v.jsxs("div", {
             key: idx,
             role: "button",
