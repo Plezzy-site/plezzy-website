@@ -1,0 +1,901 @@
+/**
+ * PLEZZY Interactive 3D Fluted Jelly Scene (Three.js WebGL)
+ * - Realistic translucent cherry/strawberry fluted gelatin mound
+ * - Scalloped iridescent glass dessert plate with rainbow specular sheen
+ * - Exact supplied white PLEZZY bunny + wordmark suspended inside the jelly
+ * - Damped spring soft-body wobble + 3 carved scoop bites + smooth 4th-click dissolve
+ */
+import * as THREE from "./vendor/three.module.min.js";
+
+const BITE_SPECS = [
+  // Click 1: small crisp bite on upper-right front flute
+  { center: new THREE.Vector3(0.76, 0.88, 0.90), radius: 0.56, depth: 0.42 },
+  // Click 2: broader bite on left-front flank
+  { center: new THREE.Vector3(-0.88, 0.62, 0.78), radius: 0.68, depth: 0.50 },
+  // Click 3: dramatic crown + right scoop (clearly partially eaten)
+  { center: new THREE.Vector3(0.28, 1.12, 0.56), radius: 0.92, depth: 0.66 },
+  // Click 4: final big scoop right before smooth dissolve
+  { center: new THREE.Vector3(-0.14, 0.76, 0.92), radius: 1.05, depth: 0.74 }
+];
+
+function createStudioEnvironment(renderer) {
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  pmrem.compileEquirectangularShader();
+
+  const envScene = new THREE.Scene();
+  envScene.background = new THREE.Color(0xf7dff0);
+
+  // Soft pastel dome lighting panels matching Reference Image 1 & 2
+  const panels = [
+    { pos: [0, 7, 1.5], rot: [Math.PI / 2, 0, 0], size: [14, 10], color: 0xffffff, intensity: 2.3 },
+    { pos: [-7, 4, 3], rot: [0.3, Math.PI / 2.2, 0], size: [10, 8], color: 0xd6e8ff, intensity: 1.9 },
+    { pos: [7, 4, 2.5], rot: [0.2, -Math.PI / 2.2, 0], size: [10, 8], color: 0xffd0e6, intensity: 2.0 },
+    { pos: [0, 2, -8], rot: [0, 0, 0], size: [14, 9], color: 0xffe6f2, intensity: 1.6 },
+    { pos: [0, -3.5, 4], rot: [-Math.PI / 2.4, 0, 0], size: [16, 8], color: 0xefd6ff, intensity: 1.3 },
+    // Crisp specular highlight strip for wet gelatin gleam
+    { pos: [-2.6, 5.5, 4.8], rot: [0.7, -0.4, 0], size: [3.2, 6.5], color: 0xffffff, intensity: 3.4 },
+    { pos: [3.1, 4.8, 4.2], rot: [0.65, 0.5, 0], size: [2.2, 5.0], color: 0xfff0f5, intensity: 2.8 }
+  ];
+
+  panels.forEach(p => {
+    const geo = new THREE.PlaneGeometry(p.size[0], p.size[1]);
+    const mat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(p.color).multiplyScalar(p.intensity),
+      side: THREE.DoubleSide
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(p.pos[0], p.pos[1], p.pos[2]);
+    mesh.rotation.set(p.rot[0], p.rot[1], p.rot[2]);
+    envScene.add(mesh);
+  });
+
+  // Subtle rainbow accent strips to drive iridescent plate reflections
+  const rainbowColors = [0xffb3d9, 0xffe0b8, 0xbef2ff, 0xdbc4ff];
+  rainbowColors.forEach((col, i) => {
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(6, 1.4),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(1.8), side: THREE.DoubleSide })
+    );
+    const ang = (i / rainbowColors.length) * Math.PI * 2 + 0.4;
+    m.position.set(Math.cos(ang) * 7.5, -0.6 + (i % 2) * 2.2, Math.sin(ang) * 7.5);
+    m.lookAt(0, 0, 0);
+    envScene.add(m);
+  });
+
+  const envRT = pmrem.fromScene(envScene, 0.04);
+  pmrem.dispose();
+  return envRT.texture;
+}
+
+function createJellyGeometry(scaleMul = 1.0, segR = 112, segH = 48) {
+  const height = 1.42 * scaleMul;
+  const baseR = 1.56 * scaleMul;
+  const topR = 0.94 * scaleMul;
+  const flutes = 10;
+
+  const positions = [];
+  const uvs = [];
+  const colors = [];
+  const indices = [];
+
+  // Rows 0..segH: from center-bottom up sides to center-top
+  // Build side profile with gentle rounded dome top + soft skirt base
+  const ringCount = segH + 1;
+  const colCount = segR + 1;
+
+  for (let iy = 0; iy < ringCount; iy++) {
+    const v = iy / segH; // 0 = base, 1 = top center
+    let y = 0;
+    let rProfile = 0;
+    let fluteWeight = 0;
+
+    if (v <= 0.06) {
+      // Softly tucked bottom curve
+      const t = v / 0.06;
+      rProfile = THREE.MathUtils.lerp(0.0, baseR * 0.97, Math.sin(t * Math.PI * 0.5));
+      y = (1 - Math.cos(t * Math.PI * 0.5)) * 0.04 * scaleMul;
+      fluteWeight = Math.pow(t, 2) * 0.35;
+    } else if (v <= 0.78) {
+      // Main fluted tapering dome wall
+      const t = (v - 0.06) / 0.72;
+      const ease = Math.pow(t, 0.92);
+      // Slight luscious outward swell at the lower skirt like Reference Image 2
+      const skirt = Math.sin(t * Math.PI) * 0.095 * scaleMul * (1 - t * 0.55);
+      rProfile = THREE.MathUtils.lerp(baseR, topR, ease) + skirt;
+      y = 0.04 * scaleMul + t * (height * 0.84);
+      fluteWeight = Math.sin(Math.min(1, t * 1.15) * Math.PI * 0.88);
+    } else {
+      // Pillowy rounded crown top closing cleanly to center
+      const t = (v - 0.78) / 0.22;
+      const ang = t * Math.PI * 0.5;
+      rProfile = topR * Math.cos(ang);
+      // Slight classic sunken gelatin dimple at very center
+      const dimple = Math.pow(t, 2.2) * 0.08 * scaleMul;
+      y = 0.04 * scaleMul + height * 0.84 + Math.sin(ang) * (height * 0.16) - dimple;
+      fluteWeight = (1 - t) * (1 - t) * 0.52;
+    }
+
+    for (let ix = 0; ix < colCount; ix++) {
+      const u = ix / segR;
+      const theta = u * Math.PI * 2;
+      // Soft pillowy flutes (raised rounded ribs matching 15.png)
+      const wave = Math.cos(theta * flutes);
+      const rib = (wave * 0.5 + 0.5);
+      const fluteAmp = (Math.pow(rib, 0.72) * 2 - 1) * 0.105 * scaleMul * fluteWeight;
+      const r = Math.max(0.001, rProfile + fluteAmp);
+
+      const x = Math.sin(theta) * r;
+      const z = Math.cos(theta) * r;
+      positions.push(x, y, z);
+      uvs.push(u, v);
+      // Vertex color stores base cherry tint (darkens slightly inside fresh bite scoops!)
+      colors.push(1.0, 1.0, 1.0);
+    }
+  }
+
+  for (let iy = 0; iy < segH; iy++) {
+    for (let ix = 0; ix < segR; ix++) {
+      const a = iy * colCount + ix;
+      const b = a + 1;
+      const c = a + colCount;
+      const d = c + 1;
+      indices.push(a, b, d);
+      indices.push(a, d, c);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createScallopedPlateGeometry() {
+  const segR = 128;
+  const segRad = 28;
+  const maxR = 2.42;
+  const lobes = 7;
+
+  const positions = [];
+  const uvs = [];
+  const indices = [];
+
+  for (let ir = 0; ir <= segRad; ir++) {
+    const t = ir / segRad;
+    for (let ia = 0; ia <= segR; ia++) {
+      const u = ia / segR;
+      const theta = u * Math.PI * 2;
+      // Scalloped wavy flower-like edge inspired by 15.png
+      const wave = Math.cos(theta * lobes + 0.3);
+      const edgeScale = 1 + wave * 0.105 * Math.pow(t, 1.6);
+      const r = t * maxR * edgeScale;
+
+      let y = 0;
+      if (t < 0.62) {
+        y = -0.05 + t * 0.03;
+      } else {
+        const rimT = (t - 0.62) / 0.38;
+        y = -0.03 + Math.pow(rimT, 1.45) * 0.30 + wave * 0.065 * rimT;
+      }
+
+      positions.push(Math.sin(theta) * r, y, Math.cos(theta) * r);
+      uvs.push(u, t);
+    }
+  }
+
+  const row = segR + 1;
+  for (let ir = 0; ir < segRad; ir++) {
+    for (let ia = 0; ia < segR; ia++) {
+      const a = ir * row + ia;
+      const b = a + 1;
+      const c = a + row;
+      const d = c + 1;
+      indices.push(a, c, d);
+      indices.push(a, d, b);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createCurvedLogoGeometry(widthArcRad = 0.88, height = 0.82) {
+  const segX = 40;
+  const segY = 24;
+  const geo = new THREE.PlaneGeometry(1, 1, segX, segY);
+  const pos = geo.attributes.position;
+
+  for (let i = 0; i < pos.count; i++) {
+    const px = pos.getX(i); // -0.5..0.5
+    const py = pos.getY(i); // -0.5..0.5
+    const v = py + 0.5; // 0 = bottom, 1 = top
+    const angle = px * widthArcRad;
+
+    // Follow the exact front curved slope of the jelly, slightly recessed inside
+    const y = 0.24 + v * height;
+    const baseSlopeR = THREE.MathUtils.lerp(1.36, 1.00, Math.pow(v, 0.90)) + Math.sin(v * Math.PI) * 0.05;
+    const x = Math.sin(angle) * baseSlopeR;
+    const z = Math.cos(angle) * baseSlopeR;
+
+    pos.setXYZ(i, x, y, z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function createSoftShadowTexture() {
+  const size = 512;
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext("2d");
+
+  // Outer iridescent glass plate shadow
+  const g1 = ctx.createRadialGradient(size * 0.5, size * 0.5, size * 0.06, size * 0.5, size * 0.5, size * 0.48);
+  g1.addColorStop(0, "rgba(196, 48, 98, 0.42)");
+  g1.addColorStop(0.42, "rgba(220, 96, 148, 0.22)");
+  g1.addColorStop(0.72, "rgba(182, 162, 232, 0.14)");
+  g1.addColorStop(1, "rgba(255, 220, 240, 0)");
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, size, size);
+
+  // Subtle luminous strawberry caustic ring right under the jelly
+  const g2 = ctx.createRadialGradient(size * 0.5, size * 0.52, size * 0.12, size * 0.5, size * 0.52, size * 0.28);
+  g2.addColorStop(0, "rgba(255, 92, 138, 0.32)");
+  g2.addColorStop(0.65, "rgba(255, 164, 198, 0.16)");
+  g2.addColorStop(1, "rgba(255, 164, 198, 0)");
+  ctx.fillStyle = g2;
+  ctx.fillRect(0, 0, size, size);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  return tex;
+}
+
+function createDropletTexture() {
+  const size = 128;
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(size * 0.38, size * 0.34, size * 0.04, size * 0.5, size * 0.5, size * 0.48);
+  g.addColorStop(0, "rgba(255, 245, 250, 0.96)");
+  g.addColorStop(0.32, "rgba(255, 128, 168, 0.85)");
+  g.addColorStop(0.7, "rgba(224, 52, 108, 0.55)");
+  g.addColorStop(1, "rgba(224, 52, 108, 0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, size, size);
+  return new THREE.CanvasTexture(c);
+}
+
+export function initPlezzyJellyScene(canvas, callbacks = {}) {
+  const { onHoverChange, onBite, onDissolveComplete, onReady } = callbacks;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance"
+    });
+  } catch (err) {
+    return null;
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+  const scene = new THREE.Scene();
+  const envTex = createStudioEnvironment(renderer);
+  scene.environment = envTex;
+
+  // Elevated 3/4 dessert photography camera matching Reference Image 2
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 40);
+  camera.position.set(0, 2.35, 6.25);
+  camera.lookAt(0, 0.56, 0);
+
+  // Studio Lights
+  const hemi = new THREE.HemisphereLight(0xfff4fb, 0xdcbde8, 1.15);
+  scene.add(hemi);
+
+  const keyLight = new THREE.DirectionalLight(0xfff9fc, 2.2);
+  keyLight.position.set(-2.8, 6.2, 5.2);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0xffb6d6, 1.45);
+  rimLight.position.set(4.2, 3.6, -4.0);
+  scene.add(rimLight);
+
+  const blueFill = new THREE.DirectionalLight(0xcbe2ff, 1.15);
+  blueFill.position.set(-4.5, 2.5, -2.5);
+  scene.add(blueFill);
+
+  const heroPoint = new THREE.PointLight(0xffedf4, 1.8, 12);
+  heroPoint.position.set(1.6, 2.8, 3.4);
+  scene.add(heroPoint);
+
+  // Root Assembly
+  const stageGroup = new THREE.Group();
+  stageGroup.position.set(0, -0.18, 0);
+  scene.add(stageGroup);
+
+  // Soft tinted caustic shadow under plate & jelly
+  const shadowMat = new THREE.MeshBasicMaterial({
+    map: createSoftShadowTexture(),
+    transparent: true,
+    opacity: 0.92,
+    depthWrite: false
+  });
+  const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 4.9), shadowMat);
+  shadowPlane.rotation.x = -Math.PI / 2;
+  shadowPlane.position.y = -0.12;
+  shadowPlane.renderOrder = -1;
+  stageGroup.add(shadowPlane);
+
+  // Transparent Iridescent Scalloped Glass Dessert Plate (single-pass crisp 60fps glass)
+  const plateGeo = createScallopedPlateGeometry();
+  const plateMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0xfff4fa),
+    emissive: new THREE.Color(0xdfb8e8),
+    emissiveIntensity: 0.10,
+    transparent: true,
+    opacity: 0.54,
+    roughness: 0.04,
+    metalness: 0.14,
+    ior: 1.52,
+    reflectivity: 1.0,
+    iridescence: 1.0,
+    iridescenceIOR: 1.38,
+    iridescenceThicknessRange: [180, 560],
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.025,
+    envMapIntensity: 2.35,
+    side: THREE.DoubleSide
+  });
+  const plateMesh = new THREE.Mesh(plateGeo, plateMat);
+  plateMesh.position.y = -0.02;
+  plateMesh.renderOrder = 0;
+  stageGroup.add(plateMesh);
+
+  // Subtle rainbow specular rim ring on plate edge
+  const plateRimMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    emissive: new THREE.Color(0xd2e8ff),
+    emissiveIntensity: 0.08,
+    transparent: true,
+    opacity: 0.34,
+    roughness: 0.04,
+    metalness: 0.22,
+    iridescence: 1.0,
+    iridescenceIOR: 1.5,
+    iridescenceThicknessRange: [220, 620],
+    envMapIntensity: 2.5,
+    depthWrite: false,
+    side: THREE.DoubleSide
+  });
+  const plateRim = new THREE.Mesh(plateGeo, plateRimMat);
+  plateRim.position.y = -0.005;
+  plateRim.scale.set(1.002, 1.012, 1.002);
+  plateRim.renderOrder = 1;
+  stageGroup.add(plateRim);
+
+  // Jelly Physics Pivot Group (sits on plate base)
+  const jellyPivot = new THREE.Group();
+  jellyPivot.position.y = 0.0;
+  stageGroup.add(jellyPivot);
+
+  // 1. Deep translucent strawberry-cherry inner glow core (adds gelatin depth & refraction warmth)
+  const innerGeo = createJellyGeometry(0.90, 72, 32);
+  const innerBasePos = new Float32Array(innerGeo.attributes.position.array);
+  const innerMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0xe61e5a),
+    emissive: new THREE.Color(0xb81042),
+    emissiveIntensity: 0.42,
+    roughness: 0.18,
+    metalness: 0.0,
+    transparent: true,
+    opacity: 0.68,
+    clearcoat: 0.6,
+    clearcoatRoughness: 0.08,
+    depthWrite: false
+  });
+  const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+  innerMesh.position.y = 0.03;
+  innerMesh.renderOrder = 1;
+  jellyPivot.add(innerMesh);
+
+  // 2. Exact Embedded PLEZZY Bunny + Wordmark INSIDE the front wall of the jelly
+  const texLoader = new THREE.TextureLoader();
+  const logoGeo = createCurvedLogoGeometry(0.90, 0.80);
+  const logoUniforms = {
+    uMap: { value: null },
+    uTime: { value: 0 },
+    uWobble: { value: new THREE.Vector2(0, 0) },
+    uOpacity: { value: 1.0 }
+  };
+
+  texLoader.load("/assets/jelly-logo-full.png?v=20261228_jelly_v2", (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    logoUniforms.uMap.value = tex;
+    if (onReady) onReady();
+  });
+
+  const logoMat = new THREE.ShaderMaterial({
+    uniforms: logoUniforms,
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    vertexShader: `
+      uniform float uTime;
+      uniform vec2 uWobble;
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        vec3 p = position;
+        float h = clamp(p.y / 1.3, 0.0, 1.0);
+        // Subtle organic refraction sway synchronized with jelly physics
+        p.x += sin(p.y * 5.0 + uTime * 2.2) * 0.008 + uWobble.x * h * 0.14;
+        p.z += cos(p.x * 4.5 + uTime * 1.9) * 0.008 + uWobble.y * h * 0.10;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D uMap;
+      uniform float uTime;
+      uniform vec2 uWobble;
+      uniform float uOpacity;
+      varying vec2 vUv;
+      void main() {
+        // Gentle gelatin optical refraction ripple inside the logo
+        vec2 warp = vec2(
+          sin(vUv.y * 14.0 + uTime * 1.6) * (0.004 + abs(uWobble.x) * 0.014),
+          cos(vUv.x * 12.0 + uTime * 1.3) * (0.003 + abs(uWobble.y) * 0.010)
+        );
+        vec4 tex = texture2D(uMap, vUv + warp);
+        // Crisp luminous white tinted ever so subtly by surrounding cherry gelatin
+        vec3 jellyTint = mix(vec3(1.0, 0.96, 0.98), vec3(1.0, 1.0, 1.0), 0.78);
+        // Tiny frosted inner sheen sweep
+        float sheen = smoothstep(0.35, 0.65, sin((vUv.x + vUv.y * 0.5) * 4.0 - uTime * 0.9) * 0.5 + 0.5) * 0.08;
+        float a = tex.a * uOpacity * 0.96;
+        if (a < 0.01) discard;
+        gl_FragColor = vec4(jellyTint + sheen, a);
+      }
+    `
+  });
+  const logoMesh = new THREE.Mesh(logoGeo, logoMat);
+  logoMesh.renderOrder = 2;
+  jellyPivot.add(logoMesh);
+
+  // 3. Outer Glossy Translucent Fluted Cherry-Strawberry Jelly Shell (single-pass physical Fresnel)
+  const outerGeo = createJellyGeometry(1.0, 96, 42);
+  const outerBasePos = new Float32Array(outerGeo.attributes.position.array);
+  const outerMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0xff4273),
+    emissive: new THREE.Color(0xb01040),
+    emissiveIntensity: 0.22,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.66,
+    roughness: 0.045,
+    metalness: 0.04,
+    ior: 1.39,
+    reflectivity: 1.0,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.025,
+    specularIntensity: 1.0,
+    specularColor: new THREE.Color(0xffffff),
+    iridescence: 0.35,
+    iridescenceIOR: 1.36,
+    iridescenceThicknessRange: [160, 420],
+    sheen: 0.35,
+    sheenRoughness: 0.22,
+    sheenColor: new THREE.Color(0xffcfe0),
+    envMapIntensity: 2.15,
+    depthWrite: false
+  });
+  const outerMesh = new THREE.Mesh(outerGeo, outerMat);
+  outerMesh.renderOrder = 3;
+  jellyPivot.add(outerMesh);
+
+  // 4. Delicate Specular Crown Gloss Highlight (subtle floating sheen inside top dome)
+  const glossMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.16,
+    depthWrite: false
+  });
+  const glossMesh = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 16), glossMat);
+  glossMesh.scale.set(1.3, 0.22, 0.75);
+  glossMesh.position.set(-0.34, 1.33, 0.42);
+  glossMesh.rotation.set(0.18, -0.45, 0.22);
+  glossMesh.renderOrder = 4;
+  jellyPivot.add(glossMesh);
+
+  // 5. Dissolution / Bite Shimmer Droplets (subtle pink-gloss particles on bites & final melt)
+  const dropCount = 46;
+  const dropPositions = new Float32Array(dropCount * 3);
+  const dropVelocities = [];
+  const dropLife = new Float32Array(dropCount);
+  for (let i = 0; i < dropCount; i++) {
+    dropPositions[i * 3 + 1] = -99;
+    dropVelocities.push(new THREE.Vector3());
+    dropLife[i] = 0;
+  }
+  const dropGeo = new THREE.BufferGeometry();
+  dropGeo.setAttribute("position", new THREE.BufferAttribute(dropPositions, 3));
+  const dropMat = new THREE.PointsMaterial({
+    map: createDropletTexture(),
+    size: 0.24,
+    transparent: true,
+    opacity: 0.9,
+    depthWrite: false,
+    blending: THREE.NormalBlending
+  });
+  const dropPoints = new THREE.Points(dropGeo, dropMat);
+  dropPoints.renderOrder = 5;
+  stageGroup.add(dropPoints);
+
+  function spawnDroplets(origin, count, power = 1.0) {
+    let spawned = 0;
+    for (let i = 0; i < dropCount && spawned < count; i++) {
+      if (dropLife[i] <= 0) {
+        const ang = Math.random() * Math.PI * 2;
+        const spread = (0.1 + Math.random() * 0.45) * power;
+        dropPositions[i * 3] = origin.x + (Math.random() - 0.5) * 0.45;
+        dropPositions[i * 3 + 1] = origin.y + (Math.random() - 0.3) * 0.35;
+        dropPositions[i * 3 + 2] = origin.z + (Math.random() - 0.5) * 0.45;
+        dropVelocities[i].set(
+          Math.cos(ang) * spread * 1.1,
+          (0.65 + Math.random() * 1.35) * power,
+          Math.sin(ang) * spread * 1.1
+        );
+        dropLife[i] = 0.8 + Math.random() * 0.75;
+        spawned++;
+      }
+    }
+    dropGeo.attributes.position.needsUpdate = true;
+  }
+
+  // Carve smooth glossy spherical spoon-scoop bites directly into jelly vertices
+  function applyBites(biteCount) {
+    const applyToGeo = (geo, baseArr, isInner) => {
+      const pos = geo.attributes.position;
+      const col = geo.attributes.color;
+      const s = isInner ? 0.90 : 1.0;
+
+      for (let i = 0; i < pos.count; i++) {
+        let bx = baseArr[i * 3];
+        let by = baseArr[i * 3 + 1];
+        let bz = baseArr[i * 3 + 2];
+
+        let cr = 1.0, cg = 1.0, cb = 1.0;
+
+        for (let b = 0; b < biteCount && b < BITE_SPECS.length; b++) {
+          const sp = BITE_SPECS[b];
+          const cx = sp.center.x * s;
+          const cy = sp.center.y * s;
+          const cz = sp.center.z * s;
+          const r = sp.radius * s;
+          const d = sp.depth * s;
+
+          const dx = bx - cx;
+          const dy = by - cy;
+          const dz = bz - cz;
+          const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+          if (dist < r) {
+            const norm = dist / r;
+            // Smooth concave spoon bowl carve with soft gelatin rim lip
+            const scoop = Math.pow(Math.cos(norm * Math.PI * 0.5), 1.55) * d;
+            const len = Math.sqrt(bx * bx + bz * bz + (by * 0.5) * (by * 0.5)) || 1;
+            bx -= (bx / len) * scoop * 0.86;
+            bz -= (bz / len) * scoop * 0.86;
+            by = Math.max(0.03, by - scoop * 0.52);
+
+            // Fresh wet deeper cherry tint inside the scooped cavity
+            const wet = Math.pow(1 - norm, 1.4);
+            cr = THREE.MathUtils.lerp(cr, 0.88, wet * 0.55);
+            cg = THREE.MathUtils.lerp(cg, 0.36, wet * 0.65);
+            cb = THREE.MathUtils.lerp(cb, 0.52, wet * 0.60);
+          } else if (dist < r * 1.18) {
+            // Subtle glossy gelatin lip bulging softly around scoop edge
+            const edgeT = 1 - (dist - r) / (r * 0.18);
+            const lip = Math.sin(edgeT * Math.PI) * 0.025 * s;
+            const len = Math.sqrt(bx * bx + bz * bz) || 1;
+            bx += (bx / len) * lip;
+            bz += (bz / len) * lip;
+          }
+        }
+
+        // Progressive gentle settling/compression after bites
+        if (biteCount === 2) {
+          by *= 0.96;
+        } else if (biteCount === 3) {
+          by *= 0.87;
+          bx *= 1.03;
+          bz *= 1.03;
+        } else if (biteCount >= 4) {
+          by *= 0.78;
+          bx *= 1.06;
+          bz *= 1.06;
+        }
+
+        pos.setXYZ(i, bx, by, bz);
+        if (col) col.setXYZ(i, cr, cg, cb);
+      }
+      pos.needsUpdate = true;
+      if (col) col.needsUpdate = true;
+      geo.computeVertexNormals();
+    };
+
+    applyToGeo(outerGeo, outerBasePos, false);
+    applyToGeo(innerGeo, innerBasePos, true);
+  }
+
+  // Spring physics state for realistic elastic gelatin jiggle
+  const spring = {
+    squashY: 0, velY: 0,
+    wobbleX: 0, velX: 0,
+    wobbleZ: 0, velZ: 0,
+    twist: 0, velTwist: 0
+  };
+  let biteCount = 0;
+  let isDissolving = false;
+  let isDissolved = false;
+  let isAnimating = false;
+  let dissolveProgress = 0;
+  let hoverOverJelly = false;
+  let pointerNDC = new THREE.Vector2(0, 0);
+  const raycaster = new THREE.Raycaster();
+  const clock = new THREE.Clock();
+  let rafId = null;
+  let lastTime = 0;
+
+  // Hit-test generous jelly dome sphere so clicking feels snappy & natural
+  const hitMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(1.18, 1.65, 1.56, 24),
+    new THREE.MeshBasicMaterial({ visible: false })
+  );
+  hitMesh.position.y = 0.74;
+  jellyPivot.add(hitMesh);
+
+  function kickJiggle(sy, wx, wz, twist = 0.14) {
+    spring.velY += sy;
+    spring.velX += wx;
+    spring.velZ += wz;
+    spring.velTwist += twist;
+  }
+
+  function resize() {
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / Math.max(1, h);
+
+    // Responsive framing so the jelly is the lush centerpiece on desktop, tablet & mobile
+    const aspect = camera.aspect;
+    if (aspect < 0.72) {
+      // Portrait phone
+      camera.position.set(0, 2.55, 7.65);
+    } else if (aspect < 1.1) {
+      // Tablet / narrow
+      camera.position.set(0, 2.42, 6.75);
+    } else {
+      // Desktop widescreen
+      camera.position.set(0, 2.28, 6.05);
+    }
+    camera.lookAt(0, 0.56, 0);
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  function checkHit(clientX, clientY) {
+    if (isDissolving || isDissolved) return null;
+    const rect = canvas.getBoundingClientRect();
+    pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+    pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    raycaster.setFromCamera(pointerNDC, camera);
+    const hits = raycaster.intersectObject(hitMesh, false);
+    return hits.length > 0 ? hits[0] : null;
+  }
+
+  function handlePointerMove(e) {
+    if (isDissolving || isDissolved) {
+      if (hoverOverJelly) {
+        hoverOverJelly = false;
+        if (onHoverChange) onHoverChange(false);
+      }
+      return;
+    }
+    const hit = checkHit(e.clientX, e.clientY);
+    const nowOver = !!hit;
+    if (nowOver !== hoverOverJelly) {
+      hoverOverJelly = nowOver;
+      if (onHoverChange) onHoverChange(nowOver);
+      if (nowOver) {
+        // Tiny playful hover quiver
+        kickJiggle(-0.65, (Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 0.4, 0.05);
+      }
+    }
+  }
+
+  function triggerBite(clientX, clientY) {
+    if (isAnimating || isDissolving || isDissolved || biteCount >= 4) return false;
+    isAnimating = true;
+    biteCount += 1;
+    const current = biteCount;
+
+    const spec = BITE_SPECS[current - 1];
+    if (onBite) onBite(current, clientX, clientY);
+
+    // Slight scoop lead-in matching the spoon dip animation
+    setTimeout(() => {
+      applyBites(current);
+      if (current === 1) {
+        kickJiggle(-2.4, 1.35, -0.75, -0.18);
+        spawnDroplets(spec.center, 8, 0.72);
+      } else if (current === 2) {
+        kickJiggle(-3.1, -1.95, 1.15, 0.28);
+        spawnDroplets(spec.center, 11, 0.85);
+      } else if (current === 3) {
+        kickJiggle(-3.8, 2.25, -1.6, -0.34);
+        spawnDroplets(spec.center, 14, 1.0);
+        // Slightly reduce internal logo opacity on 3rd bite (still recognizable!)
+        logoUniforms.uOpacity.value = 0.86;
+      } else if (current === 4) {
+        kickJiggle(-4.4, -2.5, 1.85, 0.42);
+        spawnDroplets(new THREE.Vector3(0, 0.65, 0.4), 26, 1.25);
+        // Hold one luscious final wobble, then smoothly melt & dissolve away
+        setTimeout(() => {
+          isDissolving = true;
+          dissolveProgress = 0;
+        }, 420);
+      }
+      // Lock duration prevents accidental double-click skipping stages
+      setTimeout(() => {
+        if (current < 4) isAnimating = false;
+      }, 540);
+    }, 150);
+
+    return true;
+  }
+
+  function handlePointerDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (isDissolving || isDissolved) return;
+    const hit = checkHit(e.clientX, e.clientY);
+    if (hit) {
+      triggerBite(e.clientX, e.clientY);
+    }
+  }
+
+  canvas.addEventListener("pointermove", handlePointerMove, { passive: true });
+  canvas.addEventListener("pointerdown", handlePointerDown);
+
+  function animate() {
+    rafId = requestAnimationFrame(animate);
+    const elapsed = clock.getElapsedTime();
+    const dt = Math.min(0.033, Math.max(0.001, elapsed - lastTime || 0.016));
+    lastTime = elapsed;
+
+    // Damped harmonic spring integration for realistic soft gelatin wobble
+    const kY = 128, dY = 7.2;
+    const kXZ = 92, dXZ = 5.6;
+    const kT = 84, dT = 6.2;
+
+    spring.velY += (-kY * spring.squashY - dY * spring.velY) * dt;
+    spring.squashY += spring.velY * dt;
+
+    spring.velX += (-kXZ * spring.wobbleX - dXZ * spring.velX) * dt;
+    spring.wobbleX += spring.velX * dt;
+
+    spring.velZ += (-kXZ * spring.wobbleZ - dXZ * spring.velZ) * dt;
+    spring.wobbleZ += spring.velZ * dt;
+
+    spring.velTwist += (-kT * spring.twist - dT * spring.velTwist) * dt;
+    spring.twist += spring.velTwist * dt;
+
+    // Gentle living idle breathing shimmer
+    const idleY = Math.sin(elapsed * 1.9) * 0.012;
+    const idleTilt = Math.sin(elapsed * 1.3) * 0.010;
+
+    let sy = 1 + spring.squashY + idleY;
+    let sxz = 1 / Math.sqrt(Math.max(0.55, sy)); // Volume-preserving squash & stretch!
+
+    // Smooth 4th-click dissolve / melt transition
+    if (isDissolving && !isDissolved) {
+      dissolveProgress = Math.min(1, dissolveProgress + dt * 0.82);
+      const ease = 1 - Math.pow(1 - dissolveProgress, 2.4);
+      const fade = Math.max(0, 1 - ease);
+      const plateFade = Math.max(0, 1 - Math.pow(Math.max(0, (dissolveProgress - 0.18) / 0.82), 1.6));
+
+      outerMat.opacity = 0.66 * fade;
+      outerMat.emissiveIntensity = 0.22 * fade;
+      innerMat.opacity = 0.68 * fade;
+      innerMat.emissiveIntensity = 0.42 * fade;
+      glossMat.opacity = 0.16 * fade;
+      logoUniforms.uOpacity.value = 0.86 * Math.max(0, 1 - ease * 1.35);
+
+      plateMat.opacity = 0.54 * plateFade;
+      plateMat.emissiveIntensity = 0.10 * plateFade;
+      plateRimMat.opacity = 0.34 * plateFade;
+      shadowMat.opacity = 0.92 * plateFade;
+
+      // Melt gracefully downward while softening outward
+      sy *= Math.max(0.18, 1 - ease * 0.82);
+      sxz *= 1 + ease * 0.14;
+      stageGroup.position.y = -0.18 - ease * 0.28;
+
+      if (dissolveProgress >= 1) {
+        isDissolved = true;
+        stageGroup.visible = false;
+        if (onDissolveComplete) onDissolveComplete();
+      }
+    }
+
+    jellyPivot.scale.set(sxz, sy, sxz);
+    jellyPivot.rotation.set(spring.wobbleZ * 0.20 + idleTilt, spring.twist * 0.35 + pointerNDC.x * 0.06, spring.wobbleX * 0.20);
+
+    // Subtle cursor-driven camera parallax for real 3D depth
+    const targetCamX = pointerNDC.x * 0.28;
+    const targetCamY = (camera.aspect < 0.72 ? 2.55 : camera.aspect < 1.1 ? 2.42 : 2.28) + pointerNDC.y * 0.16;
+    camera.position.x += (targetCamX - camera.position.x) * 0.045;
+    camera.position.y += (targetCamY - camera.position.y) * 0.045;
+    camera.lookAt(0, 0.56, 0);
+
+    // Update logo refraction uniforms
+    logoUniforms.uTime.value = elapsed;
+    logoUniforms.uWobble.value.set(spring.wobbleX, spring.wobbleZ);
+
+    // Update glistening droplets
+    let anyDrop = false;
+    for (let i = 0; i < dropCount; i++) {
+      if (dropLife[i] > 0) {
+        anyDrop = true;
+        dropLife[i] -= dt;
+        dropPositions[i * 3] += dropVelocities[i].x * dt;
+        dropPositions[i * 3 + 1] += dropVelocities[i].y * dt;
+        dropPositions[i * 3 + 2] += dropVelocities[i].z * dt;
+        dropVelocities[i].y -= 2.2 * dt;
+        if (dropLife[i] <= 0) dropPositions[i * 3 + 1] = -99;
+      }
+    }
+    if (anyDrop) dropGeo.attributes.position.needsUpdate = true;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // Gentle welcome quiver on entry
+  setTimeout(() => kickJiggle(-1.1, 0.35, -0.25, 0.08), 260);
+
+  return {
+    getState: () => ({ biteCount, isDissolving, isDissolved, isAnimating, hoverOverJelly }),
+    triggerCenterBite: () => {
+      const rect = canvas.getBoundingClientRect();
+      return triggerBite(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+    },
+    destroy: () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", resize);
+      canvas.removeEventListener("pointermove", handlePointerMove);
+      canvas.removeEventListener("pointerdown", handlePointerDown);
+      renderer.dispose();
+      envTex.dispose();
+    }
+  };
+}

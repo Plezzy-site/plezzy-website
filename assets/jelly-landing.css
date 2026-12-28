@@ -1,0 +1,282 @@
+/* ══════════════════════════════════════════════════════════════
+   PLEZZY — Interactive Jelly Coming-Soon Landing Page
+   Strictly scoped to #plezzy-jelly-landing so nothing leaks to store/admin.
+   ══════════════════════════════════════════════════════════════ */
+
+#plezzy-jelly-landing {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background-color: #f3dce9;
+  background-image: url("/assets/jelly-bg-desktop.jpg?v=20261228_jelly_v1");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 768px) {
+  #plezzy-jelly-landing {
+    background-image: url("/assets/jelly-bg-mobile.jpg?v=20261228_jelly_v1");
+    background-position: center bottom;
+  }
+}
+
+/* Custom spoon cursor ONLY on fine-pointer desktop inside the landing page */
+@media (pointer: fine) {
+  #plezzy-jelly-landing.spoon-active,
+  #plezzy-jelly-landing.spoon-active * {
+    cursor: none !important;
+  }
+}
+
+/* Soft atmospheric floating jelly bokeh accents (very gentle, peripheral only) */
+.jelly-ambient-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.jelly-bokeh-drop {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 198, 224, 0.36) 42%, rgba(198, 214, 255, 0.16) 72%, transparent 100%);
+  animation: jellyBokehDrift 14s ease-in-out infinite;
+}
+.jelly-bokeh-1 { width: 96px; height: 96px; left: 6%; top: 14%; animation-duration: 15s; opacity: 0.55; }
+.jelly-bokeh-2 { width: 64px; height: 64px; right: 9%; top: 22%; animation-duration: 18s; animation-delay: -4s; opacity: 0.48; }
+.jelly-bokeh-3 { width: 48px; height: 48px; left: 16%; bottom: 22%; animation-duration: 13s; animation-delay: -7s; opacity: 0.44; }
+.jelly-bokeh-4 { width: 82px; height: 82px; right: 14%; bottom: 18%; animation-duration: 16s; animation-delay: -2s; opacity: 0.5; }
+
+@keyframes jellyBokehDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(10px, -18px, 0) scale(1.06); }
+}
+
+/* Full-bleed WebGL 3D canvas */
+#plezzy-jelly-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+  transition: opacity 0.4s ease;
+}
+
+/* Iridescent Miniature Dessert Spoon Cursor */
+.plezzy-spoon-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000010;
+  width: 112px;
+  height: 112px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  /* Anchor at the tip of the spoon bowl */
+  margin-left: -18px;
+  margin-top: -18px;
+  transform: translate3d(-200px, -200px, 0);
+  transition: opacity 0.25s ease;
+}
+.plezzy-spoon-cursor.visible {
+  opacity: 1;
+}
+.plezzy-spoon-inner {
+  width: 100%;
+  height: 100%;
+  transform-origin: 18px 18px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 8px 14px rgba(128, 56, 108, 0.24));
+}
+.plezzy-spoon-cursor.is-targeting .plezzy-spoon-inner {
+  transform: rotate(-16deg) scale(1.07);
+}
+.plezzy-spoon-cursor.is-scooping .plezzy-spoon-inner {
+  transform: rotate(-34deg) translate3d(-6px, 8px, 0) scale(0.98);
+  transition: transform 0.14s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.plezzy-spoon-drop {
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #ffd8e6 0%, #ff4e7f 55%, #b81545 100%);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.plezzy-spoon-cursor.has-jelly-drop .plezzy-spoon-drop {
+  opacity: 0.92;
+  transform: scale(1);
+}
+
+/* Mobile / touch animated spoon near jelly */
+.plezzy-mobile-spoon {
+  display: none;
+  position: absolute;
+  z-index: 6;
+  width: 92px;
+  height: 92px;
+  right: max(10%, calc(50% - 170px));
+  bottom: 24%;
+  pointer-events: none;
+  animation: mobileSpoonInvite 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 10px 18px rgba(132, 54, 112, 0.26));
+}
+.plezzy-mobile-spoon.hidden {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+@keyframes mobileSpoonInvite {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+  50% { transform: translate3d(-16px, -12px, 0) rotate(-20deg); }
+}
+@media (pointer: coarse) {
+  .plezzy-spoon-cursor { display: none !important; }
+  .plezzy-mobile-spoon { display: block; }
+}
+
+/* Subtle Soft Luminous Glow Behind Final Reveal */
+.plezzy-reveal-glow {
+  position: absolute;
+  z-index: 4;
+  width: min(92vw, 720px);
+  height: min(92vw, 720px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 206, 228, 0.72) 0%, rgba(255, 166, 206, 0.36) 32%, rgba(212, 198, 255, 0.14) 52%, transparent 68%);
+  opacity: 0;
+  transform: scale(0.72);
+  pointer-events: none;
+}
+
+/* Final Exact Brand Reveal (Bunny + PLEZZY + COMING SOON) */
+.plezzy-reveal {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  padding: 24px;
+  gap: 0;
+}
+.plezzy-reveal.is-shown {
+  pointer-events: auto;
+}
+.plezzy-reveal-bunny {
+  width: clamp(118px, 17vw, 196px);
+  height: auto;
+  display: block;
+  opacity: 0;
+  transform: translateY(18px) scale(0.95);
+  filter: drop-shadow(0 8px 28px rgba(176, 86, 134, 0.28));
+}
+.plezzy-reveal-wordmark {
+  width: clamp(210px, 31vw, 358px);
+  height: auto;
+  display: block;
+  margin-top: clamp(10px, 1.8vh, 20px);
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  filter: drop-shadow(0 8px 24px rgba(176, 86, 134, 0.26));
+}
+.plezzy-reveal-soon {
+  margin: clamp(16px, 2.4vh, 26px) 0 0 0;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, sans-serif;
+  font-size: clamp(12px, 1.15vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-indent: 0.34em;
+  text-shadow: 0 2px 16px rgba(154, 62, 114, 0.42);
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* CSS/SVG Fallback Jelly (shown ONLY if WebGL fails to initialize) */
+.plezzy-jelly-fallback {
+  display: none;
+  position: relative;
+  z-index: 3;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.plezzy-jelly-fallback.active {
+  display: flex;
+}
+.fb-plate {
+  position: relative;
+  width: clamp(260px, 42vw, 390px);
+  height: clamp(68px, 10vw, 96px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 224, 240, 0.55) 48%, rgba(206, 214, 255, 0.45) 78%, rgba(255, 200, 214, 0.35) 100%);
+  box-shadow: 0 18px 42px rgba(190, 58, 104, 0.28), inset 0 2px 10px rgba(255, 255, 255, 0.9);
+  margin-top: -34px;
+}
+.fb-jelly {
+  position: relative;
+  width: clamp(210px, 34vw, 310px);
+  height: clamp(160px, 26vw, 232px);
+  border-radius: 48% 48% 40% 40% / 58% 58% 36% 36%;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 232, 240, 0.72) 0%, transparent 32%),
+    radial-gradient(circle at 50% 80%, rgba(168, 14, 62, 0.65) 0%, transparent 56%),
+    linear-gradient(165deg, rgba(255, 118, 152, 0.92) 0%, rgba(235, 38, 96, 0.88) 48%, rgba(176, 16, 68, 0.94) 100%);
+  box-shadow:
+    inset 0 12px 24px rgba(255, 220, 232, 0.55),
+    inset 0 -16px 28px rgba(145, 12, 54, 0.5),
+    0 18px 34px rgba(196, 44, 96, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.9s ease, clip-path 0.3s ease;
+}
+.fb-jelly img {
+  width: 56%;
+  height: auto;
+  opacity: 0.9;
+  filter: blur(0.2px);
+  pointer-events: none;
+}
+.fb-jelly.bite-1 { clip-path: polygon(0 0, 74% 0, 68% 18%, 82% 28%, 100% 22%, 100% 100%, 0 100%); }
+.fb-jelly.bite-2 { clip-path: polygon(0 28%, 22% 36%, 24% 12%, 74% 0, 68% 20%, 82% 28%, 100% 22%, 100% 100%, 0 100%); }
+.fb-jelly.bite-3 { clip-path: polygon(0 38%, 26% 44%, 30% 26%, 56% 32%, 68% 18%, 100% 34%, 100% 100%, 0 100%); transform: scale(0.92, 0.86); }
+.fb-jelly.bite-4 { opacity: 0; transform: scale(1.12, 0.25); }
+.fb-jelly.wobble { animation: fbWobble 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes fbWobble {
+  0% { transform: scale(1, 1); }
+  20% { transform: scale(1.12, 0.84); }
+  45% { transform: scale(0.92, 1.10); }
+  70% { transform: scale(1.05, 0.95); }
+  100% { transform: scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jelly-bokeh-drop,
+  .plezzy-mobile-spoon {
+    animation: none !important;
+  }
+}
