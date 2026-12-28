@@ -41,25 +41,17 @@
       window.__PLEZZY_DEFAULT_VIEW__ = "collections";
     </script>
     <script src="/assets/plezzy-wasm-loader.js" defer></script>
-    <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261228_tri_blobs_v133"></script>
+    <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261228_clean_land_v134"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-eZDzgBVB.css">
     
     <!-- Consolidated & Cached Custom Stylesheet -->
-    <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261228_tri_blobs_v133">
+    <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261228_clean_land_v134">
   </head>
   <body class="text-[#67645e] antialiased selection:bg-[#f82793] selection:text-white">
     <!-- ══════════════════════════════════════════════════════════════
          PLEZZY 21+ MINIMALIST ENTRY LANDING PAGE
          ══════════════════════════════════════════════════════════════ -->
   <style>
-    @keyframes plezzyLandMarqueeFwd {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
-    }
-    @keyframes plezzyLandMarqueeRev {
-      0% { transform: translate3d(-50%, 0, 0); }
-      100% { transform: translate3d(0, 0, 0); }
-    }
     @keyframes plezzyBlobFloatA {
       0%, 100% { transform: scale(1, 1) rotate(0deg); }
       33% { transform: scale(1.05, 0.96) rotate(4deg); }
@@ -325,55 +317,10 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background-image: url("/assets/plum-grain.png?v=20261228_tri_blobs_v133");
+      background-image: url("/assets/plum-grain.png?v=20261228_clean_land_v134");
       background-repeat: repeat;
       background-size: 256px 256px;
       opacity: 0.72;
-    }
-
-    .plezzy-land-ticker-top {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      overflow: hidden;
-      background-color: rgba(235, 236, 238, 0.80);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(78, 9, 39, 0.14);
-      padding: 10px 0;
-      flex-shrink: 0;
-    }
-    .plezzy-land-ticker-bottom {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      overflow: hidden;
-      background: linear-gradient(90deg, #4e0927 0%, #5f0b30 22%, #790e3d 48%, #93114a 76%, #ad1457 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 10px 0;
-      flex-shrink: 0;
-    }
-    .plezzy-land-track-fwd {
-      display: flex;
-      width: max-content;
-      animation: plezzyLandMarqueeFwd 34s linear infinite;
-      font-size: clamp(11px, 0.95vw, 13px);
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #4e0927;
-      white-space: nowrap;
-    }
-    .plezzy-land-track-rev {
-      display: flex;
-      width: max-content;
-      animation: plezzyLandMarqueeRev 30s linear infinite;
-      font-size: clamp(11px, 0.95vw, 13px);
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #ffffff;
-      white-space: nowrap;
     }
     .plezzy-land-badge-row {
       position: relative;
@@ -381,7 +328,7 @@
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: clamp(14px, 2vh, 22px) clamp(20px, 4.2vw, 56px) 0;
+      padding: clamp(22px, 3.2vh, 36px) clamp(20px, 4.2vw, 56px) 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -412,7 +359,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(12px, 2vh, 24px) clamp(20px, 4.2vw, 56px);
+      padding: clamp(16px, 2.5vh, 32px) clamp(20px, 4.2vw, 56px) clamp(28px, 4.5vh, 52px);
       min-height: 0;
     }
     .plezzy-land-echo-top {
@@ -534,15 +481,6 @@
         right: -22vw;
         bottom: -6vh;
       }
-      .plezzy-land-ticker-top,
-      .plezzy-land-ticker-bottom {
-        padding: 8px 0;
-      }
-      .plezzy-land-track-fwd,
-      .plezzy-land-track-rev {
-        font-size: 10.5px;
-        letter-spacing: 0.08em;
-      }
       .plezzy-land-badge-row {
         padding: 16px 20px 0;
       }
@@ -587,8 +525,6 @@
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .plezzy-land-track-fwd,
-      .plezzy-land-track-rev,
       .plezzy-blob-aura,
       .plezzy-blob-core {
         animation: none !important;
@@ -758,14 +694,6 @@
     </div>
     <div class="plezzy-blob-grain" aria-hidden="true"></div>
 
-    <!-- Top Ticker Strip -->
-    <div class="plezzy-land-ticker-top">
-      <div class="plezzy-land-track-fwd">
-        <span style="padding-right: 28px;">21+ only <span style="color:#ad1457; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad1457; margin: 0 10px;">✦</span> Shop now <span style="color:#ad1457; margin: 0 10px;">✦</span> 21+ only <span style="color:#ad1457; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad1457; margin: 0 10px;">✦</span> Shop now <span style="color:#ad1457; margin: 0 10px;">✦</span></span>
-        <span style="padding-right: 28px;" aria-hidden="true">21+ only <span style="color:#ad1457; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad1457; margin: 0 10px;">✦</span> Shop now <span style="color:#ad1457; margin: 0 10px;">✦</span> 21+ only <span style="color:#ad1457; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad1457; margin: 0 10px;">✦</span> Shop now <span style="color:#ad1457; margin: 0 10px;">✦</span></span>
-      </div>
-    </div>
-
     <!-- Top 21+ Badge Bar -->
     <div class="plezzy-land-badge-row">
       <div class="plezzy-land-badge">21+</div>
@@ -784,14 +712,6 @@
       <div class="plezzy-land-cta-wrap">
         <button type="button" id="plezzy-shop-now-btn" onclick="openPlezzyAgeModal()">Shop now</button>
         <p class="plezzy-land-legal">By entering you agree to the Terms of Use &amp; Privacy Policy</p>
-      </div>
-    </div>
-
-    <!-- Bottom Ticker Strip -->
-    <div class="plezzy-land-ticker-bottom">
-      <div class="plezzy-land-track-rev">
-        <span style="padding-right: 28px;">plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span></span>
-        <span style="padding-right: 28px;" aria-hidden="true">plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span> plezzy <span style="margin: 0 10px; opacity: 0.72;">✦</span> Shop now <span style="margin: 0 10px; opacity: 0.72;">✦</span></span>
       </div>
     </div>
 
