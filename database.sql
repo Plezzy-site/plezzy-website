@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS `products` (
   `desc1` LONGTEXT DEFAULT NULL,
   `desc2` LONGTEXT DEFAULT NULL,
   `accordions_json` LONGTEXT DEFAULT NULL,
-  `availability` ENUM('in_stock', 'low_stock', 'pre_order', 'out_of_stock') DEFAULT 'in_stock',
+  `availability` VARCHAR(32) NOT NULL DEFAULT 'in_stock',
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),

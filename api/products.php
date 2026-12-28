@@ -2,20 +2,49 @@
 /**
  * PLEZZY Product Catalog API (Hostinger MySQL & JSON Fallback)
  * Endpoints:
- *   GET    /api/products
- *   POST   /api/products
- *   DELETE /api/products?id=...
+ *   GET    /api/products             (public)
+ *   GET    /api/products/{id}        (public)
+ *   POST   /api/products             (admin auth required - create or upsert)
+ *   PUT    /api/products/{id}        (admin auth required - full update)
+ *   PATCH  /api/products/{id}        (admin auth required - partial update, e.g. availability)
+ *   DELETE /api/products/{id}        (admin auth required - delete)
  */
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/admin_auth.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 $pdo = PlezzyDB::getConnection();
 $productsFile = __DIR__ . '/../assets/products.json';
 
-// ── GET /api/products ──────────────────────────────────────────────────────────
+function normalizeAvailability($status) {
+    $s = strtolower(trim((string)$status));
+    if ($s === 'available' || $s === 'in_stock' || $s === 'instock' || $s === 'active') return 'in_stock';
+    if ($s === 'out_of_stock' || $s === 'outofstock' || $s === 'sold_out' || $s === 'soldout') return 'out_of_stock';
+    if ($s === 'unavailable' || $s === 'hidden' || $s === 'inactive' || $s === 'disabled') return 'unavailable';
+    if ($s === 'coming_soon' || $s === 'comingsoon' || $s === 'pre_order' || $s === 'preorder') return 'coming_soon';
+    if ($s === 'limited' || $s === 'low_stock') return 'limited';
+    return 'in_stock';
+}
+
+function ensureAvailabilityColumn($pdo) {
+    if (!$pdo) return;
+    static $checked = false;
+    if ($checked) return;
+    $checked = true;
+    try {
+        $stmt = $pdo->query("SHOW COLUMNS FROM `products` LIKE 'availability'");
+        $col = $stmt->fetch();
+        if ($col && stripos((string)($col['Type'] ?? ''), 'enum(') !== false) {
+            $pdo->exec("ALTER TABLE `products` MODIFY COLUMN `availability` VARCHAR(32) NOT NULL DEFAULT 'in_stock'");
+        }
+    } catch (Exception $e) {
+        error_log('[API Products] Could not migrate availability column: ' . $e->getMessage());
+    }
+}
+
+// ── GET /api/products (Public) ───────────────────────────────────────────────
 if ($method === 'GET') {
-    // If specific ID requested
     $reqId = isset($_GET['id']) ? trim($_GET['id']) : '';
 
     if ($pdo) {
@@ -27,15 +56,13 @@ if ($method === 'GET') {
                 if (!$row) {
                     PlezzyDB::json(['success' => false, 'error' => 'Product not found'], 404);
                 }
-                $product = formatProductRow($row);
-                PlezzyDB::json(['success' => true, 'product' => $product]);
+                PlezzyDB::json(['success' => true, 'product' => formatProductRow($row)]);
             }
 
             $stmt = $pdo->query("SELECT * FROM products ORDER BY created_at ASC");
             $rows = $stmt->fetchAll();
             $products = array_map('formatProductRow', $rows);
 
-            // If MySQL table is empty, seed from products.json
             if (empty($products) && file_exists($productsFile)) {
                 $products = PlezzyDB::readJson($productsFile);
             }
@@ -51,7 +78,6 @@ if ($method === 'GET') {
         }
     }
 
-    // JSON Fallback
     $products = PlezzyDB::readJson($productsFile);
     if (!empty($reqId)) {
         foreach ($products as $p) {
@@ -70,46 +96,176 @@ if ($method === 'GET') {
     ]);
 }
 
-// ── POST /api/products (Create or Update) ─────────────────────────────────────
+// All write endpoints below require authenticated admin session
+requireAdminAuth();
+ensureAvailabilityColumn($pdo);
+
+// ── PATCH /api/products/{id} (Partial Update: e.g. Availability Status) ──────
+if ($method === 'PATCH') {
+    $reqId = isset($_GET['id']) ? trim($_GET['id']) : '';
+    $input = PlezzyDB::getJsonInput();
+    if (empty($reqId)) $reqId = trim((string)($input['id'] ?? ''));
+
+    if (empty($reqId)) {
+        PlezzyDB::json(['success' => false, 'error' => 'Product ID is required'], 400);
+    }
+
+    $allowedMap = [
+        'availability' => 'availability',
+        'priceINR' => 'price_inr',
+        'originalINR' => 'original_inr',
+        'priceUSD' => 'price_usd',
+        'name' => 'name',
+        'subtitle' => 'subtitle',
+        'category' => 'category',
+        'badge' => 'badge',
+        'tagline' => 'tagline',
+        'role' => 'role',
+        'image' => 'image'
+    ];
+
+    $setClauses = [];
+    $params = [];
+    $jsonUpdates = [];
+
+    foreach ($allowedMap as $jsonKey => $colName) {
+        if (array_key_exists($jsonKey, $input)) {
+            $val = $input[$jsonKey];
+            if ($jsonKey === 'availability') {
+                $val = normalizeAvailability($val);
+            } elseif ($jsonKey === 'priceINR' || $jsonKey === 'originalINR') {
+                $val = intval($val);
+            } else {
+                $val = trim((string)$val);
+            }
+            $setClauses[] = "`$colName` = ?";
+            $params[] = $val;
+            $jsonUpdates[$jsonKey] = $val;
+            if ($jsonKey === 'priceINR') {
+                $jsonUpdates['price'] = $val;
+                $jsonUpdates['priceNumeric'] = $val;
+            }
+        }
+    }
+
+    if (empty($jsonUpdates)) {
+        PlezzyDB::json(['success' => false, 'error' => 'No valid fields provided to update'], 400);
+    }
+
+    $dbError = null;
+    $updatedRow = null;
+    $source = 'json_fallback';
+
+    if ($pdo) {
+        try {
+            $params[] = $reqId;
+            $params[] = $reqId;
+            $sql = "UPDATE `products` SET " . implode(', ', $setClauses) . " WHERE `id` = ? OR `slug` = ?";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute($params);
+
+            $fetch = $pdo->prepare("SELECT * FROM `products` WHERE `id` = ? OR `slug` = ? LIMIT 1");
+            $fetch->execute([$reqId, $reqId]);
+            $row = $fetch->fetch();
+            if ($row) {
+                $updatedRow = formatProductRow($row);
+                $source = 'mysql';
+            }
+        } catch (Exception $e) {
+            $dbError = $e->getMessage();
+            error_log('[API Products] MySQL PATCH error: ' . $dbError);
+        }
+    }
+
+    // Also sync products.json
+    $prods = PlezzyDB::readJson($productsFile);
+    $foundIdx = -1;
+    foreach ($prods as $k => $item) {
+        if (($item['id'] ?? '') === $reqId || ($item['slug'] ?? '') === $reqId) {
+            $prods[$k] = array_merge($item, $jsonUpdates);
+            $foundIdx = $k;
+            break;
+        }
+    }
+    if ($foundIdx >= 0) {
+        PlezzyDB::writeJson($productsFile, $prods);
+    }
+
+    if ($updatedRow === null && $foundIdx < 0) {
+        PlezzyDB::json(['success' => false, 'error' => 'Product not found'], 404);
+    }
+
+    $resp = [
+        'success' => true,
+        'source' => $source,
+        'product' => $updatedRow ?? $prods[$foundIdx]
+    ];
+    if ($dbError) $resp['warning'] = 'Saved to JSON fallback; MySQL update failed.';
+    PlezzyDB::json($resp, 200);
+}
+
+// ── POST / PUT /api/products (Create or Full Update) ─────────────────────────
 if ($method === 'POST' || $method === 'PUT') {
     $input = PlezzyDB::getJsonInput();
     if (empty($input['name'])) {
         PlezzyDB::json(['success' => false, 'error' => 'Product name is required'], 400);
     }
 
-    $name = trim($input['name']);
-    $slug = !empty($input['slug']) ? trim($input['slug']) : strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $name));
-    $id = !empty($input['id']) ? trim($input['id']) : 'plz-' . $slug . '-' . substr(time(), -4);
-    $priceINR = intval($input['priceINR'] ?? ($input['price'] ?? 2499));
-    $originalINR = intval($input['originalINR'] ?? ($priceINR + 1000));
-    $priceUSD = $input['priceUSD'] ?? ('$' . round($priceINR / 80) . '.00');
-    $rating = floatval($input['rating'] ?? 5.0);
-    $reviewsCount = intval($input['reviewsCount'] ?? 1);
-    $image = $input['image'] ?? '/assets/products/pocket-pebble-main.jpg';
-    $subtitle = $input['subtitle'] ?? 'Sensory wellness edition';
-    $category = $input['category'] ?? 'STANDARD';
-    $badge = $input['badge'] ?? 'NEW';
-    $role = $input['role'] ?? ($name . ' - daily sensory ritual');
-    $tagline = $input['tagline'] ?? $subtitle;
-    $desc1 = $input['desc1'] ?? 'Crafted with body-safe liquid silicone for daily wellness.';
-    $desc2 = $input['desc2'] ?? 'Engineered with quiet acoustic dampening and magnetic charging.';
-    $availability = $input['availability'] ?? 'in_stock';
+    $name = trim((string)$input['name']);
+    $rawSlug = !empty($input['slug']) ? trim((string)$input['slug']) : $name;
+    $slug = trim(strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $rawSlug)), '-');
+    if (empty($slug)) $slug = 'product-' . substr((string)time(), -5);
 
-    $imagesJson = json_encode($input['images'] ?? [
-        ['src' => $image, 'label' => 'Front Portrait'],
-        ['src' => $image, 'label' => 'Detail View']
-    ]);
-    $shadesJson = json_encode($input['shades'] ?? [
-        ['name' => 'Signature', 'color' => '#f82793', 'desc' => 'Core finish', 'badge' => 'Signature']
-    ]);
-    $categoriesJson = json_encode($input['categories'] ?? [$category, 'HER', 'HIM']);
-    $accordionsJson = json_encode($input['accordions'] ?? [
-        ['title' => 'Benefits & Sensory Ritual', 'content' => 'Ultra-quiet acoustic dampening delivers deep physical relaxation.'],
-        ['title' => 'Materials & Specs', 'content' => '100% body-safe hypoallergenic liquid silicone. Submersible waterproof.'],
-        ['title' => 'Stealth Delivery & Guarantee', 'content' => 'Dispatched in plain, unbranded packaging with 1-year warranty.']
-    ]);
+    $reqId = isset($_GET['id']) ? trim($_GET['id']) : '';
+    $id = !empty($reqId) ? $reqId : (!empty($input['id']) ? trim((string)$input['id']) : 'plz-' . $slug . '-' . substr((string)time(), -4));
 
-    // Save to MySQL if active
+    $priceINR = intval($input['priceINR'] ?? ($input['price'] ?? 0));
+    if ($priceINR <= 0) {
+        PlezzyDB::json(['success' => false, 'error' => 'Please enter a valid price in INR'], 400);
+    }
+    $originalINR = intval($input['originalINR'] ?? 0);
+    if ($originalINR < 0) $originalINR = 0;
+
+    $priceUSD = !empty($input['priceUSD']) ? trim((string)$input['priceUSD']) : ('$' . round($priceINR / 83) . '.00');
+    $rating = floatval($input['rating'] ?? 4.9);
+    if ($rating < 0 || $rating > 5) $rating = 4.9;
+    $reviewsCount = max(0, intval($input['reviewsCount'] ?? 0));
+    $image = !empty($input['image']) ? trim((string)$input['image']) : '/assets/products/cloud-nine-main.jpg';
+    $subtitle = trim((string)($input['subtitle'] ?? ''));
+    $category = strtoupper(trim((string)($input['category'] ?? 'STANDARD')));
+    if (empty($category)) $category = 'STANDARD';
+    $badge = trim((string)($input['badge'] ?? ''));
+    $role = trim((string)($input['role'] ?? $subtitle));
+    $tagline = trim((string)($input['tagline'] ?? $subtitle));
+    $desc1 = trim((string)($input['desc1'] ?? ''));
+    $desc2 = trim((string)($input['desc2'] ?? ''));
+    $availability = normalizeAvailability($input['availability'] ?? 'in_stock');
+
+    $imagesArr = (isset($input['images']) && is_array($input['images']) && count($input['images']) > 0)
+        ? $input['images']
+        : [['src' => $image, 'label' => $name]];
+    $shadesArr = (isset($input['shades']) && is_array($input['shades']) && count($input['shades']) > 0)
+        ? $input['shades']
+        : [['name' => 'Signature', 'color' => '#ad3a68', 'desc' => 'Core finish', 'badge' => 'Signature']];
+    $categoriesArr = (isset($input['categories']) && is_array($input['categories']) && count($input['categories']) > 0)
+        ? array_values(array_unique(array_map(fn($c) => strtoupper(trim((string)$c)), $input['categories'])))
+        : [$category, 'HER'];
+    $accordionsArr = (isset($input['accordions']) && is_array($input['accordions']) && count($input['accordions']) > 0)
+        ? $input['accordions']
+        : [
+            ['title' => 'Benefits & Sensory Ritual', 'content' => 'Thoughtfully sculpted for smooth, comfortable solo or shared rituals.'],
+            ['title' => 'Application & Care', 'content' => 'Clean with warm water and mild toy cleanser before and after use. Pat completely dry before charging.'],
+            ['title' => 'Stealth Delivery & 1-Year Guarantee', 'content' => 'Shipped in plain, unbranded discreet packaging with neutral billing and a 1-year replacement guarantee.']
+        ];
+
+    $imagesJson = json_encode($imagesArr, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    $shadesJson = json_encode($shadesArr, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    $categoriesJson = json_encode($categoriesArr, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    $accordionsJson = json_encode($accordionsArr, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+    $source = 'json_fallback';
+    $dbError = null;
+
     if ($pdo) {
         try {
             $sql = "INSERT INTO products (
@@ -148,12 +304,13 @@ if ($method === 'POST' || $method === 'PUT') {
                 $priceINR, $originalINR, $priceUSD, $rating, $reviewsCount, $image,
                 $imagesJson, $shadesJson, $categoriesJson, $desc1, $desc2, $accordionsJson, $availability
             ]);
+            $source = 'mysql';
         } catch (Exception $e) {
-            error_log('[API Products] MySQL write error: ' . $e->getMessage());
+            $dbError = $e->getMessage();
+            error_log('[API Products] MySQL write error: ' . $dbError);
         }
     }
 
-    // Also sync to products.json for dual resilience
     $prods = PlezzyDB::readJson($productsFile);
     $idx = -1;
     foreach ($prods as $k => $item) {
@@ -175,12 +332,12 @@ if ($method === 'POST' || $method === 'PUT') {
         'rating' => $rating,
         'reviewsCount' => $reviewsCount,
         'image' => $image,
-        'images' => json_decode($imagesJson, true),
-        'shades' => json_decode($shadesJson, true),
-        'categories' => json_decode($categoriesJson, true),
+        'images' => $imagesArr,
+        'shades' => $shadesArr,
+        'categories' => $categoriesArr,
         'desc1' => $desc1,
         'desc2' => $desc2,
-        'accordions' => json_decode($accordionsJson, true),
+        'accordions' => $accordionsArr,
         'availability' => $availability,
         'price' => $priceINR,
         'priceNumeric' => $priceINR
@@ -189,19 +346,21 @@ if ($method === 'POST' || $method === 'PUT') {
     if ($idx >= 0) {
         $prods[$idx] = array_merge($prods[$idx], $prodObj);
     } else {
-        array_unshift($prods, $prodObj);
+        $prods[] = $prodObj;
     }
     PlezzyDB::writeJson($productsFile, $prods);
 
-    PlezzyDB::json(['success' => true, 'product' => $prodObj], 201);
+    $resp = ['success' => true, 'source' => $source, 'product' => $prodObj];
+    if ($dbError) $resp['warning'] = 'Saved to JSON fallback; MySQL write failed.';
+    PlezzyDB::json($resp, $method === 'PUT' ? 200 : 201);
 }
 
-// ── DELETE /api/products ──────────────────────────────────────────────────────
+// ── DELETE /api/products/{id} ────────────────────────────────────────────────
 if ($method === 'DELETE') {
     $delId = isset($_GET['id']) ? trim($_GET['id']) : '';
     if (empty($delId)) {
         $input = PlezzyDB::getJsonInput();
-        $delId = $input['id'] ?? '';
+        $delId = trim((string)($input['id'] ?? ''));
     }
 
     if (empty($delId)) {
@@ -212,7 +371,9 @@ if ($method === 'DELETE') {
         try {
             $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?");
             $stmt->execute([$delId]);
-        } catch (Exception $e) {}
+        } catch (Exception $e) {
+            error_log('[API Products] MySQL DELETE error: ' . $e->getMessage());
+        }
     }
 
     $prods = PlezzyDB::readJson($productsFile);
@@ -221,6 +382,8 @@ if ($method === 'DELETE') {
 
     PlezzyDB::json(['success' => true, 'deletedId' => $delId]);
 }
+
+PlezzyDB::json(['success' => false, 'error' => 'Method not allowed'], 405);
 
 /**
  * Format MySQL row into standard Plezzy Product Object
@@ -247,7 +410,7 @@ function formatProductRow($row) {
         'desc1' => $row['desc1'],
         'desc2' => $row['desc2'],
         'accordions' => !empty($row['accordions_json']) ? json_decode($row['accordions_json'], true) : [],
-        'availability' => $row['availability'],
+        'availability' => normalizeAvailability($row['availability'] ?? 'in_stock'),
         'price' => intval($row['price_inr']),
         'priceNumeric' => intval($row['price_inr']),
         'createdAt' => $row['created_at'],

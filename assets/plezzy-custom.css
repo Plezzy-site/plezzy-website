@@ -4904,3 +4904,49 @@ header.nav-scrolled {
 .plezzy-qty-pill {
   box-shadow: 0 8px 20px -10px rgba(173, 58, 104, 0.45) !important;
 }
+
+/* ── Admin Panel & Storefront Availability Status Pills ── */
+.plezzy-admin-shell {
+  font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.plezzy-admin-shell button:focus-visible,
+.plezzy-admin-shell input:focus-visible,
+.plezzy-admin-shell select:focus-visible,
+.plezzy-admin-shell textarea:focus-visible {
+  outline: 2px solid rgba(173, 58, 104, 0.35);
+  outline-offset: 2px;
+}
+.plezzy-status-pill-oos {
+  background: #fdeef2 !important;
+  background-color: #fdeef2 !important;
+  color: #9b2640 !important;
+  border: 1px solid #f4c3cf !important;
+}
+.plezzy-status-pill-soon {
+  background: #f7eff8 !important;
+  background-color: #f7eff8 !important;
+  color: #6d3770 !important;
+  border: 1px solid #e0c6e3 !important;
+}
+.plezzy-bento-add-btn-disabled {
+  background: #f2edf0 !important;
+  background-color: #f2edf0 !important;
+  color: #7a6872 !important;
+  border: 1px solid #e3d3dc !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  opacity: 0.9 !important;
+  transform: none !important;
+}
+.plezzy-bento-add-btn-disabled:hover {
+  background: #f2edf0 !important;
+  color: #7a6872 !important;
+  transform: none !important;
+}
+@media print {
+  .plezzy-admin-shell header,
+  .plezzy-admin-shell main {
+    display: none !important;
+  }
+}

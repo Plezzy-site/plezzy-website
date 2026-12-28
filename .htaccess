@@ -25,6 +25,7 @@ DirectoryIndex index.html
   RewriteRule ^api/orders/([a-zA-Z0-9_-]+)/?$ /api/orders.php?id=$1 [QSA,L]
   RewriteRule ^api/orders/?$ /api/orders.php [QSA,L]
   RewriteRule ^api/customers/?$ /api/customers.php [QSA,L]
+  RewriteRule ^api/admin/auth/?$ /api/admin_auth.php [QSA,L]
   RewriteRule ^api/admin/stats/?$ /api/stats.php [QSA,L]
   RewriteRule ^api/upload/?$ /api/upload.php [QSA,L]
   RewriteRule ^api/auth/otp/send/?$ /api/otp.php?action=send [QSA,L]
