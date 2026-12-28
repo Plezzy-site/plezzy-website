@@ -4331,7 +4331,7 @@ function getProductStatusMeta(prodOrStatus) {
 
 function PlezzyAdminPanel({ prods, setProds, onBackToStore, onSelectProduct }) {
   const TOKEN_KEY = "plezzy_admin_token";
-  const ALL_STORE_CATEGORIES = ["STANDARD", "LUX", "HER", "HIM", "COUPLES", "LUBES"];
+  const ALL_STORE_CATEGORIES = ["STANDARD", "LUX", "HER", "COUPLES", "LUBES"];
   const BADGE_PRESETS = ["NEW LAUNCH", "BEST SELLER", "30% OFF", "SAVE 35%", "LIMITED EDITION", "ESSENTIAL"];
 
   const getStoredToken = () => {
@@ -7007,7 +7007,6 @@ const allCatalogProducts = [
     "categories": [
       "ALL",
       "FOR HER",
-      "FOR HIM",
       "FOR COUPLES",
       "STANDARD"
     ],
@@ -7412,7 +7411,6 @@ const allCatalogProducts = [
     "categories": [
       "ALL",
       "ACCESSORIES & CARE",
-      "FOR HIM",
       "FOR HER"
     ],
     "badge": "ESSENTIAL",
@@ -7476,7 +7474,6 @@ const allCatalogProducts = [
       "STANDARD",
       "LUX",
       "HER",
-      "HIM",
       "COUPLES"
     ],
     "badge": "SAVE 35%",
@@ -7761,7 +7758,6 @@ const allCatalogProducts = [
       "ALL",
       "STANDARD",
       "FOR HER",
-      "FOR HIM",
       "FOR COUPLES"
     ],
     "badge": "NEW LAUNCH",
@@ -8160,7 +8156,6 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
   const filterTabs = [
     "ALL",
     "HER",
-    "HIM",
     "LUBES",
     "COUPLES",
     "DIGITAL GUIDES",
@@ -8172,7 +8167,6 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
       const params = new URLSearchParams(window.location.search);
       const col = (params.get("collection") || "").toUpperCase();
       if (col === "HER" || col === "FOR HER") return "HER";
-      if (col === "HIM" || col === "FOR HIM") return "HIM";
       if (col === "LUBES" || col === "LUBE" || col === "ELIXIRS") return "LUBES";
       if (col === "COUPLES" || col === "COMBO" || col === "COMBOS" || col === "BUNDLES") return "COUPLES";
       if (col === "GUIDES" || col === "DIGITAL GUIDES" || col === "CARDS") return "DIGITAL GUIDES";
@@ -8188,7 +8182,6 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
       const params = new URLSearchParams(window.location.search);
       const col = (params.get("collection") || "").toUpperCase();
       if (col === "HER" || col === "FOR HER") setActiveCategory("HER");
-      else if (col === "HIM" || col === "FOR HIM") setActiveCategory("HIM");
       else if (col === "LUBES" || col === "LUBE" || col === "ELIXIRS") setActiveCategory("LUBES");
       else if (col === "COUPLES" || col === "COMBO" || col === "COMBOS" || col === "BUNDLES") setActiveCategory("COUPLES");
       else if (col === "GUIDES" || col === "DIGITAL GUIDES" || col === "CARDS") setActiveCategory("DIGITAL GUIDES");
@@ -8317,10 +8310,6 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
     if (c === "HER" || c === "FOR HER") {
       return pCats.includes("HER") || pCats.includes("FOR HER") || pCat.includes("HER") ||
         ['plz-dual-wand', 'plz-cherry-wand', 'plz-velvet-solstice', 'plz-rose-petal', 'plz-pebble', 'plz-elixir', 'plz-suede-pouch', 'plz-lovers-suite', 'plz-ritual-set', 'plz-cloud-nine', 'plz-pompom'].includes(pid);
-    }
-    if (c === "HIM" || c === "FOR HIM") {
-      return pCats.includes("HIM") || pCats.includes("FOR HIM") || pCat.includes("HIM") ||
-        ['plz-pebble', 'plz-suede-pouch', 'plz-cards-guide', 'plz-lovers-suite', 'plz-ritual-set', 'plz-pompom'].includes(pid);
     }
     if (c === "LUBES" || c === "LUBE" || c === "ELIXIRS") {
       return pCats.includes("LUBES") || pCats.includes("ELIXIRS & LUBES") || pCats.includes("LUBE") ||
@@ -13308,7 +13297,6 @@ function _F() {
       "categories": [
         "STANDARD",
         "HER",
-        "HIM",
         "COUPLES"
       ],
       "badge": "NEW LAUNCH",
@@ -15691,7 +15679,6 @@ function _F() {
                   },
                   children: [
                     { id: "her", name: "Her", query: "her", image: "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121" },
-                    { id: "him", name: "Him", query: "him", image: "/assets/products/booty-call-main.jpg" },
                     { id: "lubes", name: "Lubes", query: "lubes", image: "/assets/products/nectar-elixir-main.jpg" },
                     { id: "couples", name: "Couples", query: "couples", image: "/assets/products/pompom-main.jpg?v=20261226_pompom_v120" },
                     { id: "digital-guides", name: "Digital Guides", query: "guides", image: "/assets/category-digital-guides.svg" },

@@ -248,8 +248,9 @@ if ($method === 'POST' || $method === 'PUT') {
         ? $input['shades']
         : [['name' => 'Signature', 'color' => '#ad3a68', 'desc' => 'Core finish', 'badge' => 'Signature']];
     $categoriesArr = (isset($input['categories']) && is_array($input['categories']) && count($input['categories']) > 0)
-        ? array_values(array_unique(array_map(fn($c) => strtoupper(trim((string)$c)), $input['categories'])))
+        ? array_values(array_unique(array_filter(array_map(fn($c) => strtoupper(trim((string)$c)), $input['categories']), fn($c) => $c !== 'HIM' && $c !== 'FOR HIM' && $c !== '')))
         : [$category, 'HER'];
+    if (empty($categoriesArr)) $categoriesArr = [$category];
     $accordionsArr = (isset($input['accordions']) && is_array($input['accordions']) && count($input['accordions']) > 0)
         ? $input['accordions']
         : [
@@ -406,7 +407,7 @@ function formatProductRow($row) {
         'image' => $row['image'],
         'images' => !empty($row['images_json']) ? json_decode($row['images_json'], true) : [],
         'shades' => !empty($row['shades_json']) ? json_decode($row['shades_json'], true) : [],
-        'categories' => !empty($row['categories_json']) ? json_decode($row['categories_json'], true) : [$row['category']],
+        'categories' => array_values(array_filter((!empty($row['categories_json']) ? (json_decode($row['categories_json'], true) ?: []) : [$row['category']]), fn($c) => !in_array(strtoupper(trim((string)$c)), ['HIM', 'FOR HIM'], true))),
         'desc1' => $row['desc1'],
         'desc2' => $row['desc2'],
         'accordions' => !empty($row['accordions_json']) ? json_decode($row['accordions_json'], true) : [],
