@@ -41,11 +41,11 @@
       window.__PLEZZY_DEFAULT_VIEW__ = "music";
     </script>
     <script src="/assets/plezzy-wasm-loader.js" defer></script>
-    <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261228_no_him_v127"></script>
+    <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261228_plum_blobs_v129"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-eZDzgBVB.css">
 
     <!-- Consolidated & Cached Custom Stylesheet -->
-    <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261228_no_him_v127">
+    <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261228_plum_blobs_v129">
   </head>
   <body class="text-[#67645e] antialiased selection:bg-[#f82793] selection:text-white">
     <!-- ══════════════════════════════════════════════════════════════
@@ -60,23 +60,189 @@
       0% { transform: translate3d(-50%, 0, 0); }
       100% { transform: translate3d(0, 0, 0); }
     }
+    @keyframes plezzyBlobFloatA {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.035) rotate(2.5deg); }
+    }
+    @keyframes plezzyBlobFloatB {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.05) rotate(-3.5deg); }
+    }
+    @keyframes plezzyBlobFloatC {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.04) rotate(3deg); }
+    }
+
+    /* Full Plum Perfect Palette (all 12 exact colors from reference) */
+    #plezzy-age-gate-overlay {
+      --plum-00: #ad1457;
+      --plum-05: #a41353;
+      --plum-10: #9c124e;
+      --plum-15: #93114a;
+      --plum-20: #8a1046;
+      --plum-25: #820f41;
+      --plum-30: #790e3d;
+      --plum-35: #700d39;
+      --plum-40: #680c34;
+      --plum-45: #5f0b30;
+      --plum-50: #570a2c;
+      --plum-55: #4e0927;
+      background-color: #d6d7d9 !important;
+      background-image: radial-gradient(circle at 52% 44%, #e2e3e5 0%, #d5d6d8 54%, #c9cacd 100%) !important;
+    }
     #plezzy-age-gate-overlay,
     #plezzy-age-gate-overlay * {
       box-sizing: border-box;
     }
+
+    /* Interactive Organic Grainy Blob Stage (60fps GPU-composited) */
+    .plezzy-blob-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .plezzy-blob-wrap {
+      position: absolute;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+    .plezzy-blob-aura,
+    .plezzy-blob-core {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* Blob 1 — Large Hero Left/Center Organic Pebble */
+    .plezzy-blob-1 {
+      width: clamp(500px, 72vw, 1140px);
+      height: clamp(520px, 88vh, 980px);
+      left: clamp(-180px, -8vw, -30px);
+      top: clamp(0px, 3vh, 48px);
+    }
+    .plezzy-blob-1 .plezzy-blob-aura {
+      inset: -26%;
+      background:
+        radial-gradient(ellipse 52% 50% at 46% 44%, rgba(173, 20, 87, 0.52) 0%, rgba(147, 17, 74, 0.30) 42%, transparent 70%),
+        radial-gradient(ellipse 46% 46% at 60% 54%, rgba(112, 13, 57, 0.42) 0%, rgba(78, 9, 39, 0.16) 48%, transparent 72%);
+      animation: plezzyBlobFloatA 18s ease-in-out infinite;
+    }
+    .plezzy-blob-1 .plezzy-blob-core {
+      border-radius: 56% 44% 46% 54% / 50% 58% 42% 50%;
+      background:
+        radial-gradient(circle at 14% 16%, var(--plum-00) 0%, var(--plum-05) 18%, transparent 52%),
+        radial-gradient(circle at 86% 24%, var(--plum-25) 0%, var(--plum-30) 22%, transparent 58%),
+        radial-gradient(circle at 22% 84%, var(--plum-50) 0%, var(--plum-55) 30%, transparent 64%),
+        radial-gradient(circle at 72% 76%, var(--plum-15) 0%, transparent 55%),
+        linear-gradient(132deg, var(--plum-00) 0%, var(--plum-05) 9%, var(--plum-10) 18%, var(--plum-15) 27%, var(--plum-20) 36%, var(--plum-25) 46%, var(--plum-30) 56%, var(--plum-35) 66%, var(--plum-40) 76%, var(--plum-45) 84%, var(--plum-50) 92%, var(--plum-55) 100%);
+      box-shadow:
+        0 0 90px 26px rgba(173, 20, 87, 0.38),
+        0 0 150px 52px rgba(112, 13, 57, 0.26),
+        inset -28px -32px 72px rgba(78, 9, 39, 0.42),
+        inset 24px 24px 56px rgba(173, 20, 87, 0.34);
+      animation: plezzyBlobFloatA 18s ease-in-out infinite;
+    }
+
+    /* Blob 2 — Upper-Right Floating Organic Pebble */
+    .plezzy-blob-2 {
+      width: clamp(240px, 32vw, 490px);
+      height: clamp(290px, 44vh, 520px);
+      right: clamp(-110px, -6vw, -20px);
+      top: clamp(-30px, 1vh, 40px);
+    }
+    .plezzy-blob-2 .plezzy-blob-aura {
+      inset: -34%;
+      background:
+        radial-gradient(ellipse 50% 52% at 50% 50%, rgba(164, 19, 83, 0.46) 0%, rgba(130, 15, 65, 0.22) 46%, transparent 72%);
+      animation: plezzyBlobFloatB 16s ease-in-out infinite;
+    }
+    .plezzy-blob-2 .plezzy-blob-core {
+      border-radius: 48% 52% 62% 38% / 54% 42% 58% 46%;
+      background:
+        radial-gradient(circle at 22% 18%, var(--plum-00) 0%, var(--plum-05) 22%, transparent 60%),
+        radial-gradient(circle at 76% 80%, var(--plum-55) 0%, var(--plum-45) 30%, transparent 65%),
+        linear-gradient(158deg, var(--plum-05) 0%, var(--plum-10) 18%, var(--plum-20) 38%, var(--plum-30) 58%, var(--plum-40) 78%, var(--plum-50) 92%, var(--plum-55) 100%);
+      box-shadow:
+        0 0 54px 12px rgba(147, 17, 74, 0.30),
+        inset -20px -24px 48px rgba(78, 9, 39, 0.38);
+      animation: plezzyBlobFloatB 16s ease-in-out infinite;
+    }
+
+    /* Blob 3 — Lower-Right Luminous Organic Pebble */
+    .plezzy-blob-3 {
+      width: clamp(290px, 42vw, 620px);
+      height: clamp(280px, 46vh, 560px);
+      right: clamp(-90px, -4vw, -10px);
+      bottom: clamp(-70px, -6vh, -10px);
+    }
+    .plezzy-blob-3 .plezzy-blob-aura {
+      inset: -32%;
+      background:
+        radial-gradient(ellipse 52% 50% at 52% 48%, rgba(173, 20, 87, 0.50) 0%, rgba(121, 14, 61, 0.24) 46%, transparent 72%);
+      animation: plezzyBlobFloatC 20s ease-in-out infinite;
+    }
+    .plezzy-blob-3 .plezzy-blob-core {
+      border-radius: 62% 38% 52% 48% / 46% 60% 40% 54%;
+      background:
+        radial-gradient(circle at 70% 18%, var(--plum-00) 0%, var(--plum-05) 20%, transparent 56%),
+        radial-gradient(circle at 26% 78%, var(--plum-50) 0%, var(--plum-55) 28%, transparent 66%),
+        linear-gradient(205deg, var(--plum-00) 0%, var(--plum-05) 14%, var(--plum-15) 32%, var(--plum-25) 50%, var(--plum-35) 68%, var(--plum-45) 84%, var(--plum-55) 100%);
+      box-shadow:
+        0 0 64px 14px rgba(173, 20, 87, 0.34),
+        inset 22px 18px 54px rgba(173, 20, 87, 0.30),
+        inset -22px -24px 54px rgba(78, 9, 39, 0.40);
+      animation: plezzyBlobFloatC 20s ease-in-out infinite;
+    }
+
+    /* Blob 4 — Smooth Cursor-Following Ambient Glow Orb (pure radial gradient, zero filter lag) */
+    .plezzy-blob-cursor {
+      width: 420px;
+      height: 420px;
+      left: 0;
+      top: 0;
+      margin-left: -210px;
+      margin-top: -210px;
+      opacity: 0.48;
+      mix-blend-mode: multiply;
+    }
+    .plezzy-blob-cursor .plezzy-blob-core {
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(173, 20, 87, 0.55) 0%, rgba(138, 16, 70, 0.30) 32%, rgba(104, 12, 52, 0.12) 56%, transparent 74%);
+    }
+
+    /* Pre-baked seamless risograph grain texture (crisp, tiny, effortless 60fps) */
+    .plezzy-blob-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: url("/assets/plum-grain.png?v=20261228_plum_blobs_v129");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+      opacity: 0.72;
+    }
+
     .plezzy-land-ticker-top {
+      position: relative;
+      z-index: 2;
       width: 100%;
       overflow: hidden;
-      background-color: #f8eff3;
-      border-bottom: 1px solid rgba(120, 74, 96, 0.1);
+      background-color: rgba(235, 236, 238, 0.80);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(78, 9, 39, 0.14);
       padding: 10px 0;
       flex-shrink: 0;
     }
     .plezzy-land-ticker-bottom {
+      position: relative;
+      z-index: 2;
       width: 100%;
       overflow: hidden;
-      background-color: #ad3a68;
-      border-top: 1px solid rgba(120, 74, 96, 0.1);
+      background: linear-gradient(90deg, #4e0927 0%, #5f0b30 22%, #790e3d 48%, #93114a 76%, #ad1457 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
       padding: 10px 0;
       flex-shrink: 0;
     }
@@ -88,7 +254,7 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #2c2128;
+      color: #4e0927;
       white-space: nowrap;
     }
     .plezzy-land-track-rev {
@@ -103,6 +269,8 @@
       white-space: nowrap;
     }
     .plezzy-land-badge-row {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
@@ -116,16 +284,20 @@
       display: inline-flex;
       align-items: center;
       padding: clamp(5px, 0.65vw, 9px) clamp(12px, 1.25vw, 18px);
-      border: 1px solid rgba(173, 58, 104, 0.22);
-      background-color: #f7e5ed;
+      border: 1px solid rgba(78, 9, 39, 0.22);
+      background-color: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-radius: 9999px;
       font-size: clamp(14px, 1.3vw, 18px);
       font-weight: 700;
-      color: #87244b;
+      color: #4e0927;
       letter-spacing: -0.015em;
       line-height: 1.2;
     }
     .plezzy-land-main {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
@@ -138,17 +310,18 @@
     }
     .plezzy-land-echo-top {
       color: transparent;
-      -webkit-text-stroke: 1px rgba(44, 33, 40, 0.12);
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.42);
       font-weight: 700;
       font-size: clamp(1.45rem, 5.2vw, 4.3rem);
       line-height: 0.9;
       letter-spacing: -0.025em;
       margin-left: -0.03em;
+      margin-bottom: 0.08em;
       white-space: nowrap;
     }
     .plezzy-land-hero {
       margin: 0;
-      color: #2c2128;
+      color: #ffffff;
       font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-weight: 700;
       font-size: clamp(3.3rem, 13.5vw, 10.75rem);
@@ -157,35 +330,38 @@
       text-align: left;
       white-space: nowrap;
       margin-left: -0.055em;
+      text-shadow: 0 6px 32px rgba(78, 9, 39, 0.30);
     }
     .plezzy-land-dot {
       display: inline-block;
       width: 0.15em;
       height: 0.15em;
-      background-color: #d4789c;
+      background-color: #ffffff;
       border-radius: 9999px;
       margin-left: 0.04em;
       vertical-align: baseline;
+      box-shadow: 0 0 22px rgba(173, 20, 87, 0.65);
     }
     .plezzy-land-echo-bot {
       color: transparent;
-      -webkit-text-stroke: 1px rgba(173, 58, 104, 0.30);
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.60);
       font-weight: 700;
       font-size: clamp(1.45rem, 5.2vw, 4.3rem);
       line-height: 0.9;
       letter-spacing: -0.025em;
       margin-left: -0.03em;
-      margin-top: 0.06em;
+      margin-top: 0.34em;
       white-space: nowrap;
     }
     .plezzy-land-tagline {
       margin: clamp(16px, 2.8vh, 32px) 0 0 0;
-      color: #3d3038;
-      font-weight: 400;
+      color: rgba(255, 255, 255, 0.96);
+      font-weight: 500;
       font-size: clamp(1.15rem, 2.05vw, 1.85rem);
       line-height: 1.24;
       letter-spacing: -0.02em;
       text-align: left;
+      text-shadow: 0 3px 18px rgba(78, 9, 39, 0.36);
     }
     .plezzy-land-cta-wrap {
       width: 100%;
@@ -195,11 +371,11 @@
       gap: 12px;
       margin-top: clamp(20px, 3.2vh, 36px);
     }
-    #plezzy-age-unused-btn {
-      padding: clamp(12px, 1.35vw, 17px) clamp(32px, 4.2vw, 56px);
-      background-color: #ad3a68;
+    #plezzy-shop-now-btn {
+      padding: clamp(13px, 1.35vw, 17px) clamp(34px, 4.2vw, 58px);
+      background: linear-gradient(135deg, #ad1457 0%, #8a1046 52%, #570a2c 100%);
       color: #ffffff;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.30);
       border-radius: 9999px;
       font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       font-size: clamp(15px, 1.35vw, 18px);
@@ -208,25 +384,49 @@
       cursor: pointer;
       white-space: nowrap;
       line-height: 1.2;
-      box-shadow: none !important;
-      transition: transform 0.16s ease, opacity 0.16s ease, background-color 0.16s ease;
+      box-shadow: 0 14px 36px -10px rgba(78, 9, 39, 0.52);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
     }
-    #plezzy-age-unused-btn:hover {
-      background-color: #942c56;
-      transform: translateY(-1px);
+    #plezzy-shop-now-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px -10px rgba(173, 20, 87, 0.58);
     }
-    #plezzy-age-unused-btn:active {
-      transform: scale(0.97);
-    }
+    #plezzy-shop-now-btn:active { transform: scale(0.97); }
+    #plezzy-shop-now-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
     .plezzy-land-legal {
       margin: 0;
-      font-size: clamp(10.5px, 0.95vw, 13px);
-      color: rgba(14, 12, 18, 0.62);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background-color: rgba(235, 236, 238, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      font-size: clamp(10.5px, 0.95vw, 12.5px);
+      font-weight: 500;
+      color: #4e0927;
       line-height: 1.4;
       text-align: center;
       max-width: 92vw;
     }
     @media (max-width: 640px) {
+      .plezzy-blob-1 {
+        width: 136vw;
+        height: 68vh;
+        left: -26vw;
+        top: 10vh;
+      }
+      .plezzy-blob-2 {
+        width: 66vw;
+        height: 30vh;
+        right: -18vw;
+        top: -3vh;
+      }
+      .plezzy-blob-3 {
+        width: 80vw;
+        height: 32vh;
+        right: -22vw;
+        bottom: -6vh;
+      }
       .plezzy-land-ticker-top,
       .plezzy-land-ticker-bottom {
         padding: 8px 0;
@@ -264,7 +464,7 @@
         margin-top: clamp(22px, 4.2vh, 34px);
         gap: 10px;
       }
-      #plezzy-age-unused-btn {
+      #plezzy-shop-now-btn {
         width: 100%;
         max-width: 320px;
         min-height: 50px;
@@ -276,25 +476,31 @@
       }
       .plezzy-land-legal {
         font-size: 11px;
-        max-width: 300px;
+        max-width: 320px;
       }
     }
-    #plezzy-age-unused-btn:focus-visible { outline: 2px solid #0e0c12; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { .plezzy-land-track-fwd, .plezzy-land-track-rev { animation: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      .plezzy-land-track-fwd,
+      .plezzy-land-track-rev,
+      .plezzy-blob-aura,
+      .plezzy-blob-core {
+        animation: none !important;
+      }
+    }
     @media (max-height: 690px) {
       .plezzy-land-badge-row { padding-top: 10px; }
       .plezzy-land-main { padding-top: 8px; padding-bottom: 8px; }
       .plezzy-land-tagline { margin-top: 12px; }
       .plezzy-land-cta-wrap { margin-top: 16px; gap: 8px; }
-      #plezzy-age-unused-btn { min-height: 46px; padding: 12px 24px; }
+      #plezzy-shop-now-btn { min-height: 46px; padding: 12px 24px; }
     }
-    /* Restored 21+ Age Verification Modal Over Landing Page */
+    /* 21+ Age Verification Modal Over Landing Page (Plum Perfect Palette) */
     #plezzy-age-popup-backdrop {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 1000000;
-      background: rgba(44, 33, 40, 0.42);
+      background: rgba(78, 9, 39, 0.42);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       align-items: center;
@@ -312,9 +518,9 @@
       overflow: hidden;
       padding: 38px 26px 32px;
       text-align: center;
-      background: linear-gradient(145deg, #d87a9e 0%, #b5436e 52%, #942c56 100%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 24px 60px -14px rgba(84, 32, 54, 0.36);
+      background: linear-gradient(145deg, #ad1457 0%, #820f41 52%, #4e0927 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 24px 60px -14px rgba(78, 9, 39, 0.55);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -330,13 +536,13 @@
       padding: 13px 24px;
       border-radius: 9999px;
       background: #ffffff;
-      color: #87244b;
+      color: #5f0b30;
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
       border: none;
       cursor: pointer;
-      box-shadow: 0 10px 26px -8px rgba(44, 16, 28, 0.26);
+      box-shadow: 0 10px 26px -8px rgba(44, 10, 24, 0.34);
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
     }
     #plezzy-age-confirm-btn:hover {
@@ -357,37 +563,35 @@
       border-radius: 9999px;
     }
     .plezzy-age-exit-link:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-    #plezzy-shop-now-btn {
-      padding: clamp(12px, 1.35vw, 17px) clamp(32px, 4.2vw, 56px);
-      background-color: #ad3a68;
-      color: #ffffff;
-      border: none;
-      border-radius: 9999px;
-      font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      font-size: clamp(15px, 1.35vw, 18px);
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      cursor: pointer;
-      white-space: nowrap;
-      line-height: 1.2;
-      box-shadow: none !important;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-    #plezzy-shop-now-btn:hover {
-      background-color: #942c56;
-      transform: translateY(-1px);
-    }
-    #plezzy-shop-now-btn:active { transform: scale(0.97); }
-    #plezzy-shop-now-btn:focus-visible { outline: 2px solid #2c2128; outline-offset: 3px; }
   </style>
   <div id="plezzy-age-gate-overlay"
-    style="display: flex; position: fixed; inset: 0; z-index: 999999; width: 100%; height: 100dvh; min-height: 100vh; background-color: #fdf9fb; flex-direction: column; justify-content: space-between; overflow: hidden; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; user-select: none;">
+    style="display: flex; position: fixed; inset: 0; z-index: 999999; width: 100%; height: 100dvh; min-height: 100vh; background-color: #d6d7d9; flex-direction: column; justify-content: space-between; overflow: hidden; font-family: 'Swiss', 'Helvetica Neue', Helvetica, Arial, sans-serif; user-select: none;">
+
+    <!-- Interactive Grainy Gradient Blobs Background (Plum Perfect Palette) -->
+    <div class="plezzy-blob-stage" aria-hidden="true">
+      <div class="plezzy-blob-wrap plezzy-blob-1" data-blob="1">
+        <div class="plezzy-blob-aura"></div>
+        <div class="plezzy-blob-core"></div>
+      </div>
+      <div class="plezzy-blob-wrap plezzy-blob-2" data-blob="2">
+        <div class="plezzy-blob-aura"></div>
+        <div class="plezzy-blob-core"></div>
+      </div>
+      <div class="plezzy-blob-wrap plezzy-blob-3" data-blob="3">
+        <div class="plezzy-blob-aura"></div>
+        <div class="plezzy-blob-core"></div>
+      </div>
+      <div class="plezzy-blob-wrap plezzy-blob-cursor" data-blob="cursor">
+        <div class="plezzy-blob-core"></div>
+      </div>
+    </div>
+    <div class="plezzy-blob-grain" aria-hidden="true"></div>
 
     <!-- Top Ticker Strip -->
     <div class="plezzy-land-ticker-top">
       <div class="plezzy-land-track-fwd">
-        <span style="padding-right: 28px;">21+ only <span style="color:#ad3a68; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad3a68; margin: 0 10px;">✦</span> Shop now <span style="color:#ad3a68; margin: 0 10px;">✦</span> 21+ only <span style="color:#ad3a68; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad3a68; margin: 0 10px;">✦</span> Shop now <span style="color:#ad3a68; margin: 0 10px;">✦</span></span>
-        <span style="padding-right: 28px;" aria-hidden="true">21+ only <span style="color:#ad3a68; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad3a68; margin: 0 10px;">✦</span> Shop now <span style="color:#ad3a68; margin: 0 10px;">✦</span> 21+ only <span style="color:#ad3a68; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad3a68; margin: 0 10px;">✦</span> Shop now <span style="color:#ad3a68; margin: 0 10px;">✦</span></span>
+        <span style="padding-right: 28px;">21+ only <span style="color:#ad1457; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad1457; margin: 0 10px;">✦</span> Shop now <span style="color:#ad1457; margin: 0 10px;">✦</span> 21+ only <span style="color:#ad1457; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad1457; margin: 0 10px;">✦</span> Shop now <span style="color:#ad1457; margin: 0 10px;">✦</span></span>
+        <span style="padding-right: 28px;" aria-hidden="true">21+ only <span style="color:#ad1457; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad1457; margin: 0 10px;">✦</span> Shop now <span style="color:#ad1457; margin: 0 10px;">✦</span> 21+ only <span style="color:#ad1457; margin: 0 10px;">✦</span> Everyday essentials, done well <span style="color:#ad1457; margin: 0 10px;">✦</span> Shop now <span style="color:#ad1457; margin: 0 10px;">✦</span></span>
       </div>
     </div>
 
@@ -423,8 +627,8 @@
     <!-- 21+ Age Verification Popup Modal (Triggered on Shop Now over Landing Page) -->
     <div id="plezzy-age-popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="plezzy-age-heading" onclick="if(event.target===this) closePlezzyAgeModal()">
       <div class="plezzy-age-modal-card">
-        <div aria-hidden="true" style="position: absolute; top: -48px; left: -48px; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%); pointer-events: none;"></div>
-        <div aria-hidden="true" style="position: absolute; bottom: -52px; right: -40px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,220,210,0.26) 0%, transparent 70%); pointer-events: none;"></div>
+        <div aria-hidden="true" style="position: absolute; top: -48px; left: -48px; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.20) 0%, transparent 70%); pointer-events: none;"></div>
+        <div aria-hidden="true" style="position: absolute; bottom: -52px; right: -40px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(173,20,87,0.38) 0%, transparent 70%); pointer-events: none;"></div>
 
         <div aria-hidden="true" style="position: relative; z-index: 2; margin-bottom: 6px; display: flex; align-items: center; justify-content: center;">
           <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -469,6 +673,98 @@
       } catch (e) {}
     })();
 
+    /* Cursor-reactive Plum Perfect blobs engine */
+    (function() {
+      var overlay = document.getElementById("plezzy-age-gate-overlay");
+      if (!overlay) return;
+      var reduceMotion = false;
+      try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+      var b1 = overlay.querySelector('[data-blob="1"]');
+      var b2 = overlay.querySelector('[data-blob="2"]');
+      var b3 = overlay.querySelector('[data-blob="3"]');
+      var bc = overlay.querySelector('[data-blob="cursor"]');
+      if (!b1 || !b2 || !b3 || !bc) return;
+
+      var vw = window.innerWidth || 1280;
+      var vh = window.innerHeight || 720;
+      var targetX = vw * 0.5;
+      var targetY = vh * 0.5;
+      var nx = 0, ny = 0;
+      var s1 = { x: 0, y: 0 }, s2 = { x: 0, y: 0 }, s3 = { x: 0, y: 0 }, sc = { x: targetX, y: targetY };
+      var rafId = null;
+      var t0 = Date.now();
+
+      function updateTarget(clientX, clientY) {
+        vw = window.innerWidth || 1280;
+        vh = window.innerHeight || 720;
+        targetX = clientX;
+        targetY = clientY;
+        nx = (clientX / vw) * 2 - 1;
+        ny = (clientY / vh) * 2 - 1;
+      }
+
+      overlay.addEventListener("pointermove", function(e) {
+        updateTarget(e.clientX, e.clientY);
+      }, { passive: true });
+      overlay.addEventListener("touchmove", function(e) {
+        if (e.touches && e.touches[0]) {
+          updateTarget(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener("resize", function() {
+        vw = window.innerWidth || 1280;
+        vh = window.innerHeight || 720;
+      }, { passive: true });
+
+      function tick() {
+        if (!overlay || overlay.style.display === "none") {
+          rafId = null;
+          return;
+        }
+        var t = (Date.now() - t0) * 0.001;
+        var drift1x = Math.sin(t * 0.55) * 16;
+        var drift1y = Math.cos(t * 0.42) * 14;
+        var drift2x = Math.cos(t * 0.62) * 18;
+        var drift2y = Math.sin(t * 0.48) * 16;
+        var drift3x = Math.sin(t * 0.46 + 1.4) * 20;
+        var drift3y = Math.cos(t * 0.58 + 0.8) * 15;
+
+        var tx1 = nx * 58 + drift1x;
+        var ty1 = ny * 46 + drift1y;
+        var tx2 = -nx * 74 + drift2x;
+        var ty2 = ny * 54 + drift2y;
+        var tx3 = nx * 64 + drift3x;
+        var ty3 = -ny * 58 + drift3y;
+
+        s1.x += (tx1 - s1.x) * 0.06;
+        s1.y += (ty1 - s1.y) * 0.06;
+        s2.x += (tx2 - s2.x) * 0.075;
+        s2.y += (ty2 - s2.y) * 0.075;
+        s3.x += (tx3 - s3.x) * 0.055;
+        s3.y += (ty3 - s3.y) * 0.055;
+        sc.x += (targetX - sc.x) * 0.11;
+        sc.y += (targetY - sc.y) * 0.11;
+
+        b1.style.transform = "translate3d(" + s1.x.toFixed(1) + "px," + s1.y.toFixed(1) + "px,0) rotate(" + (nx * 4).toFixed(2) + "deg)";
+        b2.style.transform = "translate3d(" + s2.x.toFixed(1) + "px," + s2.y.toFixed(1) + "px,0) rotate(" + (-nx * 6).toFixed(2) + "deg)";
+        b3.style.transform = "translate3d(" + s3.x.toFixed(1) + "px," + s3.y.toFixed(1) + "px,0) rotate(" + (ny * 5).toFixed(2) + "deg)";
+        bc.style.transform = "translate3d(" + sc.x.toFixed(1) + "px," + sc.y.toFixed(1) + "px,0)";
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      if (!reduceMotion && overlay.style.display !== "none") {
+        rafId = requestAnimationFrame(tick);
+      }
+      window.__plezzyStopBlobAnim = function() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      };
+    })();
+
     function openPlezzyAgeModal() {
       var backdrop = document.getElementById("plezzy-age-popup-backdrop");
       if (!backdrop) return verifyPlezzyAge();
@@ -506,6 +802,7 @@
         overlay.style.opacity = "0";
         setTimeout(function() {
           overlay.style.display = "none";
+          if (typeof window.__plezzyStopBlobAnim === "function") window.__plezzyStopBlobAnim();
           document.documentElement.style.overflow = "";
           document.body.style.overflow = "";
         }, 320);
