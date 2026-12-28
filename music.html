@@ -41,11 +41,11 @@
       window.__PLEZZY_DEFAULT_VIEW__ = "music";
     </script>
     <script src="/assets/plezzy-wasm-loader.js" defer></script>
-    <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261228_plum_blobs_v129"></script>
+    <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261228_plum_blobs_v130"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-eZDzgBVB.css">
 
     <!-- Consolidated & Cached Custom Stylesheet -->
-    <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261228_plum_blobs_v129">
+    <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261228_plum_blobs_v130">
   </head>
   <body class="text-[#67645e] antialiased selection:bg-[#f82793] selection:text-white">
     <!-- ══════════════════════════════════════════════════════════════
@@ -61,16 +61,37 @@
       100% { transform: translate3d(0, 0, 0); }
     }
     @keyframes plezzyBlobFloatA {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.035) rotate(2.5deg); }
+      0%, 100% { transform: scale(1, 1) rotate(0deg); }
+      33% { transform: scale(1.05, 0.96) rotate(4deg); }
+      66% { transform: scale(0.96, 1.06) rotate(-3deg); }
     }
     @keyframes plezzyBlobFloatB {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.05) rotate(-3.5deg); }
+      0%, 100% { transform: scale(1, 1) rotate(0deg); }
+      33% { transform: scale(0.94, 1.07) rotate(-6deg); }
+      66% { transform: scale(1.07, 0.95) rotate(5deg); }
     }
     @keyframes plezzyBlobFloatC {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.04) rotate(3deg); }
+      0%, 100% { transform: scale(1, 1) rotate(0deg); }
+      33% { transform: scale(1.06, 0.94) rotate(5deg); }
+      66% { transform: scale(0.95, 1.05) rotate(-4deg); }
+    }
+    @keyframes plezzyBlobMorphA {
+      0%, 100% { border-radius: 56% 44% 46% 54% / 50% 58% 42% 50%; }
+      25% { border-radius: 41% 59% 62% 38% / 58% 39% 61% 42%; }
+      50% { border-radius: 64% 36% 39% 61% / 41% 56% 44% 59%; }
+      75% { border-radius: 47% 53% 56% 44% / 63% 44% 56% 37%; }
+    }
+    @keyframes plezzyBlobMorphB {
+      0%, 100% { border-radius: 48% 52% 62% 38% / 54% 42% 58% 46%; }
+      25% { border-radius: 63% 37% 43% 57% / 41% 59% 41% 59%; }
+      50% { border-radius: 39% 61% 55% 45% / 62% 46% 54% 38%; }
+      75% { border-radius: 58% 42% 38% 62% / 48% 62% 38% 52%; }
+    }
+    @keyframes plezzyBlobMorphC {
+      0%, 100% { border-radius: 62% 38% 52% 48% / 46% 60% 40% 54%; }
+      25% { border-radius: 44% 56% 39% 61% / 60% 42% 58% 40%; }
+      50% { border-radius: 57% 43% 63% 37% / 38% 55% 45% 62%; }
+      75% { border-radius: 41% 59% 48% 52% / 55% 39% 61% 45%; }
     }
 
     /* Full Plum Perfect Palette (all 12 exact colors from reference) */
@@ -142,7 +163,7 @@
         0 0 150px 52px rgba(112, 13, 57, 0.26),
         inset -28px -32px 72px rgba(78, 9, 39, 0.42),
         inset 24px 24px 56px rgba(173, 20, 87, 0.34);
-      animation: plezzyBlobFloatA 18s ease-in-out infinite;
+      animation: plezzyBlobMorphA 9s ease-in-out infinite, plezzyBlobFloatA 13s ease-in-out infinite;
     }
 
     /* Blob 2 — Upper-Right Floating Organic Pebble */
@@ -167,7 +188,7 @@
       box-shadow:
         0 0 54px 12px rgba(147, 17, 74, 0.30),
         inset -20px -24px 48px rgba(78, 9, 39, 0.38);
-      animation: plezzyBlobFloatB 16s ease-in-out infinite;
+      animation: plezzyBlobMorphB 7.5s ease-in-out infinite, plezzyBlobFloatB 11s ease-in-out infinite;
     }
 
     /* Blob 3 — Lower-Right Luminous Organic Pebble */
@@ -193,7 +214,7 @@
         0 0 64px 14px rgba(173, 20, 87, 0.34),
         inset 22px 18px 54px rgba(173, 20, 87, 0.30),
         inset -22px -24px 54px rgba(78, 9, 39, 0.40);
-      animation: plezzyBlobFloatC 20s ease-in-out infinite;
+      animation: plezzyBlobMorphC 10.5s ease-in-out infinite, plezzyBlobFloatC 14s ease-in-out infinite;
     }
 
     /* Blob 4 — Smooth Cursor-Following Ambient Glow Orb (pure radial gradient, zero filter lag) */
@@ -218,7 +239,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background-image: url("/assets/plum-grain.png?v=20261228_plum_blobs_v129");
+      background-image: url("/assets/plum-grain.png?v=20261228_plum_blobs_v130");
       background-repeat: repeat;
       background-size: 256px 256px;
       opacity: 0.72;
@@ -723,33 +744,46 @@
           return;
         }
         var t = (Date.now() - t0) * 0.001;
-        var drift1x = Math.sin(t * 0.55) * 16;
-        var drift1y = Math.cos(t * 0.42) * 14;
-        var drift2x = Math.cos(t * 0.62) * 18;
-        var drift2y = Math.sin(t * 0.48) * 16;
-        var drift3x = Math.sin(t * 0.46 + 1.4) * 20;
-        var drift3y = Math.cos(t * 0.58 + 0.8) * 15;
+        // Lively organic Lissajous roaming motion even while cursor is idle
+        var drift1x = Math.sin(t * 0.62) * 44 + Math.cos(t * 0.31) * 18;
+        var drift1y = Math.cos(t * 0.48) * 34 + Math.sin(t * 0.27) * 14;
+        var drift2x = Math.cos(t * 0.72) * 52 + Math.sin(t * 0.38) * 20;
+        var drift2y = Math.sin(t * 0.56) * 46 + Math.cos(t * 0.29) * 16;
+        var drift3x = Math.sin(t * 0.52 + 1.4) * 58 + Math.cos(t * 0.24) * 22;
+        var drift3y = Math.cos(t * 0.64 + 0.8) * 42 + Math.sin(t * 0.33) * 14;
 
-        var tx1 = nx * 58 + drift1x;
-        var ty1 = ny * 46 + drift1y;
-        var tx2 = -nx * 74 + drift2x;
-        var ty2 = ny * 54 + drift2y;
-        var tx3 = nx * 64 + drift3x;
-        var ty3 = -ny * 58 + drift3y;
+        // Combine roaming motion with responsive cursor tracking
+        var tx1 = nx * 76 + drift1x;
+        var ty1 = ny * 58 + drift1y;
+        var tx2 = -nx * 96 + drift2x;
+        var ty2 = ny * 72 + drift2y;
+        var tx3 = nx * 84 + drift3x;
+        var ty3 = -ny * 74 + drift3y;
 
-        s1.x += (tx1 - s1.x) * 0.06;
-        s1.y += (ty1 - s1.y) * 0.06;
-        s2.x += (tx2 - s2.x) * 0.075;
-        s2.y += (ty2 - s2.y) * 0.075;
-        s3.x += (tx3 - s3.x) * 0.055;
-        s3.y += (ty3 - s3.y) * 0.055;
-        sc.x += (targetX - sc.x) * 0.11;
-        sc.y += (targetY - sc.y) * 0.11;
+        s1.x += (tx1 - s1.x) * 0.065;
+        s1.y += (ty1 - s1.y) * 0.065;
+        s2.x += (tx2 - s2.x) * 0.08;
+        s2.y += (ty2 - s2.y) * 0.08;
+        s3.x += (tx3 - s3.x) * 0.06;
+        s3.y += (ty3 - s3.y) * 0.06;
+        sc.x += (targetX - sc.x) * 0.12;
+        sc.y += (targetY - sc.y) * 0.12;
 
-        b1.style.transform = "translate3d(" + s1.x.toFixed(1) + "px," + s1.y.toFixed(1) + "px,0) rotate(" + (nx * 4).toFixed(2) + "deg)";
-        b2.style.transform = "translate3d(" + s2.x.toFixed(1) + "px," + s2.y.toFixed(1) + "px,0) rotate(" + (-nx * 6).toFixed(2) + "deg)";
-        b3.style.transform = "translate3d(" + s3.x.toFixed(1) + "px," + s3.y.toFixed(1) + "px,0) rotate(" + (ny * 5).toFixed(2) + "deg)";
-        bc.style.transform = "translate3d(" + sc.x.toFixed(1) + "px," + sc.y.toFixed(1) + "px,0)";
+        // Smooth dynamic rotation & squishy scale breathing
+        var r1 = Math.sin(t * 0.45) * 6 + nx * 6;
+        var r2 = Math.cos(t * 0.58) * 10 - nx * 8;
+        var r3 = Math.sin(t * 0.42 + 2.0) * 9 + ny * 7;
+        var sx1 = 1 + Math.sin(t * 0.72) * 0.05;
+        var sy1 = 1 + Math.cos(t * 0.64) * 0.05;
+        var sx2 = 1 + Math.cos(t * 0.85) * 0.07;
+        var sy2 = 1 + Math.sin(t * 0.78) * 0.07;
+        var sx3 = 1 + Math.sin(t * 0.68 + 1.1) * 0.065;
+        var sy3 = 1 + Math.cos(t * 0.74 + 0.5) * 0.065;
+
+        b1.style.transform = "translate3d(" + s1.x.toFixed(1) + "px," + s1.y.toFixed(1) + "px,0) rotate(" + r1.toFixed(2) + "deg) scale(" + sx1.toFixed(3) + "," + sy1.toFixed(3) + ")";
+        b2.style.transform = "translate3d(" + s2.x.toFixed(1) + "px," + s2.y.toFixed(1) + "px,0) rotate(" + r2.toFixed(2) + "deg) scale(" + sx2.toFixed(3) + "," + sy2.toFixed(3) + ")";
+        b3.style.transform = "translate3d(" + s3.x.toFixed(1) + "px," + s3.y.toFixed(1) + "px,0) rotate(" + r3.toFixed(2) + "deg) scale(" + sx3.toFixed(3) + "," + sy3.toFixed(3) + ")";
+        bc.style.transform = "translate3d(" + sc.x.toFixed(1) + "px," + sc.y.toFixed(1) + "px,0) scale(" + (1 + Math.sin(t * 1.1) * 0.08).toFixed(3) + ")";
 
         rafId = requestAnimationFrame(tick);
       }
