@@ -27,6 +27,19 @@ const smootherstep = (x) => {
 // Frame-rate independent smoothing factor (same feel at 30, 60 and 120Hz)
 const damp = (rate, dt) => 1 - Math.exp(-rate * dt);
 
+// Where the jelly curves away from the camera, some surface normals end up edge-on or facing
+// backwards, and the clearcoat gloss then draws those outline pixels black. Tilt such normals
+// just enough to face the camera. Patched in the shared chunk so cloned materials get it too.
+THREE.ShaderChunk.clearcoat_normal_fragment_maps += `
+{
+  vec3 edgeView = normalize( vViewPosition );
+  normal = normalize( normal + edgeView * max( 0.0, 0.12 - dot( normal, edgeView ) ) );
+  #ifdef USE_CLEARCOAT
+    clearcoatNormal = normalize( clearcoatNormal + edgeView * max( 0.0, 0.12 - dot( clearcoatNormal, edgeView ) ) );
+  #endif
+}
+`;
+
 function createStudioEnvironment(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
