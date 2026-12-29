@@ -998,6 +998,9 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     const rect = canvas.getBoundingClientRect();
     pointerNDC.x = ((clientX - rect.left) / rect.width) * 2 - 1;
     pointerNDC.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    // Use current positions even if no frame has been drawn yet, so early taps still count
+    camera.updateMatrixWorld();
+    hitMesh.updateWorldMatrix(true, false);
     raycaster.setFromCamera(pointerNDC, camera);
     const hits = raycaster.intersectObject(hitMesh, false);
     return hits.length > 0 ? hits[0] : null;

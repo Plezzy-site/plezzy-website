@@ -4,7 +4,7 @@
  * strict 4-click bite guard, GSAP brand reveal, Shop Now button,
  * and strict 21+ age verification gate (Confirm -> enter, Cancel -> block & exit).
  */
-import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261229_jelly_v8";
+import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261229_jelly_v9";
 import { playJellyBiteSound, unlockJellyAudio } from "./jelly-audio.js?v=20261229_jelly_v3";
 
 const AGE_VERIFIED_KEY = "plezzy_age_verified_21";
@@ -73,7 +73,6 @@ function isAgeVerified() {
   const revealWordmark = document.getElementById("plezzy-reveal-wordmark");
   const revealSoon = document.getElementById("plezzy-reveal-soon");
   const revealShopBtn = document.getElementById("plezzy-reveal-shop-btn");
-  const landingShopBtn = document.getElementById("plezzy-landing-shop-btn");
   const ageModal = document.getElementById("plezzy-age-modal");
   const ageConfirmBtn = document.getElementById("plezzy-age-confirm");
   const ageCancelBtn = document.getElementById("plezzy-age-cancel");
@@ -120,7 +119,6 @@ function isAgeVerified() {
     if (mobileSpoon) mobileSpoon.classList.add("hidden");
     if (canvas) canvas.style.display = "none";
     if (fbWrap) fbWrap.style.display = "none";
-    if (landingShopBtn) landingShopBtn.style.display = "none";
     if (revealEl) revealEl.style.display = "none";
     if (ageModal) {
       ageModal.classList.remove("is-open");
@@ -236,7 +234,6 @@ function isAgeVerified() {
         root.classList.add("spoon-active");
       });
     };
-    pauseForControl(landingShopBtn);
     pauseForControl(revealShopBtn);
   }
 
@@ -348,9 +345,6 @@ function isAgeVerified() {
     showDeniedScreen(true);
   }
 
-  if (landingShopBtn) {
-    landingShopBtn.addEventListener("click", openAgeModal);
-  }
   if (revealShopBtn) {
     revealShopBtn.addEventListener("click", openAgeModal);
   }
@@ -376,12 +370,14 @@ function isAgeVerified() {
     revealStarted = true;
     finished = true;
 
-    // Softly retire spoon cursor and floating bottom button; show reveal button underneath COMING SOON
+    // Softly retire spoon cursor; show reveal button underneath COMING SOON
     root.classList.remove("spoon-active");
     if (spoonEl) spoonEl.classList.remove("visible");
     if (mobileSpoon) mobileSpoon.classList.add("hidden");
-    if (landingShopBtn) landingShopBtn.classList.add("is-retired");
-    if (canvas) canvas.style.pointerEvents = "none";
+    if (canvas) {
+      canvas.style.pointerEvents = "none";
+      canvas.setAttribute("tabindex", "-1");
+    }
     // is-revealing pauses the button's own CSS transitions so they don't fight the reveal
     if (revealEl) revealEl.classList.add("is-shown", "is-revealing");
     const endReveal = () => revealEl && revealEl.classList.remove("is-revealing");
@@ -451,6 +447,21 @@ function isAgeVerified() {
     } catch (e) {
       sceneHandle = null;
     }
+  }
+
+  // Keyboard visitors can eat the jelly too: it is the only way through to Shop Now
+  const jellyKeyTarget = sceneHandle ? canvas : fbJelly;
+  if (jellyKeyTarget) {
+    if (!sceneHandle) {
+      jellyKeyTarget.setAttribute("role", "button");
+      jellyKeyTarget.setAttribute("tabindex", "0");
+    }
+    jellyKeyTarget.addEventListener("keydown", (e) => {
+      if ((e.key !== "Enter" && e.key !== " ") || e.repeat || modalOpen || finished) return;
+      e.preventDefault();
+      if (sceneHandle) sceneHandle.triggerCenterBite();
+      else jellyKeyTarget.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    });
   }
 
   // ── Graceful Fallback if WebGL unavailable ──────────────────────────────

@@ -55,7 +55,7 @@
 
   <link rel="stylesheet" crossorigin href="/assets/index-eZDzgBVB.css">
   <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261229_ui_v136">
-  <link rel="stylesheet" href="/assets/jelly-landing.css?v=20261229_jelly_v8">
+  <link rel="stylesheet" href="/assets/jelly-landing.css?v=20261229_jelly_v9">
   <script src="/assets/plezzy-wasm-loader.js" defer></script>
   <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261228_clean_land_v134"></script>
 
@@ -75,7 +75,7 @@
     </div>
 
     <!-- Real Three.js 3D Fluted Jelly + Iridescent Glass Plate Canvas -->
-    <canvas id="plezzy-jelly-canvas" aria-label="Interactive translucent strawberry jelly. Click or tap four times to reveal PLEZZY."></canvas>
+    <canvas id="plezzy-jelly-canvas" role="button" tabindex="0" aria-label="Interactive translucent strawberry jelly. Click, tap or press Enter four times to reveal PLEZZY."></canvas>
 
     <!-- Graceful Fallback if WebGL is Unavailable -->
     <div id="plezzy-jelly-fallback" class="plezzy-jelly-fallback" aria-label="Interactive jelly">
@@ -100,14 +100,6 @@
         </svg>
       </button>
     </div>
-
-    <!-- Landing Page Floating Shop Now Button (smoothly retires once reveal shows) -->
-    <button type="button" id="plezzy-landing-shop-btn" class="plezzy-shop-btn plezzy-landing-shop-btn" aria-haspopup="dialog" aria-controls="plezzy-age-modal">
-      <span>SHOP NOW</span>
-      <svg class="plezzy-shop-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4.5 10h11M11 5.5l4.5 4.5L11 14.5"/>
-      </svg>
-    </button>
 
     <!-- 21+ Age Verification Modal -->
     <div id="plezzy-age-modal" class="plezzy-age-modal" role="dialog" aria-modal="true" aria-labelledby="plezzy-age-title" aria-describedby="plezzy-age-desc" aria-hidden="true">
@@ -237,7 +229,7 @@
     </div>
   </div>
   <script src="/assets/vendor/gsap.min.js?v=20261229_jelly_v3" defer></script>
-  <script type="module" src="/assets/jelly-controller.js?v=20261229_jelly_v8"></script>
+  <script type="module" src="/assets/jelly-controller.js?v=20261229_jelly_v9"></script>
 
 
 
