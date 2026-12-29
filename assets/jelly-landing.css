@@ -15,8 +15,8 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  background-color: #f3dce9;
-  background-image: url("/assets/jelly-bg-desktop.jpg?v=20261229_jelly_v3");
+  background-color: #fed3e3;
+  background-image: linear-gradient(180deg, #fea4c0 0%, #fea4c0 8%, #fda7c2 18%, #feacc7 25%, #fdb3cc 31%, #feb9d2 40%, #fec7db 50%, #fed3e3 60%, #fed7e6 70%, #fee1ed 80%, #feeaf3 90%, #feeaf3 100%);
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
@@ -43,7 +43,6 @@
 
 @media (max-aspect-ratio: 1/1), (max-width: 768px) {
   #plezzy-jelly-landing {
-    background-image: url("/assets/jelly-bg-mobile.jpg?v=20261229_jelly_v3");
     background-position: center bottom;
   }
 }
@@ -179,7 +178,7 @@
   width: min(92vw, 720px);
   height: min(92vw, 720px);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 206, 228, 0.72) 0%, rgba(255, 166, 206, 0.36) 32%, rgba(212, 198, 255, 0.14) 52%, transparent 68%);
+  background: radial-gradient(circle, rgba(255, 132, 172, 0.5) 0%, rgba(255, 146, 182, 0.28) 34%, rgba(255, 164, 192, 0.1) 54%, transparent 68%);
   opacity: 0;
   transform: scale(0.72);
   pointer-events: none;
@@ -242,9 +241,8 @@
   font-weight: 600;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: #ffffff;
+  color: #c22a68;
   text-indent: 0.34em;
-  text-shadow: 0 2px 16px rgba(154, 62, 114, 0.42);
   opacity: 0;
   transform: translateY(12px);
 }
@@ -394,7 +392,7 @@
   margin-top: clamp(22px, 3.2vh, 34px);
   opacity: 0;
   transform: translateY(14px) scale(0.96);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 206, 230, 0.34) 100%);
+  background: linear-gradient(135deg, #e8477f 0%, #cf2b69 100%);
 }
 
 /* ── 21+ Age Verification Modal & Restricted Exit Screen ────── */
