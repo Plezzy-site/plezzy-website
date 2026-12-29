@@ -23,6 +23,16 @@
   align-items: center;
   justify-content: center;
   font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, BlinkMacSystemFont, sans-serif;
+  transform-origin: center center;
+}
+
+#plezzy-jelly-landing.is-reveal-ready {
+  cursor: pointer;
+}
+
+#plezzy-jelly-landing.is-exiting {
+  pointer-events: none;
+  will-change: opacity, transform;
 }
 
 @media (max-aspect-ratio: 1/1), (max-width: 768px) {

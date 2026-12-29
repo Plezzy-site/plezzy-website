@@ -107,6 +107,54 @@ import { playJellyBiteSound, unlockJellyAudio } from "./jelly-audio.js?v=2026122
     }, 900);
   }
 
+  let enteredSite = false;
+  let enterTimer = null;
+
+  function enterWebsite() {
+    if (enteredSite) return;
+    enteredSite = true;
+    if (enterTimer) {
+      clearTimeout(enterTimer);
+      enterTimer = null;
+    }
+
+    root.dataset.entered = "true";
+    root.classList.remove("is-reveal-ready", "spoon-active");
+    root.classList.add("is-exiting");
+    root.style.pointerEvents = "none";
+
+    // Restore scrolling immediately as the curtain dissolves into the main store
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+    if (document.title && document.title.toLowerCase().includes("coming soon")) {
+      document.title = "PLEZZY";
+    }
+
+    const finalizeHide = () => {
+      root.style.display = "none";
+      if (sceneHandle && typeof sceneHandle.destroy === "function") {
+        try { sceneHandle.destroy(); } catch (e) {}
+        sceneHandle = null;
+      }
+    };
+
+    const gsap = window.gsap;
+    if (gsap) {
+      gsap.to(root, {
+        opacity: 0,
+        scale: 1.035,
+        duration: 1.05,
+        ease: "power2.inOut",
+        onComplete: finalizeHide
+      });
+    } else {
+      root.style.transition = "opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1)";
+      root.style.opacity = "0";
+      root.style.transform = "scale(1.035)";
+      setTimeout(finalizeHide, 1100);
+    }
+  }
+
   function runFinalReveal() {
     if (revealStarted) return;
     revealStarted = true;
@@ -149,6 +197,16 @@ import { playJellyBiteSound, unlockJellyAudio } from "./jelly-audio.js?v=2026122
         revealSoon.style.transform = "translateY(0)";
       }, 1360);
     }
+
+    // Hold gracefully on the revealed logo, then smoothly transition into the main website
+    // Also allow tapping/clicking during the reveal hold to enter right away
+    setTimeout(() => {
+      if (enteredSite) return;
+      root.classList.add("is-reveal-ready");
+      root.addEventListener("pointerdown", enterWebsite, { once: true });
+    }, 650);
+
+    enterTimer = setTimeout(enterWebsite, 3900);
   }
 
   // Unlock Web Audio cleanly on first interaction inside the landing experience
@@ -217,8 +275,10 @@ import { playJellyBiteSound, unlockJellyAudio } from "./jelly-audio.js?v=2026122
     getState: () => ({
       revealStarted,
       finished,
+      enteredSite,
       scene: sceneHandle ? sceneHandle.getState() : null
     }),
-    bite: () => (sceneHandle ? sceneHandle.triggerCenterBite() : false)
+    bite: () => (sceneHandle ? sceneHandle.triggerCenterBite() : false),
+    enterWebsite
   };
 })();
