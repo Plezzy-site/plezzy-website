@@ -4267,7 +4267,7 @@ No matching component was found for:
     if (!img || img.tagName !== "IMG") return;
     if (!img.getAttribute("decoding")) img.setAttribute("decoding", "async");
     const raw = img.getAttribute("src") || "";
-    if (!raw || raw.startsWith("data:") || raw.startsWith("http") || raw.includes("v=" + HD_VER)) return;
+    if (!raw || raw.startsWith("data:") || raw.startsWith("http") || raw.includes("/jelly-") || raw.includes("v=" + HD_VER)) return;
     if (raw.startsWith("/assets/") && !raw.includes(".svg") && !raw.includes(".gif")) {
       const base = raw.split("?")[0];
       img.setAttribute("src", base + "?v=" + HD_VER);

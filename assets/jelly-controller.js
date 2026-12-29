@@ -3,7 +3,8 @@
  * Coordinates: spoon cursor, Three.js 3D jelly scene, CSS fallback,
  * strict 4-click bite guard, and GSAP final brand reveal sequence.
  */
-import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261228_jelly_v2";
+import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261229_jelly_v3";
+import { playJellyBiteSound, unlockJellyAudio } from "./jelly-audio.js?v=20261229_jelly_v3";
 
 (function () {
   const root = document.getElementById("plezzy-jelly-landing");
@@ -150,6 +151,9 @@ import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261228_jelly_v2";
     }
   }
 
+  // Unlock Web Audio cleanly on first interaction inside the landing experience
+  root.addEventListener("pointerdown", unlockJellyAudio, { passive: true, once: true });
+
   // ── Primary: Realistic Three.js 3D Jelly Scene ──────────────────────────
   if (canvas) {
     try {
@@ -160,6 +164,7 @@ import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261228_jelly_v2";
         onBite: (count) => {
           root.dataset.bites = String(count);
           playSpoonScoop(count);
+          playJellyBiteSound(count);
         },
         onDissolveComplete: () => {
           runFinalReveal();
@@ -187,7 +192,9 @@ import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261228_jelly_v2";
       if (fbLocked || fbBites >= 4) return;
       fbLocked = true;
       fbBites++;
+      root.dataset.bites = String(fbBites);
       playSpoonScoop(fbBites);
+      playJellyBiteSound(fbBites);
       fbJelly.classList.remove("wobble");
       void fbJelly.offsetWidth;
       fbJelly.classList.add("wobble", `bite-${fbBites}`);

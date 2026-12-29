@@ -8,14 +8,14 @@
 import * as THREE from "./vendor/three.module.min.js";
 
 const BITE_SPECS = [
-  // Click 1: small crisp bite on upper-right front flute
-  { center: new THREE.Vector3(0.76, 0.88, 0.90), radius: 0.56, depth: 0.42 },
-  // Click 2: broader bite on left-front flank
-  { center: new THREE.Vector3(-0.88, 0.62, 0.78), radius: 0.68, depth: 0.50 },
-  // Click 3: dramatic crown + right scoop (clearly partially eaten)
-  { center: new THREE.Vector3(0.28, 1.12, 0.56), radius: 0.92, depth: 0.66 },
-  // Click 4: final big scoop right before smooth dissolve
-  { center: new THREE.Vector3(-0.14, 0.76, 0.92), radius: 1.05, depth: 0.74 }
+  // Click 1: crisp crescent spoon-scoop out of upper-right front shoulder
+  { center: new THREE.Vector3(0.86, 0.90, 0.88), radius: 0.72, depth: 0.68, scallop: 0.048, phase: 0.4, pull: new THREE.Vector3(0.62, 0.44, 0.65) },
+  // Click 2: generous spoon-scoop out of left-front flank
+  { center: new THREE.Vector3(-0.98, 0.72, 0.72), radius: 0.84, depth: 0.80, scallop: 0.056, phase: 1.8, pull: new THREE.Vector3(-0.72, 0.34, 0.60) },
+  // Click 3: dramatic half-eaten crown & right-center scoop
+  { center: new THREE.Vector3(0.24, 1.18, 0.46), radius: 1.14, depth: 0.98, scallop: 0.068, phase: 3.1, pull: new THREE.Vector3(0.22, 0.82, 0.52) },
+  // Click 4: final huge scoop flattening remaining jelly right before dissolve
+  { center: new THREE.Vector3(-0.08, 0.74, 0.88), radius: 1.38, depth: 1.18, scallop: 0.072, phase: 0.9, pull: new THREE.Vector3(-0.06, 0.56, 0.82) }
 ];
 
 function createStudioEnvironment(renderer) {
@@ -416,7 +416,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
 
   // 2. Exact Embedded PLEZZY Bunny + Wordmark INSIDE the front wall of the jelly
   const texLoader = new THREE.TextureLoader();
-  const logoGeo = createCurvedLogoGeometry(0.90, 0.80);
+  const logoGeo = createCurvedLogoGeometry(0.90, 0.84);
   const logoUniforms = {
     uMap: { value: null },
     uTime: { value: 0 },
@@ -424,7 +424,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     uOpacity: { value: 1.0 }
   };
 
-  texLoader.load("/assets/jelly-logo-full.png?v=20261228_jelly_v2", (tex) => {
+  texLoader.load("/assets/jelly-logo-full.png?v=20261229_jelly_v3", (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     tex.minFilter = THREE.LinearMipmapLinearFilter;
@@ -569,7 +569,102 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     dropGeo.attributes.position.needsUpdate = true;
   }
 
-  // Carve smooth glossy spherical spoon-scoop bites directly into jelly vertices
+  // 6. Detached Scooped Jelly Chunks (physical glossy spoonful blobs lifted off on each bite)
+  const chunkMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0xff3a6c),
+    emissive: new THREE.Color(0xa80e3b),
+    emissiveIntensity: 0.28,
+    transparent: true,
+    opacity: 0.84,
+    roughness: 0.05,
+    metalness: 0.02,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.03,
+    iridescence: 0.28,
+    iridescenceIOR: 1.36,
+    envMapIntensity: 2.0,
+    depthWrite: false
+  });
+  const detachedChunks = [];
+  function createJellyChunkMesh(radiusX, radiusY, radiusZ) {
+    const geo = new THREE.SphereGeometry(1, 20, 14);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const px = pos.getX(i);
+      const py = pos.getY(i);
+      const pz = pos.getZ(i);
+      // Organic curved spoonful silhouette
+      const ripple = 1 + Math.sin(px * 4.2 + pz * 3.1) * 0.08 + Math.cos(py * 5.0) * 0.06;
+      const scoopFlat = py < 0 ? 0.65 : 1.0;
+      pos.setXYZ(i, px * radiusX * ripple, py * radiusY * scoopFlat * ripple, pz * radiusZ * ripple);
+    }
+    geo.computeVertexNormals();
+    const m = chunkMat.clone();
+    const mesh = new THREE.Mesh(geo, m);
+    mesh.renderOrder = 6;
+    return mesh;
+  }
+
+  function spawnScoopedChunk(origin, pullDir, sizeScale = 1.0) {
+    const mesh = createJellyChunkMesh(0.28 * sizeScale, 0.21 * sizeScale, 0.24 * sizeScale);
+    mesh.position.copy(origin).multiplyScalar(0.88);
+    stageGroup.add(mesh);
+    detachedChunks.push({
+      mesh,
+      vel: new THREE.Vector3(pullDir.x * 1.45, 1.55 + sizeScale * 0.45, pullDir.z * 1.15),
+      rotVel: new THREE.Vector3((Math.random() - 0.5) * 4.5, (Math.random() - 0.5) * 4.0, (Math.random() - 0.5) * 4.5),
+      life: 0.78,
+      maxLife: 0.78,
+      baseScale: 1.0
+    });
+  }
+
+  // 7. Glistening Jelly Crumbs sitting on the scalloped glass plate after bites 1..3
+  const plateCrumbs = [];
+  const crumbDropPlans = {
+    1: [
+      { target: new THREE.Vector3(1.18, 0.05, 0.96), size: [0.14, 0.08, 0.12] },
+      { target: new THREE.Vector3(0.95, 0.035, 1.24), size: [0.085, 0.055, 0.075] }
+    ],
+    2: [
+      { target: new THREE.Vector3(-1.24, 0.055, 0.84), size: [0.15, 0.085, 0.13] },
+      { target: new THREE.Vector3(-0.92, 0.04, 1.16), size: [0.09, 0.05, 0.085] }
+    ],
+    3: [
+      { target: new THREE.Vector3(0.42, 0.05, 1.38), size: [0.16, 0.08, 0.12] },
+      { target: new THREE.Vector3(-0.26, 0.04, 1.44), size: [0.105, 0.06, 0.095] },
+      { target: new THREE.Vector3(1.36, 0.045, 0.38), size: [0.095, 0.055, 0.085] }
+    ]
+  };
+
+  function spawnPlateCrumbs(biteNum, origin) {
+    const plan = crumbDropPlans[biteNum];
+    if (!plan) return;
+    plan.forEach((p, idx) => {
+      const mesh = createJellyChunkMesh(p.size[0], p.size[1], p.size[2]);
+      mesh.material.opacity = 0.88;
+      mesh.position.set(
+        origin.x * 0.8 + (Math.random() - 0.5) * 0.18,
+        Math.max(0.28, origin.y * 0.65),
+        origin.z * 0.8 + (Math.random() - 0.5) * 0.18
+      );
+      mesh.rotation.set(Math.random() * 0.6, Math.random() * Math.PI, Math.random() * 0.5);
+      stageGroup.add(mesh);
+      plateCrumbs.push({
+        mesh,
+        target: p.target.clone(),
+        velY: 0.9 + idx * 0.25,
+        landed: false,
+        baseOpacity: 0.88,
+        wobblePhase: Math.random() * Math.PI * 2,
+        wobbleAmp: 0.16
+      });
+    });
+  }
+
+  let biteGlossImpulse = 0;
+
+  // Carve crisp, deep, scalloped spoon-scoop cavities directly into jelly vertices
   function applyBites(biteCount) {
     const applyToGeo = (geo, baseArr, isInner) => {
       const pos = geo.attributes.position;
@@ -588,7 +683,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
           const cx = sp.center.x * s;
           const cy = sp.center.y * s;
           const cz = sp.center.z * s;
-          const r = sp.radius * s;
+          const baseR = sp.radius * s;
           const d = sp.depth * s;
 
           const dx = bx - cx;
@@ -596,41 +691,74 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
           const dz = bz - cz;
           const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
+          // Scalloped spoon/bite-edge modulation so cutouts look genuinely eaten, not smooth dents
+          const ang = Math.atan2(dy, dx + dz * 0.4);
+          const scallop = Math.sin(ang * 5.0 + sp.phase) * sp.scallop * s +
+                          Math.cos(ang * 3.0 - sp.phase * 1.4) * sp.scallop * 0.48 * s;
+          const r = baseR + scallop;
+
           if (dist < r) {
             const norm = dist / r;
-            // Smooth concave spoon bowl carve with soft gelatin rim lip
-            const scoop = Math.pow(Math.cos(norm * Math.PI * 0.5), 1.55) * d;
-            const len = Math.sqrt(bx * bx + bz * bz + (by * 0.5) * (by * 0.5)) || 1;
-            bx -= (bx / len) * scoop * 0.86;
-            bz -= (bz / len) * scoop * 0.86;
-            by = Math.max(0.03, by - scoop * 0.52);
+            // Sharper concave spoon-bowl wall with crisp curved rim shoulder
+            const bowl = Math.sqrt(Math.max(0, 1 - Math.pow(norm, 2.25)));
+            const scoop = bowl * d;
+            const len = Math.sqrt(bx * bx + bz * bz + (by * 0.48) * (by * 0.48)) || 1;
+            const pullX = (bx / len) * 0.72 + (dx / (dist + 0.001)) * -0.28;
+            const pullZ = (bz / len) * 0.72 + (dz / (dist + 0.001)) * -0.28;
 
-            // Fresh wet deeper cherry tint inside the scooped cavity
-            const wet = Math.pow(1 - norm, 1.4);
-            cr = THREE.MathUtils.lerp(cr, 0.88, wet * 0.55);
-            cg = THREE.MathUtils.lerp(cg, 0.36, wet * 0.65);
-            cb = THREE.MathUtils.lerp(cb, 0.52, wet * 0.60);
-          } else if (dist < r * 1.18) {
-            // Subtle glossy gelatin lip bulging softly around scoop edge
-            const edgeT = 1 - (dist - r) / (r * 0.18);
-            const lip = Math.sin(edgeT * Math.PI) * 0.025 * s;
+            bx -= pullX * scoop * 0.94;
+            bz -= pullZ * scoop * 0.94;
+            by = Math.max(0.035, by - scoop * 0.62);
+
+            // Micro spoon-drag ridge inside the cavity for wet translucent surface breakup
+            const ridge = Math.sin(norm * Math.PI * 5.0 + ang * 2.0) * 0.012 * s * (1 - norm);
+            bx -= (bx / len) * ridge;
+            bz -= (bz / len) * ridge;
+
+            // Rich deep translucent ruby-crimson shading inside the fresh cavity
+            const wet = Math.pow(1 - norm, 1.05);
+            cr = THREE.MathUtils.lerp(cr, 0.74, wet * 0.68);
+            cg = THREE.MathUtils.lerp(cg, 0.14, wet * 0.82);
+            cb = THREE.MathUtils.lerp(cb, 0.30, wet * 0.78);
+
+            // Crisp glistening translucent pale-pink rim right along the torn bite edge
+            if (norm > 0.78) {
+              const rimHighlight = 1 - Math.abs(norm - 0.89) / 0.11;
+              const rh = Math.max(0, rimHighlight);
+              cr = THREE.MathUtils.lerp(cr, 1.0, rh * 0.55);
+              cg = THREE.MathUtils.lerp(cg, 0.76, rh * 0.48);
+              cb = THREE.MathUtils.lerp(cb, 0.86, rh * 0.48);
+            }
+          } else if (dist < r * 1.15) {
+            // Subtle raised glossy gelatin surface-tension lip hugging the bite outline
+            const edgeT = 1 - (dist - r) / (r * 0.15);
+            const lip = Math.sin(edgeT * Math.PI) * 0.038 * s;
             const len = Math.sqrt(bx * bx + bz * bz) || 1;
             bx += (bx / len) * lip;
             bz += (bz / len) * lip;
+            by += lip * 0.35;
+
+            cr = THREE.MathUtils.lerp(cr, 1.0, edgeT * 0.32);
+            cg = THREE.MathUtils.lerp(cg, 0.80, edgeT * 0.25);
+            cb = THREE.MathUtils.lerp(cb, 0.88, edgeT * 0.25);
           }
         }
 
-        // Progressive gentle settling/compression after bites
-        if (biteCount === 2) {
-          by *= 0.96;
+        // Progressive realistic slumping/settling as more mass is eaten
+        if (biteCount === 1) {
+          by *= 0.985;
+        } else if (biteCount === 2) {
+          by *= 0.945;
+          bx *= 1.02;
+          bz *= 1.02;
         } else if (biteCount === 3) {
-          by *= 0.87;
-          bx *= 1.03;
-          bz *= 1.03;
+          by *= 0.84;
+          bx *= 1.04;
+          bz *= 1.04;
         } else if (biteCount >= 4) {
-          by *= 0.78;
-          bx *= 1.06;
-          bz *= 1.06;
+          by *= 0.68;
+          bx *= 1.08;
+          bz *= 1.08;
         }
 
         pos.setXYZ(i, bx, by, bz);
@@ -733,6 +861,8 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     }
   }
 
+  let baseGlossOpacity = 0.16;
+
   function triggerBite(clientX, clientY) {
     if (isAnimating || isDissolving || isDissolved || biteCount >= 4) return false;
     isAnimating = true;
@@ -745,20 +875,38 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     // Slight scoop lead-in matching the spoon dip animation
     setTimeout(() => {
       applyBites(current);
+      biteGlossImpulse = 1.0;
+
+      // Subtle quiver ripple on any jelly crumbs already resting on the plate
+      plateCrumbs.forEach(c => {
+        c.wobbleAmp = 0.24;
+      });
+
       if (current === 1) {
-        kickJiggle(-2.4, 1.35, -0.75, -0.18);
-        spawnDroplets(spec.center, 8, 0.72);
+        kickJiggle(-2.6, 1.55, -0.82, -0.22);
+        spawnDroplets(spec.center, 10, 0.78);
+        spawnScoopedChunk(spec.center, spec.pull, 0.92);
+        spawnPlateCrumbs(1, spec.center);
+        baseGlossOpacity = 0.13;
       } else if (current === 2) {
-        kickJiggle(-3.1, -1.95, 1.15, 0.28);
-        spawnDroplets(spec.center, 11, 0.85);
+        kickJiggle(-3.3, -2.15, 1.25, 0.30);
+        spawnDroplets(spec.center, 14, 0.92);
+        spawnScoopedChunk(spec.center, spec.pull, 1.06);
+        spawnPlateCrumbs(2, spec.center);
+        baseGlossOpacity = 0.10;
       } else if (current === 3) {
-        kickJiggle(-3.8, 2.25, -1.6, -0.34);
-        spawnDroplets(spec.center, 14, 1.0);
-        // Slightly reduce internal logo opacity on 3rd bite (still recognizable!)
-        logoUniforms.uOpacity.value = 0.86;
+        kickJiggle(-4.1, 2.45, -1.72, -0.38);
+        spawnDroplets(spec.center, 18, 1.08);
+        spawnScoopedChunk(spec.center, spec.pull, 1.22);
+        spawnPlateCrumbs(3, spec.center);
+        // Crown is largely eaten away on bite 3: dim floating crown sheen & expose logo slightly
+        baseGlossOpacity = 0.035;
+        logoUniforms.uOpacity.value = 0.84;
       } else if (current === 4) {
-        kickJiggle(-4.4, -2.5, 1.85, 0.42);
-        spawnDroplets(new THREE.Vector3(0, 0.65, 0.4), 26, 1.25);
+        kickJiggle(-4.8, -2.75, 2.05, 0.46);
+        spawnDroplets(new THREE.Vector3(0, 0.65, 0.4), 30, 1.32);
+        spawnScoopedChunk(spec.center, spec.pull, 1.35);
+        baseGlossOpacity = 0.0;
         // Hold one luscious final wobble, then smoothly melt & dissolve away
         setTimeout(() => {
           isDissolving = true;
@@ -809,6 +957,11 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     spring.velTwist += (-kT * spring.twist - dT * spring.velTwist) * dt;
     spring.twist += spring.velTwist * dt;
 
+    // Decay glossy fresh-bite specular flash
+    if (biteGlossImpulse > 0) {
+      biteGlossImpulse = Math.max(0, biteGlossImpulse - dt * 2.2);
+    }
+
     // Gentle living idle breathing shimmer
     const idleY = Math.sin(elapsed * 1.9) * 0.012;
     const idleTilt = Math.sin(elapsed * 1.3) * 0.010;
@@ -824,16 +977,20 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
       const plateFade = Math.max(0, 1 - Math.pow(Math.max(0, (dissolveProgress - 0.18) / 0.82), 1.6));
 
       outerMat.opacity = 0.66 * fade;
-      outerMat.emissiveIntensity = 0.22 * fade;
+      outerMat.emissiveIntensity = (0.22 + biteGlossImpulse * 0.14) * fade;
       innerMat.opacity = 0.68 * fade;
       innerMat.emissiveIntensity = 0.42 * fade;
-      glossMat.opacity = 0.16 * fade;
-      logoUniforms.uOpacity.value = 0.86 * Math.max(0, 1 - ease * 1.35);
+      glossMat.opacity = baseGlossOpacity * fade;
+      logoUniforms.uOpacity.value = 0.84 * Math.max(0, 1 - ease * 1.35);
 
       plateMat.opacity = 0.54 * plateFade;
       plateMat.emissiveIntensity = 0.10 * plateFade;
       plateRimMat.opacity = 0.34 * plateFade;
       shadowMat.opacity = 0.92 * plateFade;
+
+      plateCrumbs.forEach(c => {
+        c.mesh.material.opacity = c.baseOpacity * plateFade;
+      });
 
       // Melt gracefully downward while softening outward
       sy *= Math.max(0.18, 1 - ease * 0.82);
@@ -845,6 +1002,10 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
         stageGroup.visible = false;
         if (onDissolveComplete) onDissolveComplete();
       }
+    } else {
+      // Fresh bite wet shimmer pulse
+      outerMat.emissiveIntensity = 0.22 + biteGlossImpulse * 0.18;
+      glossMat.opacity = baseGlossOpacity;
     }
 
     jellyPivot.scale.set(sxz, sy, sxz);
@@ -860,6 +1021,51 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     // Update logo refraction uniforms
     logoUniforms.uTime.value = elapsed;
     logoUniforms.uWobble.value.set(spring.wobbleX, spring.wobbleZ);
+
+    // Update detached scooped jelly chunks (arc away on scoop & fade smoothly)
+    for (let i = detachedChunks.length - 1; i >= 0; i--) {
+      const ch = detachedChunks[i];
+      ch.life -= dt;
+      if (ch.life <= 0) {
+        stageGroup.remove(ch.mesh);
+        ch.mesh.geometry.dispose();
+        ch.mesh.material.dispose();
+        detachedChunks.splice(i, 1);
+        continue;
+      }
+      ch.mesh.position.x += ch.vel.x * dt;
+      ch.mesh.position.y += ch.vel.y * dt;
+      ch.mesh.position.z += ch.vel.z * dt;
+      ch.vel.y -= 2.4 * dt;
+      ch.mesh.rotation.x += ch.rotVel.x * dt;
+      ch.mesh.rotation.y += ch.rotVel.y * dt;
+      ch.mesh.rotation.z += ch.rotVel.z * dt;
+
+      const t = ch.life / ch.maxLife;
+      const wobble = 1 + Math.sin(elapsed * 22 + i) * 0.08 * t;
+      ch.mesh.scale.set(wobble, 1 / wobble, wobble);
+      ch.mesh.material.opacity = 0.88 * Math.min(1, t * 1.45);
+    }
+
+    // Update glistening jelly crumbs dropping & jiggling on the plate
+    for (let i = 0; i < plateCrumbs.length; i++) {
+      const c = plateCrumbs[i];
+      if (!c.landed) {
+        c.mesh.position.x += (c.target.x - c.mesh.position.x) * Math.min(1, dt * 6.5);
+        c.mesh.position.z += (c.target.z - c.mesh.position.z) * Math.min(1, dt * 6.5);
+        c.mesh.position.y += c.velY * dt;
+        c.velY -= 6.8 * dt;
+        if (c.mesh.position.y <= c.target.y) {
+          c.mesh.position.y = c.target.y;
+          c.landed = true;
+          c.wobbleAmp = 0.28;
+        }
+      } else if (c.wobbleAmp > 0.002) {
+        c.wobbleAmp *= Math.pow(0.08, dt);
+        const w = 1 + Math.sin(elapsed * 26 + c.wobblePhase) * c.wobbleAmp;
+        c.mesh.scale.set(w, 1 / w, w);
+      }
+    }
 
     // Update glistening droplets
     let anyDrop = false;
