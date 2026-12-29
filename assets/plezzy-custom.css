@@ -4134,7 +4134,6 @@ img {
 
 /* GPU composite hints for floating sticky headers & modals */
 header.sticky,
-#plezzy-age-gate-overlay,
 .auth-container {
   will-change: transform, opacity;
   transform: translateZ(0);
