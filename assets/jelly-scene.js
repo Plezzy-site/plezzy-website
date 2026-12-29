@@ -416,7 +416,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
 
   // 2. Exact Embedded PLEZZY Bunny + Wordmark INSIDE the front wall of the jelly
   const texLoader = new THREE.TextureLoader();
-  const logoGeo = createCurvedLogoGeometry(0.90, 0.84);
+  const logoGeo = createCurvedLogoGeometry(0.86, 0.78);
   const logoUniforms = {
     uMap: { value: null },
     uTime: { value: 0 },
@@ -814,19 +814,19 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
 
     if (h < 520 && aspect > 1.25) {
       // Short landscape phones (e.g. rotated mobile)
-      return { y: 2.38, z: 7.05, lookY: 0.42 };
+      return { y: 2.38, z: 7.25, lookY: 0.44 };
     }
     if (aspect < 0.54) {
       // Ultra-narrow portrait phones (320px–390px)
-      return { y: 2.60, z: 9.20, lookY: 0.34 };
+      return { y: 2.66, z: 9.85, lookY: 0.36 };
     }
     if (aspect < 0.75) {
       // Standard portrait phones
-      return { y: 2.52, z: 8.15, lookY: 0.38 };
+      return { y: 2.56, z: 8.65, lookY: 0.40 };
     }
     if (aspect < 1.12) {
       // Tablets, iPads & foldables
-      return { y: 2.40, z: 6.90, lookY: 0.48 };
+      return { y: 2.44, z: 7.35, lookY: 0.48 };
     }
     // Laptops & widescreen desktops
     return { y: 2.28, z: 6.18, lookY: 0.48 };

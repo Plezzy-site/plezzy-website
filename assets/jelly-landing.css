@@ -8,8 +8,9 @@
   inset: 0;
   z-index: 999999;
   width: 100%;
+  height: 100vh;
   height: 100dvh;
-  min-height: 100vh;
+  min-height: 100dvh;
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
@@ -181,7 +182,8 @@
 
 /* Final Exact Brand Reveal (Bunny + PLEZZY + COMING SOON) */
 .plezzy-reveal {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -189,24 +191,33 @@
   justify-content: center;
   text-align: center;
   pointer-events: none;
-  padding: 24px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: max(28px, env(safe-area-inset-top, 20px)) 24px max(28px, env(safe-area-inset-bottom, 20px));
   gap: 0;
 }
 .plezzy-reveal.is-shown {
   pointer-events: auto;
 }
 .plezzy-reveal-bunny {
-  width: clamp(118px, 17vw, 196px);
+  width: clamp(118px, min(20vw, 24vh), 204px);
+  max-width: 100%;
   height: auto;
   display: block;
+  flex-shrink: 0;
+  object-fit: contain;
   opacity: 0;
   transform: translateY(18px) scale(0.95);
   filter: drop-shadow(0 8px 28px rgba(176, 86, 134, 0.28));
 }
 .plezzy-reveal-wordmark {
-  width: clamp(210px, 31vw, 358px);
+  width: clamp(200px, min(31vw, 40vh), 358px);
+  max-width: 100%;
   height: auto;
   display: block;
+  flex-shrink: 0;
+  object-fit: contain;
   margin-top: clamp(10px, 1.8vh, 20px);
   opacity: 0;
   transform: translateY(16px) scale(0.97);
@@ -229,7 +240,8 @@
 /* CSS/SVG Fallback Jelly (shown ONLY if WebGL fails to initialize) */
 .plezzy-jelly-fallback {
   display: none;
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 3;
   flex-direction: column;
   align-items: center;
@@ -548,7 +560,16 @@
 }
 
 /* ── Multi-Device Responsive Tuning for Landing Page ────────── */
-@media (max-width: 420px) {
+@media (max-width: 1024px) {
+  .plezzy-reveal-bunny {
+    width: clamp(128px, min(25vw, 24vh), 188px);
+  }
+  .plezzy-reveal-wordmark {
+    width: clamp(220px, min(42vw, 44vh), 330px);
+  }
+}
+
+@media (max-width: 480px) {
   .plezzy-age-actions {
     grid-template-columns: 1fr;
   }
@@ -558,10 +579,10 @@
     letter-spacing: 0.2em;
   }
   .plezzy-reveal-bunny {
-    width: clamp(112px, 34vw, 152px);
+    width: clamp(114px, min(34vw, 22vh), 156px);
   }
   .plezzy-reveal-wordmark {
-    width: clamp(196px, 60vw, 260px);
+    width: clamp(196px, min(60vw, 42vh), 264px);
   }
   .plezzy-mobile-spoon {
     width: 78px;
@@ -572,6 +593,9 @@
 }
 
 @media (max-height: 540px) and (orientation: landscape) {
+  .plezzy-reveal {
+    padding: max(14px, env(safe-area-inset-top, 12px)) 20px max(14px, env(safe-area-inset-bottom, 12px));
+  }
   .plezzy-landing-shop-btn {
     bottom: max(12px, env(safe-area-inset-bottom, 10px));
     min-height: 42px;
@@ -579,7 +603,7 @@
     font-size: 11.5px;
   }
   .plezzy-reveal-bunny {
-    width: clamp(78px, 22vh, 118px);
+    width: clamp(78px, 21vh, 118px);
   }
   .plezzy-reveal-wordmark {
     width: clamp(160px, 44vh, 240px);

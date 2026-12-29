@@ -4,7 +4,7 @@
  * strict 4-click bite guard, GSAP brand reveal, Shop Now button,
  * and strict 21+ age verification gate (Confirm -> enter, Cancel -> block & exit).
  */
-import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261229_jelly_v5";
+import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261229_jelly_v6";
 import { playJellyBiteSound, unlockJellyAudio } from "./jelly-audio.js?v=20261229_jelly_v3";
 
 const AGE_VERIFIED_KEY = "plezzy_age_verified_21";
@@ -173,8 +173,8 @@ function isAgeVerified() {
   }
 
   // Lock page scroll strictly while on the coming-soon / age-gate experience
-  document.documentElement.style.overflow = "hidden";
-  document.body.style.overflow = "hidden";
+  document.documentElement.style.setProperty("overflow", "hidden", "important");
+  document.body.style.setProperty("overflow", "hidden", "important");
 
   // ── Spoon Cursor Tracking (desktop only, strictly scoped to landing) ────
   if (isFinePointer && spoonEl) {
