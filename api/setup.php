@@ -7,6 +7,20 @@
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
+require_once __DIR__ . '/admin_auth.php';
+
+// This page can change database and email credentials: signed-in admin only
+if (!verifyAdminSession()) {
+    http_response_code(401);
+    header('Content-Type: text/html; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in required</title></head>'
+        . '<body style="font-family:sans-serif;max-width:420px;margin:18vh auto;padding:0 24px;text-align:center;color:#2c2128">'
+        . '<h1 style="font-size:22px">Sign in required</h1><p>Sign in to the admin panel, then open this page again.</p>'
+        . '<p><a href="/admin" style="color:#ad3a68">Go to admin sign-in</a></p></body></html>';
+    exit();
+}
+header('Cache-Control: no-store');
 
 $msg = '';
 $msgType = '';

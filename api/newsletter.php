@@ -8,6 +8,7 @@
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
+require_once __DIR__ . '/admin_auth.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 $pdo = PlezzyDB::getConnection();
@@ -188,6 +189,7 @@ if ($method === 'POST') {
 
 // ── 2. GET /api/newsletter (Admin List & CSV Export) ──────────────────────────
 if ($method === 'GET') {
+    requireAdminAuth();
     $subscribers = [];
     $isExport = isset($_GET['export']) && $_GET['export'] === 'csv';
 

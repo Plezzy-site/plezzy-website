@@ -9,8 +9,20 @@
  */
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/admin_auth.php';
+
+// When included by another script (stats.php) only provide the helper functions below
+if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') !== basename(__FILE__)) {
+    return;
+}
 
 $method = $_SERVER['REQUEST_METHOD'];
+
+// Shoppers may only create orders. Reading, exporting, changing and deleting are admin only.
+if ($method !== 'POST') {
+    requireAdminAuth();
+}
+
 $pdo = PlezzyDB::getConnection();
 $ordersFile = __DIR__ . '/../data/orders.json';
 $customersFile = __DIR__ . '/../data/customers.json';
@@ -149,6 +161,7 @@ if ($method === 'POST') {
     $updateId = isset($_GET['id']) ? trim($_GET['id']) : ($payload['id'] ?? '');
 
     if ($action === 'status' || (!empty($updateId) && (isset($payload['status']) || isset($payload['carrier'])))) {
+        requireAdminAuth();
         handleOrderStatusUpdate($updateId, $payload, $pdo, $ordersFile);
     }
 

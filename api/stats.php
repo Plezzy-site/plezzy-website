@@ -6,6 +6,10 @@
  */
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/admin_auth.php';
+require_once __DIR__ . '/orders.php'; // formatOrderRow()
+
+requireAdminAuth();
 
 $pdo = PlezzyDB::getConnection();
 $ordersFile = __DIR__ . '/../data/orders.json';
@@ -17,7 +21,6 @@ if ($pdo) {
         $stmt = $pdo->query("SELECT * FROM orders ORDER BY created_at DESC");
         $rows = $stmt->fetchAll();
         if (!empty($rows)) {
-            require_once __DIR__ . '/orders.php';
             $orders = array_map('formatOrderRow', $rows);
         }
     } catch (Exception $e) {
