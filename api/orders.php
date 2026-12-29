@@ -29,20 +29,29 @@ if ($method === 'POST') {
     $formattedDate = date('d M Y, h:i A');
 
     $cust = $payload['shipping'] ?? ($payload['customer'] ?? []);
-    $fullName = trim($cust['fullName'] ?? ($cust['name'] ?? 'Valued Customer'));
-    $phone = trim($cust['phone'] ?? '+91 00000 00000');
-    $email = strtolower(trim($cust['email'] ?? 'customer@plezzy.in'));
-    $address = trim($cust['address'] ?? ($cust['street'] ?? 'Address on file'));
+    $fullName = trim($cust['fullName'] ?? ($cust['name'] ?? ''));
+    $phone = trim($cust['phone'] ?? '');
+    $email = strtolower(trim($cust['email'] ?? ''));
+    $address = trim($cust['address'] ?? ($cust['street'] ?? ''));
     $apartment = trim($cust['apartment'] ?? ($cust['suite'] ?? ''));
-    $city = trim($cust['city'] ?? 'Mumbai');
-    $state = trim($cust['state'] ?? 'Maharashtra');
-    $pincode = trim($cust['pincode'] ?? ($cust['zip'] ?? '400001'));
+    $city = trim($cust['city'] ?? '');
+    $state = trim($cust['state'] ?? '');
+    $pincode = trim($cust['pincode'] ?? ($cust['zip'] ?? ''));
     $country = trim($cust['country'] ?? 'India');
     $stealthInstructions = trim($cust['stealthInstructions'] ?? ($payload['stealthInstructions'] ?? '100% Plain packaging. Zero product names.'));
 
+    // Never save an order that can't be delivered
+    $rawItems = $payload['items'] ?? ($payload['cart'] ?? []);
+    if (!is_array($rawItems) || count($rawItems) === 0) {
+        PlezzyDB::json(['success' => false, 'error' => 'Your bag is empty.'], 422);
+    }
+    if ($fullName === '' || $phone === '' || $address === '' || $city === '' || $state === '' || $pincode === ''
+        || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        PlezzyDB::json(['success' => false, 'error' => 'Please go back and complete your contact and delivery details.'], 422);
+    }
+
     // Normalize Items
     $items = [];
-    $rawItems = $payload['items'] ?? ($payload['cart'] ?? []);
     foreach ($rawItems as $it) {
         $price = intval($it['priceINR'] ?? ($it['price'] ?? 1350));
         $qty = intval($it['quantity'] ?? 1);
@@ -75,6 +84,7 @@ if ($method === 'POST') {
     $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
 
     // Insert into MySQL
+    $saved = false;
     if ($pdo) {
         try {
             $sql = "INSERT INTO orders (
@@ -103,11 +113,18 @@ if ($method === 'POST') {
                 $packagingType, $billingDescriptor, $ip, $city, $country, $userAgent
             ]);
 
+            $saved = true;
+
             // Update or Insert Customer
             updateCustomerInMySql($pdo, $email, $fullName, $phone, $city, $state, $country, $total, $orderId, $address);
         } catch (Exception $e) {
             error_log('[API Orders] MySQL insert error: ' . $e->getMessage());
         }
+    }
+
+    // Only confirm orders that are really in the database
+    if (!$saved) {
+        PlezzyDB::json(['success' => false, 'error' => 'Your order was not placed because of a problem on our side. Your bag is still saved, so please try again in a few minutes.'], 503);
     }
 
     // Build Standard Order Object
