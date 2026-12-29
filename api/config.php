@@ -3,7 +3,7 @@
  * PLEZZY Database & Hostinger Environment Configuration
  *
  * Deployment-safe secret persistence:
- * Server-side mail/API settings saved via /api/setup.php are stored in
+ * Database and mail settings are kept on the server in
  * `api/mail.local.php` (gitignored), so git deployments never wipe live credentials.
  */
 
@@ -15,7 +15,8 @@ if (file_exists(__DIR__ . '/mail.local.php')) {
 if (!defined('DB_HOST')) define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
 if (!defined('DB_NAME')) define('DB_NAME', getenv('DB_NAME') ?: 'u364814416_Plezzy');
 if (!defined('DB_USER')) define('DB_USER', getenv('DB_USER') ?: 'u364814416_Plezzydata');
-if (!defined('DB_PASS')) define('DB_PASS', getenv('DB_PASS') ?: 'Plezzy@123');
+// Never commit the real password: it lives on the server in api/mail.local.php
+if (!defined('DB_PASS')) define('DB_PASS', getenv('DB_PASS') ?: '');
 if (!defined('DB_PORT')) define('DB_PORT', intval(getenv('DB_PORT') ?: 3306));
 
 // ==============================================================================
