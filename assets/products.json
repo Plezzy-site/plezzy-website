@@ -1,168 +1,5 @@
 [
   {
-    "id": "plz-pebble",
-    "slug": "panty-vibrator",
-    "name": "Panty Vibrator",
-    "subtitle": "Wearable wireless remote stimulator with adjustable heart-buckle harness",
-    "category": "STANDARD",
-    "badge": "30% OFF",
-    "role": "hands-free remote-controlled wearable pleasure",
-    "tagline": "Your little secret, worn close — frosted translucent pink silicone with adjustable black heart-buckle straps and wireless remote.",
-    "priceINR": 2499,
-    "priceUSD": "$30.00",
-    "rating": 4.9,
-    "reviewsCount": 348,
-    "image": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115",
-    "images": [
-      {
-        "src": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115",
-        "label": "Wearable Panty Vibrator & Elastic Harness Silhouette"
-      },
-      {
-        "src": "/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v115",
-        "label": "Your Little Secret, Worn Close — Wearable, Adjustable Straps & Hands-Free Fun"
-      },
-      {
-        "src": "/assets/products/panty-vibrator-remote.jpg?v=20261221_panty_vibrator_v115",
-        "label": "You Hold The Remote — Wireless Remote, Wearable & USB Charger"
-      },
-      {
-        "src": "/assets/products/panty-vibrator-buckle.jpg?v=20261221_panty_vibrator_v115",
-        "label": "Details You'll Fall For — Signature Heart Buckle Adjuster"
-      },
-      {
-        "src": "/assets/products/panty-vibrator-ergonomic.jpg?v=20261221_panty_vibrator_v115",
-        "label": "Your Plus One — Dual-Contour Frosted Silicone Curve"
-      },
-      {
-        "src": "/assets/products/panty-vibrator-controls.jpg?v=20261221_panty_vibrator_v115",
-        "label": "Turn Me On — One-Touch Control & Magnetic Charging Contacts"
-      }
-    ],
-    "shades": [
-      {
-        "name": "Blush & Noir",
-        "color": "#F46894",
-        "desc": "Frosted pink silicone pad with jet-black heart-buckle harness",
-        "badge": "Signature"
-      }
-    ],
-    "desc1": "Designed as your discreet plus-one anywhere you go, Panty Vibrator pairs a body-hugging dual-contour frosted pink silicone pad with an ultra-soft adjustable black elastic harness and signature heart-shaped buckle. Slip it on under any outfit for secret, hands-free sensations that stay comfortably in place.",
-    "desc2": "Hold total control yourself or hand the sleek wireless pebble remote to a partner across the room. Engineered with a recessed one-touch power control, twin magnetic USB charging contacts, whisper-quiet acoustics, and customizable straps.",
-    "accordions": [
-      {
-        "title": "Benefits & Hands-Free Ritual",
-        "content": "Wearable dual-curve silicone pad nestles effortlessly inside the adjustable harness for targeted hands-free stimulation. Enjoy discreet pleasure solo or hand over the wireless remote for spontaneous partner play."
-      },
-      {
-        "title": "What's In The Box & Remote Guide",
-        "content": "Includes the wearable frosted-pink Panty Vibrator with integrated black adjustable heart-buckle harness straps, wireless pebble remote control, and magnetic USB charging cable. Hold the center button on the pad or remote to power on and cycle modes."
-      },
-      {
-        "title": "Materials, Fit & Charging Specs",
-        "content": "Crafted with velvety body-safe frosted silicone over a luminous pink core, paired with breathable stretch elastic and matte black heart-buckle hardware for a custom fit. Recharges cleanly via the 2-pin magnetic USB cable."
-      },
-      {
-        "title": "Stealth Delivery & 1-Year Guarantee",
-        "content": "Dispatched in 100% plain, unbranded outer packaging with neutral billing descriptor and zero external markings. Backed by an unconditional 1-year replacement warranty."
-      }
-    ],
-    "availability": "in_stock",
-    "price": 2499,
-    "priceNumeric": 2499,
-    "categories": [
-      "STANDARD",
-      "HER",
-      "COUPLES"
-    ],
-    "badgeType": "discount",
-    "originalINR": 3499
-  },
-  {
-    "id": "plz-dual-wand",
-    "slug": "daydream",
-    "name": "Daydream",
-    "subtitle": "Frosted silicone body with floating celestial hearts & dual harmonic motors",
-    "category": "LUX",
-    "badge": "30% OFF",
-    "role": "dual-point harmonic resonance with floating celestial hearts",
-    "tagline": "Translucent frosted silicone body infused with floating celestial hearts and dual harmonic motors.",
-    "priceINR": 3999,
-    "priceUSD": "$48.00",
-    "rating": 5,
-    "reviewsCount": 412,
-    "image": "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
-    "images": [
-      {
-        "src": "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
-        "label": "Daydream Dual Silhouette"
-      },
-      {
-        "src": "/assets/products/daydream-angle.jpg?v=20261226_daydream_v118",
-        "label": "Frosted Heart-Infused Contour & Loop Handle"
-      },
-      {
-        "src": "/assets/products/daydream-upright.jpg?v=20261226_daydream_v118",
-        "label": "Upright Handheld View"
-      },
-      {
-        "src": "/assets/products/daydream-controls.jpg?v=20261226_daydream_v118",
-        "label": "Dual One-Touch Control Buttons"
-      },
-      {
-        "src": "/assets/products/daydream-charging.jpg?v=20261226_daydream_v118",
-        "label": "Magnetic Waterproof Charging Contacts"
-      },
-      {
-        "src": "/assets/products/daydream-editorial.jpg?v=20261226_daydream_v118",
-        "label": "Framed Editorial View"
-      }
-    ],
-    "shades": [
-      {
-        "name": "celestial frost",
-        "color": "#E0DBE8",
-        "desc": "frosted lavender with hearts",
-        "badge": "signature"
-      },
-      {
-        "name": "amethyst mist",
-        "color": "#7B5E8C",
-        "desc": "deep violet shimmer",
-        "badge": "limited"
-      }
-    ],
-    "desc1": "Daydream represents the pinnacle of sculptural intimacy design. Molded from frosted translucent medical silicone and hand-infused with iridescent micro-hearts, it houses dual synchronized acoustic motors that generate deep resonant frequencies across both contact nodes.",
-    "desc2": "Features independent multi-speed harmonic wave modes and ergonomic dual-end curvature tailored for both focused acupressure and expansive resonance.",
-    "accordions": [
-      {
-        "title": "Benefits & Sensory Ritual",
-        "content": "Dual independent resonance motors deliver simultaneous dual-zone acoustic stimulation. Ergonomically balanced to adapt gracefully to body contours."
-      },
-      {
-        "title": "Application & Care",
-        "content": "Intuitive dual-button interface enables individual or synchronized control of both resonance points. Wash thoroughly with mild cleanser and store dry."
-      },
-      {
-        "title": "Materials & Engineering Specs",
-        "content": "Medical-grade frosted liquid silicone with suspended non-toxic micro-elements. Dual low-frequency core motors (<29dB). Magnetic hermetic fast charge. IPX7 100% waterproof."
-      },
-      {
-        "title": "Stealth Delivery & 1-Year Guarantee",
-        "content": "Shipped in discreet matte black eco-conscious packaging with complete confidentiality. Comprehensive 1-year guarantee included."
-      }
-    ],
-    "availability": "in_stock",
-    "price": 3999,
-    "priceNumeric": 3999,
-    "categories": [
-      "LUX",
-      "HER"
-    ],
-    "badgeType": "discount",
-    "originalINR": 4999
-  },
-  {
     "id": "plz-elixir",
     "slug": "bellarina",
     "name": "Bellarina",
@@ -172,6 +9,7 @@
     "role": "tulip-petal targeted resonance & flutter stimulation",
     "tagline": "Sculpted in velvety lavender silicone with graceful twin petals, internal fluttering tip, and flared ballerina collar.",
     "priceINR": 1299,
+    "originalINR": 1899,
     "priceUSD": "$16.00",
     "rating": 4.9,
     "reviewsCount": 520,
@@ -220,6 +58,11 @@
         "badge": "signature"
       }
     ],
+    "categories": [
+      "STANDARD",
+      "LUX",
+      "HER"
+    ],
     "desc1": "Bellarina pairs architectural elegance with intimate precision. Crafted from silky body-safe lavender silicone, its open tulip petals cradle a softly oscillating inner tongue while the sculpted ballerina collar offers effortless grip and intuitive control.",
     "desc2": "Engineered with whisper-quiet sonic rhythm modes and a recessed one-touch power key. 100% IPX7 waterproof for bath and shower rituals, with sleek magnetic USB rechargeability.",
     "accordions": [
@@ -242,282 +85,168 @@
     ],
     "availability": "in_stock",
     "price": 1299,
-    "priceNumeric": 1299,
-    "categories": [
-      "STANDARD",
-      "LUX",
-      "HER"
-    ],
-    "badgeType": "bestseller",
-    "originalINR": 1899
+    "priceNumeric": 1299
   },
   {
-    "id": "plz-cherry-wand",
-    "slug": "rose-rush",
-    "name": "Rose Rush",
-    "subtitle": "Frosted translucent curved wand with crimson core & velvety glide",
-    "category": "LUX",
+    "id": "plz-pebble",
+    "slug": "panty-vibrator",
+    "name": "Panty Vibrator",
+    "subtitle": "Wearable wireless remote stimulator with adjustable heart-buckle harness",
+    "category": "STANDARD",
     "badge": "30% OFF",
-    "role": "targeted curved stimulation & velvety frosted-silicone depth",
-    "tagline": "Curved frosted translucent silicone revealing a vibrant crimson core — sculpted for smooth glide, targeted pressure, and effortless solo or shared rituals.",
-    "priceINR": 2999,
-    "priceUSD": "$36.00",
+    "role": "hands-free remote-controlled wearable pleasure",
+    "tagline": "Your little secret, worn close — frosted translucent pink silicone with adjustable black heart-buckle straps and wireless remote.",
+    "priceINR": 2499,
+    "originalINR": 3499,
+    "priceUSD": "$30.00",
     "rating": 4.9,
-    "reviewsCount": 289,
-    "image": "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121",
+    "reviewsCount": 348,
+    "image": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115",
     "images": [
       {
-        "src": "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121",
-        "label": "Rose Rush — Frosted Translucent Wand with Rose & Petals"
+        "src": "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115",
+        "label": "Wearable Panty Vibrator & Elastic Harness Silhouette"
       },
       {
-        "src": "/assets/products/rose-rush-hands.jpg?v=20261226_rose_rush_v121",
-        "label": "Curved Silhouette & Vivid Crimson Core"
+        "src": "/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v115",
+        "label": "Your Little Secret, Worn Close — Wearable, Adjustable Straps & Hands-Free Fun"
       },
       {
-        "src": "/assets/products/rose-rush-rose.jpg?v=20261226_rose_rush_v121",
-        "label": "Velvety Contoured Tip & Floral Editorial"
+        "src": "/assets/products/panty-vibrator-remote.jpg?v=20261221_panty_vibrator_v115",
+        "label": "You Hold The Remote — Wireless Remote, Wearable & USB Charger"
       },
       {
-        "src": "/assets/products/rose-rush-glide.jpg?v=20261226_rose_rush_v121",
-        "label": "Silky Lube-Ready Translucent Finish"
+        "src": "/assets/products/panty-vibrator-buckle.jpg?v=20261221_panty_vibrator_v115",
+        "label": "Details You'll Fall For — Signature Heart Buckle Adjuster"
       },
       {
-        "src": "/assets/products/rose-rush-fresh.jpg?v=20261226_rose_rush_v121",
-        "label": "Splash-Ready Dewy Silicone Close-Up"
+        "src": "/assets/products/panty-vibrator-ergonomic.jpg?v=20261221_panty_vibrator_v115",
+        "label": "Your Plus One — Dual-Contour Frosted Silicone Curve"
       },
       {
-        "src": "/assets/products/rose-rush-angle.jpg?v=20261226_rose_rush_v121",
-        "label": "Ergonomic Handheld Curve"
+        "src": "/assets/products/panty-vibrator-controls.jpg?v=20261221_panty_vibrator_v115",
+        "label": "Turn Me On — One-Touch Control & Magnetic Charging Contacts"
       }
     ],
     "shades": [
       {
-        "name": "Crimson Frost",
-        "color": "#D42A42",
-        "desc": "Frosted translucent silicone shell with vivid crimson-rose core",
+        "name": "Blush & Noir",
+        "color": "#F46894",
+        "desc": "Frosted pink silicone pad with jet-black heart-buckle harness",
         "badge": "Signature"
       }
     ],
-    "desc1": "Meet Rose Rush — a sculpted, gently curved wand wrapped in velvety frosted translucent silicone that reveals a vibrant crimson-rose core inside. Engineered to follow your natural contours effortlessly, its smooth rounded tip glides seamlessly for both broad, soothing pressure and pinpointed stimulation.",
-    "desc2": "Pair with water-based lubricant for an ultra-silky, glossy glide. Built with body-safe waterproof silicone and a whisper-quiet motor inside a sleek unibody silhouette, Rose Rush brings effortless, elevated pleasure to solo nights or intimate moments with a partner.",
+    "categories": [
+      "STANDARD",
+      "HER",
+      "COUPLES"
+    ],
+    "desc1": "Designed as your discreet plus-one anywhere you go, Panty Vibrator pairs a body-hugging dual-contour frosted pink silicone pad with an ultra-soft adjustable black elastic harness and signature heart-shaped buckle. Slip it on under any outfit for secret, hands-free sensations that stay comfortably in place.",
+    "desc2": "Hold total control yourself or hand the sleek wireless pebble remote to a partner across the room. Engineered with a recessed one-touch power control, twin magnetic USB charging contacts, whisper-quiet acoustics, and customizable straps.",
     "accordions": [
       {
-        "title": "Benefits & Sensory Ritual",
-        "content": "Gently curved ergonomic contour adapts comfortably to body angles for targeted, deep-feeling vibration without hand fatigue."
+        "title": "Benefits & Hands-Free Ritual",
+        "content": "Wearable dual-curve silicone pad nestles effortlessly inside the adjustable harness for targeted hands-free stimulation. Enjoy discreet pleasure solo or hand over the wireless remote for spontaneous partner play."
       },
       {
-        "title": "Application & Care",
-        "content": "Pair with a generous amount of water-based lubricant for seamless glide. Rinse thoroughly with warm water and mild toy cleanser before and after use; pat completely dry before charging."
+        "title": "What's In The Box & Remote Guide",
+        "content": "Includes the wearable frosted-pink Panty Vibrator with integrated black adjustable heart-buckle harness straps, wireless pebble remote control, and magnetic USB charging cable. Hold the center button on the pad or remote to power on and cycle modes."
       },
       {
-        "title": "Materials & Engineering Specs",
-        "content": "Frosted translucent body-safe silicone shell over a vivid crimson-rose inner core. Seamless splash-and-shower-ready construction, quiet motor, and rechargeable design."
+        "title": "Materials, Fit & Charging Specs",
+        "content": "Crafted with velvety body-safe frosted silicone over a luminous pink core, paired with breathable stretch elastic and matte black heart-buckle hardware for a custom fit. Recharges cleanly via the 2-pin magnetic USB cable."
       },
       {
         "title": "Stealth Delivery & 1-Year Guarantee",
-        "content": "Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."
+        "content": "Dispatched in 100% plain, unbranded outer packaging with neutral billing descriptor and zero external markings. Backed by an unconditional 1-year replacement warranty."
       }
     ],
     "availability": "in_stock",
-    "price": 2999,
-    "priceNumeric": 2999,
-    "categories": [
-      "LUX",
-      "HER"
-    ],
-    "badgeType": "discount",
-    "originalINR": 4299
+    "price": 2499,
+    "priceNumeric": 2499
   },
   {
-    "id": "plz-velvet-solstice",
-    "slug": "velvet-solstice",
-    "name": "Velvet Solstice",
-    "subtitle": "Dual-ended wave sculpture engineered with whisper-quiet low-frequency resonance",
+    "id": "plz-dual-wand",
+    "slug": "daydream",
+    "name": "Daydream",
+    "subtitle": "Frosted silicone body with floating celestial hearts & dual harmonic motors",
     "category": "LUX",
-    "categories": [
-      "LUX",
-      "HER"
-    ],
-    "badge": "NEW LAUNCH",
-    "badgeType": "new",
-    "role": "dual-ended wave sculpture & whisper-quiet low-frequency resonance",
-    "tagline": "Dual-ended wave sculpture engineered with whisper-quiet low-frequency resonance motors.",
-    "priceINR": 3799,
+    "badge": "30% OFF",
+    "role": "dual-point harmonic resonance with floating celestial hearts",
+    "tagline": "Translucent frosted silicone body infused with floating celestial hearts and dual harmonic motors.",
+    "priceINR": 3999,
     "originalINR": 4999,
-    "price": 3799,
-    "priceNumeric": 3799,
-    "priceUSD": "$46.00",
-    "rating": 4.8,
-    "reviewsCount": 194,
-    "image": "/assets/products/custom-1793272920071-velvet-solstice-wand-jpg.jpg",
+    "priceUSD": "$48.00",
+    "rating": 5,
+    "reviewsCount": 412,
+    "image": "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
     "images": [
       {
-        "src": "/assets/products/custom-1793272920071-velvet-solstice-wand-jpg.jpg",
-        "label": "Front Sculpture"
+        "src": "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
+        "label": "Daydream Dual Silhouette"
       },
       {
-        "src": "/assets/plezzy_blush_stack.jpg",
-        "label": "Studio Detail"
+        "src": "/assets/products/daydream-angle.jpg?v=20261226_daydream_v118",
+        "label": "Frosted Heart-Infused Contour & Loop Handle"
+      },
+      {
+        "src": "/assets/products/daydream-upright.jpg?v=20261226_daydream_v118",
+        "label": "Upright Handheld View"
+      },
+      {
+        "src": "/assets/products/daydream-controls.jpg?v=20261226_daydream_v118",
+        "label": "Dual One-Touch Control Buttons"
+      },
+      {
+        "src": "/assets/products/daydream-charging.jpg?v=20261226_daydream_v118",
+        "label": "Magnetic Waterproof Charging Contacts"
+      },
+      {
+        "src": "/assets/products/daydream-editorial.jpg?v=20261226_daydream_v118",
+        "label": "Framed Editorial View"
       }
     ],
     "shades": [
       {
-        "name": "amethyst aura",
-        "color": "#8B5CF6",
-        "desc": "deep velvety violet",
+        "name": "celestial frost",
+        "color": "#E0DBE8",
+        "desc": "frosted lavender with hearts",
         "badge": "signature"
       },
       {
-        "name": "obsidian noir",
-        "color": "#1E1B24",
-        "desc": "smoky matte shadow",
-        "badge": "core"
+        "name": "amethyst mist",
+        "color": "#7B5E8C",
+        "desc": "deep violet shimmer",
+        "badge": "limited"
       }
     ],
-    "desc1": "Velvet Solstice is an architectural dual-ended intimacy sculpture engineered for immersive resonance. Cast in medical hypoallergenic liquid silicone, it features calibrated dual core motors with whisper acoustic dampening.",
-    "desc2": "Features 10 harmonic frequency curves and hermetic magnetic charging.",
+    "categories": [
+      "LUX",
+      "HER"
+    ],
+    "desc1": "Daydream represents the pinnacle of sculptural intimacy design. Molded from frosted translucent medical silicone and hand-infused with iridescent micro-hearts, it houses dual synchronized acoustic motors that generate deep resonant frequencies across both contact nodes.",
+    "desc2": "Features independent multi-speed harmonic wave modes and ergonomic dual-end curvature tailored for both focused acupressure and expansive resonance.",
     "accordions": [
       {
         "title": "Benefits & Sensory Ritual",
-        "content": "Dual-ended acoustic resonance targets both broad contouring and pinpoint acupressure simultaneously."
+        "content": "Dual independent resonance motors deliver simultaneous dual-zone acoustic stimulation. Ergonomically balanced to adapt gracefully to body contours."
       },
       {
         "title": "Application & Care",
-        "content": "Long press power button for 2 seconds. Clean with warm water and gentle foam cleanser."
+        "content": "Intuitive dual-button interface enables individual or synchronized control of both resonance points. Wash thoroughly with mild cleanser and store dry."
       },
       {
         "title": "Materials & Engineering Specs",
-        "content": "100% body-safe medical silicone. IPX7 waterproof. Dual motors <28dB. Magnetic USB rapid charging."
+        "content": "Medical-grade frosted liquid silicone with suspended non-toxic micro-elements. Dual low-frequency core motors (<29dB). Magnetic hermetic fast charge. IPX7 100% waterproof."
       },
       {
         "title": "Stealth Delivery & 1-Year Guarantee",
-        "content": "Delivered in plain, unbranded protective packaging. Unconditional 1-year guarantee."
+        "content": "Shipped in discreet matte black eco-conscious packaging with complete confidentiality. Comprehensive 1-year guarantee included."
       }
     ],
-    "availability": "in_stock"
-  },
-  {
-    "id": "plz-rose-petal",
-    "slug": "rose-petal-touch",
-    "name": "Rose Petal Touch",
-    "subtitle": "Ergonomic ribbed contouring with 10 calibrated wave rhythms for external stimulation",
-    "category": "LUX",
-    "categories": [
-      "LUX",
-      "HER"
-    ],
-    "badge": "NEW LAUNCH",
-    "badgeType": "new",
-    "role": "ribbed wave contouring & pinpoint acoustic release",
-    "tagline": "Ergonomic ribbed contouring with 10 calibrated wave rhythms for gentle external stimulation.",
-    "priceINR": 2899,
-    "originalINR": 3899,
-    "price": 2899,
-    "priceNumeric": 2899,
-    "priceUSD": "$35.00",
-    "rating": 4.9,
-    "reviewsCount": 165,
-    "image": "/assets/PLEZZY_Rose_Petal_Front_Controls_View.png",
-    "images": [
-      {
-        "src": "/assets/PLEZZY_Rose_Petal_Front_Controls_View.png",
-        "label": "Front Controls View"
-      },
-      {
-        "src": "/assets/products/pocket-pebble-macro.jpg",
-        "label": "Silicone Texture"
-      }
-    ],
-    "shades": [
-      {
-        "name": "blush petal",
-        "color": "#F472B6",
-        "desc": "soft rose petal",
-        "badge": "signature"
-      }
-    ],
-    "desc1": "The Rose Petal Touch combines delicate ribbed wave ridges with deeply penetrating sonic resonance. Sculpted to cup natural body curves with zero pinch.",
-    "desc2": "IPX7 waterproof and submersible for bath and shower sensory rituals.",
-    "accordions": [
-      {
-        "title": "Benefits & Sensory Ritual",
-        "content": "Ribbed contact surfaces amplify tactile sensations while gentle acoustic motors preserve sensitivity."
-      },
-      {
-        "title": "Application & Care",
-        "content": "Simple one-touch cycle through 10 calibrated rhythm curves. Store dry."
-      },
-      {
-        "title": "Materials & Specs",
-        "content": "100% hypoallergenic silicone unibody. Magnetic rapid dock. Submersible seal."
-      },
-      {
-        "title": "Stealth Delivery",
-        "content": "100% plain packaging with no external branding."
-      }
-    ],
-    "availability": "in_stock"
-  },
-  {
-    "id": "plz-suede-pouch",
-    "slug": "suede-travel-pouch",
-    "name": "Suede Travel Pouch",
-    "subtitle": "Ultra-soft antimicrobial vegan suede pouch with hidden zip for confidential travel",
-    "category": "STANDARD",
-    "categories": [
-      "STANDARD",
-      "HER"
-    ],
-    "badge": "ESSENTIAL",
-    "badgeType": "essential",
-    "role": "antimicrobial discreet protection & confidential storage",
-    "tagline": "Ultra-soft antimicrobial vegan suede pouch with hidden zip for confidential travel.",
-    "priceINR": 899,
-    "originalINR": 1299,
-    "price": 899,
-    "priceNumeric": 899,
-    "priceUSD": "$12.00",
-    "rating": 5,
-    "reviewsCount": 210,
-    "image": "/assets/photoshoot-pouch-discrete.jpg",
-    "images": [
-      {
-        "src": "/assets/photoshoot-pouch-discrete.jpg",
-        "label": "Discrete Pouch Portrait"
-      },
-      {
-        "src": "/assets/lifestyle-flatlay.jpg",
-        "label": "Lifestyle Flatlay"
-      }
-    ],
-    "shades": [
-      {
-        "name": "burgundy suede",
-        "color": "#4A0E17",
-        "desc": "deep wine velvet",
-        "badge": "signature"
-      },
-      {
-        "name": "matte obsidian",
-        "color": "#1A1A1A",
-        "desc": "discreet black",
-        "badge": "core"
-      }
-    ],
-    "desc1": "Crafted from double-brushed antimicrobial vegan suede to protect your Plezzy wellness instruments from dust, lint, and curious eyes.",
-    "desc2": "Features an acoustic dampening inner lining and hidden silent-glide zipper.",
-    "accordions": [
-      {
-        "title": "Protection & Care",
-        "content": "Dustproof, water-resistant exterior. Hand wash cold and line dry."
-      },
-      {
-        "title": "Discreet Travel",
-        "content": "Looks like a luxury cosmetic or sunglasses case. Zero logos on outer faces."
-      }
-    ],
-    "availability": "in_stock"
+    "availability": "in_stock",
+    "price": 3999,
+    "priceNumeric": 3999
   },
   {
     "id": "plz-ritual-set",
@@ -525,21 +254,11 @@
     "name": "Booty Call",
     "subtitle": "Sculpted rose-base body-safe silicone plug with zero-friction glide",
     "category": "STANDARD",
-    "categories": [
-      "ALL",
-      "STANDARD",
-      "LUX",
-      "HER",
-      "COUPLES"
-    ],
     "badge": "SAVE 35%",
-    "badgeType": "discount",
     "role": "rose-base tapered body-safe silicone contour",
     "tagline": "Soft, smooth, made for you — sculpted with a rose-shaped flared base and silky silicone for effortless, zero-friction glide.",
     "priceINR": 3999,
     "originalINR": 5499,
-    "price": 3999,
-    "priceNumeric": 3999,
     "priceUSD": "$49.00",
     "rating": 5,
     "reviewsCount": 142,
@@ -596,6 +315,13 @@
         "badge": "Beginner Friendly"
       }
     ],
+    "categories": [
+      "ALL",
+      "STANDARD",
+      "LUX",
+      "HER",
+      "COUPLES"
+    ],
     "desc1": "Bloom where it feels right with Booty Call — crafted from velvety, body-safe matte crimson silicone with a sculpted rose-shaped flared base and smoothly tapered contour for comfortable, zero-friction glide.",
     "desc2": "Designed to be beginner-friendly and effortlessly lube-compatible, Booty Call is available in both Mini and Standard silhouettes and rinses clean in seconds.",
     "accordions": [
@@ -616,7 +342,255 @@
         "content": "Shipped in a 100% plain, unbranded outer parcel with a neutral billing descriptor and zero external product labels."
       }
     ],
-    "availability": "in_stock"
+    "availability": "in_stock",
+    "price": 3999,
+    "priceNumeric": 3999
+  },
+  {
+    "id": "plz-rose-petal",
+    "slug": "rose-petal-touch",
+    "name": "Rose Petal Touch",
+    "subtitle": "Ergonomic ribbed contouring with 10 calibrated wave rhythms for external stimulation",
+    "category": "LUX",
+    "badge": "NEW LAUNCH",
+    "role": "ribbed wave contouring & pinpoint acoustic release",
+    "tagline": "Ergonomic ribbed contouring with 10 calibrated wave rhythms for gentle external stimulation.",
+    "priceINR": 2899,
+    "originalINR": 3899,
+    "priceUSD": "$35.00",
+    "rating": 4.9,
+    "reviewsCount": 165,
+    "image": "/assets/PLEZZY_Rose_Petal_Front_Controls_View.png",
+    "images": [
+      {
+        "src": "/assets/PLEZZY_Rose_Petal_Front_Controls_View.png",
+        "label": "Front Controls View"
+      },
+      {
+        "src": "/assets/products/pocket-pebble-macro.jpg",
+        "label": "Silicone Texture"
+      }
+    ],
+    "shades": [
+      {
+        "name": "blush petal",
+        "color": "#F472B6",
+        "desc": "soft rose petal",
+        "badge": "signature"
+      }
+    ],
+    "categories": [
+      "LUX",
+      "HER"
+    ],
+    "desc1": "The Rose Petal Touch combines delicate ribbed wave ridges with deeply penetrating sonic resonance. Sculpted to cup natural body curves with zero pinch.",
+    "desc2": "IPX7 waterproof and submersible for bath and shower sensory rituals.",
+    "accordions": [
+      {
+        "title": "Benefits & Sensory Ritual",
+        "content": "Ribbed contact surfaces amplify tactile sensations while gentle acoustic motors preserve sensitivity."
+      },
+      {
+        "title": "Application & Care",
+        "content": "Simple one-touch cycle through 10 calibrated rhythm curves. Store dry."
+      },
+      {
+        "title": "Materials & Specs",
+        "content": "100% hypoallergenic silicone unibody. Magnetic rapid dock. Submersible seal."
+      },
+      {
+        "title": "Stealth Delivery",
+        "content": "100% plain packaging with no external branding."
+      }
+    ],
+    "availability": "in_stock",
+    "price": 2899,
+    "priceNumeric": 2899
+  },
+  {
+    "id": "plz-cards-guide",
+    "slug": "midnight-play-sensory-butt-plug",
+    "name": "wild card",
+    "subtitle": "Intimate & sensory butt plug to elevate touch and connection",
+    "category": "STANDARD",
+    "badge": "NEW LAUNCH",
+    "role": "kinky card game & intimate sensory play prompt deck",
+    "tagline": "Intimate conversation cards & sensory game prompts to elevate touch and connection.",
+    "priceINR": 499,
+    "originalINR": 799,
+    "priceUSD": "$7.00",
+    "rating": 4.9,
+    "reviewsCount": 318,
+    "image": "/assets/plezzy-energy-journal-banner.png",
+    "images": [
+      {
+        "src": "/assets/plezzy-energy-journal-banner.png",
+        "label": "Deck Box & Artwork"
+      }
+    ],
+    "shades": [
+      {
+        "name": "standard deck",
+        "color": "#E85A71",
+        "desc": "52 curated cards",
+        "badge": "core"
+      }
+    ],
+    "categories": [
+      "STANDARD",
+      "HER"
+    ],
+    "desc1": "52 beautifully designed intimacy prompts, tactile challenges, and deep conversation starters designed to unlock fantasy, vulnerability, and playful passion between partners.",
+    "desc2": "Features 3 progressive levels of play: Warm Touch, Deep Truth, and Midnight Play.",
+    "accordions": [
+      {
+        "title": "Game Structure",
+        "content": "52 cards printed on linen-finish 350gsm cardstock with hot-stamped gold foil accents."
+      },
+      {
+        "title": "Stealth Delivery",
+        "content": "Discreet packaging with neutral external shipping labels."
+      }
+    ],
+    "availability": "in_stock",
+    "price": 499,
+    "priceNumeric": 499
+  },
+  {
+    "id": "plz-cherry-wand",
+    "slug": "rose-rush",
+    "name": "Rose Rush",
+    "subtitle": "Frosted translucent curved wand with crimson core & velvety glide",
+    "category": "LUX",
+    "badge": "30% OFF",
+    "role": "targeted curved stimulation & velvety frosted-silicone depth",
+    "tagline": "Curved frosted translucent silicone revealing a vibrant crimson core — sculpted for smooth glide, targeted pressure, and effortless solo or shared rituals.",
+    "priceINR": 2999,
+    "originalINR": 4299,
+    "priceUSD": "$36.00",
+    "rating": 4.9,
+    "reviewsCount": 289,
+    "image": "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121",
+    "images": [
+      {
+        "src": "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121",
+        "label": "Rose Rush — Frosted Translucent Wand with Rose & Petals"
+      },
+      {
+        "src": "/assets/products/rose-rush-hands.jpg?v=20261226_rose_rush_v121",
+        "label": "Curved Silhouette & Vivid Crimson Core"
+      },
+      {
+        "src": "/assets/products/rose-rush-rose.jpg?v=20261226_rose_rush_v121",
+        "label": "Velvety Contoured Tip & Floral Editorial"
+      },
+      {
+        "src": "/assets/products/rose-rush-glide.jpg?v=20261226_rose_rush_v121",
+        "label": "Silky Lube-Ready Translucent Finish"
+      },
+      {
+        "src": "/assets/products/rose-rush-fresh.jpg?v=20261226_rose_rush_v121",
+        "label": "Splash-Ready Dewy Silicone Close-Up"
+      },
+      {
+        "src": "/assets/products/rose-rush-angle.jpg?v=20261226_rose_rush_v121",
+        "label": "Ergonomic Handheld Curve"
+      }
+    ],
+    "shades": [
+      {
+        "name": "Crimson Frost",
+        "color": "#D42A42",
+        "desc": "Frosted translucent silicone shell with vivid crimson-rose core",
+        "badge": "Signature"
+      }
+    ],
+    "categories": [
+      "LUX",
+      "HER"
+    ],
+    "desc1": "Meet Rose Rush — a sculpted, gently curved wand wrapped in velvety frosted translucent silicone that reveals a vibrant crimson-rose core inside. Engineered to follow your natural contours effortlessly, its smooth rounded tip glides seamlessly for both broad, soothing pressure and pinpointed stimulation.",
+    "desc2": "Pair with water-based lubricant for an ultra-silky, glossy glide. Built with body-safe waterproof silicone and a whisper-quiet motor inside a sleek unibody silhouette, Rose Rush brings effortless, elevated pleasure to solo nights or intimate moments with a partner.",
+    "accordions": [
+      {
+        "title": "Benefits & Sensory Ritual",
+        "content": "Gently curved ergonomic contour adapts comfortably to body angles for targeted, deep-feeling vibration without hand fatigue."
+      },
+      {
+        "title": "Application & Care",
+        "content": "Pair with a generous amount of water-based lubricant for seamless glide. Rinse thoroughly with warm water and mild toy cleanser before and after use; pat completely dry before charging."
+      },
+      {
+        "title": "Materials & Engineering Specs",
+        "content": "Frosted translucent body-safe silicone shell over a vivid crimson-rose inner core. Seamless splash-and-shower-ready construction, quiet motor, and rechargeable design."
+      },
+      {
+        "title": "Stealth Delivery & 1-Year Guarantee",
+        "content": "Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."
+      }
+    ],
+    "availability": "in_stock",
+    "price": 2999,
+    "priceNumeric": 2999
+  },
+  {
+    "id": "plz-suede-pouch",
+    "slug": "suede-travel-pouch",
+    "name": "Suede Travel Pouch",
+    "subtitle": "Ultra-soft antimicrobial vegan suede pouch with hidden zip for confidential travel",
+    "category": "STANDARD",
+    "badge": "ESSENTIAL",
+    "role": "antimicrobial discreet protection & confidential storage",
+    "tagline": "Ultra-soft antimicrobial vegan suede pouch with hidden zip for confidential travel.",
+    "priceINR": 899,
+    "originalINR": 1299,
+    "priceUSD": "$12.00",
+    "rating": 5,
+    "reviewsCount": 210,
+    "image": "/assets/photoshoot-pouch-discrete.jpg",
+    "images": [
+      {
+        "src": "/assets/photoshoot-pouch-discrete.jpg",
+        "label": "Discrete Pouch Portrait"
+      },
+      {
+        "src": "/assets/lifestyle-flatlay.jpg",
+        "label": "Lifestyle Flatlay"
+      }
+    ],
+    "shades": [
+      {
+        "name": "burgundy suede",
+        "color": "#4A0E17",
+        "desc": "deep wine velvet",
+        "badge": "signature"
+      },
+      {
+        "name": "matte obsidian",
+        "color": "#1A1A1A",
+        "desc": "discreet black",
+        "badge": "core"
+      }
+    ],
+    "categories": [
+      "STANDARD",
+      "HER"
+    ],
+    "desc1": "Crafted from double-brushed antimicrobial vegan suede to protect your Plezzy wellness instruments from dust, lint, and curious eyes.",
+    "desc2": "Features an acoustic dampening inner lining and hidden silent-glide zipper.",
+    "accordions": [
+      {
+        "title": "Protection & Care",
+        "content": "Dustproof, water-resistant exterior. Hand wash cold and line dry."
+      },
+      {
+        "title": "Discreet Travel",
+        "content": "Looks like a luxury cosmetic or sunglasses case. Zero logos on outer faces."
+      }
+    ],
+    "availability": "in_stock",
+    "price": 899,
+    "priceNumeric": 899
   },
   {
     "id": "plz-lovers-suite",
@@ -624,19 +598,11 @@
     "name": "The Lovers Suite",
     "subtitle": "The ultimate couples gift box: Daydream, Rose Rush & botanical elixir",
     "category": "LUX",
-    "categories": [
-      "LUX",
-      "HER",
-      "LUBES"
-    ],
     "badge": "LIMITED EDITION",
-    "badgeType": "limited",
     "role": "luxury couples dual-resonance intimate box set",
     "tagline": "The ultimate couples gift box: Daydream, Rose Rush & botanical elixir in keepsake box.",
     "priceINR": 6999,
     "originalINR": 9999,
-    "price": 6999,
-    "priceNumeric": 6999,
     "priceUSD": "$85.00",
     "rating": 5,
     "reviewsCount": 88,
@@ -663,6 +629,11 @@
         "badge": "limited"
       }
     ],
+    "categories": [
+      "LUX",
+      "HER",
+      "LUBES"
+    ],
     "desc1": "The premier couples collection featuring both signature wands: Daydream with translucent heart inclusions, Rose Rush with targeted flex-tip resonance, and full-size Banana Espresso elixir.",
     "desc2": "Presented in an embossed magnetic-closure keepsake box.",
     "accordions": [
@@ -671,57 +642,72 @@
         "content": "1x Daydream dual wand, 1x Rose Rush precision wand, 1x Banana Espresso elixir (100ml), 2x Magnetic fast-chargers, 2x Travel pouches."
       }
     ],
-    "availability": "in_stock"
+    "availability": "in_stock",
+    "price": 6999,
+    "priceNumeric": 6999
   },
   {
-    "id": "plz-cards-guide",
-    "slug": "midnight-play-sensory-cards",
-    "name": "Extremely Naughty Cards",
-    "subtitle": "Intimate conversation cards & sensory game prompts to elevate touch and connection",
-    "category": "STANDARD",
-    "categories": [
-      "STANDARD",
-      "HER"
-    ],
+    "id": "plz-velvet-solstice",
+    "slug": "velvet-solstice",
+    "name": "Velvet Solstice",
+    "subtitle": "Dual-ended wave sculpture engineered with whisper-quiet low-frequency resonance",
+    "category": "LUX",
     "badge": "NEW LAUNCH",
-    "badgeType": "new",
-    "role": "kinky card game & intimate sensory play prompt deck",
-    "tagline": "Intimate conversation cards & sensory game prompts to elevate touch and connection.",
-    "priceINR": 499,
-    "originalINR": 799,
-    "price": 499,
-    "priceNumeric": 499,
-    "priceUSD": "$7.00",
-    "rating": 4.9,
-    "reviewsCount": 318,
-    "image": "/assets/plezzy-energy-journal-banner.png",
+    "role": "dual-ended wave sculpture & whisper-quiet low-frequency resonance",
+    "tagline": "Dual-ended wave sculpture engineered with whisper-quiet low-frequency resonance motors.",
+    "priceINR": 3799,
+    "originalINR": 4999,
+    "priceUSD": "$46.00",
+    "rating": 4.8,
+    "reviewsCount": 194,
+    "image": "/assets/products/custom-1793272920071-velvet-solstice-wand-jpg.jpg",
     "images": [
       {
-        "src": "/assets/plezzy-energy-journal-banner.png",
-        "label": "Deck Box & Artwork"
+        "src": "/assets/products/custom-1793272920071-velvet-solstice-wand-jpg.jpg",
+        "label": "Front Sculpture"
       }
     ],
     "shades": [
       {
-        "name": "standard deck",
-        "color": "#E85A71",
-        "desc": "52 curated cards",
+        "name": "amethyst aura",
+        "color": "#8B5CF6",
+        "desc": "deep velvety violet",
+        "badge": "signature"
+      },
+      {
+        "name": "obsidian noir",
+        "color": "#1E1B24",
+        "desc": "smoky matte shadow",
         "badge": "core"
       }
     ],
-    "desc1": "52 beautifully designed intimacy prompts, tactile challenges, and deep conversation starters designed to unlock fantasy, vulnerability, and playful passion between partners.",
-    "desc2": "Features 3 progressive levels of play: Warm Touch, Deep Truth, and Midnight Play.",
+    "categories": [
+      "LUX",
+      "HER"
+    ],
+    "desc1": "Velvet Solstice is an architectural dual-ended intimacy sculpture engineered for immersive resonance. Cast in medical hypoallergenic liquid silicone, it features calibrated dual core motors with whisper acoustic dampening.",
+    "desc2": "Features 10 harmonic frequency curves and hermetic magnetic charging.",
     "accordions": [
       {
-        "title": "Game Structure",
-        "content": "52 cards printed on linen-finish 350gsm cardstock with hot-stamped gold foil accents."
+        "title": "Benefits & Sensory Ritual",
+        "content": "Dual-ended acoustic resonance targets both broad contouring and pinpoint acupressure simultaneously."
       },
       {
-        "title": "Stealth Delivery",
-        "content": "Discreet packaging with neutral external shipping labels."
+        "title": "Application & Care",
+        "content": "Long press power button for 2 seconds. Clean with warm water and gentle foam cleanser."
+      },
+      {
+        "title": "Materials & Engineering Specs",
+        "content": "100% body-safe medical silicone. IPX7 waterproof. Dual motors <28dB. Magnetic USB rapid charging."
+      },
+      {
+        "title": "Stealth Delivery & 1-Year Guarantee",
+        "content": "Delivered in plain, unbranded protective packaging. Unconditional 1-year guarantee."
       }
     ],
-    "availability": "in_stock"
+    "availability": "in_stock",
+    "price": 3799,
+    "priceNumeric": 3799
   },
   {
     "id": "plz-cloud-nine",
@@ -729,18 +715,11 @@
     "name": "Cloud Nine",
     "subtitle": "Sculpted pearl-white curved wand with rippled contour tip & chrome base",
     "category": "STANDARD",
-    "categories": [
-      "STANDARD",
-      "HER"
-    ],
     "badge": "NEW LAUNCH",
-    "badgeType": "new",
     "role": "ergonomic curved silicone wand with rippled precision tip",
     "tagline": "Feather-light curved matte white silicone finished with sculpted contour ridges, effortless one-touch control, and a gleaming chrome base.",
     "priceINR": 1799,
     "originalINR": 2499,
-    "price": 1799,
-    "priceNumeric": 1799,
     "priceUSD": "$22.00",
     "rating": 4.9,
     "reviewsCount": 124,
@@ -779,6 +758,10 @@
         "badge": "Signature"
       }
     ],
+    "categories": [
+      "STANDARD",
+      "HER"
+    ],
     "desc1": "Meet Cloud Nine — an effortlessly sleek, gently curved wand crafted from velvety matte pearl-white silicone with a sculpted, rippled contour tip. Designed to feel balanced and intuitive in hand, its slender neck tapers into a comfortable rounded handle accented with a gleaming mirror-chrome base collar.",
     "desc2": "Keep things delightfully simple with a single raised one-touch button to power on and glide through multiple whisper-quiet intensity patterns. Splash-ready, body-safe, and rechargeable via its discreet base port, Cloud Nine elevates everyday solo or shared rituals without the clutter.",
     "accordions": [
@@ -799,7 +782,9 @@
         "content": "Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."
       }
     ],
-    "availability": "in_stock"
+    "availability": "in_stock",
+    "price": 1799,
+    "priceNumeric": 1799
   },
   {
     "id": "plz-pompom",
@@ -807,19 +792,11 @@
     "name": "PomPom",
     "subtitle": "Plush candy-pink faux-fur bunny tail vibrating plug with ribbed matte silicone",
     "category": "STANDARD",
-    "categories": [
-      "STANDARD",
-      "HER",
-      "COUPLES"
-    ],
     "badge": "NEW LAUNCH",
-    "badgeType": "new",
     "role": "vibrating faux-fur bunny tail plug for playful backdoor stimulation",
     "tagline": "Ultra-fluffy pastel pink bunny tail paired with a matte black ribbed silicone vibrating plug and flared comfort base.",
     "priceINR": 1699,
     "originalINR": 2399,
-    "price": 1699,
-    "priceNumeric": 1699,
     "priceUSD": "$20.00",
     "rating": 4.9,
     "reviewsCount": 96,
@@ -862,6 +839,11 @@
         "badge": "Signature"
       }
     ],
+    "categories": [
+      "STANDARD",
+      "HER",
+      "COUPLES"
+    ],
     "desc1": "Playful, plush, and unapologetically bold — PomPom pairs an irresistibly fluffy candy-pink faux-fur bunny tail with a silky matte-black silicone vibrating plug. Sculpted with a tapered, gently ribbed tip for smooth entry, a slender comfort neck, and a wide flared base for confident wear.",
     "desc2": "Activated with a discreet one-touch power button tucked into the matte base collar, PomPom delivers quiet, customizable vibrations to elevate solo nights, dress-up, or partner play. Pair generously with water-based lubricant for effortless glide.",
     "accordions": [
@@ -882,6 +864,8 @@
         "content": "Shipped in plain, unbranded discreet packaging with neutral billing. Includes a 1-year replacement guarantee."
       }
     ],
-    "availability": "in_stock"
+    "availability": "in_stock",
+    "price": 1699,
+    "priceNumeric": 1699
   }
 ]

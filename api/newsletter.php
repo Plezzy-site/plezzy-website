@@ -3,12 +3,10 @@
  * PLEZZY Newsletter & VIP Subscription API (Hostinger MySQL & Fallback)
  * Endpoints:
  *   POST /api/newsletter (Subscribe email, store in DB, send VIP welcome email)
- *   GET  /api/newsletter (Admin list & CSV export)
  */
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
-require_once __DIR__ . '/admin_auth.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 $pdo = PlezzyDB::getConnection();
@@ -185,50 +183,4 @@ if ($method === 'POST') {
         'emailSent' => $mailResult['success'],
         'deliveryMethod' => $mailResult['method'] ?? 'unknown'
     ], 200);
-}
-
-// ── 2. GET /api/newsletter (Admin List & CSV Export) ──────────────────────────
-if ($method === 'GET') {
-    requireAdminAuth();
-    $subscribers = [];
-    $isExport = isset($_GET['export']) && $_GET['export'] === 'csv';
-
-    if ($pdo) {
-        try {
-            $stmt = $pdo->query("SELECT * FROM newsletter_subscribers ORDER BY created_at DESC");
-            $rows = $stmt->fetchAll();
-            $subscribers = array_map(function($r) {
-                return [
-                    'id' => $r['id'],
-                    'email' => $r['email'],
-                    'status' => $r['status'],
-                    'discountCode' => $r['discount_code'],
-                    'createdAt' => $r['created_at'],
-                    'ip' => $r['ip_address']
-                ];
-            }, $rows);
-        } catch (Exception $e) {}
-    }
-
-    if (empty($subscribers)) {
-        $subscribers = PlezzyDB::readJson($subscribersFile, []);
-    }
-
-    if ($isExport) {
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="plezzy-newsletter-subscribers.csv"');
-        $out = fopen('php://output', 'w');
-        fputcsv($out, ['Email', 'Status', 'Discount Code', 'Subscribed Date', 'IP']);
-        foreach ($subscribers as $s) {
-            fputcsv($out, [$s['email'], $s['status'] ?? 'active', $s['discountCode'] ?? 'PLEZZY10', $s['createdAt'] ?? '', $s['ip'] ?? '']);
-        }
-        fclose($out);
-        exit();
-    }
-
-    PlezzyDB::json([
-        'success' => true,
-        'count' => count($subscribers),
-        'subscribers' => $subscribers
-    ]);
 }

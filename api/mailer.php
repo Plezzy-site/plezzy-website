@@ -124,7 +124,7 @@ class PlezzyMailer {
     }
 
     /**
-     * Diagnostics summary for setup.php (safe: contains no secrets)
+     * Diagnostics summary (safe: contains no secrets)
      */
     public static function getStatusSummary() {
         $health = self::readHealth();

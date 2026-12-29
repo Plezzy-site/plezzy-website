@@ -9,6 +9,9 @@ DirectoryIndex index.html
   RewriteRule ^data/.*\.json$ - [F,L]
   RewriteRule ^(database\.sql|\.env.*)$ - [F,L]
 
+  # The admin panel was removed: content changes are made in code only
+  RewriteRule ^(admin|api/(admin|admin_auth|customers|stats|upload|setup)(\.php)?)(/.*)?$ - [R=404,L]
+
   # 1. 301 Redirect any direct browser request for /index.html to clean root /
   RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html [NC]
   RewriteRule ^index\.html$ / [R=301,L]
@@ -20,19 +23,11 @@ DirectoryIndex index.html
   # ── HOSTINGER PHP REST API ROUTING ────────────────────────────
   RewriteRule ^api/products/?$ /api/products.php [QSA,L]
   RewriteRule ^api/products/([a-zA-Z0-9_-]+)/?$ /api/products.php?id=$1 [QSA,L]
-  RewriteRule ^api/orders/export/?$ /api/orders.php?export=csv [QSA,L]
-  RewriteRule ^api/orders/([a-zA-Z0-9_-]+)/status/?$ /api/orders.php?id=$1&action=status [QSA,L]
-  RewriteRule ^api/orders/([a-zA-Z0-9_-]+)/?$ /api/orders.php?id=$1 [QSA,L]
   RewriteRule ^api/orders/?$ /api/orders.php [QSA,L]
-  RewriteRule ^api/customers/?$ /api/customers.php [QSA,L]
-  RewriteRule ^api/admin/auth/?$ /api/admin_auth.php [QSA,L]
-  RewriteRule ^api/admin/stats/?$ /api/stats.php [QSA,L]
-  RewriteRule ^api/upload/?$ /api/upload.php [QSA,L]
   RewriteRule ^api/auth/otp/send/?$ /api/otp.php?action=send [QSA,L]
   RewriteRule ^api/auth/otp/verify/?$ /api/otp.php?action=verify [QSA,L]
   RewriteRule ^api/newsletter/?$ /api/newsletter.php [QSA,L]
   RewriteRule ^api/subscribe/?$ /api/newsletter.php [QSA,L]
-  RewriteRule ^api/setup/?$ /api/setup.php [QSA,L]
 
   # 3. Internally rewrite clean URL to the corresponding .html file
   RewriteCond %{REQUEST_FILENAME} !-d
