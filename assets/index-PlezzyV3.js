@@ -10342,6 +10342,165 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
   });
 }
 
+// ══ Expanding search bar: round button that opens into an outlined pill ══
+const PLZ_SEARCH_FILTERS = [["ALL", "All"], ["LUX", "Lux"], ["STANDARD", "Standard"]];
+function PlezzySearchBar({ open, setOpen, products, onSelect, playClick }) {
+  const slotRef = G.useRef(null), inputRef = G.useRef(null), toggleRef = G.useRef(null);
+  const [query, setQuery] = G.useState("");
+  const [hint, setHint] = G.useState("");
+  const [showFilters, setShowFilters] = G.useState(false);
+  const [category, setCategory] = G.useState("ALL");
+  const [sort, setSort] = G.useState("");
+  const [box, setBox] = G.useState({ x: 0, w: 320 });
+
+  // Open beside the logo when there is room, otherwise across the whole header row
+  const measure = () => {
+    const slot = slotRef.current, nav = slot && slot.closest("nav");
+    if (!nav) return;
+    const s = slot.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    const logo = nav.querySelector('[aria-label="plezzy homepage"]');
+    const room = (logo ? logo.getBoundingClientRect().left : n.left + n.width / 2) - s.left - 28;
+    setBox(room >= 300 ? { x: 0, w: Math.min(440, room) } : { x: 8 - s.left, w: document.documentElement.clientWidth - 16 });
+  };
+  const openBar = () => { measure(); setOpen(true); if (inputRef.current) inputRef.current.focus({ preventScroll: true }); };
+  const closeBar = (refocus) => {
+    setOpen(false);
+    if (inputRef.current) inputRef.current.blur();
+    if (refocus && toggleRef.current) toggleRef.current.focus({ preventScroll: true });
+  };
+
+  G.useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      const t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      // Only when the button is really on screen, not behind an entry screen or menu
+      const b = toggleRef.current && toggleRef.current.getBoundingClientRect();
+      const top = b && document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+      if (!top || !slotRef.current.contains(top)) return;
+      e.preventDefault();
+      openBar();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  G.useEffect(() => {
+    if (!open) { setQuery(""); setShowFilters(false); setCategory("ALL"); setSort(""); return; }
+    const outside = (e) => { if (slotRef.current && !slotRef.current.contains(e.target)) closeBar(false); };
+    window.addEventListener("resize", measure);
+    document.addEventListener("pointerdown", outside);
+    return () => { window.removeEventListener("resize", measure); document.removeEventListener("pointerdown", outside); };
+  }, [open]);
+
+  // Typed-out hint text
+  G.useEffect(() => {
+    if (!open || query) { setHint(""); return; }
+    const phrases = [window.matchMedia("(hover: hover)").matches ? "Type / to search" : "Search plezzy", "Try Rose Petal Touch"];
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setHint(phrases[0]); return; }
+    let p = 0, n = 0, dir = 1, timer;
+    const tick = () => {
+      n += dir;
+      setHint(phrases[p].slice(0, n));
+      let wait = dir > 0 ? 75 : 32;
+      if (dir > 0 && n >= phrases[p].length) { dir = -1; wait = 2400; }
+      else if (dir < 0 && n <= 0) { dir = 1; p = (p + 1) % phrases.length; wait = 350; }
+      timer = setTimeout(tick, wait);
+    };
+    timer = setTimeout(tick, 320);
+    return () => clearTimeout(timer);
+  }, [open, query]);
+
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const results = products.filter((p) => {
+    const text = `${p.name || ""} ${p.subtitle || ""} ${p.category || ""}`.toLowerCase();
+    return (category === "ALL" || p.category === category) && words.every((w) => text.includes(w));
+  });
+  if (sort) results.sort((a, b) => sort === "low" ? a.priceINR - b.priceINR : b.priceINR - a.priceINR);
+  const filtering = category !== "ALL" || sort !== "";
+  const tab = open ? 0 : -1;
+  const chip = (key, label, on, act) => v.jsx("button", { type: "button", className: "plz-search-chip", "aria-pressed": on, onClick: act, children: label }, key);
+
+  return v.jsx("div", {
+    ref: slotRef,
+    className: "plz-search" + (open ? " is-open" : ""),
+    style: { "--plz-x": box.x + "px", "--plz-w": box.w + "px" },
+    onKeyDown: (e) => { if (e.key === "Escape" && open) { e.stopPropagation(); closeBar(true); } },
+    children: v.jsxs("form", {
+      role: "search",
+      className: "plz-search-pill",
+      onSubmit: (e) => { e.preventDefault(); if ((query.trim() || filtering) && results[0]) onSelect(results[0]); },
+      children: [
+        v.jsxs("svg", {
+          className: "plz-search-dots", "aria-hidden": true, children: [
+            v.jsx("rect", { className: "plz-dot-a", width: "100%", height: "100%", rx: "22", pathLength: "100" }),
+            v.jsx("rect", { className: "plz-dot-b", x: "-8", y: "-8", rx: "30", pathLength: "100" })
+          ]
+        }),
+        v.jsx("button", {
+          ref: toggleRef, type: "button", className: "plz-search-toggle",
+          "aria-label": open ? "Close search" : "Search", "aria-expanded": open,
+          onClick: () => { playClick(); open ? closeBar(false) : openBar(); },
+          children: v.jsxs("svg", {
+            viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, children: [
+              v.jsx("circle", { cx: "11", cy: "11", r: "7" }),
+              v.jsx("line", { x1: "20", y1: "20", x2: "16.2", y2: "16.2" })
+            ]
+          })
+        }),
+        v.jsxs("div", {
+          className: "plz-search-field", children: [
+            v.jsx("input", {
+              ref: inputRef, type: "text", inputMode: "search", enterKeyHint: "search", autoComplete: "off", spellCheck: false,
+              "aria-label": "Search products", tabIndex: tab, value: query, onChange: (e) => setQuery(e.target.value)
+            }),
+            !query && v.jsx("span", { className: "plz-search-hint", "aria-hidden": true, children: hint })
+          ]
+        }),
+        v.jsx("button", {
+          type: "button", className: "plz-search-filter" + (filtering ? " has-filter" : ""), tabIndex: tab,
+          "aria-label": "Filter results", "aria-expanded": showFilters, onClick: () => setShowFilters(!showFilters),
+          children: v.jsxs("svg", {
+            viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", "aria-hidden": true, children: [
+              v.jsx("path", { d: "M2 5h12M19 5h3M2 12h3M10 12h12M2 19h12M19 19h3" }),
+              v.jsx("circle", { cx: "16.5", cy: "5", r: "2.3" }),
+              v.jsx("circle", { cx: "7.5", cy: "12", r: "2.3" }),
+              v.jsx("circle", { cx: "16.5", cy: "19", r: "2.3" })
+            ]
+          })
+        }),
+        open && v.jsxs("div", {
+          className: "plz-search-panel", children: [
+            showFilters && v.jsxs("div", {
+              className: "plz-search-chips", children: [
+                ...PLZ_SEARCH_FILTERS.map(([id, label]) => chip(id, label, category === id, () => setCategory(id))),
+                v.jsx("span", { className: "plz-search-split", "aria-hidden": true }, "split"),
+                chip("low", "Price: low", sort === "low", () => setSort(sort === "low" ? "" : "low")),
+                chip("high", "Price: high", sort === "high", () => setSort(sort === "high" ? "" : "high"))
+              ]
+            }),
+            v.jsx("p", { className: "plz-search-count", role: "status", children: results.length ? `${results.length} ${results.length === 1 ? "product" : "products"}` : "Nothing found. Try another word or filter." }),
+            v.jsx("div", {
+              className: "plz-search-results", children: results.map((p) => v.jsxs("button", {
+                type: "button", className: "plz-search-item", onClick: () => onSelect(p), children: [
+                  v.jsx("img", { src: p.image, alt: "", loading: "lazy" }),
+                  v.jsxs("span", {
+                    className: "plz-search-text", children: [
+                      v.jsx("strong", { children: p.name }),
+                      v.jsx("small", { children: p.subtitle })
+                    ]
+                  }),
+                  v.jsxs("span", { className: "plz-search-price", children: ["\u20B9", p.priceINR.toLocaleString("en-IN")] })
+                ]
+              }, p.id))
+            })
+          ]
+        })
+      ]
+    })
+  });
+}
+
 function _F() {
   const { selectedProductDetail: t, setSelectedProductDetail: setProd, addToCart: i, formatPrice: r, setActiveModal: a, setIsCartOpen: openCart, totalItemsCount: totCount, totalAmountINR, cart, removeFromCart: removeFromCartFn, updateQuantity: updateQuantityFn } = xi();
   const { playClickFeedback: s } = Pn();
@@ -10414,7 +10573,6 @@ function _F() {
     }
   }, [isMobileNavOpen, isNavClosing]);
   const [isSearchOpen, setIsSearchOpen] = G.useState(false);
-  const [searchQuery, setSearchQuery] = G.useState("");
   const [currency, setCurrency] = G.useState("INR");
   const [activeThumb, setActiveThumb] = G.useState(0);
   const [selectedColor, setSelectedColor] = G.useState("monet");
@@ -11409,8 +11567,6 @@ function _F() {
 
   const filteredReviews = activeReviewFilter === "All" ? reviews : reviews.filter(r => r.text.toLowerCase().includes(activeReviewFilter.toLowerCase()) || r.title.toLowerCase().includes(activeReviewFilter.toLowerCase()));
 
-  const filteredSearchProducts = searchQuery.trim() === "" ? prods : prods.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) || p.category.toLowerCase().includes(searchQuery.toLowerCase()));
-
   return v.jsxs("div", {
     className: "plezzy-app-container w-full min-h-screen bg-white text-[#0e0c12] font-sans antialiased selection:bg-[#f82793] selection:text-white transition-colors duration-300 pb-28", style: { fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif', backgroundColor: "#ffffff" }, children: [
 
@@ -11436,7 +11592,7 @@ function _F() {
 
               // Left Container: Three-Line Navigation Bar (All Devices) + Mobile Search Button
               v.jsxs("div", {
-                className: "flex items-center gap-2 sm:gap-3.5 z-10", children: [
+                className: "flex items-center gap-2 sm:gap-3.5 z-10" + (isSearchOpen ? " plz-search-slot-open" : ""), children: [
                   v.jsxs("button", {
                     onClick: handleOpenNav,
                     className: "plezzy-hamburger-btn text-[#0e0c12] flex flex-col justify-center items-start gap-[5px] cursor-pointer bg-transparent border-0 outline-none focus:outline-none",
@@ -11448,19 +11604,7 @@ function _F() {
                       v.jsx("span", { className: "plezzy-bar plezzy-bar-3" })
                     ]
                   }),
-                  // Mobile Search: Brought from right to left on mobile (< 768px / sm:hidden)
-                  v.jsx("button", {
-                    id: "plezzy-header-search-btn-mobile",
-                    onClick: () => { s(); setIsSearchOpen(!isSearchOpen) },
-                    className: "plezzy-header-search-btn plezzy-header-search-mobile flex sm:hidden items-center justify-center rounded-full transition-all focus:outline-none cursor-pointer",
-                    "aria-label": "Search",
-                    children: v.jsxs("svg", {
-                      width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round", children: [
-                        v.jsx("circle", { cx: "11", cy: "11", r: "8" }),
-                        v.jsx("line", { x1: "21", y1: "21", x2: "16.65", y2: "16.65" })
-                      ]
-                    })
-                  })
+                  v.jsx(PlezzySearchBar, { open: isSearchOpen, setOpen: setIsSearchOpen, products: prods, onSelect: handleSelectProduct, playClick: s })
                 ]
               }),
 
@@ -11761,39 +11905,6 @@ function _F() {
               })
 
             ]
-          }),
-
-          // Search Drawer (Crisp Light Editorial Style)
-          isSearchOpen && v.jsx("div", {
-            className: "w-full border-b p-4 sm:p-6 shadow-xl animate-in fade-in duration-150 relative z-30 plezzy-search-drawer", style: { backgroundColor: "rgba(255, 255, 255, 0.96)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", borderColor: "rgba(14, 12, 18, 0.1)", color: "#0e0c12" }, children:
-              v.jsxs("div", {
-                className: "max-w-3xl mx-auto space-y-4", children: [
-                  v.jsxs("div", {
-                    className: "flex items-center justify-between gap-3", children: [
-                      v.jsx("input", { type: "text", value: searchQuery, onChange: e => setSearchQuery(e.target.value), placeholder: "search essentials, textures, shades...", autoFocus: true, className: "flex-1 rounded-full px-5 py-2.5 text-xs focus:outline-none", style: { backgroundColor: "#faf8fb", color: "#0e0c12", border: "1px solid rgba(14, 12, 18, 0.16)" } }),
-                      v.jsx("button", { onClick: () => setIsSearchOpen(false), className: "text-xs font-bold uppercase tracking-wider cursor-pointer", style: { color: "#5a5662" }, children: "CLOSE" })
-                    ]
-                  }),
-                  v.jsx("div", {
-                    className: "grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 max-h-60 overflow-y-auto no-scrollbar", children:
-                      filteredSearchProducts.map(p => v.jsxs("button", {
-                        key: p.id, onClick: () => handleSelectProduct(p), className: "flex items-center gap-3 p-2.5 rounded-xl border hover:border-[#f82793] transition-all text-left cursor-pointer", style: { backgroundColor: "#faf8fb", borderColor: "rgba(14, 12, 18, 0.1)" }, children: [
-                          v.jsx("div", {
-                            style: { width: "48px", height: "48px", minWidth: "48px", minHeight: "48px", borderRadius: "8px", backgroundColor: "#ffffff", padding: "3px", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flexShrink: 0, border: "1px solid rgba(14, 12, 18, 0.08)" }, children:
-                              v.jsx("img", { src: p.image, alt: p.name, style: { width: "100%", height: "100%", objectFit: "contain" }, className: "editorial-bw-img" })
-                          }),
-                          v.jsxs("div", {
-                            className: "flex-1", children: [
-                              v.jsx("p", { className: "text-xs font-bold", style: { color: "#0e0c12" }, children: p.name }),
-                              v.jsx("p", { className: "text-[10px]", style: { color: "#67645e" }, children: p.subtitle }),
-                              v.jsxs("p", { className: "text-[11px] font-semibold", style: { color: "#f82793" }, children: ["\u20B9", p.priceINR.toLocaleString('en-IN')] })
-                            ]
-                          })
-                        ]
-                      }))
-                  })
-                ]
-              })
           }),
 
           // ══════════════════════════════════════════════════════════════
