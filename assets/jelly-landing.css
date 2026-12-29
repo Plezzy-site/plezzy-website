@@ -201,6 +201,13 @@
 .plezzy-reveal.is-shown {
   pointer-events: auto;
 }
+/* Own GPU layers while animating, so the browser moves them without repainting */
+.plezzy-reveal.is-revealing > * {
+  will-change: transform, opacity;
+}
+.plezzy-reveal.is-revealing .plezzy-reveal-shop-btn {
+  transition: none;
+}
 .plezzy-reveal-bunny {
   width: clamp(118px, min(20vw, 24vh), 204px);
   max-width: 100%;

@@ -18,6 +18,15 @@ const BITE_SPECS = [
   { center: new THREE.Vector3(-0.08, 0.74, 0.88), radius: 1.38, depth: 1.18, scallop: 0.072, phase: 0.9, pull: new THREE.Vector3(-0.06, 0.56, 0.82) }
 ];
 
+const clamp01 = (x) => Math.min(1, Math.max(0, x));
+// Zero velocity at both ends, so nothing ever starts or stops abruptly
+const smootherstep = (x) => {
+  const t = clamp01(x);
+  return t * t * t * (t * (t * 6 - 15) + 10);
+};
+// Frame-rate independent smoothing factor (same feel at 30, 60 and 120Hz)
+const damp = (rate, dt) => 1 - Math.exp(-rate * dt);
+
 function createStudioEnvironment(renderer) {
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
@@ -149,8 +158,25 @@ function createJellyGeometry(scaleMul = 1.0, segR = 112, segH = 48) {
   geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   geo.setIndex(indices);
-  geo.computeVertexNormals();
+  geo.userData.colCount = colCount;
+  computeSeamlessNormals(geo);
   return geo;
+}
+
+// The mesh wraps around and its first/last columns meet at the front of the jelly.
+// Averaging their normals removes the faint vertical crease there.
+function computeSeamlessNormals(geo) {
+  geo.computeVertexNormals();
+  const n = geo.attributes.normal.array;
+  const cols = geo.userData.colCount;
+  for (let a = 0; a < n.length; a += cols * 3) {
+    const b = a + (cols - 1) * 3;
+    const x = n[a] + n[b], y = n[a + 1] + n[b + 1], z = n[a + 2] + n[b + 2];
+    const len = Math.sqrt(x * x + y * y + z * z) || 1;
+    n[a] = n[b] = x / len;
+    n[a + 1] = n[b + 1] = y / len;
+    n[a + 2] = n[b + 2] = z / len;
+  }
 }
 
 function createScallopedPlateGeometry() {
@@ -421,8 +447,10 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     uMap: { value: null },
     uTime: { value: 0 },
     uWobble: { value: new THREE.Vector2(0, 0) },
-    uOpacity: { value: 1.0 }
+    uOpacity: { value: 0.0 }
   };
+  let logoOpacity = 0;
+  let logoOpacityTarget = 0;
 
   texLoader.load("/assets/plezzy-jelly-full-v7.png", (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -430,6 +458,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     tex.minFilter = THREE.LinearMipmapLinearFilter;
     tex.magFilter = THREE.LinearFilter;
     logoUniforms.uMap.value = tex;
+    logoOpacityTarget = 1; // fade in once loaded instead of popping
     if (onReady) onReady();
   });
 
@@ -529,6 +558,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
   const dropPositions = new Float32Array(dropCount * 3);
   const dropVelocities = [];
   const dropLife = new Float32Array(dropCount);
+  const dropAge = new Float32Array(dropCount);
   for (let i = 0; i < dropCount; i++) {
     dropPositions[i * 3 + 1] = -99;
     dropVelocities.push(new THREE.Vector3());
@@ -536,9 +566,12 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
   }
   const dropGeo = new THREE.BufferGeometry();
   dropGeo.setAttribute("position", new THREE.BufferAttribute(dropPositions, 3));
+  const dropColors = new Float32Array(dropCount * 4).fill(1); // alpha channel fades each droplet
+  dropGeo.setAttribute("color", new THREE.BufferAttribute(dropColors, 4));
   const dropMat = new THREE.PointsMaterial({
     map: createDropletTexture(),
     size: 0.24,
+    vertexColors: true,
     transparent: true,
     opacity: 0.9,
     depthWrite: false,
@@ -546,6 +579,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
   });
   const dropPoints = new THREE.Points(dropGeo, dropMat);
   dropPoints.renderOrder = 5;
+  dropPoints.frustumCulled = false;
   stageGroup.add(dropPoints);
 
   function spawnDroplets(origin, count, power = 1.0) {
@@ -563,10 +597,13 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
           Math.sin(ang) * spread * 1.1
         );
         dropLife[i] = 0.8 + Math.random() * 0.75;
+        dropAge[i] = 0;
+        dropColors[i * 4 + 3] = 0;
         spawned++;
       }
     }
     dropGeo.attributes.position.needsUpdate = true;
+    dropGeo.attributes.color.needsUpdate = true;
   }
 
   // 6. Detached Scooped Jelly Chunks (physical glossy spoonful blobs lifted off on each bite)
@@ -585,6 +622,13 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     envMapIntensity: 2.0,
     depthWrite: false
   });
+  // Invisible speck using the chunk material: compiles its shader up front so the
+  // first bite does not stall while the GPU program is built
+  const warmMesh = new THREE.Mesh(new THREE.SphereGeometry(0.001, 4, 3), chunkMat);
+  warmMesh.frustumCulled = false;
+  warmMesh.position.y = 0.4;
+  stageGroup.add(warmMesh);
+
   const detachedChunks = [];
   function createJellyChunkMesh(radiusX, radiusY, radiusZ) {
     const geo = new THREE.SphereGeometry(1, 20, 14);
@@ -608,14 +652,16 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
   function spawnScoopedChunk(origin, pullDir, sizeScale = 1.0) {
     const mesh = createJellyChunkMesh(0.28 * sizeScale, 0.21 * sizeScale, 0.24 * sizeScale);
     mesh.position.copy(origin).multiplyScalar(0.88);
+    mesh.scale.setScalar(0.001);
+    mesh.material.opacity = 0;
     stageGroup.add(mesh);
     detachedChunks.push({
       mesh,
       vel: new THREE.Vector3(pullDir.x * 1.45, 1.55 + sizeScale * 0.45, pullDir.z * 1.15),
       rotVel: new THREE.Vector3((Math.random() - 0.5) * 4.5, (Math.random() - 0.5) * 4.0, (Math.random() - 0.5) * 4.5),
-      life: 0.78,
-      maxLife: 0.78,
-      baseScale: 1.0
+      life: 0.95,
+      maxLife: 0.95,
+      wobblePhase: Math.random() * Math.PI * 2
     });
   }
 
@@ -642,7 +688,8 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     if (!plan) return;
     plan.forEach((p, idx) => {
       const mesh = createJellyChunkMesh(p.size[0], p.size[1], p.size[2]);
-      mesh.material.opacity = 0.88;
+      mesh.material.opacity = 0;
+      mesh.scale.setScalar(0.001);
       mesh.position.set(
         origin.x * 0.8 + (Math.random() - 0.5) * 0.18,
         Math.max(0.28, origin.y * 0.65),
@@ -656,17 +703,20 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
         velY: 0.9 + idx * 0.25,
         landed: false,
         baseOpacity: 0.88,
-        wobblePhase: Math.random() * Math.PI * 2,
-        wobbleAmp: 0.16
+        age: 0,
+        squash: 0,
+        squashVel: 0
       });
     });
   }
 
   let biteGlossImpulse = 0;
+  let biteGloss = 0; // smoothed value actually rendered
 
-  // Carve crisp, deep, scalloped spoon-scoop cavities directly into jelly vertices
-  function applyBites(biteCount) {
-    const applyToGeo = (geo, baseArr, isInner) => {
+  // Carve crisp, deep, scalloped spoon-scoop cavities into a copy of the jelly shape.
+  // Returns the finished shape; the frame loop then eases the live mesh towards it.
+  function computeBiteStage(biteCount) {
+    const buildShape = (geo, baseArr, isInner) => {
       const pos = geo.attributes.position;
       const col = geo.attributes.color;
       const s = isInner ? 0.90 : 1.0;
@@ -764,13 +814,58 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
         pos.setXYZ(i, bx, by, bz);
         if (col) col.setXYZ(i, cr, cg, cb);
       }
-      pos.needsUpdate = true;
-      if (col) col.needsUpdate = true;
-      geo.computeVertexNormals();
+      computeSeamlessNormals(geo);
+      return [pos.array, geo.attributes.normal.array, col.array];
     };
 
-    applyToGeo(outerGeo, outerBasePos, false);
-    applyToGeo(innerGeo, innerBasePos, true);
+    return [
+      buildShape(outerGeo.clone(), outerBasePos, false),
+      buildShape(innerGeo.clone(), innerBasePos, true)
+    ];
+  }
+
+  const biteStages = [];
+  function getBiteStage(n) {
+    if (!biteStages[n]) biteStages[n] = computeBiteStage(n);
+    return biteStages[n];
+  }
+  // Prepare all four shapes one by one while idle, so a tap never waits on the maths
+  let warmTimer = null;
+  (function warmStage(n) {
+    if (n > BITE_SPECS.length) return;
+    warmTimer = setTimeout(() => {
+      getBiteStage(n);
+      warmStage(n + 1);
+    }, 120);
+  })(1);
+
+  const liveShapes = [outerGeo, innerGeo].map((geo) =>
+    ["position", "normal", "color"].map((name) => geo.attributes[name].setUsage(THREE.DynamicDrawUsage))
+  );
+  const MORPH_SECONDS = 0.46;
+  let morph = null;
+
+  function morphToBite(n) {
+    // Start from whatever is on screen right now, even part-way through a previous bite
+    morph = {
+      t: 0,
+      from: liveShapes.map((attrs) => attrs.map((a) => a.array.slice())),
+      to: getBiteStage(n)
+    };
+  }
+
+  function updateMorph(dt) {
+    if (!morph) return;
+    morph.t = Math.min(1, morph.t + dt / MORPH_SECONDS);
+    const k = smootherstep(morph.t);
+    liveShapes.forEach((attrs, g) => attrs.forEach((attr, a) => {
+      const out = attr.array;
+      const from = morph.from[g][a];
+      const to = morph.to[g][a];
+      for (let i = 0; i < out.length; i++) out[i] = from[i] + (to[i] - from[i]) * k;
+      attr.needsUpdate = true;
+    }));
+    if (morph.t >= 1) morph = null;
   }
 
   // Spring physics state for realistic elastic gelatin jiggle
@@ -786,11 +881,14 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
   let isAnimating = false;
   let dissolveProgress = 0;
   let hoverOverJelly = false;
+  let revealNotified = false;
   let pointerNDC = new THREE.Vector2(0, 0);
+  const pointerSmooth = new THREE.Vector2(0, 0);
   const raycaster = new THREE.Raycaster();
   const clock = new THREE.Clock();
   let rafId = null;
   let lastTime = 0;
+  let crumbFade = 1;
 
   // Hit-test generous jelly dome sphere so clicking feels snappy & natural
   const hitMesh = new THREE.Mesh(
@@ -800,11 +898,60 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
   hitMesh.position.y = 0.74;
   jellyPivot.add(hitMesh);
 
+  // Impulses are fed into the springs over a few frames rather than all at once
+  const pendingKick = { y: 0, x: 0, z: 0, twist: 0 };
   function kickJiggle(sy, wx, wz, twist = 0.14) {
-    spring.velY += sy;
-    spring.velX += wx;
-    spring.velZ += wz;
-    spring.velTwist += twist;
+    pendingKick.y += sy;
+    pendingKick.x += wx;
+    pendingKick.z += wz;
+    pendingKick.twist += twist;
+  }
+
+  // Small fixed-size steps keep the wobble identical and stable at any frame rate
+  function stepSprings(dt) {
+    const steps = Math.max(1, Math.ceil(dt * 240));
+    const h = dt / steps;
+    const feed = damp(30, h);
+    for (let i = 0; i < steps; i++) {
+      const ky = pendingKick.y * feed, kx = pendingKick.x * feed;
+      const kz = pendingKick.z * feed, kt = pendingKick.twist * feed;
+      pendingKick.y -= ky;
+      pendingKick.x -= kx;
+      pendingKick.z -= kz;
+      pendingKick.twist -= kt;
+
+      spring.velY += ky + (-105 * spring.squashY - 7.0 * spring.velY) * h;
+      spring.squashY += spring.velY * h;
+      spring.velX += kx + (-76 * spring.wobbleX - 5.6 * spring.velX) * h;
+      spring.wobbleX += spring.velX * h;
+      spring.velZ += kz + (-76 * spring.wobbleZ - 5.6 * spring.velZ) * h;
+      spring.wobbleZ += spring.velZ * h;
+      spring.velTwist += kt + (-70 * spring.twist - 6.0 * spring.velTwist) * h;
+      spring.twist += spring.velTwist * h;
+
+      plateCrumbs.forEach((c) => {
+        c.squashVel += (-420 * c.squash - 9 * c.squashVel) * h;
+        c.squash += c.squashVel * h;
+      });
+    }
+  }
+
+  // If the device cannot keep up, render slightly fewer pixels instead of dropping frames
+  let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  let slowTime = 0;
+  let slowFrames = 0;
+  function tunePixelRatio(rawDt) {
+    if (rawDt > 0.25 || document.hidden) return; // returning from a background tab
+    slowTime += rawDt;
+    if (++slowFrames < 45) return;
+    const average = slowTime / slowFrames;
+    slowTime = 0;
+    slowFrames = 0;
+    const floor = Math.min(pixelRatio, 1.25);
+    if (average > 1 / 45 && pixelRatio > floor && !morph && !isDissolving) {
+      pixelRatio = Math.max(floor, pixelRatio * 0.8);
+      renderer.setPixelRatio(pixelRatio);
+    }
   }
 
   function getCameraRest() {
@@ -877,6 +1024,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
   }
 
   let baseGlossOpacity = 0.16;
+  let glossOpacity = 0.16;
 
   function triggerBite(clientX, clientY) {
     if (isAnimating || isDissolving || isDissolved || biteCount >= 4) return false;
@@ -889,12 +1037,12 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
 
     // Slight scoop lead-in matching the spoon dip animation
     setTimeout(() => {
-      applyBites(current);
+      morphToBite(current);
       biteGlossImpulse = 1.0;
 
       // Subtle quiver ripple on any jelly crumbs already resting on the plate
       plateCrumbs.forEach(c => {
-        c.wobbleAmp = 0.24;
+        c.squashVel += 2.6;
       });
 
       if (current === 1) {
@@ -916,7 +1064,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
         spawnPlateCrumbs(3, spec.center);
         // Crown is largely eaten away on bite 3: dim floating crown sheen & expose logo slightly
         baseGlossOpacity = 0.035;
-        logoUniforms.uOpacity.value = 0.84;
+        logoOpacityTarget = 0.84;
       } else if (current === 4) {
         kickJiggle(-4.8, -2.75, 2.05, 0.46);
         spawnDroplets(new THREE.Vector3(0, 0.65, 0.4), 30, 1.32);
@@ -932,7 +1080,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
       setTimeout(() => {
         if (current < 4) isAnimating = false;
       }, 540);
-    }, 150);
+    }, 110);
 
     return true;
   }
@@ -952,30 +1100,21 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
   function animate() {
     rafId = requestAnimationFrame(animate);
     const elapsed = clock.getElapsedTime();
-    const dt = Math.min(0.033, Math.max(0.001, elapsed - lastTime || 0.016));
+    const rawDt = elapsed - lastTime || 0.016;
+    const dt = Math.min(0.05, Math.max(0.001, rawDt));
     lastTime = elapsed;
+    tunePixelRatio(rawDt);
 
-    // Damped harmonic spring integration for realistic soft gelatin wobble
-    const kY = 128, dY = 7.2;
-    const kXZ = 92, dXZ = 5.6;
-    const kT = 84, dT = 6.2;
+    stepSprings(dt);
+    updateMorph(dt);
+    pointerSmooth.lerp(pointerNDC, damp(5, dt));
 
-    spring.velY += (-kY * spring.squashY - dY * spring.velY) * dt;
-    spring.squashY += spring.velY * dt;
-
-    spring.velX += (-kXZ * spring.wobbleX - dXZ * spring.velX) * dt;
-    spring.wobbleX += spring.velX * dt;
-
-    spring.velZ += (-kXZ * spring.wobbleZ - dXZ * spring.velZ) * dt;
-    spring.wobbleZ += spring.velZ * dt;
-
-    spring.velTwist += (-kT * spring.twist - dT * spring.velTwist) * dt;
-    spring.twist += spring.velTwist * dt;
-
-    // Decay glossy fresh-bite specular flash
-    if (biteGlossImpulse > 0) {
-      biteGlossImpulse = Math.max(0, biteGlossImpulse - dt * 2.2);
-    }
+    // Fresh-bite specular flash: eases up, then decays
+    biteGlossImpulse *= Math.exp(-3.2 * dt);
+    biteGloss += (biteGlossImpulse - biteGloss) * damp(14, dt);
+    glossOpacity += (baseGlossOpacity - glossOpacity) * damp(6, dt);
+    logoOpacity += (logoOpacityTarget - logoOpacity) * damp(5, dt);
+    logoUniforms.uOpacity.value = logoOpacity;
 
     // Gentle living idle breathing shimmer
     const idleY = Math.sin(elapsed * 1.9) * 0.012;
@@ -986,53 +1125,56 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
 
     // Smooth 4th-click dissolve / melt transition
     if (isDissolving && !isDissolved) {
-      dissolveProgress = Math.min(1, dissolveProgress + dt * 0.82);
-      const ease = 1 - Math.pow(1 - dissolveProgress, 2.4);
-      const fade = Math.max(0, 1 - ease);
-      const plateFade = Math.max(0, 1 - Math.pow(Math.max(0, (dissolveProgress - 0.18) / 0.82), 1.6));
+      dissolveProgress = Math.min(1, dissolveProgress + dt / 1.7);
+      const melt = smootherstep(dissolveProgress);
+      const fade = 1 - smootherstep(dissolveProgress / 0.88);
+      const plateFade = 1 - smootherstep((dissolveProgress - 0.15) / 0.85);
 
       outerMat.opacity = 0.66 * fade;
-      outerMat.emissiveIntensity = (0.22 + biteGlossImpulse * 0.14) * fade;
+      outerMat.emissiveIntensity = (0.22 + biteGloss * 0.18) * fade;
       innerMat.opacity = 0.68 * fade;
       innerMat.emissiveIntensity = 0.42 * fade;
-      glossMat.opacity = baseGlossOpacity * fade;
-      logoUniforms.uOpacity.value = 0.84 * Math.max(0, 1 - ease * 1.35);
+      glossMat.opacity = glossOpacity * fade;
+      logoUniforms.uOpacity.value = logoOpacity * (1 - smootherstep(dissolveProgress / 0.62));
 
       plateMat.opacity = 0.54 * plateFade;
       plateMat.emissiveIntensity = 0.10 * plateFade;
       plateRimMat.opacity = 0.34 * plateFade;
       shadowMat.opacity = 0.92 * plateFade;
 
-      plateCrumbs.forEach(c => {
-        c.mesh.material.opacity = c.baseOpacity * plateFade;
-      });
+      crumbFade = plateFade;
 
       // Melt gracefully downward while softening outward
-      sy *= Math.max(0.18, 1 - ease * 0.82);
-      sxz *= 1 + ease * 0.14;
-      stageGroup.position.y = -0.18 - ease * 0.28;
+      sy *= 1 - melt * 0.82;
+      sxz *= 1 + melt * 0.14;
+      stageGroup.position.y = -0.18 - melt * 0.28;
 
+      // Hand over while the last of the jelly is still fading, so the logo grows out of it
+      if (dissolveProgress >= 0.6 && !revealNotified) {
+        revealNotified = true;
+        if (onDissolveComplete) onDissolveComplete();
+      }
       if (dissolveProgress >= 1) {
         isDissolved = true;
         stageGroup.visible = false;
-        if (onDissolveComplete) onDissolveComplete();
       }
     } else {
       // Fresh bite wet shimmer pulse
-      outerMat.emissiveIntensity = 0.22 + biteGlossImpulse * 0.18;
-      glossMat.opacity = baseGlossOpacity;
+      outerMat.emissiveIntensity = 0.22 + biteGloss * 0.18;
+      glossMat.opacity = glossOpacity;
     }
 
     jellyPivot.scale.set(sxz, sy, sxz);
-    jellyPivot.rotation.set(spring.wobbleZ * 0.20 + idleTilt, spring.twist * 0.35 + pointerNDC.x * 0.06, spring.wobbleX * 0.20);
+    jellyPivot.rotation.set(spring.wobbleZ * 0.20 + idleTilt, spring.twist * 0.35 + pointerSmooth.x * 0.06, spring.wobbleX * 0.20);
 
     // Subtle cursor-driven camera parallax for real 3D depth
     const rest = getCameraRest();
-    const targetCamX = pointerNDC.x * 0.28;
-    const targetCamY = rest.y + pointerNDC.y * 0.14;
-    camera.position.x += (targetCamX - camera.position.x) * 0.045;
-    camera.position.y += (targetCamY - camera.position.y) * 0.045;
-    camera.position.z += (rest.z - camera.position.z) * 0.045;
+    const targetCamX = pointerSmooth.x * 0.28;
+    const targetCamY = rest.y + pointerSmooth.y * 0.14;
+    const camEase = damp(4, dt);
+    camera.position.x += (targetCamX - camera.position.x) * camEase;
+    camera.position.y += (targetCamY - camera.position.y) * camEase;
+    camera.position.z += (rest.z - camera.position.z) * camEase;
     camera.lookAt(0, rest.lookY, 0);
 
     // Update logo refraction uniforms
@@ -1059,29 +1201,33 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
       ch.mesh.rotation.z += ch.rotVel.z * dt;
 
       const t = ch.life / ch.maxLife;
-      const wobble = 1 + Math.sin(elapsed * 22 + i) * 0.08 * t;
-      ch.mesh.scale.set(wobble, 1 / wobble, wobble);
-      ch.mesh.material.opacity = 0.88 * Math.min(1, t * 1.45);
+      const age = ch.maxLife - ch.life;
+      const grow = smootherstep(age / 0.2) * (0.6 + 0.4 * smootherstep(t / 0.6));
+      const wobble = 1 + Math.sin(age * 16 + ch.wobblePhase) * 0.07 * t;
+      ch.mesh.scale.set(grow * wobble, grow / wobble, grow * wobble);
+      ch.mesh.material.opacity = 0.88 * smootherstep(age / 0.14) * smootherstep(t / 0.65);
     }
 
     // Update glistening jelly crumbs dropping & jiggling on the plate
     for (let i = 0; i < plateCrumbs.length; i++) {
       const c = plateCrumbs[i];
+      c.age += dt;
+      const slide = damp(6.5, dt);
+      c.mesh.position.x += (c.target.x - c.mesh.position.x) * slide;
+      c.mesh.position.z += (c.target.z - c.mesh.position.z) * slide;
       if (!c.landed) {
-        c.mesh.position.x += (c.target.x - c.mesh.position.x) * Math.min(1, dt * 6.5);
-        c.mesh.position.z += (c.target.z - c.mesh.position.z) * Math.min(1, dt * 6.5);
         c.mesh.position.y += c.velY * dt;
         c.velY -= 6.8 * dt;
         if (c.mesh.position.y <= c.target.y) {
           c.mesh.position.y = c.target.y;
           c.landed = true;
-          c.wobbleAmp = 0.28;
+          c.squashVel += 4.2; // flatten softly on landing, then settle
         }
-      } else if (c.wobbleAmp > 0.002) {
-        c.wobbleAmp *= Math.pow(0.08, dt);
-        const w = 1 + Math.sin(elapsed * 26 + c.wobblePhase) * c.wobbleAmp;
-        c.mesh.scale.set(w, 1 / w, w);
       }
+      const grow = smootherstep(c.age / 0.22);
+      const w = 1 + c.squash;
+      c.mesh.scale.set(grow * w, grow / w, grow * w);
+      c.mesh.material.opacity = c.baseOpacity * grow * crumbFade;
     }
 
     // Update glistening droplets
@@ -1090,6 +1236,8 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
       if (dropLife[i] > 0) {
         anyDrop = true;
         dropLife[i] -= dt;
+        dropAge[i] += dt;
+        dropColors[i * 4 + 3] = smootherstep(dropAge[i] / 0.12) * smootherstep(dropLife[i] / 0.45);
         dropPositions[i * 3] += dropVelocities[i].x * dt;
         dropPositions[i * 3 + 1] += dropVelocities[i].y * dt;
         dropPositions[i * 3 + 2] += dropVelocities[i].z * dt;
@@ -1097,9 +1245,18 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
         if (dropLife[i] <= 0) dropPositions[i * 3 + 1] = -99;
       }
     }
-    if (anyDrop) dropGeo.attributes.position.needsUpdate = true;
+    if (anyDrop) {
+      dropGeo.attributes.position.needsUpdate = true;
+      dropGeo.attributes.color.needsUpdate = true;
+    }
 
     renderer.render(scene, camera);
+
+    // Nothing left to draw: free the GPU for the logo reveal
+    if (isDissolved) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
   }
   animate();
 
@@ -1114,6 +1271,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     },
     destroy: () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
+      clearTimeout(warmTimer);
       window.removeEventListener("resize", resize);
       canvas.removeEventListener("pointermove", handlePointerMove);
       canvas.removeEventListener("pointerdown", handlePointerDown);

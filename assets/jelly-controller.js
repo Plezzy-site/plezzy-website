@@ -4,7 +4,7 @@
  * strict 4-click bite guard, GSAP brand reveal, Shop Now button,
  * and strict 21+ age verification gate (Confirm -> enter, Cancel -> block & exit).
  */
-import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261229_jelly_v7";
+import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261229_jelly_v8";
 import { playJellyBiteSound, unlockJellyAudio } from "./jelly-audio.js?v=20261229_jelly_v3";
 
 const AGE_VERIFIED_KEY = "plezzy_age_verified_21";
@@ -201,14 +201,17 @@ function isAgeVerified() {
       spoonVisible = false;
     };
 
-    const spoonTick = () => {
+    let spoonLast = performance.now();
+    const spoonTick = (now = performance.now()) => {
+      const follow = 1 - Math.exp(-26 * Math.min(0.05, Math.max(0, now - spoonLast) / 1000));
+      spoonLast = now;
       if (finished) {
         spoonRaf = null;
         return;
       }
       if (!spoonPaused && !modalOpen) {
-        cx += (tx - cx) * 0.42;
-        cy += (ty - cy) * 0.42;
+        cx += (tx - cx) * follow;
+        cy += (ty - cy) * follow;
         spoonEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
       }
       spoonRaf = requestAnimationFrame(spoonTick);
@@ -379,17 +382,19 @@ function isAgeVerified() {
     if (mobileSpoon) mobileSpoon.classList.add("hidden");
     if (landingShopBtn) landingShopBtn.classList.add("is-retired");
     if (canvas) canvas.style.pointerEvents = "none";
-    if (revealEl) revealEl.classList.add("is-shown");
+    // is-revealing pauses the button's own CSS transitions so they don't fight the reveal
+    if (revealEl) revealEl.classList.add("is-shown", "is-revealing");
+    const endReveal = () => revealEl && revealEl.classList.remove("is-revealing");
 
     const gsap = window.gsap;
     if (gsap) {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.to(revealGlow, { opacity: 1, scale: 1.06, duration: 1.25, ease: "sine.out" }, 0)
-        .to(revealBunny, { opacity: 1, y: 0, scale: 1, duration: 1.05 }, 0.35)
-        .to(revealWordmark, { opacity: 1, y: 0, scale: 1, duration: 1.0 }, 0.85)
-        .to(revealSoon, { opacity: 1, y: 0, duration: 0.9 }, 1.38);
+      const tl = gsap.timeline({ defaults: { ease: "sine.inOut" }, onComplete: endReveal });
+      tl.to(revealGlow, { opacity: 1, scale: 1.06, duration: 1.6 }, 0)
+        .to(revealBunny, { opacity: 1, y: 0, scale: 1, duration: 1.2 }, 0.2)
+        .to(revealWordmark, { opacity: 1, y: 0, scale: 1, duration: 1.15 }, 0.55)
+        .to(revealSoon, { opacity: 1, y: 0, duration: 1.05 }, 0.95);
       if (revealShopBtn) {
-        tl.to(revealShopBtn, { opacity: 1, y: 0, scale: 1, duration: 0.85 }, 1.72);
+        tl.to(revealShopBtn, { opacity: 1, y: 0, scale: 1, duration: 1.05 }, 1.25);
       }
     } else {
       setTimeout(() => {
@@ -417,6 +422,7 @@ function isAgeVerified() {
           revealShopBtn.style.transition = "opacity 0.85s ease, transform 0.85s cubic-bezier(0.22,1,0.36,1)";
           revealShopBtn.style.opacity = "1";
           revealShopBtn.style.transform = "translateY(0) scale(1)";
+          endReveal();
         }, 1720);
       }
     }
