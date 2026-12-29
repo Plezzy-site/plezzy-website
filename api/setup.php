@@ -56,7 +56,12 @@ function saveLocalConfigSettings($settings) {
         }
     }
 
-    return @file_put_contents(__DIR__ . '/mail.local.php', implode("\n", $lines) . "\n");
+    $file = __DIR__ . '/mail.local.php';
+    $written = @file_put_contents($file, implode("\n", $lines) . "\n", LOCK_EX);
+    if ($written !== false && function_exists('opcache_invalidate')) {
+        @opcache_invalidate($file, true); // use the new settings on the very next request
+    }
+    return $written;
 }
 
 function getCurrentSettingsSnapshot() {
@@ -108,23 +113,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'save_
             PDO::MYSQL_ATTR_MULTI_STATEMENTS => true,
         ]);
 
+        // Create the tables only in an empty database. database.sql also resets every
+        // product to its original price, stock and text, so never run it on a live store.
+        $hasTables = (bool) $testPdo->query("SHOW TABLES")->fetchColumn();
+        $sqlFile = __DIR__ . '/../database.sql';
+        if (!$hasTables && file_exists($sqlFile)) {
+            $testPdo->exec(file_get_contents($sqlFile));
+        }
+
         $snap = getCurrentSettingsSnapshot();
         $snap['DB_HOST'] = $newHost;
         $snap['DB_NAME'] = $newName;
         $snap['DB_USER'] = $newUser;
         $snap['DB_PASS'] = $newPass;
         $snap['DB_PORT'] = $newPort;
-        saveLocalConfigSettings($snap);
 
-        $sqlFile = __DIR__ . '/../database.sql';
-        if (file_exists($sqlFile)) {
-            $testPdo->exec(file_get_contents($sqlFile));
+        if (saveLocalConfigSettings($snap) !== false) {
+            // Reload so the status below is checked with the settings just saved
+            header('Location: ?saved=db', true, 303);
+            exit();
         }
-
-        $msg = "MySQL connected and saved safely to mail.local.php!";
-        $msgType = "success";
+        $msg = "The database accepted these details, but the server could not save them. Check that the api folder is writable.";
+        $msgType = "error";
     } catch (Exception $e) {
-        $msg = "Database connection failed: " . htmlspecialchars($e->getMessage());
+        $msg = "Nothing was saved. The database refused these details: " . htmlspecialchars($e->getMessage());
         $msgType = "error";
     }
 }
@@ -243,6 +255,13 @@ try {
     }
 } catch (Exception $e) {
     $errorNotice = $e->getMessage();
+}
+
+if (($_GET['saved'] ?? '') === 'db' && $msg === '') {
+    $msg = $isConnected
+        ? "Database details saved. The store is connected."
+        : "Database details were saved, but the store could not connect. Enter the details again below.";
+    $msgType = $isConnected ? "success" : "error";
 }
 
 $mailSummary = PlezzyMailer::getStatusSummary();
@@ -533,6 +552,40 @@ foreach ($spfRecords as $rec) {
     <?php else: ?>
       <div style="font-size:12px;color:#be123c;"><?php echo htmlspecialchars($errorNotice); ?></div>
     <?php endif; ?>
+
+    <hr style="border:none;border-top:1px solid #e5e2ea;margin:14px 0;">
+    <p style="font-size:12.5px;color:#555;line-height:1.5;margin-bottom:13px;">
+      After changing the database password in Hostinger, enter the new one here. It is tested first and saved only if it works.
+      Your products, orders and customers are not changed.
+    </p>
+    <form method="POST" action="">
+      <input type="hidden" name="action" value="save_db_config">
+      <div class="form-group">
+        <label for="db_pass">New Database Password</label>
+        <input type="password" id="db_pass" name="db_pass" value="" autocomplete="new-password" required>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="db_name">Database Name</label>
+          <input type="text" id="db_name" name="db_name" value="<?php echo htmlspecialchars(DB_NAME); ?>" autocomplete="off" required>
+        </div>
+        <div class="form-group">
+          <label for="db_user">Database User</label>
+          <input type="text" id="db_user" name="db_user" value="<?php echo htmlspecialchars(DB_USER); ?>" autocomplete="off" required>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="db_host">Host</label>
+          <input type="text" id="db_host" name="db_host" value="<?php echo htmlspecialchars(DB_HOST); ?>" autocomplete="off" required>
+        </div>
+        <div class="form-group">
+          <label for="db_port">Port</label>
+          <input type="number" id="db_port" name="db_port" value="<?php echo htmlspecialchars((string) DB_PORT); ?>" required>
+        </div>
+      </div>
+      <button type="submit" class="btn-secondary">Test and Save Database Password</button>
+    </form>
   </div>
 </div>
 </body>
