@@ -191,6 +191,7 @@
   justify-content: center;
   text-align: center;
   pointer-events: none;
+  overflow: visible;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
@@ -209,7 +210,6 @@
   object-fit: contain;
   opacity: 0;
   transform: translateY(18px) scale(0.95);
-  filter: drop-shadow(0 8px 28px rgba(176, 86, 134, 0.28));
 }
 .plezzy-reveal-wordmark {
   width: clamp(200px, min(31vw, 40vh), 358px);

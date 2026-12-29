@@ -4,7 +4,7 @@
  * strict 4-click bite guard, GSAP brand reveal, Shop Now button,
  * and strict 21+ age verification gate (Confirm -> enter, Cancel -> block & exit).
  */
-import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261229_jelly_v6";
+import { initPlezzyJellyScene } from "./jelly-scene.js?v=20261229_jelly_v7";
 import { playJellyBiteSound, unlockJellyAudio } from "./jelly-audio.js?v=20261229_jelly_v3";
 
 const AGE_VERIFIED_KEY = "plezzy_age_verified_21";

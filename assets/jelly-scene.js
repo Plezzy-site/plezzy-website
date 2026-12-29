@@ -424,7 +424,7 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     uOpacity: { value: 1.0 }
   };
 
-  texLoader.load("/assets/jelly-logo-full.png?v=20261229_jelly_v3", (tex) => {
+  texLoader.load("/assets/plezzy-jelly-full-v7.png", (tex) => {
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
     tex.minFilter = THREE.LinearMipmapLinearFilter;
