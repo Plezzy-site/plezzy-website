@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="/assets/Swiss-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/index-eZDzgBVB.css" as="style">
-  <link rel="preload" href="/assets/plezzy-custom.css?v=20261228_clean_land_v134" as="style">
+  <link rel="preload" href="/assets/plezzy-custom.css?v=20261229_ui_v136" as="style">
   <link rel="modulepreload" href="/assets/index-PlezzyV3.js?v=20261228_clean_land_v134">
 
   <!-- Non-Blocking Google Fonts -->
@@ -54,8 +54,8 @@
   </noscript>
 
   <link rel="stylesheet" crossorigin href="/assets/index-eZDzgBVB.css">
-  <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261228_clean_land_v134">
-  <link rel="stylesheet" href="/assets/jelly-landing.css?v=20261229_jelly_v4">
+  <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261229_ui_v136">
+  <link rel="stylesheet" href="/assets/jelly-landing.css?v=20261229_jelly_v5">
   <script src="/assets/plezzy-wasm-loader.js" defer></script>
   <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261228_clean_land_v134"></script>
 
@@ -88,11 +88,57 @@
     <!-- Soft Luminous Glow Behind Final Brand Reveal -->
     <div id="plezzy-reveal-glow" class="plezzy-reveal-glow" aria-hidden="true"></div>
 
-    <!-- Exact Final Brand Reveal: Bunny Logo + PLEZZY Wordmark + COMING SOON -->
+    <!-- Exact Final Brand Reveal: Bunny Logo + PLEZZY Wordmark + COMING SOON + SHOP NOW -->
     <div id="plezzy-reveal" class="plezzy-reveal" aria-live="polite">
-      <img id="plezzy-reveal-bunny" class="plezzy-reveal-bunny" src="/assets/jelly-logo-bunny.png?v=20261229_jelly_v3" alt="PLEZZY bunny logo" />
-      <img id="plezzy-reveal-wordmark" class="plezzy-reveal-wordmark" src="/assets/jelly-logo-wordmark.png?v=20261229_jelly_v3" alt="PLEZZY" />
+      <img id="plezzy-reveal-bunny" class="plezzy-reveal-bunny" src="/assets/jelly-logo-bunny.png?v=20261229_jelly_v5" alt="PLEZZY bunny logo" />
+      <img id="plezzy-reveal-wordmark" class="plezzy-reveal-wordmark" src="/assets/jelly-logo-wordmark.png?v=20261229_jelly_v5" alt="PLEZZY" />
       <p id="plezzy-reveal-soon" class="plezzy-reveal-soon">COMING SOON</p>
+      <button type="button" id="plezzy-reveal-shop-btn" class="plezzy-shop-btn plezzy-reveal-shop-btn" aria-haspopup="dialog" aria-controls="plezzy-age-modal">
+        <span>SHOP NOW</span>
+        <svg class="plezzy-shop-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4.5 10h11M11 5.5l4.5 4.5L11 14.5"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Landing Page Floating Shop Now Button (smoothly retires once reveal shows) -->
+    <button type="button" id="plezzy-landing-shop-btn" class="plezzy-shop-btn plezzy-landing-shop-btn" aria-haspopup="dialog" aria-controls="plezzy-age-modal">
+      <span>SHOP NOW</span>
+      <svg class="plezzy-shop-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 10h11M11 5.5l4.5 4.5L11 14.5"/>
+      </svg>
+    </button>
+
+    <!-- 21+ Age Verification Modal -->
+    <div id="plezzy-age-modal" class="plezzy-age-modal" role="dialog" aria-modal="true" aria-labelledby="plezzy-age-title" aria-describedby="plezzy-age-desc" aria-hidden="true">
+      <div class="plezzy-age-card">
+        <div class="plezzy-age-logo-badge" aria-hidden="true">
+          <img src="/assets/jelly-logo-bunny.png?v=20261229_jelly_v5" alt="" />
+        </div>
+        <span class="plezzy-age-pill">21+ ONLY</span>
+        <h2 id="plezzy-age-title" class="plezzy-age-title">Age Verification</h2>
+        <p id="plezzy-age-desc" class="plezzy-age-desc">
+          PLEZZY is an intimate wellness brand intended strictly for adults aged <strong>21 and above</strong>. Please confirm your age to enter.
+        </p>
+        <div class="plezzy-age-actions">
+          <button type="button" id="plezzy-age-confirm" class="plezzy-age-btn plezzy-age-btn-confirm">Yes, I'm 21+</button>
+          <button type="button" id="plezzy-age-cancel" class="plezzy-age-btn plezzy-age-btn-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Access Restricted Screen (Shown When Visitor Cancels 21+ Verification) -->
+    <div id="plezzy-age-denied" class="plezzy-age-denied" role="alert" aria-live="assertive" aria-hidden="true">
+      <div class="plezzy-age-card plezzy-age-denied-card">
+        <div class="plezzy-age-logo-badge" aria-hidden="true">
+          <img src="/assets/jelly-logo-bunny.png?v=20261229_jelly_v5" alt="" />
+        </div>
+        <span class="plezzy-age-pill plezzy-age-pill-denied">ACCESS RESTRICTED</span>
+        <h2 class="plezzy-age-title">21+ Only</h2>
+        <p class="plezzy-age-desc">
+          Sorry, you must be <strong>21 years or older</strong> to access PLEZZY. You are being redirected away from this website.
+        </p>
+      </div>
     </div>
 
     <!-- Mobile / Touch Animated Spoon Invitation -->
@@ -191,7 +237,7 @@
     </div>
   </div>
   <script src="/assets/vendor/gsap.min.js?v=20261229_jelly_v3" defer></script>
-  <script type="module" src="/assets/jelly-controller.js?v=20261229_jelly_v4"></script>
+  <script type="module" src="/assets/jelly-controller.js?v=20261229_jelly_v5"></script>
 
 
 

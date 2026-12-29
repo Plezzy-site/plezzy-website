@@ -312,6 +312,305 @@
   100% { transform: scale(1, 1); }
 }
 
+/* ── Frosted Luxury SHOP NOW Pill Button ────────────────────── */
+.plezzy-shop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 13px 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 212, 232, 0.28) 55%, rgba(218, 208, 255, 0.26) 100%);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, sans-serif;
+  font-size: clamp(12px, 1.05vw, 13.5px);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(148, 44, 96, 0.42);
+  box-shadow:
+    0 12px 32px rgba(176, 56, 114, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0 rgba(255, 192, 222, 0.35);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, box-shadow 0.28s ease, opacity 0.45s ease;
+}
+.plezzy-shop-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: linear-gradient(135deg, rgba(255, 78, 134, 0.88) 0%, rgba(224, 34, 98, 0.88) 100%);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 16px 38px rgba(196, 36, 94, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+.plezzy-shop-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+.plezzy-shop-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+.plezzy-shop-arrow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.plezzy-shop-btn:hover .plezzy-shop-arrow {
+  transform: translateX(3px);
+}
+
+.plezzy-landing-shop-btn {
+  position: absolute;
+  left: 50%;
+  bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 18px));
+  transform: translateX(-50%);
+  z-index: 8;
+}
+.plezzy-landing-shop-btn:hover {
+  transform: translateX(-50%) translateY(-2px) scale(1.03);
+}
+.plezzy-landing-shop-btn:active {
+  transform: translateX(-50%) scale(0.97);
+}
+.plezzy-landing-shop-btn.is-retired {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(10px) scale(0.96);
+}
+
+.plezzy-reveal-shop-btn {
+  margin-top: clamp(22px, 3.2vh, 34px);
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 206, 230, 0.34) 100%);
+}
+
+/* ── 21+ Age Verification Modal & Restricted Exit Screen ────── */
+.plezzy-age-modal,
+.plezzy-age-denied {
+  position: fixed;
+  inset: 0;
+  z-index: 1000040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, env(safe-area-inset-top, 16px)) max(18px, env(safe-area-inset-right, 16px)) max(20px, env(safe-area-inset-bottom, 16px)) max(18px, env(safe-area-inset-left, 16px));
+  background: rgba(58, 18, 44, 0.44);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s ease, visibility 0.32s ease;
+  cursor: default !important;
+}
+.plezzy-age-modal.is-open,
+.plezzy-age-denied.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.plezzy-age-denied {
+  z-index: 1000050;
+  background: rgba(44, 12, 32, 0.72);
+}
+
+.plezzy-age-card {
+  width: 100%;
+  max-width: min(92vw, 424px);
+  max-height: 92dvh;
+  overflow-y: auto;
+  border-radius: 30px;
+  padding: clamp(26px, 5vw, 38px) clamp(22px, 5vw, 34px);
+  text-align: center;
+  background: linear-gradient(155deg, rgba(255, 250, 253, 0.94) 0%, rgba(255, 236, 246, 0.92) 55%, rgba(242, 236, 255, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 28px 68px rgba(72, 16, 52, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transform: translateY(18px) scale(0.95);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+.plezzy-age-modal.is-open .plezzy-age-card,
+.plezzy-age-denied.is-open .plezzy-age-card {
+  transform: translateY(0) scale(1);
+}
+
+.plezzy-age-logo-badge {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #ff5f8d 0%, #e01f5d 60%, #b51346 100%);
+  box-shadow: 0 10px 26px rgba(214, 34, 96, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+  margin-bottom: 16px;
+  flex-shrink: 0;
+}
+.plezzy-age-logo-badge img {
+  width: 42px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+.plezzy-age-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(224, 31, 93, 0.10);
+  border: 1px solid rgba(224, 31, 93, 0.22);
+  color: #b8154c;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.plezzy-age-pill-denied {
+  background: rgba(164, 18, 62, 0.14);
+  border-color: rgba(164, 18, 62, 0.28);
+  color: #8f0e36;
+}
+
+.plezzy-age-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, sans-serif;
+  font-size: clamp(23px, 5.2vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #24101c;
+}
+
+.plezzy-age-desc {
+  margin: 12px 0 24px 0;
+  font-size: clamp(13.5px, 3.4vw, 15px);
+  line-height: 1.55;
+  color: #5b3b4e;
+  max-width: 34ch;
+}
+.plezzy-age-denied-card .plezzy-age-desc {
+  margin-bottom: 4px;
+}
+
+.plezzy-age-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.plezzy-age-btn {
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  cursor: pointer !important;
+  touch-action: manipulation;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+}
+.plezzy-age-btn:active {
+  transform: scale(0.97);
+}
+.plezzy-age-btn-confirm {
+  border: none;
+  background: linear-gradient(135deg, #ff4b82 0%, #dc1959 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(220, 25, 89, 0.32);
+}
+.plezzy-age-btn-confirm:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(220, 25, 89, 0.42);
+}
+.plezzy-age-btn-cancel {
+  border: 1.5px solid rgba(91, 59, 78, 0.22);
+  background: rgba(255, 255, 255, 0.72);
+  color: #4b2b3e;
+}
+.plezzy-age-btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(91, 59, 78, 0.4);
+}
+
+/* ── Multi-Device Responsive Tuning for Landing Page ────────── */
+@media (max-width: 420px) {
+  .plezzy-age-actions {
+    grid-template-columns: 1fr;
+  }
+  .plezzy-landing-shop-btn {
+    padding: 12px 26px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+  .plezzy-reveal-bunny {
+    width: clamp(112px, 34vw, 152px);
+  }
+  .plezzy-reveal-wordmark {
+    width: clamp(196px, 60vw, 260px);
+  }
+  .plezzy-mobile-spoon {
+    width: 78px;
+    height: 78px;
+    right: max(6%, calc(50% - 148px));
+    bottom: 28%;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .plezzy-landing-shop-btn {
+    bottom: max(12px, env(safe-area-inset-bottom, 10px));
+    min-height: 42px;
+    padding: 9px 24px;
+    font-size: 11.5px;
+  }
+  .plezzy-reveal-bunny {
+    width: clamp(78px, 22vh, 118px);
+  }
+  .plezzy-reveal-wordmark {
+    width: clamp(160px, 44vh, 240px);
+    margin-top: 8px;
+  }
+  .plezzy-reveal-soon {
+    margin-top: 10px;
+    font-size: 11px;
+  }
+  .plezzy-reveal-shop-btn {
+    margin-top: 14px;
+    min-height: 42px;
+    padding: 9px 24px;
+  }
+  .plezzy-age-card {
+    padding: 20px 24px;
+  }
+  .plezzy-age-logo-badge {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 10px;
+  }
+  .plezzy-age-logo-badge img {
+    width: 32px;
+  }
+  .plezzy-age-desc {
+    margin: 8px 0 16px 0;
+    font-size: 13px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .jelly-bokeh-drop,
   .plezzy-mobile-spoon {

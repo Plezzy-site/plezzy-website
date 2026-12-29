@@ -4069,6 +4069,10 @@
         #plezzy-circular-categories-row {
           padding-top: 74px !important;
           padding-bottom: 12px !important;
+        }
+      }
+      @media (max-width: 460px) {
+        #plezzy-circular-categories-row {
           justify-content: flex-start !important;
         }
         #plezzy-circular-categories-row > div {
@@ -5520,3 +5524,191 @@ textarea:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Multi-Device UI/UX Polish (Phones, Tablets, Foldables & Landscape, v135) ── */
+#root, main {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Prevent accidental horizontal page bounce on carousels and modals */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+[role="dialog"],
+.overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* Consistent smooth tap ergonomics across all touch devices */
+@media (pointer: coarse) {
+  button:not(.pdp-thumb-btn):not([aria-label*="swatch"]):not(.rounded-full.border),
+  a.btn-rhode,
+  a[role="button"] {
+    min-height: 40px;
+  }
+  button, a, select, input, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Eliminate forced iOS Safari auto-zoom on inputs & selects */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Safe-area protection on notched phones & tablets */
+  header,
+  .header-pdp {
+    padding-left: max(0.75rem, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(0.75rem, env(safe-area-inset-right, 0px)) !important;
+  }
+  footer {
+    padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px)) !important;
+    padding-left: max(1rem, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(1rem, env(safe-area-inset-right, 0px)) !important;
+  }
+
+  /* Fluid product detail / modal sheets that never clip under browser chrome */
+  .max-h-\[85vh\],
+  .max-h-\[90vh\] {
+    max-height: 88dvh !important;
+  }
+}
+
+/* Ultra-narrow phones (320px–390px) */
+@media (max-width: 390px) {
+  .IngredientsSlider-card {
+    flex: 0 0 min(82vw, 240px) !important;
+    width: min(82vw, 240px) !important;
+    min-width: min(82vw, 240px) !important;
+    max-width: min(82vw, 240px) !important;
+    height: min(82vw, 240px) !important;
+  }
+  .plezzy-guarantee-grid {
+    gap: 10px !important;
+  }
+  .plezzy-guarantee-inner-card {
+    border-radius: 18px !important;
+  }
+  .plezzy-guarantee-title {
+    font-size: 13px !important;
+  }
+  #community-grid {
+    gap: 0.5rem !important;
+  }
+  #footer-nav-grid {
+    gap: 1.25rem !important;
+  }
+}
+
+/* Standard phones (<= 640px): balanced card spacing & fluid slider */
+@media (max-width: 640px) {
+  .IngredientsSlider-card {
+    flex: 0 0 min(78vw, 260px) !important;
+    width: min(78vw, 260px) !important;
+    min-width: min(78vw, 260px) !important;
+    max-width: min(78vw, 260px) !important;
+    height: min(78vw, 260px) !important;
+  }
+  .plezzy-guarantee-card {
+    border-radius: 24px !important;
+  }
+  .plezzy-split-frame {
+    border-radius: 22px !important;
+  }
+  .pdp-thumbnails-grid {
+    gap: 0.45rem !important;
+  }
+}
+
+/* Tablets, iPads & Foldables (641px–1023px) */
+@media (min-width: 641px) and (max-width: 1023px) {
+  .IngredientsSlider {
+    padding: 1.75rem 1.5rem !important;
+  }
+  .IngredientsSlider-card {
+    flex: 0 0 265px !important;
+    width: 265px !important;
+    min-width: 265px !important;
+    max-width: 265px !important;
+    height: 265px !important;
+  }
+  .plezzy-pdp-card,
+  .plezzy-split-frame,
+  .plezzy-guarantee-card {
+    border-radius: 26px !important;
+  }
+  .product-card-img-box {
+    height: 200px !important;
+    max-height: 200px !important;
+  }
+}
+
+/* Landscape mobile phones */
+@media (max-height: 540px) and (orientation: landscape) {
+  .sticky-atb-bar {
+    padding-top: 0.5rem !important;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* Large desktops & ultrawide displays (>= 1600px) */
+@media (min-width: 1600px) {
+  .plezzy-pdp-card {
+    border-radius: 36px !important;
+  }
+}
+
+/* ── Header Brand Wordmark Dead-Center Fix Across All Devices (v136) ── */
+header nav > div:has(button[aria-label="plezzy homepage"]) {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 20 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  pointer-events: auto !important;
+}
+header button[aria-label="plezzy homepage"] span {
+  display: block !important;
+  white-space: nowrap !important;
+  line-height: 1 !important;
+}
+@media (max-width: 640px) {
+  header nav {
+    padding-left: max(12px, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(12px, env(safe-area-inset-right, 0px)) !important;
+  }
+  header nav > div:first-child,
+  header nav > div:last-child {
+    gap: 6px !important;
+  }
+  header button[aria-label="plezzy homepage"] span {
+    font-size: clamp(25px, 6.8vw, 31px) !important;
+  }
+}
+@media (max-width: 380px) {
+  header nav {
+    padding-left: max(10px, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(10px, env(safe-area-inset-right, 0px)) !important;
+  }
+  header nav > div:first-child,
+  header nav > div:last-child {
+    gap: 4px !important;
+  }
+  header button[aria-label="plezzy homepage"] span {
+    font-size: 23px !important;
+  }
+}
+
+

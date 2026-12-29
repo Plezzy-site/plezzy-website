@@ -807,25 +807,40 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     spring.velTwist += twist;
   }
 
+  function getCameraRest() {
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || window.innerHeight;
+    const aspect = w / Math.max(1, h);
+
+    if (h < 520 && aspect > 1.25) {
+      // Short landscape phones (e.g. rotated mobile)
+      return { y: 2.38, z: 7.05, lookY: 0.42 };
+    }
+    if (aspect < 0.54) {
+      // Ultra-narrow portrait phones (320px–390px)
+      return { y: 2.60, z: 9.20, lookY: 0.34 };
+    }
+    if (aspect < 0.75) {
+      // Standard portrait phones
+      return { y: 2.52, z: 8.15, lookY: 0.38 };
+    }
+    if (aspect < 1.12) {
+      // Tablets, iPads & foldables
+      return { y: 2.40, z: 6.90, lookY: 0.48 };
+    }
+    // Laptops & widescreen desktops
+    return { y: 2.28, z: 6.18, lookY: 0.48 };
+  }
+
   function resize() {
     const w = canvas.clientWidth || window.innerWidth;
     const h = canvas.clientHeight || window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
 
-    // Responsive framing so the jelly is the lush centerpiece on desktop, tablet & mobile
-    const aspect = camera.aspect;
-    if (aspect < 0.72) {
-      // Portrait phone
-      camera.position.set(0, 2.55, 7.65);
-    } else if (aspect < 1.1) {
-      // Tablet / narrow
-      camera.position.set(0, 2.42, 6.75);
-    } else {
-      // Desktop widescreen
-      camera.position.set(0, 2.28, 6.05);
-    }
-    camera.lookAt(0, 0.56, 0);
+    const rest = getCameraRest();
+    camera.position.set(0, rest.y, rest.z);
+    camera.lookAt(0, rest.lookY, 0);
     camera.updateProjectionMatrix();
   }
   resize();
@@ -1012,11 +1027,13 @@ export function initPlezzyJellyScene(canvas, callbacks = {}) {
     jellyPivot.rotation.set(spring.wobbleZ * 0.20 + idleTilt, spring.twist * 0.35 + pointerNDC.x * 0.06, spring.wobbleX * 0.20);
 
     // Subtle cursor-driven camera parallax for real 3D depth
+    const rest = getCameraRest();
     const targetCamX = pointerNDC.x * 0.28;
-    const targetCamY = (camera.aspect < 0.72 ? 2.55 : camera.aspect < 1.1 ? 2.42 : 2.28) + pointerNDC.y * 0.16;
+    const targetCamY = rest.y + pointerNDC.y * 0.14;
     camera.position.x += (targetCamX - camera.position.x) * 0.045;
     camera.position.y += (targetCamY - camera.position.y) * 0.045;
-    camera.lookAt(0, 0.56, 0);
+    camera.position.z += (rest.z - camera.position.z) * 0.045;
+    camera.lookAt(0, rest.lookY, 0);
 
     // Update logo refraction uniforms
     logoUniforms.uTime.value = elapsed;
