@@ -129,8 +129,6 @@ html body #plezzy-ticker-marquee-bar { background: rgba(255, 255, 255, 0.28) !im
   html body header::before, html body .plezzy-menu-overlay, html body .plezzy-age-card, html body #root :is(.sticky-atb-bar, .fixed.bottom-0.bg-white) { background: #fff7fa !important; }
   html body #root .split-panel-editorial .split-content { background: rgba(43, 5, 22, 0.6) !important; }
 }
-/* The Luxe photo has a faint line near each side: keep those parts outside the panel */
-html body #root .split-panel-editorial .split-bg-img-luxe { width: 136% !important; max-width: none !important; left: -16% !important; right: auto !important; }
 html body #root .plezzy-cart-page :is(.text-green-700, .text-emerald-700, [class~="text-[#15803d]"], [style*="color: rgb(21, 128, 61)"]) { color: #03573d !important; }
 html body #root .plezzy-cart-page .rounded-2xl.border[style*="background: rgb(255, 255, 255)"] { background: var(--glass-card) !important; border-color: var(--glass-line) !important; box-shadow: var(--glass-edge) !important; }
 html body #root .plezzy-cart-page .rounded-2xl.border[style*="background: rgb(240, 253, 244)"] { background: rgba(228, 252, 238, 0.62) !important; border-color: rgba(255, 255, 255, 0.8) !important; }
@@ -138,5 +136,132 @@ html body #root .plezzy-cart-page .rounded-2xl.border[style*="background: rgb(24
 @media (max-width: 768px) {
   html body #hero #hero-explore-btn:not(:hover) { background: linear-gradient(135deg, rgba(69, 8, 35, 0.62), rgba(43, 5, 22, 0.52)) !important; }
 }
-/* Blend the faint band on the right of the Luxe photo into its purple backdrop */
-html body #root .split-bg-img-luxe + .split-overlay { background: linear-gradient(to top, #2b0516 22%, rgba(43, 5, 22, 0) 52%), linear-gradient(90deg, rgba(62, 40, 112, 0) 70%, rgba(62, 40, 112, 0.92) 90%) !important; }
+
+/* ══ Product cards: a Norman window ═══════════════════════════
+   The photo is an arch (a half circle on straight sides) and the glass panel
+   sits flush beneath it. No rim or line around the photo. */
+html body #root #plezzy-editorial-products-grid .plezzy-bento-grid {
+  width: 100% !important;
+  max-width: 840px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 28px 24px !important;
+}
+html body #root .plezzy-collections-grid { width: 100% !important; max-width: 930px !important; margin-left: auto !important; margin-right: auto !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 28px 24px !important; }
+
+html body #root .plezzy-bento-card,
+html body #root .plezzy-bento-card:hover {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+/* 4:5 photo: half the width is 40% of the height, so the top is a true half circle */
+html body #root .plezzy-bento-card .plezzy-bento-image-wrap {
+  aspect-ratio: 4 / 5 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0 !important;
+}
+html body #root .plezzy-bento-card .plezzy-bento-bg-img { border: 0 !important; border-radius: 0 !important; }
+html body #root .plezzy-bento-card .plezzy-bento-bottom-panel {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 13px 14px 14px !important;
+  border: 0 !important;
+  border-radius: 0 0 22px 22px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.26) 55%, rgba(255, 255, 255, 0.42)) !important;
+}
+html body #root .plezzy-bento-card .plezzy-bento-product-name {
+  margin: 0 !important;
+  font-size: 21px !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+html body #root .plezzy-bento-card :is(.plezzy-bento-subtitle, .plezzy-bento-compare) { display: none !important; }
+html body #root .plezzy-bento-card .plezzy-bento-footer-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  margin-top: auto !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+html body #root .plezzy-bento-card .plezzy-bento-price { font-size: 16px !important; font-weight: 600 !important; }
+html body #root .plezzy-bento-card .plezzy-bento-add-btn { width: auto !important; padding-left: 13px !important; padding-right: 13px !important; white-space: nowrap; }
+/* Labels move to the foot of the photo, where the arch cannot cut them */
+html body #root .plezzy-bento-card .plezzy-bento-top-bar { top: auto !important; bottom: 10px !important; left: 10px !important; right: 10px !important; padding: 0 !important; }
+
+@media (max-width: 1023px) {
+  html body #root #plezzy-editorial-products-grid .plezzy-bento-grid,
+  html body #root .plezzy-collections-grid { max-width: none !important; gap: 24px 18px !important; }
+  html body #root .plezzy-bento-card .plezzy-bento-rating span:last-child { display: none !important; }
+}
+@media (max-width: 639px) {
+  html body #root #plezzy-editorial-products-grid .plezzy-bento-grid,
+  html body #root .plezzy-collections-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 18px 12px !important; }
+  html body #root .plezzy-bento-card .plezzy-bento-bottom-panel { gap: 5px !important; padding: 10px 10px 10px 12px !important; border-radius: 0 0 18px 18px !important; }
+  html body #root .plezzy-bento-card .plezzy-bento-product-name { font-size: clamp(14.4px, 4vw, 18px) !important; }
+  html body #root .plezzy-bento-card .plezzy-bento-price { font-size: 14.5px !important; }
+  html body #root .plezzy-bento-card .plezzy-bento-top-bar { bottom: 7px !important; left: 7px !important; right: 7px !important; }
+  /* Round bag button beside the price; its words stay for screen readers */
+  html body #root .plezzy-bento-card .plezzy-bento-add-btn:not(.plezzy-bento-add-btn-disabled) { width: 38px !important; min-width: 38px !important; height: 38px !important; min-height: 38px !important; padding: 0 !important; gap: 0 !important; font-size: 0 !important; border-radius: 50% !important; justify-content: center !important; }
+  html body #root .plezzy-bento-card .plezzy-bento-add-btn:not(.plezzy-bento-add-btn-disabled) svg { width: 17px !important; height: 17px !important; margin: 0 !important; }
+}
+@media (max-width: 359px) {
+  html body #root .plezzy-bento-card :is(.plezzy-bento-rating, .plezzy-bento-badge, .plezzy-bento-badge-neutral) { padding: 2px 5px !important; font-size: 8px !important; }
+  html body #root .plezzy-bento-card .plezzy-bento-rating * { font-size: 8px !important; }
+}
+@media (prefers-reduced-transparency: reduce) { html body #root .plezzy-bento-card .plezzy-bento-bottom-panel { background: #fffafc !important; } }
+/* Photo framing inside the arch */
+html body #root .plezzy-bento-card img[src*="bellarina-main"] { object-position: 39% center !important; }
+/* Quantity control once the product is in the bag */
+html body #root .plezzy-bento-card .plezzy-qty-pill { border-radius: 9999px !important; flex-shrink: 0; }
+@media (max-width: 639px) {
+  html body #root .plezzy-bento-card .plezzy-qty-pill { width: auto !important; min-width: 0 !important; height: 38px !important; padding: 0 4px !important; gap: 0 !important; }
+  html body #root .plezzy-bento-card .plezzy-qty-pill button { width: 26px !important; min-width: 26px !important; height: 38px !important; min-height: 38px !important; padding: 0 !important; }
+}
+@media (max-width: 359px) {
+  html body #root .plezzy-bento-card .plezzy-bento-product-name { white-space: normal !important; }
+  html body #root .plezzy-bento-card .plezzy-qty-pill { padding: 0 !important; }
+  html body #root .plezzy-bento-card .plezzy-qty-pill button { width: 22px !important; min-width: 22px !important; }
+}
+/* Very narrow phones: the logo must clear the icons when the bag shows a count */
+@media (max-width: 374px) { html body header .plezzy-header-logo { width: clamp(68px, calc(100vw - 252px), 108px) !important; height: auto !important; } }
+/* The arch never changes on hover. Safari drops rounded clipping while a photo
+   inside it is zoomed or lifted, so cards stay still, the arch is a clip-path,
+   and the hover cue is a brighter panel and a plum name. */
+html body #root .plezzy-bento-card,
+html body #root .plezzy-bento-card:is(:hover, :focus, :active) { transform: none !important; outline: none !important; }
+html body #root .plezzy-bento-card .plezzy-bento-image-wrap {
+  -webkit-clip-path: inset(0 round 50% 50% 0 0 / 40% 40% 0 0);
+  clip-path: inset(0 round 50% 50% 0 0 / 40% 40% 0 0);
+  isolation: isolate;
+}
+html body #root .plezzy-bento-card .plezzy-bento-bg-img,
+html body #root .plezzy-bento-card:hover .plezzy-bento-bg-img { transform: none !important; transition: none !important; }
+html body #root .plezzy-bento-card :is(.plezzy-bento-rating, .plezzy-bento-badge, .plezzy-bento-badge-neutral) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body #root .plezzy-bento-card :is(.plezzy-bento-rating, .plezzy-bento-badge:not(.plezzy-sale)) { background: rgba(255, 250, 252, 0.78) !important; }
+html body #root .plezzy-bento-card .plezzy-bento-product-name { transition: color 0.25s ease; }
+@media (hover: hover) {
+  html body #root .plezzy-bento-card:hover .plezzy-bento-bottom-panel { background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.48) 55%, rgba(255, 255, 255, 0.62)) !important; }
+  html body #root .plezzy-bento-card:hover .plezzy-bento-product-name { color: #ad1457 !important; }
+}
+html body #root .plezzy-bento-card:focus-visible .plezzy-bento-bottom-panel { box-shadow: inset 0 0 0 2px #ad1457 !important; }
