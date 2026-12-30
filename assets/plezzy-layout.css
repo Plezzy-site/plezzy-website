@@ -1,0 +1,411 @@
+/* ══════════════════════════════════════════════════════════════
+   PLEZZY LAYOUT
+   Loaded last on every page. One page width, one text font, even gaps.
+   Part 1 adds spacing and size classes the pages use but the prebuilt
+   stylesheet never contained. Part 2 is the layout itself.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Part 1: missing classes ───────────────────────────────── */
+.-left-48{left:-12rem}
+.-right-48{right:-12rem}
+.-top-24{top:-6rem}
+.bottom-2{bottom:0.5rem}
+.gap-0{gap:0}
+.h-1{height:0.25rem}
+.h-2{height:0.5rem}
+.h-36{height:9rem}
+.h-4{height:1rem}
+.m-0{margin:0}
+.max-w-\[400px\]{max-width:400px}
+.min-h-\[40px\]{min-height:40px}
+.mx-3{margin-left:0.75rem;margin-right:0.75rem}
+.my-1{margin-top:0.25rem;margin-bottom:0.25rem}
+.my-10{margin-top:2.5rem;margin-bottom:2.5rem}
+.my-12{margin-top:3rem;margin-bottom:3rem}
+.my-2{margin-top:0.5rem;margin-bottom:0.5rem}
+.my-8{margin-top:2rem;margin-bottom:2rem}
+.p-0{padding:0}
+.p-12{padding:3rem}
+.p-2\.5{padding:0.625rem}
+.pb-0\.5{padding-bottom:0.125rem}
+.pb-10{padding-bottom:2.5rem}
+.pb-2\.5{padding-bottom:0.625rem}
+.pb-24{padding-bottom:6rem}
+.pb-28{padding-bottom:7rem}
+.pb-3{padding-bottom:0.75rem}
+.pl-3{padding-left:0.75rem}
+.pl-3\.5{padding-left:0.875rem}
+.pr-2\.5{padding-right:0.625rem}
+.pr-20{padding-right:5rem}
+.pt-1\.5{padding-top:0.375rem}
+.pt-14{padding-top:3.5rem}
+.pt-2\.5{padding-top:0.625rem}
+.pt-28{padding-top:7rem}
+.pt-3\.5{padding-top:0.875rem}
+.py-0{padding-top:0;padding-bottom:0}
+.py-0\.2{padding-top:0.05rem;padding-bottom:0.05rem}
+.py-14{padding-top:3.5rem;padding-bottom:3.5rem}
+.right-2{right:0.5rem}
+.right-2\.5{right:0.625rem}
+.rounded-\[32px\]{border-radius:32px}
+.rounded-\[36px\]{border-radius:36px}
+.space-y-12>:not([hidden])~:not([hidden]){margin-top:3rem}
+.space-y-8>:not([hidden])~:not([hidden]){margin-top:2rem}
+.text-\[\#5A0C1A\]{color:#5A0C1A}
+.text-\[10\.5px\]{font-size:10.5px}
+.text-\[11\.5px\]{font-size:11.5px}
+.text-\[9\.5px\]{font-size:9.5px}
+.text-black\/25{color:rgba(44,33,40,0.25)}
+.text-black\/30{color:rgba(44,33,40,0.3)}
+.text-black\/60{color:rgba(44,33,40,0.6)}
+.top-1\/3{top:33.33%}
+.top-2\/3{top:66.67%}
+.top-28{top:7rem}
+.tracking-\[0\.04em\]{letter-spacing:0.04em}
+.tracking-\[0\.14em\]{letter-spacing:0.14em}
+.tracking-\[0\.16em\]{letter-spacing:0.16em}
+.tracking-\[0\.22em\]{letter-spacing:0.22em}
+.tracking-\[0\.28em\]{letter-spacing:0.28em}
+.tracking-\[0\.2em\]{letter-spacing:0.2em}
+.w-14{width:3.5rem}
+.w-18{width:4.5rem}
+.w-2{width:0.5rem}
+.w-2\.5{width:0.625rem}
+.w-3\.5{width:0.875rem}
+.w-4\/5{width:80%}
+.w-6{width:1.5rem}
+.w-80{width:20rem}
+.w-96{width:24rem}
+.w-\[1000px\]{width:1000px}
+.w-\[92\%\]{width:92%}
+.w-px{width:1px}
+@media (min-width:640px){
+.sm\:bottom-6{bottom:1.5rem}
+.sm\:col-span-2{grid-column:span 2/span 2}
+.sm\:gap-10{gap:2.5rem}
+.sm\:gap-2{gap:0.5rem}
+.sm\:gap-3{gap:0.75rem}
+.sm\:gap-3\.5{gap:0.875rem}
+.sm\:gap-5{gap:1.25rem}
+.sm\:h-10{height:2.5rem}
+.sm\:h-16{height:4rem}
+.sm\:h-18{height:4.5rem}
+.sm\:h-22{height:5.5rem}
+.sm\:h-9{height:2.25rem}
+.sm\:left-6{left:1.5rem}
+.sm\:max-w-lg{max-width:32rem}
+.sm\:max-w-xs{max-width:20rem}
+.sm\:mb-10{margin-bottom:2.5rem}
+.sm\:mb-14{margin-bottom:3.5rem}
+.sm\:mb-20{margin-bottom:5rem}
+.sm\:mb-4{margin-bottom:1rem}
+.sm\:mb-8{margin-bottom:2rem}
+.sm\:min-h-\[110px\]{min-height:110px}
+.sm\:min-h-\[240px\]{min-height:240px}
+.sm\:mt-18{margin-top:4.5rem}
+.sm\:mt-2{margin-top:0.5rem}
+.sm\:mt-4{margin-top:1rem}
+.sm\:mx-8{margin-left:2rem;margin-right:2rem}
+.sm\:my-14{margin-top:3.5rem;margin-bottom:3.5rem}
+.sm\:p-14{padding:3.5rem}
+.sm\:p-4{padding:1rem}
+.sm\:pb-6{padding-bottom:1.5rem}
+.sm\:pb-8{padding-bottom:2rem}
+.sm\:pt-28{padding-top:7rem}
+.sm\:pt-3{padding-top:0.75rem}
+.sm\:pt-32{padding-top:8rem}
+.sm\:pt-36{padding-top:9rem}
+.sm\:pt-6{padding-top:1.5rem}
+.sm\:pt-7{padding-top:1.75rem}
+.sm\:px-12{padding-left:3rem;padding-right:3rem}
+.sm\:px-16{padding-left:4rem;padding-right:4rem}
+.sm\:px-2{padding-left:0.5rem;padding-right:0.5rem}
+.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}
+.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}
+.sm\:px-7{padding-left:1.75rem;padding-right:1.75rem}
+.sm\:py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.sm\:py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.sm\:py-28{padding-top:7rem;padding-bottom:7rem}
+.sm\:py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.sm\:py-5{padding-top:1.25rem;padding-bottom:1.25rem}
+.sm\:py-8{padding-top:2rem;padding-bottom:2rem}
+.sm\:py-9{padding-top:2.25rem;padding-bottom:2.25rem}
+.sm\:right-auto{right:auto}
+.sm\:space-y-12>:not([hidden])~:not([hidden]){margin-top:3rem}
+.sm\:space-y-8>:not([hidden])~:not([hidden]){margin-top:2rem}
+.sm\:text-\[10px\]{font-size:10px}
+.sm\:text-\[11px\]{font-size:11px}
+.sm\:text-\[12\.5px\]{font-size:12.5px}
+.sm\:text-\[26px\]{font-size:26px}
+.sm\:top-20{top:5rem}
+.sm\:tracking-\[0\.18em\]{letter-spacing:0.18em}
+.sm\:tracking-widest{letter-spacing:.1em}
+.sm\:w-1\/2{width:50%}
+.sm\:w-10{width:2.5rem}
+.sm\:w-16{width:4rem}
+.sm\:w-18{width:4.5rem}
+.sm\:w-22{width:5.5rem}
+}
+@media (min-width:1024px){
+.lg\:gap-6{gap:1.5rem}
+}
+@media (min-width:1280px){
+.xl\:col-span-4{grid-column:span 4/span 4}
+.xl\:col-span-8{grid-column:span 8/span 8}
+.xl\:gap-5{gap:1.25rem}
+.xl\:gap-6{gap:1.5rem}
+}
+.aspect-video{aspect-ratio:16/9}
+.line-through{text-decoration-line:line-through}
+.normal-case{text-transform:none}
+.items-end{align-items:flex-end}
+.justify-start{justify-content:flex-start}
+.self-start{align-self:flex-start}
+.flex-grow{flex-grow:1}
+.flex-nowrap{flex-wrap:nowrap}
+.pointer-events-auto{pointer-events:auto}
+.overflow-x-hidden{overflow-x:hidden}
+.border-black\/5{border-color:rgba(120,74,96,.08)}
+.border-black\/10,.border-black\/12,.border-black\/15{border-color:rgba(120,74,96,.14)}
+.border-black\/20{border-color:rgba(120,74,96,.22)}
+.bg-black\/5{background-color:rgba(120,74,96,.06)}
+@media (min-width:640px){
+.sm\:flex-1{flex:1 1 0%}
+.sm\:flex-initial{flex:0 1 auto}
+.sm\:flex-nowrap{flex-wrap:nowrap}
+.sm\:self-auto{align-self:auto}
+.sm\:self-end{align-self:flex-end}
+.sm\:justify-start{justify-content:flex-start}
+.sm\:justify-end{justify-content:flex-end}
+}
+
+/* ── Part 2: layout ────────────────────────────────────────── */
+:root {
+  --page: 1240px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --edge: max(var(--gutter), calc((100% - var(--page)) / 2));
+  --section-gap: clamp(44px, 5.6vw, 80px);
+  --text-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --heading: clamp(26px, 3vw, 38px);
+}
+
+/* One text font. The menu links and the lyric quote keep their serif. */
+html body #root :not(.plezzy-menu-nav-label):not(blockquote):not(blockquote *) { font-family: var(--text-font) !important; }
+html body #root .font-mono { font-variant-numeric: tabular-nums; }
+
+/* ── One page width, header to footer ──────────────────────── */
+html body #root header nav { padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
+html body #root :is(.max-w-7xl, .max-w-6xl).mx-auto[class*="px-4"],
+html body #root #love-music-home,
+html body #root :is(.plezzy-collections-page, .plezzy-cart-page, .plezzy-account-page) {
+  max-width: calc(var(--page) + 2 * var(--gutter)) !important;
+  padding-left: var(--gutter) !important;
+  padding-right: var(--gutter) !important;
+}
+html body #root #editorial-collection-split { padding: 0 var(--edge) !important; }
+html body #root footer { padding: clamp(40px, 5vw, 64px) var(--gutter) 32px !important; margin-top: var(--section-gap) !important; }
+html body #root footer > .max-w-7xl { max-width: var(--page) !important; }
+
+/* ── One rhythm between sections ───────────────────────────── */
+html body #root #plezzy-editorial-products-grid {
+  max-width: calc(var(--page) + 2 * var(--gutter)) !important;
+  padding: clamp(32px, 4vw, 56px) var(--gutter) 0 !important;
+}
+html body #root :is(#editorial-collection-split, #love-music-home, #community, #newsletter) { margin-top: var(--section-gap) !important; margin-bottom: 0 !important; }
+html body #root :is(#love-music-home, #community) { padding-top: 0 !important; padding-bottom: 0 !important; }
+html body #root #newsletter { max-width: calc(var(--page) + 2 * var(--gutter)) !important; padding: 0 var(--gutter) !important; }
+html body #root div:has(> .plezzy-guarantee-card) { max-width: calc(var(--page) + 2 * var(--gutter)) !important; margin: var(--section-gap) auto 0 !important; padding: 0 var(--gutter) !important; }
+html body #root .plezzy-guarantee-card { max-width: none !important; margin: 0 !important; padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px) !important; border-radius: 32px !important; }
+html body #root #campaign-statement { margin: var(--section-gap) auto 0 !important; padding: clamp(8px, 2vw, 24px) var(--gutter) !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+
+/* ── Headings ──────────────────────────────────────────────── */
+html body #root :is(.plezzy-editorial-title, #love-music-home h2, #community h2, #newsletter h3, .plezzy-guarantee-card h2, .plezzy-collections-page h1, .plezzy-music-page h1),
+html body #root .max-w-6xl .text-center > h3 {
+  font-size: var(--heading) !important;
+  font-weight: 800 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.03em !important;
+  text-transform: none !important;
+  color: var(--plezzy-soft-ink) !important;
+}
+html body #root :is(.plezzy-collections-page, .plezzy-music-page, #any) h1 { font-size: clamp(32px, 4vw, 52px) !important; }
+html body #root .plezzy-editorial-title { margin: 0 0 clamp(18px, 2vw, 28px) !important; }
+
+/* ── Hero: copy starts on the page edge ────────────────────── */
+@media (min-width: 769px) {
+  html body #root #hero :is(#hero-headline-wrap, #hero-left-content) { left: var(--edge) !important; }
+}
+@media (max-width: 768px) {
+  html body #root #hero :is(#hero-headline-wrap, #hero-left-content) { left: var(--gutter) !important; }
+}
+
+/* ── Product cards ─────────────────────────────────────────── */
+html body #root .plezzy-bento-subtitle {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden !important;
+  min-height: 2.8em;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  text-align: left !important;
+}
+html body #root .plezzy-bento-product-name { line-height: 1.25 !important; }
+
+/* ── Luxe and Standard ─────────────────────────────────────── */
+html body #root .split-panel-editorial { border: 0 !important; }
+html body #root .split-content h2 { font-size: clamp(30px, 4vw, 54px) !important; font-weight: 800 !important; line-height: 1.05 !important; letter-spacing: -0.03em !important; }
+html body #root .split-panel-editorial { padding: clamp(24px, 3.4vw, 48px) !important; }
+@media (max-width: 767px) {
+  html body #root .split-grid-container { padding: 0 !important; border: 0 !important; border-radius: 0 !important; overflow: visible !important; gap: 14px !important; }
+  html body #root .split-panel-editorial { border-radius: 24px !important; margin: 0 !important; width: 100% !important; }
+}
+
+/* ── Love Music on the home page ───────────────────────────── */
+html body #root #love-music-home > div { padding: clamp(20px, 3vw, 40px) !important; }
+html body #root .plezzy-love-music-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (min-width: 1024px) { html body #root .plezzy-love-music-preview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
+html body #root .plezzy-love-music-preview-card { display: flex; flex-direction: column; justify-content: space-between; }
+
+/* ── Shot on set ───────────────────────────────────────────── */
+html body #root #community .space-y-8 > * + * { margin-top: 24px !important; }
+html body #root #community .plezzy-follow-cta {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 240, 247, 0.6)) !important;
+  color: var(--plezzy-soft-ink) !important;
+  border: 1px solid var(--glass-line) !important;
+  box-shadow: var(--glass-edge) !important;
+}
+@media (max-width: 639px) {
+  html body #root #community .max-w-7xl { flex-direction: column !important; }
+}
+
+/* ── Newsletter: copy on the left, form on the right ───────── */
+html body #root #newsletter > div { padding: clamp(24px, 4vw, 48px) !important; }
+@media (min-width: 900px) {
+  html body #root #newsletter > div { display: grid; grid-template-columns: 1fr minmax(400px, 500px); column-gap: 48px; row-gap: 8px; align-items: center; text-align: left; }
+  html body #root #newsletter > div > * { margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100%; }
+  html body #root #newsletter > div > h3 { grid-area: 1 / 1; align-self: end; }
+  html body #root #newsletter > div > h3 + p { grid-area: 2 / 1; align-self: start; }
+  html body #root #newsletter > div > form { grid-area: 1 / 2; }
+  html body #root #newsletter > div > form ~ p { grid-area: 2 / 2; align-self: start; padding-left: 20px !important; }
+}
+
+/* ── Guarantee ─────────────────────────────────────────────── */
+html body #root .plezzy-guarantee-card .text-center > span { font-size: 11px !important; letter-spacing: 0.14em !important; }
+html body #root .plezzy-guarantee-icon-wrap { width: 76px !important; height: 76px !important; min-width: 0 !important; padding: 0 !important; margin-left: auto; margin-right: auto; border-radius: 50% !important; flex: none !important; }
+html body #root .plezzy-guarantee-icon-wrap svg { width: 44px !important; height: 44px !important; }
+html body #root .plezzy-guarantee-title { text-wrap: balance; }
+html body #root .plezzy-guarantee-desc { letter-spacing: 0 !important; }
+
+/* ── Collection page ───────────────────────────────────────── */
+html body #root .plezzy-collections-page .no-scrollbar button { font-size: 12px !important; line-height: 1.4 !important; letter-spacing: 0.05em !important; padding: 9px 16px !important; white-space: nowrap; }
+@media (max-width: 639px) {
+  html body #root .plezzy-collections-page .no-scrollbar { width: auto !important; margin: 0 calc(-1 * var(--gutter)); padding-left: var(--gutter) !important; padding-right: var(--gutter) !important; }
+}
+
+/* ── Product page ──────────────────────────────────────────── */
+html body #root .pdp-fixed-stage {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 1 / 0.86;
+  background: var(--glass-card) !important;
+  border: 1px solid var(--glass-line) !important;
+  border-radius: 32px !important;
+  box-shadow: var(--glass-edge) !important;
+}
+html body #root .pdp-stage-media { max-width: calc(100% - 40px) !important; max-height: calc(100% - 136px) !important; }
+html body #root .pdp-fixed-stage + .no-scrollbar button { width: 64px !important; min-width: 64px !important; height: 64px !important; padding: 0 !important; }
+html body #root .pdp-fixed-stage + .no-scrollbar button > img { width: 100% !important; height: 100% !important; min-width: 0 !important; object-fit: cover !important; }
+html body #root .pdp-fixed-stage ~ p { font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; }
+@media (min-width: 1024px) {
+  html body #root .grid > [class~="lg:col-span-7"]:has(.pdp-fixed-stage) { position: sticky; top: 104px; align-self: start; }
+  html body #root [class~="lg:col-span-5"][class~="lg:sticky"] { position: static !important; }
+}
+@media (max-width: 1023px) {
+  html body #root .pdp-fixed-stage + .no-scrollbar { justify-content: safe center !important; }
+}
+html body #root .cursor-default .truncate { white-space: normal !important; overflow: visible !important; letter-spacing: 0 !important; line-height: 1.3; }
+html body #root [class~="border-[#f82793]"][class~="border-b"] { border-bottom: 0 !important; padding-bottom: 0 !important; }
+html body #root .max-w-6xl .group.rounded-3xl { justify-content: flex-start !important; }
+
+/* ── Bag ───────────────────────────────────────────────────── */
+html body #root .plezzy-cart-page > .text-center.rounded-3xl {
+  max-width: none !important;
+  background: var(--glass-card) !important;
+  border: 1px solid var(--glass-line) !important;
+  box-shadow: var(--glass-edge) !important;
+}
+
+/* ── Love Music page: video beside its controls ────────────── */
+html body #root .plezzy-music-page .plezzy-music-topbar { padding-bottom: 0 !important; margin-bottom: 20px !important; border-bottom: 0 !important; }
+@media (min-width: 1024px) {
+  html body #root #plezzy-music-stage > div { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px 28px; grid-template-rows: auto auto 1fr; align-items: start; }
+  html body #root #plezzy-music-stage > div > * { margin: 0 !important; grid-column: 2; }
+  html body #root #plezzy-music-stage > div > .aspect-video { grid-column: 1; grid-row: 1 / span 3; }
+  html body #root #plezzy-music-stage > div > :first-child { flex-direction: column !important; align-items: flex-start !important; gap: 14px !important; padding: 0 !important; }
+  html body #root #plezzy-music-stage .plezzy-music-transport { flex-wrap: wrap !important; justify-content: flex-start !important; }
+  html body #root #plezzy-music-stage .plezzy-music-transport > :nth-child(2) { display: none !important; }
+}
+
+/* ── Menu: clear, and it fits one screen ───────────────────── */
+html body #root .plezzy-menu-overlay { background: linear-gradient(160deg, rgba(255, 249, 252, 0.95), rgba(250, 238, 246, 0.93)) !important; }
+html body #root :is(.plezzy-menu-header, .plezzy-menu-nav-container) { max-width: calc(var(--page) + 2 * var(--gutter)) !important; padding-left: var(--gutter) !important; padding-right: var(--gutter) !important; }
+html body #root .plezzy-menu-header { min-height: 0 !important; padding-top: 18px !important; padding-bottom: 18px !important; }
+html body #root .plezzy-menu-nav-container { padding-top: 8px !important; padding-bottom: 24px !important; }
+html body #root .plezzy-menu-nav-container ul { gap: 0 !important; max-width: none !important; }
+html body #root .plezzy-menu-nav-link { padding: clamp(10px, 1.9vh, 20px) 0 !important; }
+html body #root .plezzy-menu-nav-label { font-size: clamp(1.6rem, min(5vw, 4.6vh), 2.7rem) !important; }
+
+/* ── Footer: headings line up with their links ─────────────── */
+html body #root footer h5 > span,
+html body #root footer .px-1 > .flex > span.rounded-full { display: none !important; }
+html body #root footer .px-1 { padding: 0 !important; }
+html body #root footer h5 { margin: 0 0 14px !important; letter-spacing: 0.06em !important; }
+html body #root footer li { margin: 0 !important; }
+html body #root footer li > :is(button, a) { display: inline-flex; align-items: center; min-height: 30px !important; padding: 0 !important; line-height: 1.4 !important; }
+html body #root #footer-nav-grid { padding-bottom: 32px !important; }
+@media (max-width: 767px) { html body #root footer li > :is(button, a) { min-height: 36px !important; } }
+
+/* ── Tidy-ups ──────────────────────────────────────────────── */
+html body #root header:has(> nav) { padding-left: 0 !important; padding-right: 0 !important; }
+/* Colour spots that rely on a blur the stylesheet lacks: they showed as hard circles */
+html body #root [class~="blur-[130px]"] { display: none !important; }
+/* The page ends at the footer; room is kept only while a bar is fixed to the bottom */
+html body #root .plezzy-app-container { padding-bottom: 0 !important; }
+html body #root :is(.plezzy-collections-page, .plezzy-cart-page, .plezzy-account-page, .plezzy-music-page) { padding-bottom: 0 !important; }
+html body #root .plezzy-app-container > .min-h-screen.pb-24 { padding-bottom: 0 !important; }
+html body #root .plezzy-app-container:has(.sticky-atb-bar, .plezzy-cart-page .fixed.bottom-0) footer { padding-bottom: 116px !important; }
+html body #root :is(.plezzy-collections-page, .max-w-7xl, .max-w-6xl) div:has(> .plezzy-guarantee-card) { padding: 0 !important; }
+html body #root .plezzy-music-page :is(h1 + p, h2) { text-wrap: balance; }
+html body #root .plezzy-music-page h2.uppercase { text-transform: none !important; }
+/* Product page details */
+html body #root .pdp-fixed-stage > div:first-child { top: 18px !important; left: 18px !important; }
+html body #root .pdp-fixed-stage > div:nth-child(2) { top: 14px !important; right: 18px !important; }
+html body #root [class~="lg:col-span-5"] .justify-between > .flex.items-center > [class~="text-[#5a5662]"]:first-child { white-space: nowrap; }
+html body #root [class~="lg:col-span-5"] .justify-between > .flex.items-center { flex-wrap: wrap; }
+@media (max-width: 479px) {
+  html body #root [class~="lg:col-span-5"] button.flex-1 { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px !important; letter-spacing: 0.02em !important; white-space: nowrap; }
+}
+/* Account trail stays on one line; the edit button keeps its shape */
+html body #root :is(.plezzy-account-page, .plezzy-cart-page) .tracking-wider.font-mono.flex { align-items: center !important; }
+html body #root :is(.plezzy-account-page, .plezzy-cart-page) .tracking-wider.font-mono.flex > a { display: inline !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; line-height: inherit !important; }
+html body #root .plezzy-account-page .justify-between.border-b > button { white-space: nowrap; flex-shrink: 0; }
+html body #root .plezzy-account-page .justify-between.border-b { gap: 16px; }
+/* Playlist heading above its filters until there is room for both */
+@media (max-width: 1100px) {
+  html body #root .plezzy-music-page div:has(> .plezzy-music-filters) { flex-direction: column !important; align-items: flex-start !important; }
+  html body #root .plezzy-music-page .plezzy-music-filters { max-width: 100%; }
+}
+html body #root .plezzy-music-page .plezzy-music-filters button { white-space: nowrap; flex-shrink: 0; }
+/* Delivery row on phones: pin, address and button on one line */
+@media (max-width: 639px) {
+  html body #root .plezzy-cart-page .sm\:flex-row:has(> .sm\:flex-nowrap) { flex-direction: row !important; align-items: center !important; }
+  html body #root .plezzy-cart-page .sm\:flex-row > .sm\:flex-nowrap { flex-wrap: nowrap !important; flex: 1 1 0; }
+  html body #root .plezzy-cart-page .sm\:flex-row > .sm\:flex-nowrap .truncate { white-space: normal !important; }
+  html body #root .plezzy-cart-page .sm\:flex-nowrap .truncate > .rounded-full { margin: 4px 0 0 !important; display: flex !important; width: max-content; }
+  html body #root .plezzy-cart-page .sm\:flex-row:has(> .sm\:flex-nowrap) > button { align-self: center !important; }
+}

@@ -4518,6 +4518,25 @@ function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
 }
 
 
+// One source for "was" prices and discounts: the catalogue. No made-up numbers when a product has none.
+function plzWas(p) {
+  if (!p) return 0;
+  const c = allCatalogProducts.find(x => x.id === p.id) || allCatalogProducts.find(x => p.slug && x.slug === p.slug);
+  const now = Number(p.priceINR || p.price || 0);
+  const was = Number((c && c.originalINR) || p.originalINR || 0);
+  return was > now ? was : 0;
+}
+function plzPct(p) {
+  const was = plzWas(p);
+  return was ? Math.round(((was - Number(p.priceINR || p.price || 0)) / was) * 100) : 0;
+}
+function plzBadge(p) {
+  const b = (p && p.badge) || "";
+  if (b && !/\d+\s*%/.test(b)) return b;
+  const pct = plzPct(p);
+  return pct >= 5 ? `${pct}% OFF` : "";
+}
+
 const allCatalogProducts = [
   {
     "id": "plz-pebble",
@@ -5470,7 +5489,7 @@ function PlezzyGuaranteeSection({ className = "" }) {
     },
     {
       id: "silicon",
-      title: "India’s Softest Silicon",
+      title: "India’s Softest Silicone",
       desc: "Velvet-touch liquid silicone",
       icon: v.jsxs("svg", {
         width: "64",
@@ -5870,10 +5889,10 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
             subtitle: dp.tagline || dp.role || dp.subtitle || "",
             category: (dp.category || "MASSAGERS").toUpperCase(),
             categories: ["ALL", (dp.category || "MASSAGERS").toUpperCase()],
-            badge: dp.badge || "30% OFF",
+            badge: dp.badge || "",
             badgeType: "discount",
             priceINR: dp.priceINR || dp.price || 2499,
-            originalINR: Math.round((dp.priceINR || dp.price || 2499) / 0.7),
+            originalINR: dp.originalINR || 0,
             rating: dp.rating || 4.9,
             reviewsCount: dp.reviewsCount || 250,
             image: dp.image,
@@ -5931,7 +5950,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
       if (priceFilter === "under-2000" && price >= 2000) return false;
       if (priceFilter === "2000-4000" && (price < 2000 || price > 4000)) return false;
       if (priceFilter === "over-4000" && price <= 4000) return false;
-      if (offersOnly && !p.badge) return false;
+      if (offersOnly && !plzPct(p)) return false;
       return true;
     });
 
@@ -5981,7 +6000,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
         children: v.jsx("div", {
           className: "relative w-full aspect-[1024/327] bg-[#f6f4f7] overflow-hidden",
           children: v.jsx("img", {
-            src: "/assets/kink-edition-banner.jpg?v=20261105_kink_banner_v1",
+            src: "/assets/kink-edition-banner.jpg?v=20261230_clean_v2",
             alt: "Hottest New Launch - Kink Edition 69 Cards",
             className: "w-full h-full object-cover sm:object-contain transition-transform duration-500 group-hover:scale-[1.02] select-none pointer-events-none"
           })
@@ -6055,14 +6074,14 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
           const prodStatus = getProductStatus(p);
           const isBuyable = prodStatus === "in_stock" || prodStatus === "limited";
           const priceNum = Number(p.priceINR || p.price || 0);
-          const origNum = Number(p.originalINR || 0);
+          const origNum = plzWas(p);
           const hasRealDiscount = origNum > priceNum && priceNum > 0;
           const discountPct = hasRealDiscount ? Math.round(((origNum - priceNum) / origNum) * 100) : 0;
           const priceStr = "₹" + priceNum.toLocaleString("en-IN");
           const compStr = hasRealDiscount ? ("₹" + origNum.toLocaleString("en-IN")) : "";
           const revCount = p.reviewsCount || 0;
           const statusBadge = prodStatus === "out_of_stock" ? "OUT OF STOCK" : (prodStatus === "coming_soon" ? "COMING SOON" : (prodStatus === "limited" ? "LIMITED" : ""));
-          const badgeText = (prodStatus === "out_of_stock" || prodStatus === "coming_soon") ? statusBadge : (p.badge || (discountPct >= 5 ? `${discountPct}% OFF` : statusBadge));
+          const badgeText = (prodStatus === "out_of_stock" || prodStatus === "coming_soon") ? statusBadge : (plzBadge(p) || statusBadge);
 
           return v.jsxs("div", {
             key: p.id,
@@ -6406,7 +6425,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                             className: "flex items-center gap-2.5",
                             children: [
                               v.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-[#f82793]" }),
-                              v.jsx("span", { className: "text-xs font-medium text-[#0e0c12]", children: "30% OFF Deals Only" })
+                              v.jsx("span", { className: "text-xs font-medium text-[#0e0c12]", children: "On sale only" })
                             ]
                           }),
                           v.jsx("span", {
@@ -7703,7 +7722,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
   // MRP Calculation & Savings Breakdown
   const totalOriginalMRP = cart.reduce((acc, it) => {
     const p = it.priceINR || it.price || 2499;
-    const o = it.originalINR || Math.round(p / 0.7);
+    const o = plzWas(it) || p;
     return acc + (o * it.quantity);
   }, 0);
 
@@ -8104,7 +8123,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                   children: cart.map((item) => {
                     const itemId = item.cartItemId || item.id;
                     const itemPrice = item.priceINR || item.price || 2499;
-                    const itemOriginalPrice = item.originalINR || Math.round(itemPrice / 0.7);
+                    const itemOriginalPrice = plzWas(item) || itemPrice;
                     const discountPct = Math.round(((itemOriginalPrice - itemPrice) / itemOriginalPrice) * 100);
                     const isSaved = savedMap[itemId];
 
@@ -8202,11 +8221,11 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                                 v.jsxs("div", {
                                   className: "flex flex-wrap items-baseline gap-2.5 pt-0.5",
                                   children: [
-                                    v.jsxs("span", {
+                                    discountPct > 0 && v.jsxs("span", {
                                       className: "text-xs sm:text-[13px] font-extrabold text-emerald-600 flex items-center gap-0.5",
                                       children: ["↓ ", discountPct, "% OFF"]
                                     }),
-                                    v.jsxs("span", {
+                                    discountPct > 0 && v.jsxs("span", {
                                       className: "text-xs sm:text-sm text-[#888888] line-through font-medium",
                                       children: ["₹", itemOriginalPrice.toLocaleString("en-IN")]
                                     }),
@@ -9678,7 +9697,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                     v.jsx("div", {
                       className: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4",
                       children: wishlist.map((item) => {
-                        const discountPct = Math.round(((item.originalINR - item.priceINR) / item.originalINR) * 100);
+                        const discountPct = plzPct(item);
 
                         return v.jsxs("div", {
                           key: item.id,
@@ -9732,9 +9751,9 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                           className: "font-mono font-bold text-base text-[#111111]",
                                           children: formatPrice(item.priceINR)
                                         }),
-                                        v.jsxs("span", {
+                                        discountPct > 0 && v.jsxs("span", {
                                           className: "text-xs text-[#888888] line-through font-mono",
-                                          children: ["₹", item.originalINR.toLocaleString("en-IN")]
+                                          children: ["₹", plzWas(item).toLocaleString("en-IN")]
                                         })
                                       ]
                                     })
@@ -10455,7 +10474,7 @@ function _F() {
           name: cur.name,
           color: selectedColor || (cur.shades && cur.shades[0]?.name) || "default",
           priceINR: cur.priceINR || 2499,
-          originalINR: cur.originalPriceINR || Math.round((cur.priceINR || 2499) * 1.4),
+          originalINR: plzWas(cur),
           rating: cur.rating || 4.9,
           reviewsCount: cur.reviewsCount || 348,
           image: itemImg
@@ -11198,7 +11217,11 @@ function _F() {
   const activeTarget = selectedProd || t;
   if (activeTarget) {
     if (typeof activeTarget === "string") {
-      if (activeTarget === "plz-pebble" || activeTarget === "panty-vibrator" || activeTarget.includes("panty") || activeTarget === "pocket-muse" || activeTarget === "pocket-pebble" || activeTarget === "std-1") cur = prods.find(p => p.id === "plz-pebble") || prods[0];
+      const wanted = activeTarget.toLowerCase();
+      const listed = allCatalogProducts.find(p => p.id === wanted || p.slug === wanted || p.name.toLowerCase() === wanted);
+      const exact = prods.find(p => p.id === (listed ? listed.id : wanted));
+      if (exact) cur = exact;
+      else if (activeTarget === "plz-pebble" || activeTarget === "panty-vibrator" || activeTarget.includes("panty") || activeTarget === "pocket-muse" || activeTarget === "pocket-pebble" || activeTarget === "std-1") cur = prods.find(p => p.id === "plz-pebble") || prods[0];
       else if (activeTarget === "plz-pompom" || activeTarget === "pompom" || activeTarget.toLowerCase().includes("pompom") || activeTarget.toLowerCase().includes("pom-pom") || activeTarget.toLowerCase().includes("pom pom")) cur = prods.find(p => p.id === "plz-pompom") || prods[prods.length - 1];
       else if (activeTarget === "plz-cloud-nine" || activeTarget === "cloud-nine" || activeTarget.toLowerCase().includes("cloud-nine") || activeTarget.toLowerCase().includes("cloud nine")) cur = prods.find(p => p.id === "plz-cloud-nine") || prods[prods.length - 1];
       else if (activeTarget === "plz-dual-wand" || activeTarget === "daydream" || activeTarget.includes("daydream") || activeTarget === "cloud-kiss" || activeTarget === "astral-wave-wand" || activeTarget.toLowerCase().includes("cloud-kiss") || activeTarget.toLowerCase().includes("cloud kiss") || activeTarget.includes("kiss") || activeTarget === "std-2" || activeTarget.includes("puff") || activeTarget.includes("astral")) cur = prods.find(p => p.id === "plz-dual-wand") || prods[1];
@@ -12160,7 +12183,7 @@ function _F() {
                                 color: "#ffffff",
                                 boxShadow: "none"
                               },
-                              children: cur.badge || "30% OFF"
+                              children: plzBadge(cur) || "PLEZZY"
                             })
                           }),
 
@@ -12517,7 +12540,7 @@ function _F() {
                                   (cur.priceINR ? cur.priceINR.toLocaleString('en-IN') : "2,499")
                                 ]
                               }),
-                              v.jsxs("span", {
+                              plzWas(cur) > 0 && v.jsxs("span", {
                                 className: "text-base sm:text-lg font-medium text-[#7a7682]",
                                 style: {
                                   textDecoration: "line-through",
@@ -12526,13 +12549,13 @@ function _F() {
                                 },
                                 children: [
                                   "₹",
-                                  Math.round((cur.priceINR || 2499) / 0.7).toLocaleString('en-IN')
+                                  plzWas(cur).toLocaleString('en-IN')
                                 ]
                               }),
-                              v.jsx("span", {
+                              plzWas(cur) > 0 && v.jsx("span", {
                                 className: "text-sm sm:text-base font-extrabold text-[#f82793] tracking-wide",
                                 style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                                children: "(30% OFF)"
+                                children: `(${plzPct(cur)}% OFF)`
                               }),
                               v.jsx("span", {
                                 className: "w-full text-xs font-semibold text-[#16a34a] flex items-center gap-1 mt-0.5",
@@ -12871,7 +12894,7 @@ function _F() {
             }),
 
             // ── HORIZONTALLY LONG EDITORIAL SHOWCASE BANNER ───────────────────────
-            v.jsx("div", {
+            cur.bannerImage && v.jsx("div", {
               className: "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-14 relative z-10 w-full",
               children: v.jsx("div", {
                 className: "relative w-full rounded-[32px] overflow-hidden group select-none border border-black/10",
@@ -12882,7 +12905,7 @@ function _F() {
                   background: "#faf8fb"
                 },
                 children: v.jsx("img", {
-                  src: cur.bannerImage || "/assets/products/pdp-editorial-banner.jpg",
+                  src: cur.bannerImage,
                   alt: (cur.name || "Plezzy") + " Editorial Visual",
                   loading: "lazy",
                   className: "w-full h-auto min-h-[160px] sm:min-h-[240px] md:min-h-[320px] max-h-[500px] object-cover select-none transition-transform duration-700 group-hover:scale-102 block rounded-[32px]",
@@ -13273,11 +13296,11 @@ function _F() {
                       const bentoBuyable = bentoStatus === "in_stock" || bentoStatus === "limited";
                       const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115";
                       const priceNum = Number(p.priceINR || p.price || 0);
-                      const origNum = Number(p.originalINR || 0);
+                      const origNum = plzWas(p);
                       const hasRealDiscount = origNum > priceNum && priceNum > 0;
                       const discountPct = hasRealDiscount ? Math.round(((origNum - priceNum) / origNum) * 100) : 0;
                       const statusBadgeLabel = bentoStatus === "out_of_stock" ? "OUT OF STOCK" : (bentoStatus === "coming_soon" ? "COMING SOON" : (bentoStatus === "limited" ? "LIMITED" : ""));
-                      const badgeLabel = (bentoStatus === "out_of_stock" || bentoStatus === "coming_soon") ? statusBadgeLabel : (p.badge || (discountPct >= 5 ? `${discountPct}% OFF` : statusBadgeLabel));
+                      const badgeLabel = (bentoStatus === "out_of_stock" || bentoStatus === "coming_soon") ? statusBadgeLabel : (plzBadge(p) || statusBadgeLabel);
                       const isDiscountBadge = badgeLabel.toUpperCase().includes("OFF") || badgeLabel.toUpperCase().includes("SAVE");
                       const priceStr = "₹" + priceNum.toLocaleString("en-IN");
                       const compStr = hasRealDiscount ? ("₹" + origNum.toLocaleString("en-IN")) : "";
