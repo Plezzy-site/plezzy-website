@@ -5377,6 +5377,37 @@ function PlezzyGuaranteeSection({ className = "" }) {
 }
 
 
+/* Floating bar: Home, Luxe, Standard */
+const PLZ_DOCK = [
+  { id: "home", label: "Home", href: "/", icon: ["M5 20.5V11a7 7 0 0 1 14 0v9.5z", "M9.8 20.5v-5.2a2.2 2.2 0 0 1 4.4 0v5.2"] },
+  { id: "luxe", label: "Luxe", href: "/collections?collection=luxe", icon: ["M7.2 4.5h9.6L21 10l-9 10.2L3 10z", "M3 10h18", "M9 10l3 10.2L15 10l-3-5.5z"] },
+  { id: "standard", label: "Standard", href: "/collections?collection=standard", icon: ["M12 13.2c-3.6 0-5.6-2.4-5.6-5.4V4.6L9.3 7 12 3.4 14.700 7l2.9-2.400v3.200c0 3-2 5.400-5.600 5.400z", "M12 13.200v7.400", "M12 19.400c0-2.600 1.900-4.200 4.800-4.200 0 2.700-1.900 4.200-4.800 4.200z"] }
+];
+function PlezzyDock({ active, onPick }) {
+  const at = PLZ_DOCK.findIndex((d) => d.id === active);
+  return v.jsxs("nav", {
+    className: "plezzy-dock", "aria-label": "Shop sections", "data-at": at,
+    children: [
+      v.jsx("span", { className: "plezzy-dock-track", "aria-hidden": true }),
+      v.jsx("span", { className: "plezzy-dock-thumb", "aria-hidden": true }),
+      ...PLZ_DOCK.map((d) => v.jsxs("a", {
+        href: d.href,
+        className: "plezzy-dock-item",
+        "aria-current": d.id === active ? "page" : void 0,
+        onClick: (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+          if (d.id === active) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+          if (onPick && d.id !== "home") { e.preventDefault(); onPick(d); }
+        },
+        children: [
+          v.jsx("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, children: d.icon.map((p, k) => v.jsx("path", { d: p }, k)) }),
+          v.jsx("span", { children: d.label })
+        ]
+      }, d.id))
+    ]
+  });
+}
+
 function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCart, onBuyNow, currency }) {
   const { playClickFeedback: s } = Pn();
   const { cart, addToCart, removeFromCart, updateQuantity, totalItemsCount, totalAmountINR, formatPrice } = xi();
@@ -6056,9 +6087,19 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
         ]
       }),
 
+      v.jsx(PlezzyDock, {
+        active: activeCategory === "LUX" ? "luxe" : (activeCategory === "LIFESTYLE" ? "standard" : ""),
+        onPick: (d) => {
+          try { s(); } catch (err) { }
+          setActiveCategory(d.id === "luxe" ? "LUX" : "LIFESTYLE");
+          try { window.history.replaceState(null, "", d.href); } catch (err) { }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }),
+
       // Sticky Bottom Cart Bar (shows total payable and direct checkout)
       totalItemsCount > 0 && v.jsx("div", {
-        className: "fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[480px] animate-in slide-in-from-bottom-5 duration-200 select-none",
+        className: "plezzy-bag-bar fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[480px] animate-in slide-in-from-bottom-5 duration-200 select-none",
         children: v.jsxs("div", {
           className: "rounded-full p-2.5 pl-3 pr-2.5 flex items-center justify-between gap-3 border",
           style: {
@@ -9799,7 +9840,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
           color: "#ffffff",
           boxShadow: "none"
         },
-        className: "fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full text-xs font-bold flex items-center gap-2 animate-in fade-in slide-in-from-bottom-4 duration-200 pointer-events-none",
+        className: "plezzy-toast fixed bottom-8 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full text-xs font-bold flex items-center gap-2 animate-in fade-in slide-in-from-bottom-4 duration-200 pointer-events-none",
         children: toastMessage
       })
 
@@ -11407,27 +11448,6 @@ function _F() {
                     },
                     {
                       num: "04",
-                      label: "Sensory Ritual",
-                      tag: "Wellness & Intimacy",
-                      href: "/#editorial-collection-split",
-                      action: (e) => {
-                        if (e) try { e.preventDefault(); } catch (err) { }
-                        try { s(); } catch (err) { }
-                        setIsMobileNavOpen(false);
-                        setIsNavClosing(false);
-                        if (window.location.pathname !== "/" && window.location.pathname !== "/") {
-                          window.location.href = "/#editorial-collection-split";
-                        } else {
-                          if (isPdp) handleBackToHome();
-                          setTimeout(() => {
-                            const el = document.getElementById("editorial-collection-split");
-                            if (el) el.scrollIntoView({ behavior: "smooth" });
-                          }, 50);
-                        }
-                      }
-                    },
-                    {
-                      num: "05",
                       label: "Love Music",
                       tag: "Curated YouTube Mixes",
                       href: "/music",
@@ -11437,7 +11457,7 @@ function _F() {
                       }
                     },
                     {
-                      num: "06",
+                      num: "05",
                       label: "Our Story",
                       tag: "Modern Intimacy",
                       href: "/#campaign-statement",
@@ -11458,7 +11478,7 @@ function _F() {
                       }
                     },
                     {
-                      num: "07",
+                      num: "06",
                       label: "My Account",
                       tag: "Orders, Addresses & Wishlist",
                       href: "/account",
@@ -11511,6 +11531,9 @@ function _F() {
           })
         ]
       }),
+
+      // Floating bar (the Collections page draws its own; product and bag pages have their own bottom bars)
+      !isCartView && !isPdp && (isAccountView || isMusicView || !isCollectionsView) && v.jsx(PlezzyDock, { active: isAccountView || isMusicView ? "" : "home" }),
 
       // CONDITIONAL VIEW: PDP OR HOMEPAGE
       isCartView ? (
@@ -13025,175 +13048,6 @@ function _F() {
                 })
               ]
             }),
-
-            // ══════════════════════════════════════════════════════════════
-            // SECTION 4: LUXURY EDITORIAL TWO-COLUMN SPLIT (LUXE & STANDARD)
-            // ══════════════════════════════════════════════════════════════
-            v.jsx("section", {
-              id: "editorial-collection-split",
-              className: "w-full select-none relative overflow-hidden bg-white py-0 mb-8 sm:mb-14 lg:mb-16",
-              style: { width: "100%", marginBottom: "clamp(32px, 4.5vw, 64px)" },
-              children: v.jsxs("div", {
-                className: "split-grid-container w-full grid grid-cols-1 md:grid-cols-2 gap-0 relative",
-                children: [
-
-                  // ─── LEFT PANEL: LUXE ──────────────────────────────────
-                  v.jsxs("div", {
-                    onClick: () => handleCategoryNavigation("luxe"),
-                    className: "split-panel-editorial group relative w-full overflow-hidden cursor-pointer flex flex-col justify-end p-8 sm:p-12 lg:p-16 border-b md:border-b-0 md:border-r border-white/10 select-none",
-                    role: "button",
-                    "aria-label": "Explore Luxe Collection",
-                    tabIndex: 0,
-                    onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleCategoryNavigation("luxe"); } },
-                    children: [
-
-                      // Background Image with subtle zoom on hover
-                      v.jsx("img", {
-                        src: "/assets/products/bellarina-water.jpg",
-                        alt: "PLEZZY Luxe Collection",
-                        className: "split-bg-img split-bg-img-luxe absolute inset-0 w-full h-full object-cover select-none",
-                        style: { zIndex: 0 }
-                      }),
-
-                      // Deep Burgundy / Wine Cinematic Gradient Overlay
-                      v.jsx("div", {
-                        className: "split-overlay absolute inset-0",
-                        style: {
-                          zIndex: 1,
-                          background: "linear-gradient(to top, rgba(61, 7, 30, 0.84) 0%, rgba(78, 9, 39, 0.48) 38%, rgba(52, 6, 26, 0.14) 68%, rgba(0, 0, 0, 0.08) 100%)",
-                          pointerEvents: "none"
-                        }
-                      }),
-
-                      // Content Container (Lift slightly on hover)
-                      v.jsxs("div", {
-                        className: "split-content relative z-10 space-y-3.5 transition-transform duration-500 ease-out group-hover:-translate-y-1.5 text-left max-w-lg",
-                        children: [
-                          // Category Title
-                          v.jsx("h2", {
-                            className: "font-black uppercase tracking-tight text-white m-0",
-                            style: {
-                              fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
-                              fontSize: "clamp(1.85rem, 4.6vw, 4.5rem)",
-                              lineHeight: "0.96",
-                              letterSpacing: "-0.03em",
-                              maxWidth: "100%",
-                              overflowWrap: "break-word",
-                              textShadow: "0 2px 24px rgba(0,0,0,0.8)"
-                            },
-                            children: "LUXE"
-                          }),
-
-                          // Supporting Copy
-                          v.jsx("p", {
-                            className: "text-xs sm:text-sm text-white/90 font-normal leading-relaxed max-w-sm pt-1",
-                            style: { textShadow: "0 1px 8px rgba(0,0,0,0.8)" },
-                            children: "Elevated essentials for a more indulgent experience."
-                          }),
-
-                          // Luxury Silver CTA Button (Turns Pink on Hover)
-                          v.jsx("div", {
-                            className: "pt-2 sm:pt-3",
-                            children: v.jsxs("button", {
-                              type: "button",
-                              onClick: (e) => { e.stopPropagation(); handleCategoryNavigation("luxe"); },
-                              className: "plezzy-split-shop-btn",
-                              children: [
-                                "SHOP LUXE",
-                                v.jsx("span", {
-                                  className: "plezzy-split-btn-arrow inline-block transition-transform duration-300 group-hover:translate-x-1.5",
-                                  children: "→"
-                                })
-                              ]
-                            })
-                          })
-                        ]
-                      })
-
-                    ]
-                  }),
-
-                  // ─── RIGHT PANEL: STANDARD ──────────────────────────────
-                  v.jsxs("div", {
-                    onClick: () => handleCategoryNavigation("standard"),
-                    className: "split-panel-editorial group relative w-full overflow-hidden cursor-pointer flex flex-col justify-end p-8 sm:p-12 lg:p-16 select-none",
-                    role: "button",
-                    "aria-label": "Explore Standard Collection",
-                    tabIndex: 0,
-                    onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleCategoryNavigation("standard"); } },
-                    children: [
-
-                      // Background Image with subtle zoom on hover
-                      v.jsx("img", {
-                        src: "/assets/products/cloud-nine-profile.jpg",
-                        alt: "PLEZZY Standard Collection",
-                        className: "split-bg-img split-bg-img-std absolute inset-0 w-full h-full object-cover select-none",
-                        style: { zIndex: 0 }
-                      }),
-
-                      // Soft Warm Luxury Cinematic Gradient Overlay
-                      v.jsx("div", {
-                        className: "split-overlay absolute inset-0",
-                        style: {
-                          zIndex: 1,
-                          background: "linear-gradient(to top, rgba(61, 7, 30, 0.82) 0%, rgba(69, 8, 35, 0.46) 38%, rgba(52, 6, 26, 0.14) 68%, rgba(0, 0, 0, 0.06) 100%)",
-                          pointerEvents: "none"
-                        }
-                      }),
-
-                      // Content Container (Lift slightly on hover)
-                      v.jsxs("div", {
-                        className: "split-content relative z-10 space-y-3.5 transition-transform duration-500 ease-out group-hover:-translate-y-1.5 text-left max-w-lg",
-                        children: [
-                          // Category Title
-                          v.jsx("h2", {
-                            className: "font-black uppercase tracking-tight text-white m-0",
-                            style: {
-                              fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
-                              fontSize: "clamp(1.75rem, 4.6vw, 4.4rem)",
-                              lineHeight: "0.96",
-                              letterSpacing: "-0.03em",
-                              maxWidth: "100%",
-                              overflowWrap: "break-word",
-                              textShadow: "0 2px 24px rgba(0,0,0,0.8)"
-                            },
-                            children: "STANDARD"
-                          }),
-
-                          // Supporting Copy
-                          v.jsx("p", {
-                            className: "text-xs sm:text-sm text-white/90 font-normal leading-relaxed max-w-sm pt-1",
-                            style: { textShadow: "0 1px 8px rgba(0,0,0,0.8)" },
-                            children: "Everyday essentials, done well."
-                          }),
-
-                          // Luxury Silver CTA Button (Turns Pink on Hover)
-                          v.jsx("div", {
-                            className: "pt-2 sm:pt-3",
-                            children: v.jsxs("button", {
-                              type: "button",
-                              onClick: (e) => { e.stopPropagation(); handleCategoryNavigation("standard"); },
-                              className: "plezzy-split-shop-btn",
-                              children: [
-                                "SHOP STANDARD",
-                                v.jsx("span", {
-                                  className: "plezzy-split-btn-arrow inline-block transition-transform duration-300 group-hover:translate-x-1.5",
-                                  children: "→"
-                                })
-                              ]
-                            })
-                          })
-                        ]
-                      })
-
-                    ]
-                  })
-
-                ]
-              })
-            }),
-
-
 
             // ══════════════════════════════════════════════════════════════
             // SECTION 5: LOVE MUSIC EDITORIAL SOUNDROOM PREVIEW (LINKS TO /music)

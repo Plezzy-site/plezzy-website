@@ -52,8 +52,7 @@ html body :is(.plezzy-bento-add-btn:not(.plezzy-bento-add-btn-disabled), .plezzy
 }
 
 /* ── Clear glass over photos: white text, as in a lens ─────── */
-html body #hero #hero-explore-btn:not(:hover),
-html body .split-panel-editorial:not(:hover) .plezzy-split-shop-btn {
+html body #hero #hero-explore-btn:not(:hover) {
   background: var(--clear-photo) !important;
   border: 1px solid rgba(255, 255, 255, 0.55) !important;
   box-shadow: var(--clear-edge) !important;
@@ -62,30 +61,12 @@ html body .split-panel-editorial:not(:hover) .plezzy-split-shop-btn {
   backdrop-filter: blur(18px) saturate(1.4) !important;
   -webkit-backdrop-filter: blur(18px) saturate(1.4) !important;
 }
-/* Luxe and Standard: the words sit on a glass panel over the photo */
-html body #root .split-panel-editorial { padding: clamp(14px, 2vw, 28px) !important; }
-html body #root .split-panel-editorial .split-content {
-  width: 100%;
-  max-width: none !important;
-  padding: clamp(18px, 2.2vw, 30px) !important;
-  border-radius: 24px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(43, 5, 22, 0.16) 55%, rgba(255, 255, 255, 0.1)) !important;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  box-shadow: var(--clear-edge);
-  backdrop-filter: blur(22px) saturate(1.35);
-  -webkit-backdrop-filter: blur(22px) saturate(1.35);
-}
-html body #root .split-panel-editorial .split-content :is(h2, p) { text-shadow: none !important; }
 html body :is(.pdp-stage-prev, .pdp-stage-next, .pdp-stage-zoom):not(:hover) { background: rgba(255, 255, 255, 0.42) !important; border-color: rgba(255, 255, 255, 0.85) !important; }
 html body :is(.plezzy-bento-rating, .plezzy-bento-badge:not(.plezzy-sale), .plezzy-bento-badge-neutral) {
   background: rgba(255, 250, 252, 0.62) !important;
   border: 1px solid rgba(255, 255, 255, 0.8) !important;
 }
 
-/* The photo is lifted so the product shows above its glass panel */
-html body #root .split-panel-editorial { background: #2b0516 !important; }
-html body #root .split-panel-editorial .split-bg-img { height: 78% !important; bottom: auto !important; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
-@media (max-width: 768px) { html body #root .split-panel-editorial .split-bg-img { height: 72% !important; } }
 /* Small white controls on the music and product pages */
 html body #root .plezzy-music-page button:is(.bg-white, [style*="background-color: rgb(255, 255, 255)"], [style*="background: rgb(255, 255, 255)"], [style*="background-color: rgb(251, 243, 247)"]),
 html body #root .pdp-fixed-stage [style*="background-color: rgb(255, 255, 255)"],
@@ -122,12 +103,10 @@ html body #plezzy-ticker-marquee-bar { background: rgba(255, 255, 255, 0.28) !im
 @media (prefers-reduced-transparency: reduce) {
   :root { --glass-card: #fffafc; --glass-inset: #fff; --glass-float: #fffafc; --glass-sheet: #fffafc; --glass-blur: none; }
   html body header::before, html body .plezzy-menu-overlay, html body .plezzy-age-card, html body #root :is(.sticky-atb-bar, .fixed.bottom-0.bg-white) { background: #fffafc !important; }
-  html body #root .split-panel-editorial .split-content { background: rgba(43, 5, 22, 0.86) !important; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --glass-float: #fffafc; --glass-sheet: #fffafc; }
   html body header::before, html body .plezzy-menu-overlay, html body .plezzy-age-card, html body #root :is(.sticky-atb-bar, .fixed.bottom-0.bg-white) { background: #fff7fa !important; }
-  html body #root .split-panel-editorial .split-content { background: rgba(43, 5, 22, 0.6) !important; }
 }
 html body #root .plezzy-cart-page :is(.text-green-700, .text-emerald-700, [class~="text-[#15803d]"], [style*="color: rgb(21, 128, 61)"]) { color: #03573d !important; }
 html body #root .plezzy-cart-page .rounded-2xl.border[style*="background: rgb(255, 255, 255)"] { background: var(--glass-card) !important; border-color: var(--glass-line) !important; box-shadow: var(--glass-edge) !important; }
@@ -265,5 +244,68 @@ html body #root .plezzy-bento-card .plezzy-bento-product-name { transition: colo
   html body #root .plezzy-bento-card:hover .plezzy-bento-product-name { color: #ad1457 !important; }
 }
 html body #root .plezzy-bento-card:focus-visible .plezzy-bento-bottom-panel { box-shadow: inset 0 0 0 2px #ad1457 !important; }
-/* Standard panel: Cloud Nine sits in the clear part of the photo, above the glass */
-html body #root .split-panel-editorial .split-bg-img-std { object-position: 50% 66% !important; }
+
+/* ══ Floating bar: Home, Luxe, Standard ═══════════════════════ */
+.plezzy-dock {
+  --dock-pad: 6px;
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(92vw, 372px);
+  height: 70px;
+  padding: var(--dock-pad);
+  box-sizing: border-box;
+  translate: -50% 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(255, 246, 250, 0.7));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 18px 38px -20px rgba(87, 10, 44, 0.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  user-select: none;
+}
+/* Luxe and Standard share a soft recess; the raised capsule marks where you are */
+.plezzy-dock-track { position: absolute; top: var(--dock-pad); bottom: var(--dock-pad); right: var(--dock-pad); width: calc((100% - 2 * var(--dock-pad)) * 2 / 3); border-radius: 999px; background: rgba(173, 20, 87, 0.1); }
+.plezzy-dock-thumb {
+  position: absolute;
+  top: calc(var(--dock-pad) + 3px);
+  bottom: calc(var(--dock-pad) + 3px);
+  left: calc(var(--dock-pad) + 3px);
+  width: calc((100% - 2 * var(--dock-pad)) / 3 - 6px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b1205f, #9c124e);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 16px -8px rgba(121, 14, 61, 0.7);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.plezzy-dock[data-at="1"] .plezzy-dock-thumb { transform: translateX(calc(100% + 6px)); }
+.plezzy-dock[data-at="2"] .plezzy-dock-thumb { transform: translateX(calc(200% + 12px)); }
+.plezzy-dock[data-at="-1"] .plezzy-dock-thumb { opacity: 0; }
+html body .plezzy-dock .plezzy-dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 999px;
+  color: #570a2c;
+  font: 600 12px/1.2 'Plus Jakarta Sans', -apple-system, sans-serif;
+  text-decoration: none;
+  transition: color 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+html body .plezzy-dock .plezzy-dock-item[aria-current] { color: #fff; }
+@media (hover: hover) { html body .plezzy-dock .plezzy-dock-item:not([aria-current]):hover { color: #ad1457; } }
+.plezzy-dock-item:focus-visible { outline: 2px solid #ad1457; outline-offset: -3px; }
+/* Room for the bar: end of page, bag bar and messages */
+html body:has(.plezzy-dock) #root footer:not(#x) { padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important; }
+html body:has(.plezzy-dock) #root .plezzy-bag-bar { bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+html body:has(.plezzy-dock) #root .plezzy-toast { bottom: calc(100px + env(safe-area-inset-bottom, 0px)) !important; }
+@media (min-width: 1100px) {
+  html body:has(.plezzy-dock) #root .plezzy-bag-bar { left: auto !important; right: 28px !important; bottom: 20px !important; width: 340px !important; transform: none !important; translate: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .plezzy-dock-thumb { transition: none; } }
+@media (prefers-reduced-transparency: reduce) { .plezzy-dock { background: #fffafc; backdrop-filter: none; -webkit-backdrop-filter: none; } }
