@@ -4262,7 +4262,7 @@ No matching component was found for:
 /* PLEZZY_RELIABILITY_GUARD_V126 */
 (function() {
   if (typeof window === "undefined") return;
-  const HD_VER = "20261230_hero_cupid_v150";
+  const HD_VER = "20261230_hero_cake_v151";
   function upgradeImgEl(img) {
     if (!img || img.tagName !== "IMG") return;
     if (!img.getAttribute("decoding")) img.setAttribute("decoding", "async");
@@ -13152,7 +13152,7 @@ function _F() {
                 width: "100%",
                 marginTop: "0px",
                 aspectRatio: "1024 / 388",
-                backgroundColor: "#26191f",
+                backgroundColor: "#2c2a27",
                 paddingTop: "0px"
               },
               children: [
@@ -13163,11 +13163,11 @@ function _F() {
                   children: [
                     v.jsx("source", {
                       media: "(max-width: 768px)",
-                      srcSet: "/assets/plezzy-hero-cupid-mobile.jpg?v=20261230_hero_cupid_v150"
+                      srcSet: "/assets/plezzy-hero-cake-mobile.jpg?v=20261230_hero_cake_v151"
                     }),
                     v.jsx("img", {
                       id: "plezzy-hero-video-banner",
-                      src: "/assets/plezzy-hero-cupid-desktop.jpg?v=20261230_hero_cupid_v150",
+                      src: "/assets/plezzy-hero-cake-desktop.jpg?v=20261230_hero_cake_v151",
                       alt: "PLEZZY. Make room for pleasure.",
                       loading: "eager",
                       decoding: "async",

@@ -665,7 +665,7 @@
         display: flex !important;
         flex-direction: column !important;
         justify-content: flex-end !important;
-        background-color: #26191f !important;
+        background-color: #2c2a27 !important;
       }
       #plezzy-hero-video-banner {
         position: absolute !important;
@@ -688,7 +688,7 @@
           height: auto !important;
           min-height: auto !important;
           max-height: none !important;
-          background-color: #26191f !important;
+          background-color: #2c2a27 !important;
           display: flex !important;
           flex-direction: column !important;
           justify-content: flex-end !important;
@@ -697,7 +697,7 @@
           overflow: hidden !important;
         }
         #plezzy-hero-video-banner {
-          content: url('/assets/plezzy-hero-cupid-mobile.jpg?v=20261230_hero_cupid_v150') !important;
+          content: url('/assets/plezzy-hero-cake-mobile.jpg?v=20261230_hero_cake_v151') !important;
           position: absolute !important;
           inset: 0 !important;
           width: 100% !important;
@@ -3195,7 +3195,7 @@
           height: auto !important;
           min-height: auto !important;
           max-height: none !important;
-          background-color: #26191f !important;
+          background-color: #2c2a27 !important;
           display: flex !important;
           flex-direction: column !important;
           justify-content: flex-end !important;
@@ -3204,7 +3204,7 @@
           overflow: hidden !important;
         }
         #plezzy-hero-video-banner {
-          content: url('/assets/plezzy-hero-cupid-mobile.jpg?v=20261230_hero_cupid_v150') !important;
+          content: url('/assets/plezzy-hero-cake-mobile.jpg?v=20261230_hero_cake_v151') !important;
           position: absolute !important;
           inset: 0 !important;
           width: 100% !important;
