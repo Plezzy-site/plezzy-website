@@ -1,7 +1,11 @@
 /**
  * PLEZZY coming soon page: Shop Now button and the strict 21+ check
  * (Confirm -> enter the shop, Cancel -> block and leave).
+ *
+ * Loaded as a plain script right after the page markup, so Shop Now works at once
+ * instead of waiting for the shop bundle.
  */
+(function () {
 const AGE_VERIFIED_KEY = "plezzy_age_verified_21";
 const AGE_DENIED_KEY = "plezzy_age_denied_21";
 const EXIT_REDIRECT_URL = "https://www.google.com";
@@ -38,7 +42,6 @@ function isAgeVerified() {
   return !isAgeDenied() && readStorage("sessionStorage", AGE_VERIFIED_KEY) === "true";
 }
 
-(function () {
   const root = document.getElementById("plezzy-jelly-landing");
   if (!root) return;
   root.dataset.ageGate = "closed";
@@ -51,7 +54,6 @@ function isAgeVerified() {
   const ageConfirmBtn = document.getElementById("plezzy-age-confirm");
   const ageCancelBtn = document.getElementById("plezzy-age-cancel");
   const ageDeniedEl = document.getElementById("plezzy-age-denied");
-  const appRoot = document.getElementById("root");
 
   let modalOpen = false;
   let enteredSite = false;
@@ -74,6 +76,13 @@ function isAgeVerified() {
     el.setAttribute("aria-hidden", open ? "false" : "true");
   }
 
+  function hideStore() {
+    const appRoot = document.getElementById("root");
+    if (!appRoot) return;
+    appRoot.style.setProperty("display", "none", "important");
+    appRoot.setAttribute("aria-hidden", "true");
+  }
+
   function showDeniedScreen(doRedirect) {
     deniedActive = true;
     modalOpen = false;
@@ -85,10 +94,9 @@ function isAgeVerified() {
     root.style.transform = "none";
     root.style.pointerEvents = "auto";
 
-    if (appRoot) {
-      appRoot.style.setProperty("display", "none", "important");
-      appRoot.setAttribute("aria-hidden", "true");
-    }
+    hideStore();
+    // The shop's own element comes later in the page than this script
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hideStore);
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
 
