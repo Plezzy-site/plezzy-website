@@ -665,7 +665,7 @@
         display: flex !important;
         flex-direction: column !important;
         justify-content: flex-end !important;
-        background-color: #b6473d !important;
+        background-color: #26191f !important;
       }
       #plezzy-hero-video-banner {
         position: absolute !important;
@@ -688,7 +688,7 @@
           height: auto !important;
           min-height: auto !important;
           max-height: none !important;
-          background-color: #b6473d !important;
+          background-color: #26191f !important;
           display: flex !important;
           flex-direction: column !important;
           justify-content: flex-end !important;
@@ -697,7 +697,7 @@
           overflow: hidden !important;
         }
         #plezzy-hero-video-banner {
-          content: url('/assets/plezzy-hero-banner-tall.jpg?v=20261227_hero_hd_v122') !important;
+          content: url('/assets/plezzy-hero-cupid-mobile.jpg?v=20261230_hero_cupid_v150') !important;
           position: absolute !important;
           inset: 0 !important;
           width: 100% !important;
@@ -3195,7 +3195,7 @@
           height: auto !important;
           min-height: auto !important;
           max-height: none !important;
-          background-color: #b6473d !important;
+          background-color: #26191f !important;
           display: flex !important;
           flex-direction: column !important;
           justify-content: flex-end !important;
@@ -3204,7 +3204,7 @@
           overflow: hidden !important;
         }
         #plezzy-hero-video-banner {
-          content: url('/assets/plezzy-hero-banner-tall.jpg?v=20261227_hero_hd_v122') !important;
+          content: url('/assets/plezzy-hero-cupid-mobile.jpg?v=20261230_hero_cupid_v150') !important;
           position: absolute !important;
           inset: 0 !important;
           width: 100% !important;
@@ -4563,12 +4563,12 @@ button.plezzy-cart-checkout-btn:hover {
 }
 @media (max-width: 768px) {
   #hero-headline-wrap {
-    top: 8.5% !important;
+    top: 7.5% !important;
     left: 5.96% !important;
-    max-width: 88% !important;
+    max-width: 58% !important;
   }
   #hero-headline {
-    font-size: clamp(28px, 8.6vw, 66px) !important;
+    font-size: clamp(22px, 6.4vw, 44px) !important;
     line-height: 1.04 !important;
   }
 }
