@@ -409,4 +409,10 @@ html body #root span[style*="rgba(14, 12, 18, 0.55)"] { color: #4f3f49 !importan
 html body #root :is([class~="text-[#16a34a]"], .text-green-700, .text-emerald-700) { color: #03573d !important; }
 html body #root .text-rose-600 { color: #a3123c !important; }
 html body #root [style*="color: rgb(214, 0, 111)"] { color: var(--plezzy-soft-rose-deep) !important; }
-html body #root .giant-wordmark { color: var(--plezzy-soft-rose) !important; }
+
+/* ── One logo everywhere: the PLEZZY lettering ─────────────── */
+html body .plezzy-menu-header .plezzy-header-logo { width: clamp(132px, 16vw, 190px); }
+html body .plezzy-wordmark-xl { margin: 0; line-height: 0; }
+html body .plezzy-wordmark-xl img { display: block; width: clamp(230px, 46vw, 540px); height: auto; margin: 14px auto 22px; user-select: none; }
+html body .brand-logo { line-height: 0; }
+html body .brand-logo img { display: block; width: 168px; height: auto; }

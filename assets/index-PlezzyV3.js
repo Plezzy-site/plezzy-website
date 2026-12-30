@@ -11784,17 +11784,7 @@ function _F() {
                       }
                     },
                     className: "flex items-center cursor-pointer group",
-                    children: v.jsx("span", {
-                      style: {
-                        fontFamily: "'Swiss', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
-                        fontWeight: 800,
-                        letterSpacing: "-0.05em",
-                        lineHeight: "1",
-                        color: "#f82793"
-                      },
-                      className: "plezzy-menu-logo-text text-3xl sm:text-4xl md:text-5xl lowercase text-[#f82793] transition-colors tracking-tighter select-none font-extrabold",
-                      children: "plezzy"
-                    })
+                    children: v.jsx("img", { className: "plezzy-header-logo", src: "/assets/plezzy-header-logo.png?v=20261230_v1", alt: "PLEZZY homepage", width: 924, height: 185, draggable: false })
                   }),
 
                   // Right: Close ✕ Button (Clean Circular - Translucent White Theme)
@@ -13975,9 +13965,8 @@ function _F() {
                       ]
                     }),
                     v.jsx("h2", {
-                      className: "giant-wordmark select-none",
-                      style: { color: "#ad3a68", textShadow: "none" },
-                      children: "plezzy"
+                      className: "plezzy-wordmark-xl",
+                      children: v.jsx("img", { src: "/assets/plezzy-header-logo.png?v=20261230_v1", alt: "PLEZZY", width: 924, height: 185, loading: "lazy", draggable: false })
                     }),
                     v.jsx("p", {
                       className: "text-sm sm:text-base md:text-lg tracking-[0.04em] font-semibold",
