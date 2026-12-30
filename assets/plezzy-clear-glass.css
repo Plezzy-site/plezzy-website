@@ -265,3 +265,5 @@ html body #root .plezzy-bento-card .plezzy-bento-product-name { transition: colo
   html body #root .plezzy-bento-card:hover .plezzy-bento-product-name { color: #ad1457 !important; }
 }
 html body #root .plezzy-bento-card:focus-visible .plezzy-bento-bottom-panel { box-shadow: inset 0 0 0 2px #ad1457 !important; }
+/* Standard panel: Cloud Nine sits in the clear part of the photo, above the glass */
+html body #root .split-panel-editorial .split-bg-img-std { object-position: 50% 66% !important; }

@@ -13125,7 +13125,7 @@ function _F() {
 
                       // Background Image with subtle zoom on hover
                       v.jsx("img", {
-                        src: "/assets/plezzy_std_panel.jpg",
+                        src: "/assets/products/cloud-nine-profile.jpg",
                         alt: "PLEZZY Standard Collection",
                         className: "split-bg-img split-bg-img-std absolute inset-0 w-full h-full object-cover select-none",
                         style: { zIndex: 0 }
