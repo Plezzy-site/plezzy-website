@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   PLEZZY — Interactive Jelly Coming-Soon Landing Page
+   PLEZZY — Coming-Soon Landing Page
    Strictly scoped to #plezzy-jelly-landing so nothing leaks to store/admin.
    ══════════════════════════════════════════════════════════════ */
 
@@ -27,15 +27,6 @@
   transform-origin: center center;
 }
 
-#plezzy-jelly-canvas:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: -6px;
-}
-
-#plezzy-jelly-landing.is-reveal-ready {
-  cursor: pointer;
-}
-
 #plezzy-jelly-landing.is-exiting {
   pointer-events: none;
   will-change: opacity, transform;
@@ -44,14 +35,6 @@
 @media (max-aspect-ratio: 1/1), (max-width: 768px) {
   #plezzy-jelly-landing {
     background-position: center bottom;
-  }
-}
-
-/* Custom spoon cursor ONLY on fine-pointer desktop inside the landing page */
-@media (pointer: fine) {
-  #plezzy-jelly-landing.spoon-active,
-  #plezzy-jelly-landing.spoon-active * {
-    cursor: none !important;
   }
 }
 
@@ -79,98 +62,6 @@
   50% { transform: translate3d(10px, -18px, 0) scale(1.06); }
 }
 
-/* Full-bleed WebGL 3D canvas */
-#plezzy-jelly-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  width: 100%;
-  height: 100%;
-  display: block;
-  touch-action: manipulation;
-  transition: opacity 0.4s ease;
-}
-
-/* Iridescent Miniature Dessert Spoon Cursor */
-.plezzy-spoon-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1000010;
-  width: 112px;
-  height: 112px;
-  pointer-events: none;
-  opacity: 0;
-  will-change: transform, opacity;
-  /* Anchor at the tip of the spoon bowl */
-  margin-left: -18px;
-  margin-top: -18px;
-  transform: translate3d(-200px, -200px, 0);
-  transition: opacity 0.25s ease;
-}
-.plezzy-spoon-cursor.visible {
-  opacity: 1;
-}
-.plezzy-spoon-inner {
-  width: 100%;
-  height: 100%;
-  transform-origin: 18px 18px;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  filter: drop-shadow(0 8px 14px rgba(128, 56, 108, 0.24));
-}
-.plezzy-spoon-cursor.is-targeting .plezzy-spoon-inner {
-  transform: rotate(-16deg) scale(1.07);
-}
-.plezzy-spoon-cursor.is-scooping .plezzy-spoon-inner {
-  transform: rotate(-34deg) translate3d(-6px, 8px, 0) scale(0.98);
-  transition: transform 0.14s cubic-bezier(0.3, 0, 0.2, 1);
-}
-.plezzy-spoon-drop {
-  position: absolute;
-  left: 14px;
-  top: 12px;
-  width: 17px;
-  height: 15px;
-  border-radius: 58% 42% 48% 52% / 52% 62% 38% 48%;
-  background:
-    radial-gradient(circle at 30% 26%, rgba(255, 250, 252, 0.92) 0%, transparent 34%),
-    radial-gradient(circle at 42% 42%, #ff6b96 0%, #e61e5a 58%, #9e0e3a 100%);
-  box-shadow: inset 0 -2px 5px rgba(120, 8, 42, 0.45), 0 3px 8px rgba(196, 36, 86, 0.35);
-  opacity: 0;
-  transform: scale(0.35) rotate(-14deg);
-  transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.plezzy-spoon-cursor.has-jelly-drop .plezzy-spoon-drop {
-  opacity: 0.95;
-  transform: scale(1) rotate(-14deg);
-}
-
-/* Mobile / touch animated spoon near jelly */
-.plezzy-mobile-spoon {
-  display: none;
-  position: absolute;
-  z-index: 6;
-  width: 92px;
-  height: 92px;
-  right: max(10%, calc(50% - 170px));
-  bottom: 24%;
-  pointer-events: none;
-  animation: mobileSpoonInvite 2.6s ease-in-out infinite;
-  filter: drop-shadow(0 10px 18px rgba(132, 54, 112, 0.26));
-}
-.plezzy-mobile-spoon.hidden {
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-@keyframes mobileSpoonInvite {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
-  50% { transform: translate3d(-16px, -12px, 0) rotate(-20deg); }
-}
-@media (pointer: coarse) {
-  .plezzy-spoon-cursor { display: none !important; }
-  .plezzy-mobile-spoon { display: block; }
-}
-
 /* Subtle Soft Luminous Glow Behind Final Reveal */
 .plezzy-reveal-glow {
   position: absolute;
@@ -179,12 +70,11 @@
   height: min(92vw, 720px);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 132, 172, 0.5) 0%, rgba(255, 146, 182, 0.28) 34%, rgba(255, 164, 192, 0.1) 54%, transparent 68%);
-  opacity: 0;
-  transform: scale(0.72);
+  transform: scale(1.06);
   pointer-events: none;
 }
 
-/* Final Exact Brand Reveal (Bunny + PLEZZY + COMING SOON) */
+/* Brand (Bunny + PLEZZY + COMING SOON) */
 .plezzy-reveal {
   position: absolute;
   inset: 0;
@@ -202,16 +92,6 @@
   padding: max(28px, env(safe-area-inset-top, 20px)) 24px max(28px, env(safe-area-inset-bottom, 20px));
   gap: 0;
 }
-.plezzy-reveal.is-shown {
-  pointer-events: auto;
-}
-/* Own GPU layers while animating, so the browser moves them without repainting */
-.plezzy-reveal.is-revealing > * {
-  will-change: transform, opacity;
-}
-.plezzy-reveal.is-revealing .plezzy-reveal-shop-btn {
-  transition: none;
-}
 .plezzy-reveal-bunny {
   width: clamp(118px, min(20vw, 24vh), 204px);
   max-width: 100%;
@@ -219,8 +99,6 @@
   display: block;
   flex-shrink: 0;
   object-fit: contain;
-  opacity: 0;
-  transform: translateY(18px) scale(0.95);
 }
 .plezzy-reveal-wordmark {
   width: clamp(200px, min(31vw, 40vh), 358px);
@@ -230,8 +108,6 @@
   flex-shrink: 0;
   object-fit: contain;
   margin-top: clamp(10px, 1.8vh, 20px);
-  opacity: 0;
-  transform: translateY(16px) scale(0.97);
   filter: drop-shadow(0 8px 24px rgba(176, 86, 134, 0.26));
 }
 .plezzy-reveal-soon {
@@ -243,95 +119,6 @@
   text-transform: uppercase;
   color: #c22a68;
   text-indent: 0.34em;
-  opacity: 0;
-  transform: translateY(12px);
-}
-
-/* CSS/SVG Fallback Jelly (shown ONLY if WebGL fails to initialize) */
-.plezzy-jelly-fallback {
-  display: none;
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  touch-action: manipulation;
-}
-.plezzy-jelly-fallback.active {
-  display: flex;
-}
-.fb-plate {
-  position: relative;
-  width: clamp(260px, 42vw, 390px);
-  height: clamp(68px, 10vw, 96px);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 224, 240, 0.55) 48%, rgba(206, 214, 255, 0.45) 78%, rgba(255, 200, 214, 0.35) 100%);
-  box-shadow: 0 18px 42px rgba(190, 58, 104, 0.28), inset 0 2px 10px rgba(255, 255, 255, 0.9);
-  margin-top: -34px;
-}
-.fb-jelly {
-  position: relative;
-  width: clamp(210px, 34vw, 310px);
-  height: clamp(160px, 26vw, 232px);
-  border-radius: 48% 48% 40% 40% / 58% 58% 36% 36%;
-  background:
-    radial-gradient(circle at 30% 24%, rgba(255, 232, 240, 0.72) 0%, transparent 32%),
-    radial-gradient(circle at 50% 80%, rgba(168, 14, 62, 0.65) 0%, transparent 56%),
-    linear-gradient(165deg, rgba(255, 118, 152, 0.92) 0%, rgba(235, 38, 96, 0.88) 48%, rgba(176, 16, 68, 0.94) 100%);
-  box-shadow:
-    inset 0 12px 24px rgba(255, 220, 232, 0.55),
-    inset 0 -16px 28px rgba(145, 12, 54, 0.5),
-    0 18px 34px rgba(196, 44, 96, 0.28);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.9s ease, clip-path 0.3s ease;
-}
-.fb-jelly img {
-  width: 56%;
-  height: auto;
-  opacity: 0.9;
-  filter: blur(0.2px);
-  pointer-events: none;
-}
-.fb-jelly.bite-1 {
-  -webkit-mask-image: radial-gradient(circle 48px at 80% 24%, transparent 0 46px, rgba(0, 0, 0, 1) 48px);
-  mask-image: radial-gradient(circle 48px at 80% 24%, transparent 0 46px, rgba(0, 0, 0, 1) 48px);
-}
-.fb-jelly.bite-2 {
-  -webkit-mask-image:
-    radial-gradient(circle 50px at 80% 24%, transparent 0 48px, rgba(0, 0, 0, 1) 50px),
-    radial-gradient(circle 54px at 14% 40%, transparent 0 52px, rgba(0, 0, 0, 1) 54px);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(circle 50px at 80% 24%, transparent 0 48px, rgba(0, 0, 0, 1) 50px),
-    radial-gradient(circle 54px at 14% 40%, transparent 0 52px, rgba(0, 0, 0, 1) 54px);
-  mask-composite: intersect;
-  transform: scale(0.98, 0.94);
-}
-.fb-jelly.bite-3 {
-  -webkit-mask-image:
-    radial-gradient(circle 56px at 80% 22%, transparent 0 54px, rgba(0, 0, 0, 1) 56px),
-    radial-gradient(circle 56px at 14% 40%, transparent 0 54px, rgba(0, 0, 0, 1) 56px),
-    radial-gradient(circle 72px at 48% 10%, transparent 0 70px, rgba(0, 0, 0, 1) 72px);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(circle 56px at 80% 22%, transparent 0 54px, rgba(0, 0, 0, 1) 56px),
-    radial-gradient(circle 56px at 14% 40%, transparent 0 54px, rgba(0, 0, 0, 1) 56px),
-    radial-gradient(circle 72px at 48% 10%, transparent 0 70px, rgba(0, 0, 0, 1) 72px);
-  mask-composite: intersect;
-  transform: scale(0.92, 0.82);
-}
-.fb-jelly.bite-4 { opacity: 0; transform: scale(1.14, 0.22); }
-.fb-jelly.wobble { animation: fbWobble 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
-@keyframes fbWobble {
-  0% { transform: scale(1, 1); }
-  20% { transform: scale(1.12, 0.84); }
-  45% { transform: scale(0.92, 1.10); }
-  70% { transform: scale(1.05, 0.95); }
-  100% { transform: scale(1, 1); }
 }
 
 /* ── Frosted Luxury SHOP NOW Pill Button ────────────────────── */
@@ -390,8 +177,6 @@
 
 .plezzy-reveal-shop-btn {
   margin-top: clamp(22px, 3.2vh, 34px);
-  opacity: 0;
-  transform: translateY(14px) scale(0.96);
   background: linear-gradient(135deg, #e8477f 0%, #cf2b69 100%);
 }
 
@@ -571,12 +356,6 @@
   .plezzy-reveal-wordmark {
     width: clamp(196px, min(60vw, 42vh), 264px);
   }
-  .plezzy-mobile-spoon {
-    width: 78px;
-    height: 78px;
-    right: max(6%, calc(50% - 148px));
-    bottom: 28%;
-  }
 }
 
 @media (max-height: 540px) and (orientation: landscape) {
@@ -617,8 +396,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jelly-bokeh-drop,
-  .plezzy-mobile-spoon {
+  .jelly-bokeh-drop {
     animation: none !important;
   }
 }

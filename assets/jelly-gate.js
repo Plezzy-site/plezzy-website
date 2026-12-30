@@ -1,4 +1,4 @@
-/* Shop pages opened directly show the same jelly landing (and its 21+ pop-up) as the
+/* Shop pages opened directly show the same coming soon page (and its 21+ pop-up) as the
    home page. The landing is read from "/", so index.html stays its only copy. */
 (function () {
   function stored(store, key) {
@@ -7,7 +7,7 @@
   var denied = stored("sessionStorage", "plezzy_age_denied_21") || stored("localStorage", "plezzy_age_denied_21");
   if (!denied && stored("sessionStorage", "plezzy_age_verified_21")) return;
 
-  // Plain pink cover until the jelly is ready, so the shop never flashes first
+  // Plain pink cover until the landing is ready, so the shop never flashes first
   var cover = document.createElement("style");
   cover.textContent = "html{overflow:hidden!important}html::before{content:'';position:fixed;inset:0;z-index:999998;background:linear-gradient(180deg,#fea4c0,#fed3e3 60%,#feeaf3)}";
   document.head.appendChild(cover);
@@ -31,10 +31,7 @@
       var home = new DOMParser().parseFromString(got[0], "text/html");
       var url = function (selector, attr) { return home.querySelector(selector).getAttribute(attr); };
       var landing = document.importNode(home.getElementById("plezzy-jelly-landing"), true);
-      return Promise.all([
-        load("link", { rel: "stylesheet", href: url('link[href*="jelly-landing.css"]', "href") }),
-        load("script", { src: url('script[src*="gsap"]', "src") }).catch(function () { })
-      ]).then(function () {
+      return load("link", { rel: "stylesheet", href: url('link[href*="jelly-landing.css"]', "href") }).then(function () {
         document.body.insertBefore(landing, document.body.firstChild);
         return import(url('script[src*="jelly-controller.js"]', "src"));
       });

@@ -54,7 +54,7 @@
 
   <link rel="stylesheet" crossorigin href="/assets/index-eZDzgBVB.css">
   <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261230_hero_cake_v153">
-  <link rel="stylesheet" href="/assets/jelly-landing.css?v=20261229_jelly_v11">
+  <link rel="stylesheet" href="/assets/jelly-landing.css?v=20261230_soon_v12">
   <script src="/assets/plezzy-wasm-loader.js" defer></script>
   <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261230_hero_cake_v153"></script>
 
@@ -63,10 +63,10 @@
 
 <body class="text-[#67645e] antialiased selection:bg-[#f82793] selection:text-white">
   <!-- ══════════════════════════════════════════════════════════════
-         PLEZZY — INTERACTIVE 3D JELLY COMING-SOON LANDING PAGE
+         PLEZZY — COMING-SOON LANDING PAGE
          ══════════════════════════════════════════════════════════════ -->
-  <div id="plezzy-jelly-landing" role="application" aria-label="PLEZZY interactive coming soon experience">
-    <!-- Subtle floating jelly bokeh droplets (peripheral only) -->
+  <div id="plezzy-jelly-landing" role="region" aria-label="PLEZZY coming soon">
+    <!-- Soft background bubbles (peripheral only) -->
     <div class="jelly-ambient-layer" aria-hidden="true">
       <div class="jelly-bokeh-drop jelly-bokeh-1"></div>
       <div class="jelly-bokeh-drop jelly-bokeh-2"></div>
@@ -74,22 +74,11 @@
       <div class="jelly-bokeh-drop jelly-bokeh-4"></div>
     </div>
 
-    <!-- Real Three.js 3D Fluted Jelly + Iridescent Glass Plate Canvas -->
-    <canvas id="plezzy-jelly-canvas" role="button" tabindex="0" aria-label="Interactive translucent strawberry jelly. Click, tap or press Enter four times to reveal PLEZZY."></canvas>
-
-    <!-- Graceful Fallback if WebGL is Unavailable -->
-    <div id="plezzy-jelly-fallback" class="plezzy-jelly-fallback" aria-label="Interactive jelly">
-      <div id="fb-jelly" class="fb-jelly">
-        <img src="/assets/plezzy-jelly-full-v7.png" alt="PLEZZY" />
-      </div>
-      <div id="fb-plate" class="fb-plate"></div>
-    </div>
-
-    <!-- Soft Luminous Glow Behind Final Brand Reveal -->
+    <!-- Soft Luminous Glow Behind The Logo -->
     <div id="plezzy-reveal-glow" class="plezzy-reveal-glow" aria-hidden="true"></div>
 
-    <!-- Exact Final Brand Reveal: Bunny Logo + PLEZZY Wordmark + COMING SOON + SHOP NOW -->
-    <div id="plezzy-reveal" class="plezzy-reveal" aria-live="polite">
+    <!-- Bunny Logo + PLEZZY Wordmark + COMING SOON + SHOP NOW -->
+    <div id="plezzy-reveal" class="plezzy-reveal">
       <img id="plezzy-reveal-bunny" class="plezzy-reveal-bunny" src="/assets/plezzy-bunny-v7.png" alt="PLEZZY bunny logo" />
       <img id="plezzy-reveal-wordmark" class="plezzy-reveal-wordmark" src="/assets/jelly-logo-wordmark.png?v=20261229_jelly_v5" alt="PLEZZY" />
       <p id="plezzy-reveal-soon" class="plezzy-reveal-soon">COMING SOON</p>
@@ -132,104 +121,8 @@
         </p>
       </div>
     </div>
-
-    <!-- Mobile / Touch Animated Spoon Invitation -->
-    <div id="plezzy-mobile-spoon" class="plezzy-mobile-spoon" aria-hidden="true">
-      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="plezzySpoonBody" x1="10%" y1="10%" x2="92%" y2="92%">
-      <stop offset="0%" stop-color="#fff4fa"/>
-      <stop offset="22%" stop-color="#f2c6e8"/>
-      <stop offset="46%" stop-color="#d8ccf8"/>
-      <stop offset="70%" stop-color="#b9cff7"/>
-      <stop offset="88%" stop-color="#e8c8e8"/>
-      <stop offset="100%" stop-color="#c39cd8"/>
-    </linearGradient>
-    <linearGradient id="plezzySpoonBowl" x1="8%" y1="6%" x2="88%" y2="88%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-      <stop offset="30%" stop-color="#f9c8df" stop-opacity="0.92"/>
-      <stop offset="62%" stop-color="#cbb4ef" stop-opacity="0.90"/>
-      <stop offset="100%" stop-color="#a8c9fa" stop-opacity="0.88"/>
-    </linearGradient>
-    <linearGradient id="plezzySpoonShine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.65"/>
-    </linearGradient>
-    <radialGradient id="plezzySpoonInner" cx="42%" cy="38%" r="58%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-      <stop offset="45%" stop-color="#f3b6d4" stop-opacity="0.52"/>
-      <stop offset="85%" stop-color="#b99ce4" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#8b70bc" stop-opacity="0.4"/>
-    </radialGradient>
-  </defs>
-  <!-- Slim curved metallic handle -->
-  <path d="M36 37 C54 53, 84 82, 108 106 C111 109, 109 113, 104 111 C79 88, 50 58, 33 41 Z" fill="url(#plezzySpoonBody)" stroke="rgba(255,255,255,0.75)" stroke-width="0.8"/>
-  <!-- Handle crisp highlight ridge -->
-  <path d="M39 39 C58 55, 86 83, 105 104" stroke="url(#plezzySpoonShine)" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
-  <!-- Neck taper -->
-  <path d="M31 35 C34 38, 38 41, 41 44 L36 47 C32 43, 29 39, 27 36 Z" fill="url(#plezzySpoonBody)"/>
-  <!-- Dessert spoon oval bowl -->
-  <path d="M8 10 C15 3, 29 7, 36 16 C42 24, 41 34, 35 39 C29 44, 19 41, 12 33 C5 24, 2 16, 8 10 Z" fill="url(#plezzySpoonBowl)" stroke="rgba(255,255,255,0.85)" stroke-width="1.1"/>
-  <!-- Concave glossy inner well -->
-  <path d="M12 13 C17 8, 28 11, 33 18 C38 24, 37 32, 32 36 C27 39, 19 36, 14 30 C9 24, 8 17, 12 13 Z" fill="url(#plezzySpoonInner)"/>
-  <!-- Specular wet highlight arcs -->
-  <path d="M13 15 C17 11, 24 12, 29 17" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
-  <ellipse cx="18" cy="21" rx="2.6" ry="1.4" transform="rotate(-38 18 21)" fill="#ffffff" opacity="0.78"/>
-</svg>
-    </div>
-
-    <!-- Desktop Custom Iridescent Dessert Spoon Cursor -->
-    <div id="plezzy-spoon-cursor" class="plezzy-spoon-cursor" aria-hidden="true">
-      <div class="plezzy-spoon-inner">
-        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="plezzySpoonBody" x1="10%" y1="10%" x2="92%" y2="92%">
-      <stop offset="0%" stop-color="#fff4fa"/>
-      <stop offset="22%" stop-color="#f2c6e8"/>
-      <stop offset="46%" stop-color="#d8ccf8"/>
-      <stop offset="70%" stop-color="#b9cff7"/>
-      <stop offset="88%" stop-color="#e8c8e8"/>
-      <stop offset="100%" stop-color="#c39cd8"/>
-    </linearGradient>
-    <linearGradient id="plezzySpoonBowl" x1="8%" y1="6%" x2="88%" y2="88%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-      <stop offset="30%" stop-color="#f9c8df" stop-opacity="0.92"/>
-      <stop offset="62%" stop-color="#cbb4ef" stop-opacity="0.90"/>
-      <stop offset="100%" stop-color="#a8c9fa" stop-opacity="0.88"/>
-    </linearGradient>
-    <linearGradient id="plezzySpoonShine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.65"/>
-    </linearGradient>
-    <radialGradient id="plezzySpoonInner" cx="42%" cy="38%" r="58%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-      <stop offset="45%" stop-color="#f3b6d4" stop-opacity="0.52"/>
-      <stop offset="85%" stop-color="#b99ce4" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#8b70bc" stop-opacity="0.4"/>
-    </radialGradient>
-  </defs>
-  <!-- Slim curved metallic handle -->
-  <path d="M36 37 C54 53, 84 82, 108 106 C111 109, 109 113, 104 111 C79 88, 50 58, 33 41 Z" fill="url(#plezzySpoonBody)" stroke="rgba(255,255,255,0.75)" stroke-width="0.8"/>
-  <!-- Handle crisp highlight ridge -->
-  <path d="M39 39 C58 55, 86 83, 105 104" stroke="url(#plezzySpoonShine)" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
-  <!-- Neck taper -->
-  <path d="M31 35 C34 38, 38 41, 41 44 L36 47 C32 43, 29 39, 27 36 Z" fill="url(#plezzySpoonBody)"/>
-  <!-- Dessert spoon oval bowl -->
-  <path d="M8 10 C15 3, 29 7, 36 16 C42 24, 41 34, 35 39 C29 44, 19 41, 12 33 C5 24, 2 16, 8 10 Z" fill="url(#plezzySpoonBowl)" stroke="rgba(255,255,255,0.85)" stroke-width="1.1"/>
-  <!-- Concave glossy inner well -->
-  <path d="M12 13 C17 8, 28 11, 33 18 C38 24, 37 32, 32 36 C27 39, 19 36, 14 30 C9 24, 8 17, 12 13 Z" fill="url(#plezzySpoonInner)"/>
-  <!-- Specular wet highlight arcs -->
-  <path d="M13 15 C17 11, 24 12, 29 17" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
-  <ellipse cx="18" cy="21" rx="2.6" ry="1.4" transform="rotate(-38 18 21)" fill="#ffffff" opacity="0.78"/>
-</svg>
-        <span class="plezzy-spoon-drop"></span>
-      </div>
-    </div>
   </div>
-  <script src="/assets/vendor/gsap.min.js?v=20261229_jelly_v3" defer></script>
-  <script type="module" src="/assets/jelly-controller.js?v=20261229_jelly_v11"></script>
+  <script type="module" src="/assets/jelly-controller.js?v=20261230_soon_v12"></script>
 
 
 
