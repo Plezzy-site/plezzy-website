@@ -13168,7 +13168,7 @@ function _F() {
                     v.jsx("img", {
                       id: "plezzy-hero-video-banner",
                       src: "/assets/plezzy-hero-cupid-desktop.jpg?v=20261230_hero_cupid_v150",
-                      alt: "PLEZZY Feel Good. Feel Everything.",
+                      alt: "PLEZZY. Make room for pleasure.",
                       loading: "eager",
                       decoding: "async",
                       fetchPriority: "high",
@@ -13197,17 +13197,16 @@ function _F() {
                   }
                 }),
 
-                // CRISP VECTOR EDITORIAL HEADLINE (FEEL GOOD. FEEL EVERYTHING.)
+                // CRISP VECTOR EDITORIAL HEADLINE (MAKE ROOM FOR PLEASURE.)
                 v.jsx("div", {
                   id: "hero-headline-wrap",
                   children: v.jsxs("h1", {
                     id: "hero-headline",
                     children: [
-                      "Feel ",
-                      v.jsx("em", { children: "Good." }),
+                      "Make room",
                       v.jsx("br", {}),
-                      "Feel ",
-                      v.jsx("em", { children: "Everything." })
+                      "for ",
+                      v.jsx("em", { children: "pleasure." })
                     ]
                   })
                 }),

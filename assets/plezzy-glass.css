@@ -425,3 +425,21 @@ html body #newsletter { padding-top: 0 !important; padding-bottom: 0 !important;
 html body #root div:has(> .plezzy-guarantee-card) { margin-top: var(--section-gap) !important; margin-bottom: var(--section-gap) !important; }
 html body #root #campaign-statement { margin-top: var(--section-gap) !important; margin-bottom: var(--section-gap) !important; }
 html body #root div.min-h-screen > .max-w-6xl.mx-auto { margin-top: var(--section-gap) !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+
+/* ── Hero tagline: headline and button read as one group ──────
+   Both hang off the same line, so they stay together at any width. */
+html body #hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(58, 20, 38, 0.46) 0%, rgba(58, 20, 38, 0.26) 36%, rgba(58, 20, 38, 0) 62%);
+}
+@media (min-width: 769px) {
+  html body #hero #hero-headline-wrap { top: auto !important; bottom: 45% !important; left: 5.66% !important; }
+  html body #hero #hero-left-content { position: absolute !important; top: calc(55% + 2vw) !important; bottom: auto !important; left: 5.66% !important; }
+}
+@media (max-width: 768px) {
+  html body #hero::after { background: linear-gradient(180deg, rgba(58, 20, 38, 0.5) 0%, rgba(58, 20, 38, 0) 46%); }
+}
