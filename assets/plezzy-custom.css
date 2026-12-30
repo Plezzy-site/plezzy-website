@@ -5794,3 +5794,8 @@ header button[aria-label="plezzy homepage"] span {
   .plz-search-dots .plz-dot-a { stroke-dashoffset: -14; }
   .plz-search-dots .plz-dot-b { stroke-dashoffset: -11; }
 }
+
+/* Header logo and the space that keeps the home hero below the fixed header */
+.plezzy-header-logo { display: block; flex: none; width: clamp(108px, 14vw, 168px); max-width: none; height: auto; user-select: none; }
+.plezzy-header-spacer { height: 81px; background: #fdf9fb; }
+@media (max-width: 768px) { .plezzy-header-spacer { height: 60px; } }

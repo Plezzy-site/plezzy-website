@@ -11471,18 +11471,13 @@ function _F() {
                     onClick: handleBackToHome,
                     className: "hover:opacity-80 transition-opacity focus:outline-none flex items-center justify-center py-1 cursor-pointer",
                     "aria-label": "plezzy homepage",
-                    children: v.jsx("span", {
-                      className: "lowercase select-none tracking-tighter",
-                      style: {
-                        fontFamily: "'Swiss', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-                        fontWeight: 800,
-                        fontSize: "clamp(34px, 4.4vw, 50px)",
-                        letterSpacing: "-0.05em",
-                        lineHeight: "0.95",
-                        color: "#ad3a68",
-                        textShadow: "none"
-                      },
-                      children: "plezzy"
+                    children: v.jsx("img", {
+                      className: "plezzy-header-logo",
+                      src: "/assets/plezzy-header-logo.png?v=20261230_v1",
+                      alt: "PLEZZY",
+                      width: 924,
+                      height: 185,
+                      draggable: false
                     })
                   })
               }),
@@ -13156,104 +13151,8 @@ function _F() {
         v.jsxs("div", {
           className: "w-full animate-in fade-in duration-200", children: [
 
-            // ══════════════════════════════════════════════════════════════
-            // SECTION 0: TOP CIRCULAR STORY-STYLE CATEGORIES (GENEROUS NEGATIVE SPACE)
-            // ══════════════════════════════════════════════════════════════
-            v.jsx("section", {
-              id: "plezzy-circular-categories-row",
-              className: "w-full select-none relative z-20 flex justify-center items-center text-center",
-              style: {
-                background: "#fdf9fb",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                width: "100%",
-                margin: "0 auto",
-                paddingTop: "98px",
-                paddingBottom: "18px"
-              },
-              children: v.jsx("div", {
-                className: "w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-8 flex justify-center items-center",
-                style: {
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  margin: "0 auto",
-                  width: "100%"
-                },
-                children: v.jsx("div", {
-                  className: "flex items-center justify-center gap-5 sm:gap-8 lg:gap-11 overflow-x-auto scrollbar-none py-1 no-scrollbar mx-auto",
-                  style: {
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    margin: "0 auto",
-                    width: "auto",
-                    maxWidth: "100%",
-                    WebkitOverflowScrolling: "touch",
-                    msOverflowStyle: "none",
-                    scrollbarWidth: "none"
-                  },
-                  children: [
-                    { id: "her", name: "Her", query: "her", image: "/assets/products/rose-rush-main.jpg?v=20261226_rose_rush_v121" },
-                    { id: "lubes", name: "Lubes", query: "lubes", image: "/assets/products/nectar-elixir-main.jpg" },
-                    { id: "couples", name: "Couples", query: "couples", image: "/assets/products/pompom-main.jpg?v=20261226_pompom_v120" },
-                    { id: "digital-guides", name: "Digital Guides", query: "guides", image: "/assets/category-digital-guides.svg" },
-                    { id: "lifestyle", name: "Lifestyle", query: "lifestyle", image: "/assets/suede-pouch-banner.jpg" }
-                  ].map((cat) =>
-                    v.jsxs("a", {
-                      key: cat.id,
-                      href: `/collections?collection=${cat.query}`,
-                      onClick: (e) => {
-                        e.preventDefault();
-                        try { s(); } catch (err) { }
-                        window.location.href = `/collections?collection=${cat.query}`;
-                      },
-                      className: "flex flex-col items-center group cursor-pointer shrink-0 transition-transform active:scale-95 text-decoration-none",
-                      style: {
-                        textDecoration: "none"
-                      },
-                      children: [
-                        // Circle Outer Ring (Soft dusty-rose gradient border)
-                        v.jsx("div", {
-                          className: "rounded-full p-[2.5px] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_8px_22px_-8px_rgba(173,58,104,0.38)]",
-                          style: {
-                            width: "76px",
-                            height: "76px",
-                            minWidth: "76px",
-                            minHeight: "76px",
-                            background: "linear-gradient(135deg, #f3cddb 0%, #dca0b8 55%, #ad3a68 100%)",
-                            boxShadow: "none",
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "center"
-                          },
-                          children: v.jsx("div", {
-                            className: "w-full h-full rounded-full overflow-hidden bg-[#f8eff3] p-[2px] flex items-center justify-center",
-                            children: v.jsx("img", {
-                              src: cat.image,
-                              alt: cat.name,
-                              className: "w-full h-full rounded-full object-cover transition-transform duration-300 group-hover:scale-110",
-                              style: {
-                                objectPosition: "center"
-                              }
-                            })
-                          })
-                        }),
-                        // Label Underneath
-                        v.jsx("span", {
-                          className: "mt-2.5 text-xs sm:text-[13px] font-semibold text-[#2c2128] transition-colors duration-200 group-hover:text-[#87244b] text-center tracking-tight whitespace-nowrap",
-                          style: {
-                            fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif"
-                          },
-                          children: cat.name
-                        })
-                      ]
-                    })
-                  )
-                })
-              })
-            }),
+            // Keeps the hero clear of the fixed header
+            v.jsx("div", { className: "plezzy-header-spacer", "aria-hidden": "true" }),
 
             // ══════════════════════════════════════════════════════════════
             // SECTION 1: TOPICALS FULL-BLEED EDITORIAL HERO
