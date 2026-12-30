@@ -248,6 +248,7 @@ html body #root .plezzy-bento-card:focus-visible .plezzy-bento-bottom-panel { bo
 /* ══ Floating bar: Home, Luxe, Standard ═══════════════════════ */
 .plezzy-dock {
   --dock-pad: 6px;
+  --dock-t: 0.5s cubic-bezier(0.32, 0.72, 0, 1);
   position: fixed;
   left: 50%;
   bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -276,14 +277,32 @@ html body #root .plezzy-bento-card:focus-visible .plezzy-bento-bottom-panel { bo
   left: calc(var(--dock-pad) + 3px);
   width: calc((100% - 2 * var(--dock-pad)) / 3 - 6px);
   border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
   background: linear-gradient(180deg, #b1205f, #9c124e);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 16px -8px rgba(121, 14, 61, 0.7);
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  transform: translate3d(calc(var(--at) * (100% + 6px)), 0, 0);
+  transition: transform var(--dock-t), opacity 0.25s ease;
+  will-change: transform;
 }
-.plezzy-dock[data-at="1"] .plezzy-dock-thumb { transform: translateX(calc(100% + 6px)); }
-.plezzy-dock[data-at="2"] .plezzy-dock-thumb { transform: translateX(calc(200% + 12px)); }
-.plezzy-dock[data-at="-1"] .plezzy-dock-thumb { opacity: 0; }
-html body .plezzy-dock .plezzy-dock-item {
+/* Moves back exactly as far as the capsule moves forward, so the white labels stay put */
+.plezzy-dock-row {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: -3px;
+  width: calc(300% + 18px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  color: #fff;
+  transform: translate3d(calc(var(--at) * -100% / 3), 0, 0);
+  transition: transform var(--dock-t);
+  will-change: transform;
+}
+.plezzy-dock[data-jump="1"] .plezzy-dock-row { transition: none; }
+.plezzy-dock[data-jump="1"] .plezzy-dock-thumb { transition: opacity 0.25s ease; }
+.plezzy-dock[data-on="0"] .plezzy-dock-thumb { opacity: 0; }
+html body .plezzy-dock :is(.plezzy-dock-item, .plezzy-dock-face) {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -291,13 +310,11 @@ html body .plezzy-dock .plezzy-dock-item {
   justify-content: center;
   gap: 3px;
   border-radius: 999px;
-  color: #570a2c;
   font: 600 12px/1.2 'Plus Jakarta Sans', -apple-system, sans-serif;
   text-decoration: none;
-  transition: color 0.25s ease;
   -webkit-tap-highlight-color: transparent;
 }
-html body .plezzy-dock .plezzy-dock-item[aria-current] { color: #fff; }
+html body .plezzy-dock .plezzy-dock-item { color: #570a2c; transition: color 0.2s ease; }
 @media (hover: hover) { html body .plezzy-dock .plezzy-dock-item:not([aria-current]):hover { color: #ad1457; } }
 .plezzy-dock-item:focus-visible { outline: 2px solid #ad1457; outline-offset: -3px; }
 /* Room for the bar: end of page, bag bar and messages */
@@ -307,5 +324,15 @@ html body:has(.plezzy-dock) #root .plezzy-toast { bottom: calc(100px + env(safe-
 @media (min-width: 1100px) {
   html body:has(.plezzy-dock) #root .plezzy-bag-bar { left: auto !important; right: 28px !important; bottom: 20px !important; width: 340px !important; transform: none !important; translate: none !important; }
 }
-@media (prefers-reduced-motion: reduce) { .plezzy-dock-thumb { transition: none; } }
+/* The next page's pieces ease in under the bar instead of popping */
+@keyframes plezzy-page-in { from { opacity: 0; transform: translateY(14px); } }
+.plezzy-dock-nav :is(#hero, .plezzy-bento-card) { animation: plezzy-page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.plezzy-dock-nav #hero { animation-name: plezzy-fade-in; }
+@keyframes plezzy-fade-in { from { opacity: 0; } }
+.plezzy-dock-nav .plezzy-bento-card:nth-child(3n + 2) { animation-delay: 0.05s; }
+.plezzy-dock-nav .plezzy-bento-card:nth-child(3n) { animation-delay: 0.1s; }
+@media (prefers-reduced-motion: reduce) {
+  .plezzy-dock-thumb, .plezzy-dock-row { transition: none !important; }
+  .plezzy-dock-nav :is(#hero, .plezzy-bento-card) { animation: none; }
+}
 @media (prefers-reduced-transparency: reduce) { .plezzy-dock { background: #fffafc; backdrop-filter: none; -webkit-backdrop-filter: none; } }

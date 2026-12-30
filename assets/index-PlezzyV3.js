@@ -5383,27 +5383,77 @@ const PLZ_DOCK = [
   { id: "luxe", label: "Luxe", href: "/collections?collection=luxe", icon: ["M7.2 4.5h9.6L21 10l-9 10.2L3 10z", "M3 10h18", "M9 10l3 10.2L15 10l-3-5.5z"] },
   { id: "standard", label: "Standard", href: "/collections?collection=standard", icon: ["M12 13.2c-3.6 0-5.6-2.4-5.6-5.4V4.6L9.3 7 12 3.4 14.700 7l2.9-2.400v3.200c0 3-2 5.400-5.600 5.400z", "M12 13.200v7.400", "M12 19.400c0-2.600 1.900-4.200 4.800-4.200 0 2.700-1.900 4.200-4.800 4.200z"] }
 ];
-function PlezzyDock({ active, onPick }) {
-  const at = PLZ_DOCK.findIndex((d) => d.id === active);
+const plzDockAt = () => {
+  const path = window.location.pathname.toLowerCase();
+  if (path === "/" || path === "/index.html") return 0;
+  if (!path.includes("collection")) return -1;
+  const col = (new URLSearchParams(window.location.search).get("collection") || "").toUpperCase();
+  if (col === "LUX" || col === "LUXE") return 1;
+  return ["STANDARD", "LIFESTYLE", "ACCESSORIES"].includes(col) ? 2 : -1;
+};
+/* Changes page in place: no reload, so the bar never leaves the screen */
+const plzDockGo = (d) => {
+  window.__PLEZZY_DEFAULT_VIEW__ = "";
+  document.documentElement.classList.add("plezzy-dock-nav");
+  window.history.pushState(null, "", d.href);
+  window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
+  window.scrollTo({ top: 0, behavior: "instant" });
+};
+// No tap sound here: starting it up held back the first slide by a tenth of a second
+function PlezzyDock() {
+  // at: where the capsule is; on: shown or not; jump: it was hidden, so appear in place rather than slide
+  const [pos, setPos] = G.useState(() => { const at = plzDockAt(); return { at: Math.max(at, 0), on: at >= 0, jump: true }; });
+  const timer = G.useRef(0);
+  const move = (at) => setPos((p) => at < 0 ? { ...p, on: false } : (p.on && p.at === at ? p : { at, on: true, jump: !p.on }));
+  G.useEffect(() => {
+    const sync = () => {
+      move(plzDockAt());
+      const path = window.location.pathname;
+      if (path === "/") document.title = "PLEZZY — Coming Soon";
+      else if (path.includes("collection")) document.title = "The Collection — PLEZZY";
+    };
+    // Fetch the home photo quietly, so Home is ready before it is tapped
+    const warm = setTimeout(() => {
+      if (plzDockAt() !== 0) new Image().src = `/assets/plezzy-hero-wholecake-${window.matchMedia("(max-width: 768px)").matches ? "mobile" : "desktop"}.jpg?v=20261230_hero_wholecake_v154`;
+    }, 1200);
+    window.addEventListener("popstate", sync);
+    window.addEventListener("plezzy:category", sync);
+    return () => {
+      clearTimeout(timer.current);
+      clearTimeout(warm);
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("plezzy:category", sync);
+    };
+  }, []);
+  const face = (d) => [
+    v.jsx("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, children: d.icon.map((p, k) => v.jsx("path", { d: p }, k)) }, "i"),
+    v.jsx("span", { children: d.label }, "t")
+  ];
   return v.jsxs("nav", {
-    className: "plezzy-dock", "aria-label": "Shop sections", "data-at": at,
+    className: "plezzy-dock", "aria-label": "Shop sections",
+    "data-on": pos.on ? "1" : "0", "data-jump": pos.jump ? "1" : "0", style: { "--at": pos.at },
     children: [
       v.jsx("span", { className: "plezzy-dock-track", "aria-hidden": true }),
-      v.jsx("span", { className: "plezzy-dock-thumb", "aria-hidden": true }),
-      ...PLZ_DOCK.map((d) => v.jsxs("a", {
+      ...PLZ_DOCK.map((d, k) => v.jsx("a", {
         href: d.href,
         className: "plezzy-dock-item",
-        "aria-current": d.id === active ? "page" : void 0,
+        "aria-current": pos.on && k === pos.at ? "page" : void 0,
         onClick: (e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-          if (d.id === active) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-          if (onPick && d.id !== "home") { e.preventDefault(); onPick(d); }
+          e.preventDefault();
+          clearTimeout(timer.current);
+          if (k === plzDockAt()) { move(k); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+          move(k);
+          // Let the capsule set off first, so building the next page cannot make it stutter
+          timer.current = setTimeout(() => plzDockGo(d), 60);
         },
-        children: [
-          v.jsx("svg", { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, children: d.icon.map((p, k) => v.jsx("path", { d: p }, k)) }),
-          v.jsx("span", { children: d.label })
-        ]
-      }, d.id))
+        children: face(d)
+      }, d.id)),
+      // The capsule carries its own white copy of the labels, so each word turns white exactly where it passes
+      v.jsx("span", {
+        className: "plezzy-dock-thumb", "aria-hidden": true,
+        children: v.jsx("span", { className: "plezzy-dock-row", children: PLZ_DOCK.map((d) => v.jsx("span", { className: "plezzy-dock-face", children: face(d) }, d.id)) })
+      })
     ]
   });
 }
@@ -5432,15 +5482,18 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
   });
 
   G.useEffect(() => {
-    try {
+    const readCategory = () => { try {
       const params = new URLSearchParams(window.location.search);
       const col = (params.get("collection") || "").toUpperCase();
       if (col === "HER" || col === "FOR HER") setActiveCategory("HER");
       else if (col === "COUPLES" || col === "COMBO" || col === "COMBOS" || col === "BUNDLES") setActiveCategory("COUPLES");
       else if (col === "LIFESTYLE" || col === "ACCESSORIES" || col === "STANDARD") setActiveCategory("LIFESTYLE");
       else if (col === "LUX" || col === "LUXE") setActiveCategory("LUX");
-      else if (col === "ALL") setActiveCategory("ALL");
-    } catch (e) { }
+      else setActiveCategory("ALL");
+    } catch (e) { } };
+    readCategory();
+    window.addEventListener("popstate", readCategory);
+    return () => window.removeEventListener("popstate", readCategory);
   }, []);
 
   const [addedItems, setAddedItems] = G.useState({});
@@ -5677,6 +5730,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                   try {
                     const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + (tab === "ALL" ? "" : "?collection=" + tab.toLowerCase());
                     window.history.replaceState({ collection: tab.toLowerCase() }, '', newUrl);
+                    window.dispatchEvent(new Event("plezzy:category"));
                   } catch (e) { }
                 },
                 className: "px-3.5 sm:px-4 py-1.5 rounded-full text-[10.5px] sm:text-[11px] uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer " +
@@ -6085,16 +6139,6 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
             ]
           })
         ]
-      }),
-
-      v.jsx(PlezzyDock, {
-        active: activeCategory === "LUX" ? "luxe" : (activeCategory === "LIFESTYLE" ? "standard" : ""),
-        onPick: (d) => {
-          try { s(); } catch (err) { }
-          setActiveCategory(d.id === "luxe" ? "LUX" : "LIFESTYLE");
-          try { window.history.replaceState(null, "", d.href); } catch (err) { }
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
       }),
 
       // Sticky Bottom Cart Bar (shows total payable and direct checkout)
@@ -10678,6 +10722,7 @@ function _F() {
       try {
         const p = new URLSearchParams(window.location.search).get("product");
         setSelectedProd(p);
+        if (setProd) setProd(p);
       } catch (e) { }
     };
     window.addEventListener("popstate", handleUrlChange);
@@ -11532,8 +11577,8 @@ function _F() {
         ]
       }),
 
-      // Floating bar (the Collections page draws its own; product and bag pages have their own bottom bars)
-      !isCartView && !isPdp && (isAccountView || isMusicView || !isCollectionsView) && v.jsx(PlezzyDock, { active: isAccountView || isMusicView ? "" : "home" }),
+      // Floating bar (product and bag pages have their own bottom bars)
+      !isCartView && !isPdp && v.jsx(PlezzyDock, {}),
 
       // CONDITIONAL VIEW: PDP OR HOMEPAGE
       isCartView ? (
