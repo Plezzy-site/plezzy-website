@@ -39,8 +39,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="/assets/Swiss-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/index-eZDzgBVB.css" as="style">
-  <link rel="preload" href="/assets/plezzy-custom.css?v=20261230_hero_cake_v153" as="style">
-  <link rel="modulepreload" href="/assets/index-PlezzyV3.js?v=20261230_hero_cake_v153">
+  <link rel="preload" href="/assets/plezzy-custom.css?v=20261230_hero_wholecake_v154" as="style">
+  <link rel="modulepreload" href="/assets/index-PlezzyV3.js?v=20261230_hero_wholecake_v154">
 
   <!-- Non-Blocking Google Fonts -->
   <link
@@ -53,10 +53,10 @@
   </noscript>
 
   <link rel="stylesheet" crossorigin href="/assets/index-eZDzgBVB.css">
-  <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261230_hero_cake_v153">
-  <link rel="stylesheet" href="/assets/jelly-landing.css?v=20261230_soon_v13">
+  <link rel="stylesheet" crossorigin href="/assets/plezzy-custom.css?v=20261230_hero_wholecake_v154">
+  <link rel="stylesheet" href="/assets/jelly-landing.css?v=20261230_soon_v14">
   <script src="/assets/plezzy-wasm-loader.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261230_hero_cake_v153"></script>
+  <script type="module" crossorigin src="/assets/index-PlezzyV3.js?v=20261230_hero_wholecake_v154"></script>
 
   <link rel="stylesheet" href="/assets/plezzy-glass.css?v=20261230_glass_v15">
 </head>
@@ -108,7 +108,7 @@
       </div>
     </div>
 
-    <!-- Access Restricted Screen (Shown When Visitor Cancels 21+ Verification) -->
+    <!-- Access Restricted Screen (Shown When Visitor Cancels 21+ Verification; Go Back Asks Again) -->
     <div id="plezzy-age-denied" class="plezzy-age-denied" role="alert" aria-live="assertive" aria-hidden="true">
       <div class="plezzy-age-card plezzy-age-denied-card">
         <div class="plezzy-age-logo-badge" aria-hidden="true">
@@ -117,12 +117,16 @@
         <span class="plezzy-age-pill plezzy-age-pill-denied">ACCESS RESTRICTED</span>
         <h2 class="plezzy-age-title">21+ Only</h2>
         <p class="plezzy-age-desc">
-          Sorry, you must be <strong>21 years or older</strong> to access PLEZZY. You are being redirected away from this website.
+          Sorry, you must be <strong>21 years or older</strong> to access PLEZZY. Pressed Cancel by mistake? Go back and confirm your age.
         </p>
+        <div class="plezzy-age-actions">
+          <button type="button" id="plezzy-age-back" class="plezzy-age-btn plezzy-age-btn-confirm">Go back</button>
+          <button type="button" id="plezzy-age-leave" class="plezzy-age-btn plezzy-age-btn-cancel">Leave site</button>
+        </div>
       </div>
     </div>
   </div>
-  <script src="/assets/jelly-controller.js?v=20261230_soon_v13"></script>
+  <script src="/assets/jelly-controller.js?v=20261230_soon_v14"></script>
 
 
 
