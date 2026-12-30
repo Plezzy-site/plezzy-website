@@ -1,6 +1,6 @@
 /**
  * PLEZZY coming soon page: Shop Now button and the strict 21+ check
- * (Confirm -> enter the shop, Cancel -> block and leave).
+ * (Confirm -> enter the shop, Cancel -> blocked, until Go back asks again).
  *
  * Loaded as a plain script right after the page markup, so Shop Now works at once
  * instead of waiting for the shop bundle.
@@ -53,6 +53,8 @@ function isAgeVerified() {
   const ageModal = document.getElementById("plezzy-age-modal");
   const ageConfirmBtn = document.getElementById("plezzy-age-confirm");
   const ageCancelBtn = document.getElementById("plezzy-age-cancel");
+  const ageBackBtn = document.getElementById("plezzy-age-back");
+  const ageLeaveBtn = document.getElementById("plezzy-age-leave");
   const ageDeniedEl = document.getElementById("plezzy-age-denied");
 
   let modalOpen = false;
@@ -83,7 +85,7 @@ function isAgeVerified() {
     appRoot.setAttribute("aria-hidden", "true");
   }
 
-  function showDeniedScreen(doRedirect) {
+  function showDeniedScreen() {
     deniedActive = true;
     modalOpen = false;
     root.dataset.ageGate = "denied";
@@ -106,20 +108,36 @@ function isAgeVerified() {
     setOpen(ageDeniedEl, true);
     document.title = "Access Restricted — 21+ Only";
 
-    if (doRedirect) {
-      setTimeout(() => window.location.replace(EXIT_REDIRECT_URL), 480);
-    }
+    setTimeout(() => {
+      if (ageBackBtn) ageBackBtn.focus();
+    }, 120);
+  }
+
+  // Go back lifts the block only: the page reloads and the 21+ question is still asked
+  if (ageBackBtn) {
+    ageBackBtn.addEventListener("click", () => {
+      removeStorage("sessionStorage", AGE_DENIED_KEY);
+      removeStorage("localStorage", AGE_DENIED_KEY);
+      removeStorage("sessionStorage", AGE_VERIFIED_KEY);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("view");
+      if (url.href === window.location.href) window.location.reload();
+      else window.location.replace(url.href);
+    });
+  }
+  if (ageLeaveBtn) {
+    ageLeaveBtn.addEventListener("click", () => window.location.replace(EXIT_REDIRECT_URL));
   }
 
   // Strictly block anyone who previously cancelled 21+ verification (even via ?view=store or Back button)
   if (isAgeDenied()) {
-    showDeniedScreen(false);
+    showDeniedScreen();
     return;
   }
 
   // Guard bfcache restores on Safari/Chrome Back button
   window.addEventListener("pageshow", () => {
-    if (isAgeDenied()) showDeniedScreen(false);
+    if (isAgeDenied()) showDeniedScreen();
   });
 
   // Direct store bypass (?view=store) OR already verified during this browser session
@@ -180,7 +198,7 @@ function isAgeVerified() {
     writeStorage("sessionStorage", AGE_DENIED_KEY, "true");
     writeStorage("localStorage", AGE_DENIED_KEY, "true");
     removeStorage("sessionStorage", AGE_VERIFIED_KEY);
-    showDeniedScreen(true);
+    showDeniedScreen();
   }
 
   if (shopBtn) shopBtn.addEventListener("click", openAgeModal);
