@@ -230,7 +230,7 @@ if ($action === 'send') {
 </head>
 <body style="margin:0;padding:32px 14px;background-color:#f6f5f8;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif;color:#0e0c12;">
   <div style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #e5e2ea;border-radius:20px;padding:36px 28px;text-align:center;">
-    <a href="' . $siteUrl . '" style="text-decoration:none;font-size:32px;font-weight:800;letter-spacing:-0.04em;color:#f82793;display:inline-block;margin-bottom:6px;">plezzy.</a>
+    <a href="' . $siteUrl . '" style="text-decoration:none;display:inline-block;margin-bottom:12px;"><img src="https://plezzy.in/assets/plezzy-header-logo.png?v=20261230_v1" alt="PLEZZY" width="180" height="36" border="0" style="display:block;width:180px;height:auto;border:0;font-size:28px;font-weight:800;color:#ad3a68;"></a>
     <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6e6a76;margin-bottom:22px;">Discreet Account Access</div>
 
     <h1 style="font-size:21px;font-weight:700;color:#0e0c12;margin:0 0 10px 0;">Verify Your Email</h1>

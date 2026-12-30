@@ -102,7 +102,7 @@ if ($method === 'POST') {
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background-color: #08070b; color: #ffffff; padding: 36px 12px; margin: 0; }
   .card { max-width: 520px; margin: 0 auto; background: #14111a; border: 1px solid rgba(255,255,255,0.14); border-radius: 28px; padding: 40px 32px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
   .brand-link { text-decoration: none; display: inline-block; }
-  .brand { font-size: 36px; font-weight: 800; color: #f82793; letter-spacing: -0.04em; margin-bottom: 6px; }
+  .brand { display: block; width: 190px; height: auto; border: 0; margin: 0 auto 14px auto; font-size: 30px; font-weight: 800; color: #fad0e0; }
   .tagline { font-size: 11px; text-transform: uppercase; letter-spacing: 0.25em; color: rgba(255,255,255,0.5); margin-bottom: 26px; }
   .title { font-size: 23px; font-weight: 700; color: #ffffff; margin-bottom: 12px; }
   .desc { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 26px; }
@@ -129,7 +129,7 @@ if ($method === 'POST') {
 <body>
 <div class="card">
   <a href="' . $siteUrl . '" class="brand-link" target="_blank">
-    <div class="brand">plezzy</div>
+    <img class="brand" src="https://plezzy.in/assets/plezzy-logo-blush.png?v=1" alt="PLEZZY" width="190" height="38" border="0">
   </a>
   <div class="tagline">Everyday Essentials, Done Well</div>
   <div class="title">You\'re on the VIP list.</div>
