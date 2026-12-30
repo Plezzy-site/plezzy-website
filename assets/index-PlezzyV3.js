@@ -13232,38 +13232,6 @@ function _F() {
               ]
             }),
 
-            // ══════════════════════════════════════════════════════════════
-            // SECTION 1.5: ANIMATED INFINITE TICKER MARQUEE (Warm Silk Strip)
-            // ══════════════════════════════════════════════════════════════
-            v.jsx("div", {
-              id: "plezzy-ticker-marquee-bar",
-              className: "w-full overflow-hidden border-y border-white/30 select-none py-3.5 relative z-10",
-              style: {
-                background: "linear-gradient(135deg, #fbf4f7 0%, #ffffff 48%, #f7edf2 100%)",
-                boxShadow: "none"
-              },
-              children: v.jsx("div", {
-                className: "flex w-max items-center whitespace-nowrap",
-                style: {
-                  animation: "marquee 28s linear infinite"
-                },
-                children: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((loopIdx) => v.jsxs("div", {
-                  key: loopIdx,
-                  className: "flex items-center gap-4 sm:gap-6 px-4 sm:px-6 shrink-0 font-semibold text-[13.5px] sm:text-[14.5px] tracking-[0.04em] text-[#87244b]",
-                  style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
-                  children: [
-                    v.jsx("img", {
-                      src: "/assets/pink-dolphin.png",
-                      alt: "",
-                      "aria-hidden": "true",
-                      className: "plezzy-marquee-dolphin h-5 sm:h-5.5 w-auto inline-block object-contain shrink-0 select-none pointer-events-none"
-                    }),
-                    v.jsx("span", { className: "font-semibold tracking-[0.03em]", children: "COD & Discreet Delivery" })
-                  ]
-                }))
-              })
-            }),
-
             // SECTION 2 & 3: PLEZZY EDITORIAL BENTO PRODUCT GRID
             // ══════════════════════════════════════════════════════════════
             v.jsxs("section", {
