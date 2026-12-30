@@ -228,23 +228,23 @@ if ($action === 'send') {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Your Plezzy Verification Code</title>
 </head>
-<body style="margin:0;padding:32px 14px;background-color:#f6f5f8;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif;color:#0e0c12;">
+<body style="margin:0;padding:32px 14px;background-color:#f6f5f8;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Arial,sans-serif;color:#1a030d;">
   <div style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #e5e2ea;border-radius:20px;padding:36px 28px;text-align:center;">
-    <a href="' . $siteUrl . '" style="text-decoration:none;display:inline-block;margin-bottom:12px;"><img src="https://plezzy.in/assets/plezzy-header-logo.png?v=20261230_v1" alt="PLEZZY" width="180" height="36" border="0" style="display:block;width:180px;height:auto;border:0;font-size:28px;font-weight:800;color:#ad3a68;"></a>
+    <a href="' . $siteUrl . '" style="text-decoration:none;display:inline-block;margin-bottom:12px;"><img src="https://plezzy.in/assets/plezzy-header-logo.png?v=20261230_plum" alt="PLEZZY" width="180" height="36" border="0" style="display:block;width:180px;height:auto;border:0;font-size:28px;font-weight:800;color:#ad1457;"></a>
     <div style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6e6a76;margin-bottom:22px;">Discreet Account Access</div>
 
-    <h1 style="font-size:21px;font-weight:700;color:#0e0c12;margin:0 0 10px 0;">Verify Your Email</h1>
+    <h1 style="font-size:21px;font-weight:700;color:#1a030d;margin:0 0 10px 0;">Verify Your Email</h1>
     <p style="font-size:14px;color:#4a4654;line-height:1.55;margin:0 0 24px 0;">
       Hello ' . $safeName . ',<br>
       Enter this 6-digit verification code to sign in to your Plezzy account:
     </p>
 
-    <div style="display:inline-block;padding:16px 32px;border-radius:14px;background:#fff0f7;border:1.5px solid #f82793;font-size:32px;font-weight:800;letter-spacing:7px;color:#e0157e;font-family:\'Courier New\',Courier,monospace;margin-bottom:22px;">
+    <div style="display:inline-block;padding:16px 32px;border-radius:14px;background:#fbf3f7;border:1.5px solid #ad1457;font-size:32px;font-weight:800;letter-spacing:7px;color:#8a1046;font-family:\'Courier New\',Courier,monospace;margin-bottom:22px;">
       ' . $safeOtp . '
     </div>
 
     <div style="margin-bottom:24px;">
-      <a href="' . $safeMagicUrl . '" style="display:inline-block;padding:13px 28px;border-radius:9999px;background:#f82793;color:#ffffff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:0.03em;">
+      <a href="' . $safeMagicUrl . '" style="display:inline-block;padding:13px 28px;border-radius:9999px;background:#ad1457;color:#ffffff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:0.03em;">
         Or Sign In With 1 Click &rarr;
       </a>
     </div>
@@ -255,7 +255,7 @@ if ($action === 'send') {
     </p>
 
     <div style="border-top:1px solid #ece9f1;padding-top:16px;font-size:11px;color:#8a8594;line-height:1.5;">
-      100% Discreet &amp; Confidential &bull; <a href="' . $siteUrl . '" style="color:#f82793;text-decoration:none;font-weight:600;">plezzy.in</a>
+      100% Discreet &amp; Confidential &bull; <a href="' . $siteUrl . '" style="color:#ad1457;text-decoration:none;font-weight:600;">plezzy.in</a>
     </div>
   </div>
 </body>

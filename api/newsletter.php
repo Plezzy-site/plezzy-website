@@ -102,20 +102,20 @@ if ($method === 'POST') {
   body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background-color: #08070b; color: #ffffff; padding: 36px 12px; margin: 0; }
   .card { max-width: 520px; margin: 0 auto; background: #14111a; border: 1px solid rgba(255,255,255,0.14); border-radius: 28px; padding: 40px 32px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
   .brand-link { text-decoration: none; display: inline-block; }
-  .brand { display: block; width: 190px; height: auto; border: 0; margin: 0 auto 14px auto; font-size: 30px; font-weight: 800; color: #fad0e0; }
+  .brand { display: block; width: 190px; height: auto; border: 0; margin: 0 auto 14px auto; font-size: 30px; font-weight: 800; color: #efd0dd; }
   .tagline { font-size: 11px; text-transform: uppercase; letter-spacing: 0.25em; color: rgba(255,255,255,0.5); margin-bottom: 26px; }
   .title { font-size: 23px; font-weight: 700; color: #ffffff; margin-bottom: 12px; }
   .desc { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 26px; }
   
-  .code-container { background: rgba(248,39,147,0.12); border: 1.5px dashed #f82793; border-radius: 20px; padding: 22px 16px; margin: 0 auto 24px auto; max-width: 340px; }
+  .code-container { background: rgba(173,20,87,0.12); border: 1.5px dashed #ca6692; border-radius: 20px; padding: 22px 16px; margin: 0 auto 24px auto; max-width: 340px; }
   .code-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
-  .code-value { font-size: 30px; font-weight: 900; color: #f82793; letter-spacing: 4px; font-family: monospace; }
+  .code-value { font-size: 30px; font-weight: 900; color: #e6b9cd; letter-spacing: 4px; font-family: monospace; }
   .code-hint { font-size: 11.5px; color: rgba(255,255,255,0.55); margin-top: 6px; }
 
-  .btn-shop { display: inline-block; padding: 16px 42px; border-radius: 9999px; background: #f82793; color: #ffffff !important; text-decoration: none; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 18px; box-shadow: 0 10px 25px rgba(248,39,147,0.4); }
+  .btn-shop { display: inline-block; padding: 16px 42px; border-radius: 9999px; background: #ad1457; color: #ffffff !important; text-decoration: none; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 18px; box-shadow: 0 10px 25px rgba(173,20,87,0.4); }
   
   .site-link-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px 16px; margin: 0 auto 28px auto; max-width: 380px; font-size: 12.5px; color: rgba(255,255,255,0.7); }
-  .site-url { color: #f82793 !important; font-weight: 700; text-decoration: underline; word-break: break-all; }
+  .site-url { color: #e6b9cd !important; font-weight: 700; text-decoration: underline; word-break: break-all; }
 
   .guarantees { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; text-align: left; margin-bottom: 24px; }
   .guarantee-item { font-size: 12px; color: rgba(255,255,255,0.65); margin-bottom: 9px; display: flex; align-items: center; gap: 8px; }
@@ -123,7 +123,7 @@ if ($method === 'POST') {
   .footer { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 18px; font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.6; }
   .footer-links { margin-top: 8px; }
   .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; margin: 0 8px; }
-  .footer-links a:hover { color: #f82793; }
+  .footer-links a:hover { color: #e6b9cd; }
 </style>
 </head>
 <body>

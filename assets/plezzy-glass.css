@@ -9,11 +9,11 @@
   --glass-card: linear-gradient(150deg, rgba(255, 253, 254, 0.82), rgba(255, 250, 252, 0.62));
   --glass-inset: rgba(255, 255, 255, 0.58);
   --glass-float: rgba(255, 250, 252, 0.72);
-  --glass-sheet: linear-gradient(155deg, rgba(255, 252, 253, 0.93), rgba(255, 243, 248, 0.86));
+  --glass-sheet: linear-gradient(155deg, rgba(255, 252, 253, 0.93), rgba(251, 243, 247, 0.86));
   --glass-photo: rgba(255, 250, 252, 0.74);
   --glass-line: rgba(255, 255, 255, 0.85);
-  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(120, 74, 96, 0.07);
-  --glass-rose: linear-gradient(180deg, rgba(184, 68, 115, 0.96), rgba(160, 48, 92, 0.96));
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 0 0 1px rgba(173, 20, 87, 0.07);
+  --glass-rose: linear-gradient(180deg, rgba(177, 32, 95, 0.96), rgba(156, 18, 78, 0.96));
   --glass-rose-edge: inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   --glass-blur: blur(30px) saturate(1.35);
 }
@@ -30,7 +30,7 @@
   --bg-rose-base: 0.12;
   --bg-orange-strength: 0.36;
 }
-html { background: #f6e3ea !important; }
+html { background: #f7e8ee !important; }
 html body { background: transparent !important; }
 html body::before,
 html body::after {
@@ -106,7 +106,7 @@ html body header:is(.header-pdp, .nav-scrolled, .fixed, .sticky)::before {
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 1px 0 rgba(120, 74, 96, 0.08);
+  box-shadow: 0 1px 0 rgba(173, 20, 87, 0.08);
 }
 html body .plezzy-header-account-btn,
 html body .plezzy-header-cart-btn,
@@ -122,7 +122,7 @@ html body .plz-search-panel,
 html body header div.absolute.right-0.top-full {
   background: rgba(255, 249, 252, 0.86) !important;
   border: 1px solid var(--glass-line) !important;
-  box-shadow: var(--glass-edge), 0 18px 40px -24px rgba(120, 52, 84, 0.3) !important;
+  box-shadow: var(--glass-edge), 0 18px 40px -24px rgba(147, 17, 74, 0.3) !important;
   backdrop-filter: blur(28px) saturate(1.5) !important;
   -webkit-backdrop-filter: blur(28px) saturate(1.5) !important;
 }
@@ -142,7 +142,7 @@ html body .plezzy-cart-page .rounded-xl.bg-white,
 html body .plezzy-account-page .rounded-2xl.bg-white,
 html body .plezzy-music-page > .rounded-3xl,
 html body .plezzy-music-page div.rounded-3xl,
-html body #root section div[class~="rounded-[32px]"][class~="bg-[#f8eff3]"],
+html body #root section div[class~="rounded-[32px]"][class~="bg-[#fbf3f7]"],
 html body #root div[class~="rounded-[32px]"]:not(.fixed *) {
   background: var(--glass-card) !important;
   border: 1px solid var(--glass-line) !important;
@@ -150,7 +150,7 @@ html body #root div[class~="rounded-[32px]"]:not(.fixed *) {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-html body #root section div[class~="rounded-[32px]"][class~="bg-[#f8eff3]"] { border-radius: 32px !important; }
+html body #root section div[class~="rounded-[32px]"][class~="bg-[#fbf3f7]"] { border-radius: 32px !important; }
 html body .plezzy-bento-card:hover,
 html body .plezzy-collection-card:hover,
 html body .plezzy-music-card:hover,
@@ -159,11 +159,11 @@ html body .plezzy-trust-card:hover,
 html body .plezzy-guarantee-inner-card:hover {
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62)) !important;
   border-color: #fff !important;
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(173, 58, 104, 0.2) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(173, 20, 87, 0.2) !important;
 }
 html body .plezzy-music-card.is-active {
-  background: linear-gradient(150deg, rgba(255, 236, 244, 0.9), rgba(255, 255, 255, 0.6)) !important;
-  box-shadow: inset 0 1px 0 #fff, 0 0 0 1.5px rgba(173, 58, 104, 0.55) !important;
+  background: linear-gradient(150deg, rgba(251, 243, 247, 0.9), rgba(255, 255, 255, 0.6)) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1.5px rgba(173, 20, 87, 0.55) !important;
 }
 
 /* Product cards: a glass rim around the photo */
@@ -183,11 +183,11 @@ html body #root :is(input:not([type="checkbox"]):not([type="radio"]):not(.plz-se
 html body #root .plezzy-music-transport,
 html body #root .plezzy-music-page div.rounded-3xl div.rounded-2xl,
 html body #root blockquote.rounded-r-xl,
-html body #root div[class~="bg-[#faf8fb]"],
+html body #root div[class~="bg-[#fbf3f7]"],
 html body #root div[class~="bg-[#f7f5f8]"],
-html body #root span[class~="bg-[#f3f0f5]"] {
+html body #root span[class~="bg-[#f7e8ee]"] {
   background: var(--glass-inset) !important;
-  border-color: rgba(120, 74, 96, 0.16) !important;
+  border-color: rgba(173, 20, 87, 0.16) !important;
 }
 html body #root :is(input, textarea, select):not(.plz-search *):focus {
   background: rgba(255, 255, 255, 0.86) !important;
@@ -230,12 +230,12 @@ html body .plezzy-bento-rating > :first-child { color: var(--plezzy-soft-rose-de
 html body .plezzy-bento-add-btn:not(.plezzy-bento-add-btn-disabled),
 html body .plezzy-divider-btn,
 html body .plezzy-marquee-ctrl-pill {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 240, 247, 0.6)) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(251, 243, 247, 0.6)) !important;
   border: 1px solid var(--glass-line) !important;
   box-shadow: var(--glass-edge) !important;
 }
-html body #root [class~="bg-[#ad3a68]"]:is(a, button),
-html body #root [class~="bg-[#f82793]"]:is(a, button),
+html body #root [class~="bg-[#ad1457]"]:is(a, button),
+html body #root [class~="bg-[#ad1457]"]:is(a, button),
 html body .plezzy-cart-checkout-btn,
 html body .plezzy-cart-empty-btn,
 html body #hero-explore-btn:hover,
@@ -257,19 +257,19 @@ html body .plezzy-menu-overlay {
   background: linear-gradient(160deg, rgba(255, 246, 250, 0.8), rgba(243, 234, 252, 0.72)) !important;
 }
 html body #root .fixed.inset-0:not(.plezzy-menu-overlay):not(#plezzy-jelly-landing) {
-  background: rgba(74, 34, 56, 0.4) !important;
+  background: rgba(95, 11, 48, 0.4) !important;
   backdrop-filter: blur(14px) saturate(1.2) !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
 }
 html body #root .fixed.inset-0 > .rounded-3xl {
   background: var(--glass-sheet) !important;
   border: 1px solid #fff !important;
-  box-shadow: inset 0 1px 0 #fff, 0 30px 70px -36px rgba(74, 24, 48, 0.5) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 30px 70px -36px rgba(87, 10, 44, 0.5) !important;
 }
 html body #root .fixed.bottom-5 > .rounded-full {
   background: var(--glass-float) !important;
   border-color: #fff !important;
-  box-shadow: var(--glass-edge), 0 16px 36px -22px rgba(120, 52, 84, 0.4) !important;
+  box-shadow: var(--glass-edge), 0 16px 36px -22px rgba(147, 17, 74, 0.4) !important;
   backdrop-filter: var(--glass-blur) !important;
   -webkit-backdrop-filter: var(--glass-blur) !important;
 }
@@ -286,14 +286,14 @@ html body #root div.rounded-3xl[style*="linear-gradient(145deg"] {
 }
 html body #root div[class~="rounded-[32px]"] :is(div, button):is([style*="background: rgb(255, 255, 255)"], [style*="background-color: rgb(255, 255, 255)"]) {
   background: var(--glass-inset) !important;
-  border-color: rgba(120, 74, 96, 0.14) !important;
+  border-color: rgba(173, 20, 87, 0.14) !important;
 }
-html body #root :is([style*="background: rgb(248, 39, 147)"], [style*="background-color: rgb(248, 39, 147)"]):is(button, span, a, div.rounded-full) {
+html body #root :is([style*="background: rgb(173, 20, 87)"], [style*="background-color: rgb(173, 20, 87)"]):is(button, span, a, div.rounded-full) {
   background: var(--glass-rose) !important;
   border-color: rgba(255, 255, 255, 0.35) !important;
   box-shadow: var(--glass-rose-edge) !important;
 }
-html body #root :is([style^="color: rgb(248, 39, 147)"], [style*="; color: rgb(248, 39, 147)"]):is(p, span, button, a, div, strong) {
+html body #root :is([style^="color: rgb(173, 20, 87)"], [style*="; color: rgb(173, 20, 87)"]):is(p, span, button, a, div, strong) {
   color: var(--plezzy-soft-rose-deep) !important;
 }
 
@@ -313,19 +313,19 @@ html body #root .sticky-atb-bar,
 html body #root .fixed.bottom-0.bg-white {
   background: linear-gradient(180deg, rgba(255, 251, 253, 0.84), rgba(255, 246, 250, 0.76)) !important;
   border-top: 1px solid #fff !important;
-  box-shadow: 0 -1px 0 rgba(120, 74, 96, 0.08) !important;
+  box-shadow: 0 -1px 0 rgba(173, 20, 87, 0.08) !important;
   backdrop-filter: var(--glass-blur) !important;
   -webkit-backdrop-filter: var(--glass-blur) !important;
 }
-html body #root :is(button, a, span, p)[class~="text-[#f82793]"] { color: var(--plezzy-soft-rose-deep) !important; }
+html body #root :is(button, a, span, p)[class~="text-[#ad1457]"] { color: var(--plezzy-soft-rose-deep) !important; }
 html body .plezzy-header-cart-btn span[class*="bg-"] { background: var(--plezzy-soft-rose) !important; }
 
 /* ── Small grey and green text: a shade deeper so it reads on the tint ── */
 html body #root :is([style^="color: rgb(136, 136, 136)"], [style*="; color: rgb(136, 136, 136)"]),
 html body #root :is([style^="color: rgb(119, 119, 119)"], [style*="; color: rgb(119, 119, 119)"]),
-html body #root :is([style^="color: rgb(122, 118, 130)"], [style*="; color: rgb(122, 118, 130)"]),
+html body #root :is([style^="color: rgb(125, 93, 106)"], [style*="; color: rgb(125, 93, 106)"]),
 html body #root :is([style^="color: rgb(153, 153, 153)"], [style*="; color: rgb(153, 153, 153)"]),
-html body #root :is([class~="text-[#888888]"], [class~="text-[#777777]"], [class~="text-[#7a7682]"], [class~="text-[#999999]"], [class~="text-[#888]"], [class~="text-[#777]"]),
+html body #root :is([class~="text-[#888888]"], [class~="text-[#777777]"], [class~="text-[#7d5d6a]"], [class~="text-[#999999]"], [class~="text-[#888]"], [class~="text-[#777]"]),
 html body .plezzy-bento-compare,
 html body .plezzy-bento-rating span:last-child { color: #4f3f49 !important; opacity: 1 !important; }
 html body #root :is([style^="color: rgb(22, 163, 74)"], [style*="; color: rgb(22, 163, 74)"]),
@@ -339,8 +339,8 @@ html body .plezzy-marquee-ctrl-pill { backdrop-filter: none !important; -webkit-
 
 /* ── Landing age pop-up ────────────────────────────────────── */
 html body .plezzy-age-card {
-  background: linear-gradient(155deg, rgba(255, 252, 253, 0.9), rgba(255, 238, 246, 0.8) 55%, rgba(242, 236, 255, 0.8));
-  box-shadow: inset 0 1px 0 #fff, 0 28px 60px -34px rgba(72, 16, 52, 0.45);
+  background: linear-gradient(155deg, rgba(255, 252, 253, 0.9), rgba(251, 243, 247, 0.8) 55%, rgba(242, 236, 255, 0.8));
+  box-shadow: inset 0 1px 0 #fff, 0 28px 60px -34px rgba(78, 9, 39, 0.45);
 }
 
 /* ── Login ─────────────────────────────────────────────────── */
@@ -353,7 +353,7 @@ html body .auth-container .form-input,
 html body .auth-container .otp-input,
 html body .auth-container .brand-badge { background: var(--glass-inset); }
 html body .auth-container .form-input:focus,
-html body .auth-container .otp-input:focus { background: rgba(255, 255, 255, 0.86); border-color: #ad3a68; }
+html body .auth-container .otp-input:focus { background: rgba(255, 255, 255, 0.86); border-color: #ad1457; }
 html body .auth-container .btn-primary { background: var(--glass-rose); box-shadow: var(--glass-rose-edge) !important; }
 
 /* ── Phones: thinner rim, and no blur on the many small photo labels ── */
@@ -402,13 +402,12 @@ html body #root .w-max.rounded-full[class~="bg-white/90"] {
 }
 
 /* ── Text that sits straight on the moving background ──────── */
-html body #root :is([class~="text-[#666666]"], [class~="text-[#67645e]"], [class~="text-[#65545f]"], [class~="text-[#5a5662]"], [style*="color: rgb(90, 86, 98)"]),
-html body .plezzy-cart-page .flex:has(> span[class~="text-[#67645e]"]),
-html body .auth-container [style*="rgba(14, 12, 18, 0.55)"],
-html body #root span[style*="rgba(14, 12, 18, 0.55)"] { color: #4f3f49 !important; }
+html body #root :is([class~="text-[#666666]"], [class~="text-[#6b4a58]"], [class~="text-[#65545f]"], [class~="text-[#5c3d4a]"], [style*="color: rgb(92, 61, 74)"]),
+html body .plezzy-cart-page .flex:has(> span[class~="text-[#6b4a58]"]),
+html body .auth-container [style*="rgba(26, 3, 13, 0.55)"],
+html body #root span[style*="rgba(26, 3, 13, 0.55)"] { color: #4f3f49 !important; }
 html body #root :is([class~="text-[#16a34a]"], .text-green-700, .text-emerald-700) { color: #03573d !important; }
-html body #root .text-rose-600 { color: #a3123c !important; }
-html body #root [style*="color: rgb(214, 0, 111)"] { color: var(--plezzy-soft-rose-deep) !important; }
+html body #root .text-rose-600 { color: #a41353 !important; }
 
 /* ── One logo everywhere: the PLEZZY lettering ─────────────── */
 html body .plezzy-menu-header .plezzy-header-logo { width: clamp(132px, 16vw, 190px); }
@@ -434,12 +433,12 @@ html body #hero::after {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(58, 20, 38, 0.46) 0%, rgba(58, 20, 38, 0.26) 36%, rgba(58, 20, 38, 0) 62%);
+  background: linear-gradient(90deg, rgba(69, 8, 35, 0.46) 0%, rgba(69, 8, 35, 0.26) 36%, rgba(69, 8, 35, 0) 62%);
 }
 @media (min-width: 769px) {
   html body #hero #hero-headline-wrap { top: auto !important; bottom: 45% !important; left: 5.66% !important; }
   html body #hero #hero-left-content { position: absolute !important; top: calc(55% + 2vw) !important; bottom: auto !important; left: 5.66% !important; }
 }
 @media (max-width: 768px) {
-  html body #hero::after { background: linear-gradient(180deg, rgba(58, 20, 38, 0.5) 0%, rgba(58, 20, 38, 0) 46%); }
+  html body #hero::after { background: linear-gradient(180deg, rgba(69, 8, 35, 0.5) 0%, rgba(69, 8, 35, 0) 46%); }
 }

@@ -3973,7 +3973,7 @@ No matching component was found for:
   `) + l.join(" > ")
     } return null
   }, t.getPublicRootInstance = function (l) { if (l = l.current, !l.child) return null; switch (l.child.tag) { case 5: return he(l.child.stateNode); default: return l.child.stateNode } }, t.injectIntoDevTools = function (l) { if (l = { bundleType: l.bundleType, version: l.version, rendererPackageName: l.rendererPackageName, rendererConfig: l.rendererConfig, overrideHookState: null, overrideHookStateDeletePath: null, overrideHookStateRenamePath: null, overrideProps: null, overridePropsDeletePath: null, overridePropsRenamePath: null, setErrorHandler: null, setSuspenseHandler: null, scheduleUpdate: null, currentDispatcherRef: o.ReactCurrentDispatcher, findHostInstanceByFiber: t3, findFiberByHostInstance: l.findFiberByHostInstance || n3, findHostInstancesForRefresh: null, scheduleRefresh: null, scheduleRoot: null, setRefreshHandler: null, getCurrentFiber: null, reconcilerVersion: "18.0.0-fc46dba67-20220329" }, typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ > "u") l = !1; else { var c = __REACT_DEVTOOLS_GLOBAL_HOOK__; if (c.isDisabled || !c.supportsFiber) l = !0; else { try { Rd = c.inject(l), Nr = c } catch { } l = !!c.checkDCE } } return l }, t.isAlreadyRendering = function () { return !1 }, t.observeVisibleRects = function (l, c, m, _) { if (!I) throw Error(a(363)); l = pg(l, c); var E = Ne(l, m, _).disconnect; return { disconnect: function () { E() } } }, t.registerMutableSourceForHydration = function (l, c) { var m = c._getVersion; m = m(c._source), l.mutableSourceEagerHydrationData == null ? l.mutableSourceEagerHydrationData = [c, m] : l.mutableSourceEagerHydrationData.push(c, m) }, t.runWithPriority = function (l, c) { var m = Nt; try { return Nt = l, c() } finally { Nt = m } }, t.shouldError = function () { return null }, t.shouldSuspend = function () { return !1 }, t.updateContainer = function (l, c, m, _) { var E = c.current, C = oi(), F = Us(E); return m = J_(m), c.context === null ? c.context = m : c.pendingContext = m, c = Qr(C, F), c.payload = { element: l }, _ = _ === void 0 ? null : _, _ !== null && (c.callback = _), Is(E, c), l = Qi(E, F, C), l !== null && Ld(l, E, F), F }, t
-}; zA.exports = Ez; var Tz = zA.exports; const Az = sb(Tz), p1 = {}, Cz = n => void Object.assign(p1, n); function Rz(n, e) { function t(h, { args: f = [], attach: p, ...x }, y) { let b = `${h[0].toUpperCase()}${h.slice(1)}`, S; if (h === "primitive") { if (x.object === void 0) throw new Error("R3F: Primitives without 'object' are invalid!"); const g = x.object; S = vl(g, { type: h, root: y, attach: p, primitive: !0 }) } else { const g = p1[b]; if (!g) throw new Error(`R3F: ${b} is not part of the THREE namespace! Did you forget to extend? See: https://docs.pmnd.rs/react-three-fiber/api/objects#using-3rd-party-objects-declaratively`); if (!Array.isArray(f)) throw new Error("R3F: The args prop must be an array!"); S = vl(new g(...f), { type: h, root: y, attach: p, memoizedProps: { args: f } }) } return S.__r3f.attach === void 0 && (S.isBufferGeometry ? S.__r3f.attach = "geometry" : S.isMaterial && (S.__r3f.attach = "material")), b !== "inject" && Vx(S, x), S } function i(h, f) { let p = !1; if (f) { var x, y; (x = f.__r3f) != null && x.attach ? jx(h, f, f.__r3f.attach) : f.isObject3D && h.isObject3D && (h.add(f), p = !0), p || (y = h.__r3f) == null || y.objects.push(f), f.__r3f || vl(f, {}), f.__r3f.parent = h, Iv(f), yl(f) } } function r(h, f, p) { let x = !1; if (f) { var y, b; if ((y = f.__r3f) != null && y.attach) jx(h, f, f.__r3f.attach); else if (f.isObject3D && h.isObject3D) { f.parent = h, f.dispatchEvent({ type: "added" }), h.dispatchEvent({ type: "childadded", child: f }); const S = h.children.filter(w => w !== f), g = S.indexOf(p); h.children = [...S.slice(0, g), f, ...S.slice(g)], x = !0 } x || (b = h.__r3f) == null || b.objects.push(f), f.__r3f || vl(f, {}), f.__r3f.parent = h, Iv(f), yl(f) } } function s(h, f, p = !1) { h && [...h].forEach(x => a(f, x, p)) } function a(h, f, p) { if (f) { var x, y, b; if (f.__r3f && (f.__r3f.parent = null), (x = h.__r3f) != null && x.objects && (h.__r3f.objects = h.__r3f.objects.filter(T => T !== f)), (y = f.__r3f) != null && y.attach) XM(h, f, f.__r3f.attach); else if (f.isObject3D && h.isObject3D) { var S; h.remove(f), (S = f.__r3f) != null && S.root && Uz(Jf(f), f) } const w = (b = f.__r3f) == null ? void 0 : b.primitive, M = !w && (p === void 0 ? f.dispose !== null : p); if (!w) { var g; s((g = f.__r3f) == null ? void 0 : g.objects, f, M), s(f.children, f, M) } if (delete f.__r3f, M && f.dispose && f.type !== "Scene") { const T = () => { try { f.dispose() } catch { } }; typeof IS_REACT_ACT_ENVIRONMENT > "u" ? Nv.unstable_scheduleCallback(Nv.unstable_IdlePriority, T) : T() } yl(h) } } function o(h, f, p, x) { var y; const b = (y = h.__r3f) == null ? void 0 : y.parent; if (!b) return; const S = t(f, p, h.__r3f.root); if (h.children) { for (const g of h.children) g.__r3f && i(S, g); h.children = h.children.filter(g => !g.__r3f) } h.__r3f.objects.forEach(g => i(S, g)), h.__r3f.objects = [], h.__r3f.autoRemovedBeforeAppend || a(b, h), S.parent && (S.__r3f.autoRemovedBeforeAppend = !0), i(b, S), S.raycast && S.__r3f.eventCount && Jf(S).getState().internal.interaction.push(S), [x, x.alternate].forEach(g => { g !== null && (g.stateNode = S, g.ref && (typeof g.ref == "function" ? g.ref(S) : g.ref.current = S)) }) } const u = () => { }; return { reconciler: Az({ createInstance: t, removeChild: a, appendChild: i, appendInitialChild: i, insertBefore: r, supportsMutation: !0, isPrimaryRenderer: !1, supportsPersistence: !1, supportsHydration: !1, noTimeout: -1, appendChildToContainer: (h, f) => { if (!f) return; const p = h.getState().scene; p.__r3f && (p.__r3f.root = h, i(p, f)) }, removeChildFromContainer: (h, f) => { f && a(h.getState().scene, f) }, insertInContainerBefore: (h, f, p) => { if (!f || !p) return; const x = h.getState().scene; x.__r3f && r(x, f, p) }, getRootHostContext: () => null, getChildHostContext: h => h, finalizeInitialChildren(h) { var f; return !!((f = h == null ? void 0 : h.__r3f) != null ? f : {}).handlers }, prepareUpdate(h, f, p, x) { var y; if (((y = h == null ? void 0 : h.__r3f) != null ? y : {}).primitive && x.object && x.object !== h) return [!0]; { const { args: S = [], children: g, ...w } = x, { args: M = [], children: T, ...k } = p; if (!Array.isArray(S)) throw new Error("R3F: the args prop must be an array!"); if (S.some((N, L) => N !== M[L])) return [!0]; const R = XA(h, w, k, !0); return R.changes.length ? [!1, R] : null } }, commitUpdate(h, [f, p], x, y, b, S) { f ? o(h, x, b, S) : Vx(h, p) }, commitMount(h, f, p, x) { var y; const b = (y = h.__r3f) != null ? y : {}; h.raycast && b.handlers && b.eventCount && Jf(h).getState().internal.interaction.push(h) }, getPublicInstance: h => h, prepareForCommit: () => null, preparePortalMount: h => vl(h.getState().scene), resetAfterCommit: () => { }, shouldSetTextContent: () => !1, clearContainer: () => !1, hideInstance(h) { var f; const { attach: p, parent: x } = (f = h.__r3f) != null ? f : {}; p && x && XM(x, h, p), h.isObject3D && (h.visible = !1), yl(h) }, unhideInstance(h, f) { var p; const { attach: x, parent: y } = (p = h.__r3f) != null ? p : {}; x && y && jx(y, h, x), (h.isObject3D && f.visible == null || f.visible) && (h.visible = !0), yl(h) }, createTextInstance: u, hideTextInstance: u, unhideTextInstance: u, getCurrentEventPriority: () => e ? e() : zl.DefaultEventPriority, beforeActiveInstanceBlur: () => { }, afterActiveInstanceBlur: () => { }, detachDeletedInstance: () => { }, now: typeof performance < "u" && Xt.fun(performance.now) ? performance.now : Xt.fun(Date.now) ? Date.now : () => 0, scheduleTimeout: Xt.fun(setTimeout) ? setTimeout : void 0, cancelTimeout: Xt.fun(clearTimeout) ? clearTimeout : void 0 }), applyProps: Vx } } var VM, HM; const Bx = n => "colorSpace" in n || "outputColorSpace" in n, BA = () => { var n; return (n = p1.ColorManagement) != null ? n : null }, jA = n => n && n.isOrthographicCamera, Pz = n => n && n.hasOwnProperty("current"), wd = typeof window < "u" && ((VM = window.document) != null && VM.createElement || ((HM = window.navigator) == null ? void 0 : HM.product) === "ReactNative") ? G.useLayoutEffect : G.useEffect; function VA(n) { const e = G.useRef(n); return wd(() => void (e.current = n), [n]), e } function Nz({ set: n }) { return wd(() => (n(new Promise(() => null)), () => n(!1)), [n]), null } class HA extends G.Component { constructor(...e) { super(...e), this.state = { error: !1 } } componentDidCatch(e) { this.props.set(e) } render() { return this.state.error ? null : this.props.children } } HA.getDerivedStateFromError = () => ({ error: !0 }); const GA = "__default", GM = new Map, kz = n => n && !!n.memoized && !!n.changes; function WA(n) { var e; const t = typeof window < "u" ? (e = window.devicePixelRatio) != null ? e : 2 : 1; return Array.isArray(n) ? Math.min(Math.max(n[0], t), n[1]) : n } const Qc = n => { var e; return (e = n.__r3f) == null ? void 0 : e.root.getState() }; function Jf(n) { let e = n.__r3f.root; for (; e.getState().previousRoot;)e = e.getState().previousRoot; return e } const Xt = { obj: n => n === Object(n) && !Xt.arr(n) && typeof n != "function", fun: n => typeof n == "function", str: n => typeof n == "string", num: n => typeof n == "number", boo: n => typeof n == "boolean", und: n => n === void 0, arr: n => Array.isArray(n), equ(n, e, { arrays: t = "shallow", objects: i = "reference", strict: r = !0 } = {}) { if (typeof n != typeof e || !!n != !!e) return !1; if (Xt.str(n) || Xt.num(n) || Xt.boo(n)) return n === e; const s = Xt.obj(n); if (s && i === "reference") return n === e; const a = Xt.arr(n); if (a && t === "reference") return n === e; if ((a || s) && n === e) return !0; let o; for (o in n) if (!(o in e)) return !1; if (s && t === "shallow" && i === "shallow") { for (o in r ? e : n) if (!Xt.equ(n[o], e[o], { strict: r, objects: "reference" })) return !1 } else for (o in r ? e : n) if (n[o] !== e[o]) return !1; if (Xt.und(o)) { if (a && n.length === 0 && e.length === 0 || s && Object.keys(n).length === 0 && Object.keys(e).length === 0) return !0; if (n !== e) return !1 } return !0 } }; function Iz(n) { n.dispose && n.type !== "Scene" && n.dispose(); for (const e in n) e.dispose == null || e.dispose(), delete n[e] } function vl(n, e) { const t = n; return t.__r3f = { type: "", root: null, previousAttach: null, memoizedProps: {}, eventCount: 0, handlers: {}, objects: [], parent: null, ...e }, n } function kv(n, e) { let t = n; if (e.includes("-")) { const i = e.split("-"), r = i.pop(); return t = i.reduce((s, a) => s[a], n), { target: t, key: r } } else return { target: t, key: e } } const WM = /-\d+$/; function jx(n, e, t) { if (Xt.str(t)) { if (WM.test(t)) { const s = t.replace(WM, ""), { target: a, key: o } = kv(n, s); Array.isArray(a[o]) || (a[o] = []) } const { target: i, key: r } = kv(n, t); e.__r3f.previousAttach = i[r], i[r] = e } else e.__r3f.previousAttach = t(n, e) } function XM(n, e, t) { var i, r; if (Xt.str(t)) { const { target: s, key: a } = kv(n, t), o = e.__r3f.previousAttach; o === void 0 ? delete s[a] : s[a] = o } else (i = e.__r3f) == null || i.previousAttach == null || i.previousAttach(n, e); (r = e.__r3f) == null || delete r.previousAttach } function XA(n, { children: e, key: t, ref: i, ...r }, { children: s, key: a, ref: o, ...u } = {}, d = !1) { const h = n.__r3f, f = Object.entries(r), p = []; if (d) { const y = Object.keys(u); for (let b = 0; b < y.length; b++)r.hasOwnProperty(y[b]) || f.unshift([y[b], GA + "remove"]) } f.forEach(([y, b]) => { var S; if ((S = n.__r3f) != null && S.primitive && y === "object" || Xt.equ(b, u[y])) return; if (/^on(Pointer|Click|DoubleClick|ContextMenu|Wheel)/.test(y)) return p.push([y, b, !0, []]); let g = []; y.includes("-") && (g = y.split("-")), p.push([y, b, !1, g]); for (const w in r) { const M = r[w]; w.startsWith(`${y}-`) && p.push([w, M, !1, w.split("-")]) } }); const x = { ...r }; return h != null && h.memoizedProps && h != null && h.memoizedProps.args && (x.args = h.memoizedProps.args), h != null && h.memoizedProps && h != null && h.memoizedProps.attach && (x.attach = h.memoizedProps.attach), { memoized: x, changes: p } } function Vx(n, e) { var t; const i = n.__r3f, r = i == null ? void 0 : i.root, s = r == null || r.getState == null ? void 0 : r.getState(), { memoized: a, changes: o } = kz(e) ? e : XA(n, e), u = i == null ? void 0 : i.eventCount; n.__r3f && (n.__r3f.memoizedProps = a); for (let p = 0; p < o.length; p++) { let [x, y, b, S] = o[p]; if (Bx(n)) { const T = "srgb", k = "srgb-linear"; x === "encoding" ? (x = "colorSpace", y = y === 3001 ? T : k) : x === "outputEncoding" && (x = "outputColorSpace", y = y === 3001 ? T : k) } let g = n, w = g[x]; if (S.length && (w = S.reduce((M, T) => M[T], n), !(w && w.set))) { const [M, ...T] = S.reverse(); g = T.reverse().reduce((k, R) => k[R], n), x = M } if (y === GA + "remove") if (g.constructor) { let M = GM.get(g.constructor); M || (M = new g.constructor, GM.set(g.constructor, M)), y = M[x] } else y = 0; if (b && i) y ? i.handlers[x] = y : delete i.handlers[x], i.eventCount = Object.keys(i.handlers).length; else if (w && w.set && (w.copy || w instanceof ho)) { if (Array.isArray(y)) w.fromArray ? w.fromArray(y) : w.set(...y); else if (w.copy && y && y.constructor && w.constructor === y.constructor) w.copy(y); else if (y !== void 0) { var d; const M = (d = w) == null ? void 0 : d.isColor; !M && w.setScalar ? w.setScalar(y) : w instanceof ho && y instanceof ho ? w.mask = y.mask : w.set(y), !BA() && s && !s.linear && M && w.convertSRGBToLinear() } } else { var h; if (g[x] = y, (h = g[x]) != null && h.isTexture && g[x].format === bi && g[x].type === Yr && s) { const M = g[x]; Bx(M) && Bx(s.gl) ? M.colorSpace = s.gl.outputColorSpace : M.encoding = s.gl.outputEncoding } } yl(n) } if (i && i.parent && n.raycast && u !== i.eventCount) { const p = Jf(n).getState().internal, x = p.interaction.indexOf(n); x > -1 && p.interaction.splice(x, 1), i.eventCount && p.interaction.push(n) } return !(o.length === 1 && o[0][0] === "onUpdate") && o.length && (t = n.__r3f) != null && t.parent && Iv(n), n } function yl(n) { var e, t; const i = (e = n.__r3f) == null || (t = e.root) == null || t.getState == null ? void 0 : t.getState(); i && i.internal.frames === 0 && i.invalidate() } function Iv(n) { n.onUpdate == null || n.onUpdate(n) } function Lz(n, e) { n.manual || (jA(n) ? (n.left = e.width / -2, n.right = e.width / 2, n.top = e.height / 2, n.bottom = e.height / -2) : n.aspect = e.width / e.height, n.updateProjectionMatrix(), n.updateMatrixWorld()) } function Cf(n) { return (n.eventObject || n.object).uuid + "/" + n.index + n.instanceId } function Dz() { var n; const e = typeof self < "u" && self || typeof window < "u" && window; if (!e) return zl.DefaultEventPriority; switch ((n = e.event) == null ? void 0 : n.type) { case "click": case "contextmenu": case "dblclick": case "pointercancel": case "pointerdown": case "pointerup": return zl.DiscreteEventPriority; case "pointermove": case "pointerout": case "pointerover": case "pointerenter": case "pointerleave": case "wheel": return zl.ContinuousEventPriority; default: return zl.DefaultEventPriority } } function qA(n, e, t, i) { const r = t.get(e); r && (t.delete(e), t.size === 0 && (n.delete(i), r.target.releasePointerCapture(i))) } function Uz(n, e) { const { internal: t } = n.getState(); t.interaction = t.interaction.filter(i => i !== e), t.initialHits = t.initialHits.filter(i => i !== e), t.hovered.forEach((i, r) => { (i.eventObject === e || i.object === e) && t.hovered.delete(r) }), t.capturedMap.forEach((i, r) => { qA(t.capturedMap, e, i, r) }) } function zz(n) { function e(u) { const { internal: d } = n.getState(), h = u.offsetX - d.initialClick[0], f = u.offsetY - d.initialClick[1]; return Math.round(Math.sqrt(h * h + f * f)) } function t(u) { return u.filter(d => ["Move", "Over", "Enter", "Out", "Leave"].some(h => { var f; return (f = d.__r3f) == null ? void 0 : f.handlers["onPointer" + h] })) } function i(u, d) { const h = n.getState(), f = new Set, p = [], x = d ? d(h.internal.interaction) : h.internal.interaction; for (let g = 0; g < x.length; g++) { const w = Qc(x[g]); w && (w.raycaster.camera = void 0) } h.previousRoot || h.events.compute == null || h.events.compute(u, h); function y(g) { const w = Qc(g); if (!w || !w.events.enabled || w.raycaster.camera === null) return []; if (w.raycaster.camera === void 0) { var M; w.events.compute == null || w.events.compute(u, w, (M = w.previousRoot) == null ? void 0 : M.getState()), w.raycaster.camera === void 0 && (w.raycaster.camera = null) } return w.raycaster.camera ? w.raycaster.intersectObject(g, !0) : [] } let b = x.flatMap(y).sort((g, w) => { const M = Qc(g.object), T = Qc(w.object); return !M || !T ? g.distance - w.distance : T.events.priority - M.events.priority || g.distance - w.distance }).filter(g => { const w = Cf(g); return f.has(w) ? !1 : (f.add(w), !0) }); h.events.filter && (b = h.events.filter(b, h)); for (const g of b) { let w = g.object; for (; w;) { var S; (S = w.__r3f) != null && S.eventCount && p.push({ ...g, eventObject: w }), w = w.parent } } if ("pointerId" in u && h.internal.capturedMap.has(u.pointerId)) for (let g of h.internal.capturedMap.get(u.pointerId).values()) f.has(Cf(g.intersection)) || p.push(g.intersection); return p } function r(u, d, h, f) { const p = n.getState(); if (u.length) { const x = { stopped: !1 }; for (const y of u) { const b = Qc(y.object) || p, { raycaster: S, pointer: g, camera: w, internal: M } = b, T = new z(g.x, g.y, 0).unproject(w), k = A => { var O, Y; return (O = (Y = M.capturedMap.get(A)) == null ? void 0 : Y.has(y.eventObject)) != null ? O : !1 }, R = A => { const O = { intersection: y, target: d.target }; M.capturedMap.has(A) ? M.capturedMap.get(A).set(y.eventObject, O) : M.capturedMap.set(A, new Map([[y.eventObject, O]])), d.target.setPointerCapture(A) }, N = A => { const O = M.capturedMap.get(A); O && qA(M.capturedMap, y.eventObject, O, A) }; let L = {}; for (let A in d) { let O = d[A]; typeof O != "function" && (L[A] = O) } let P = { ...y, ...L, pointer: g, intersections: u, stopped: x.stopped, delta: h, unprojectedPoint: T, ray: S.ray, camera: w, stopPropagation() { const A = "pointerId" in d && M.capturedMap.get(d.pointerId); if ((!A || A.has(y.eventObject)) && (P.stopped = x.stopped = !0, M.hovered.size && Array.from(M.hovered.values()).find(O => O.eventObject === y.eventObject))) { const O = u.slice(0, u.indexOf(y)); s([...O, y]) } }, target: { hasPointerCapture: k, setPointerCapture: R, releasePointerCapture: N }, currentTarget: { hasPointerCapture: k, setPointerCapture: R, releasePointerCapture: N }, nativeEvent: d }; if (f(P), x.stopped === !0) break } } return u } function s(u) { const { internal: d } = n.getState(); for (const h of d.hovered.values()) if (!u.length || !u.find(f => f.object === h.object && f.index === h.index && f.instanceId === h.instanceId)) { const p = h.eventObject.__r3f, x = p == null ? void 0 : p.handlers; if (d.hovered.delete(Cf(h)), p != null && p.eventCount) { const y = { ...h, intersections: u }; x.onPointerOut == null || x.onPointerOut(y), x.onPointerLeave == null || x.onPointerLeave(y) } } } function a(u, d) { for (let h = 0; h < d.length; h++) { const f = d[h].__r3f; f == null || f.handlers.onPointerMissed == null || f.handlers.onPointerMissed(u) } } function o(u) { switch (u) { case "onPointerLeave": case "onPointerCancel": return () => s([]); case "onLostPointerCapture": return d => { const { internal: h } = n.getState(); "pointerId" in d && h.capturedMap.has(d.pointerId) && requestAnimationFrame(() => { h.capturedMap.has(d.pointerId) && (h.capturedMap.delete(d.pointerId), s([])) }) } }return function (h) { const { onPointerMissed: f, internal: p } = n.getState(); p.lastEvent.current = h; const x = u === "onPointerMove", y = u === "onClick" || u === "onContextMenu" || u === "onDoubleClick", S = i(h, x ? t : void 0), g = y ? e(h) : 0; u === "onPointerDown" && (p.initialClick = [h.offsetX, h.offsetY], p.initialHits = S.map(M => M.eventObject)), y && !S.length && g <= 2 && (a(h, p.interaction), f && f(h)), x && s(S); function w(M) { const T = M.eventObject, k = T.__r3f, R = k == null ? void 0 : k.handlers; if (k != null && k.eventCount) if (x) { if (R.onPointerOver || R.onPointerEnter || R.onPointerOut || R.onPointerLeave) { const N = Cf(M), L = p.hovered.get(N); L ? L.stopped && M.stopPropagation() : (p.hovered.set(N, M), R.onPointerOver == null || R.onPointerOver(M), R.onPointerEnter == null || R.onPointerEnter(M)) } R.onPointerMove == null || R.onPointerMove(M) } else { const N = R[u]; N ? (!y || p.initialHits.includes(T)) && (a(h, p.interaction.filter(L => !p.initialHits.includes(L))), N(M)) : y && p.initialHits.includes(T) && a(h, p.interaction.filter(L => !p.initialHits.includes(L))) } } r(S, h, g, w) } } return { handlePointer: o } } const YA = n => !!(n != null && n.render), ZA = G.createContext(null), Oz = (n, e) => { const t = bz((o, u) => { const d = new z, h = new z, f = new z; function p(g = u().camera, w = h, M = u().size) { const { width: T, height: k, top: R, left: N } = M, L = T / k; w.isVector3 ? f.copy(w) : f.set(...w); const P = g.getWorldPosition(d).distanceTo(f); if (jA(g)) return { width: T / g.zoom, height: k / g.zoom, top: R, left: N, factor: 1, distance: P, aspect: L }; { const A = g.fov * Math.PI / 180, O = 2 * Math.tan(A / 2) * P, Y = O * (T / k); return { width: Y, height: O, top: R, left: N, factor: T / Y, distance: P, aspect: L } } } let x; const y = g => o(w => ({ performance: { ...w.performance, current: g } })), b = new pe; return { set: o, get: u, gl: null, camera: null, raycaster: null, events: { priority: 1, enabled: !0, connected: !1 }, xr: null, scene: null, invalidate: (g = 1) => n(u(), g), advance: (g, w) => e(g, w, u()), legacy: !1, linear: !1, flat: !1, controls: null, clock: new u1, pointer: b, mouse: b, frameloop: "always", onPointerMissed: void 0, performance: { current: 1, min: .5, max: 1, debounce: 200, regress: () => { const g = u(); x && clearTimeout(x), g.performance.current !== g.performance.min && y(g.performance.min), x = setTimeout(() => y(u().performance.max), g.performance.debounce) } }, size: { width: 0, height: 0, top: 0, left: 0, updateStyle: !1 }, viewport: { initialDpr: 0, dpr: 0, width: 0, height: 0, top: 0, left: 0, aspect: 0, distance: 0, factor: 0, getCurrentViewport: p }, setEvents: g => o(w => ({ ...w, events: { ...w.events, ...g } })), setSize: (g, w, M, T, k) => { const R = u().camera, N = { width: g, height: w, top: T || 0, left: k || 0, updateStyle: M }; o(L => ({ size: N, viewport: { ...L.viewport, ...p(R, h, N) } })) }, setDpr: g => o(w => { const M = WA(g); return { viewport: { ...w.viewport, dpr: M, initialDpr: w.viewport.initialDpr || M } } }), setFrameloop: (g = "always") => { const w = u().clock; w.stop(), w.elapsedTime = 0, g !== "never" && (w.start(), w.elapsedTime = 0), o(() => ({ frameloop: g })) }, previousRoot: void 0, internal: { active: !1, priority: 0, frames: 0, lastEvent: G.createRef(), interaction: [], hovered: new Map, subscribers: [], initialClick: [0, 0], initialHits: [], capturedMap: new Map, subscribe: (g, w, M) => { const T = u().internal; return T.priority = T.priority + (w > 0 ? 1 : 0), T.subscribers.push({ ref: g, priority: w, store: M }), T.subscribers = T.subscribers.sort((k, R) => k.priority - R.priority), () => { const k = u().internal; k != null && k.subscribers && (k.priority = k.priority - (w > 0 ? 1 : 0), k.subscribers = k.subscribers.filter(R => R.ref !== g)) } } } } }), i = t.getState(); let r = i.size, s = i.viewport.dpr, a = i.camera; return t.subscribe(() => { const { camera: o, size: u, viewport: d, gl: h, set: f } = t.getState(); if (u.width !== r.width || u.height !== r.height || d.dpr !== s) { var p; r = u, s = d.dpr, Lz(o, u), h.setPixelRatio(d.dpr); const x = (p = u.updateStyle) != null ? p : typeof HTMLCanvasElement < "u" && h.domElement instanceof HTMLCanvasElement; h.setSize(u.width, u.height, x) } o !== a && (a = o, f(x => ({ viewport: { ...x.viewport, ...x.viewport.getCurrentViewport(o) } }))) }), t.subscribe(o => n(o)), t }; let Rf, Fz = new Set, Bz = new Set, jz = new Set; function Hx(n, e) { if (n.size) for (const { callback: t } of n.values()) t(e) } function $c(n, e) { switch (n) { case "before": return Hx(Fz, e); case "after": return Hx(Bz, e); case "tail": return Hx(jz, e) } } let Gx, Wx; function Xx(n, e, t) { let i = e.clock.getDelta(); for (e.frameloop === "never" && typeof n == "number" && (i = n - e.clock.elapsedTime, e.clock.oldTime = e.clock.elapsedTime, e.clock.elapsedTime = n), Gx = e.internal.subscribers, Rf = 0; Rf < Gx.length; Rf++)Wx = Gx[Rf], Wx.ref.current(Wx.store.getState(), i, t); return !e.internal.priority && e.gl.render && e.gl.render(e.scene, e.camera), e.internal.frames = Math.max(0, e.internal.frames - 1), e.frameloop === "always" ? 1 : e.internal.frames } function Vz(n) { let e = !1, t = !1, i, r, s; function a(d) { r = requestAnimationFrame(a), e = !0, i = 0, $c("before", d), t = !0; for (const f of n.values()) { var h; s = f.store.getState(), s.internal.active && (s.frameloop === "always" || s.internal.frames > 0) && !((h = s.gl.xr) != null && h.isPresenting) && (i += Xx(d, s)) } if (t = !1, $c("after", d), i === 0) return $c("tail", d), e = !1, cancelAnimationFrame(r) } function o(d, h = 1) { var f; if (!d) return n.forEach(p => o(p.store.getState(), h)); (f = d.gl.xr) != null && f.isPresenting || !d.internal.active || d.frameloop === "never" || (h > 1 ? d.internal.frames = Math.min(60, d.internal.frames + h) : t ? d.internal.frames = 2 : d.internal.frames = 1, e || (e = !0, requestAnimationFrame(a))) } function u(d, h = !0, f, p) { if (h && $c("before", d), f) Xx(d, f, p); else for (const x of n.values()) Xx(d, x.store.getState()); h && $c("after", d) } return { loop: a, invalidate: o, advance: u } } function KA() { const n = G.useContext(ZA); if (!n) throw new Error("R3F: Hooks can only be used within the Canvas component!"); return n } function Br(n = t => t, e) { return KA()(n, e) } function dc(n, e = 0) { const t = KA(), i = t.getState().internal.subscribe, r = VA(n); return wd(() => i(r, e, t), [e, i, t]), null } const nc = new Map, { invalidate: qM, advance: YM } = Vz(nc), { reconciler: Rp, applyProps: gl } = Rz(nc, Dz), xl = { objects: "shallow", strict: !1 }, Hz = (n, e) => { const t = typeof n == "function" ? n(e) : n; return YA(t) ? t : new VT({ powerPreference: "high-performance", canvas: e, antialias: !0, alpha: !0, ...n }) }; function Gz(n, e) { const t = typeof HTMLCanvasElement < "u" && n instanceof HTMLCanvasElement; if (e) { const { width: i, height: r, top: s, left: a, updateStyle: o = t } = e; return { width: i, height: r, top: s, left: a, updateStyle: o } } else if (typeof HTMLCanvasElement < "u" && n instanceof HTMLCanvasElement && n.parentElement) { const { width: i, height: r, top: s, left: a } = n.parentElement.getBoundingClientRect(); return { width: i, height: r, top: s, left: a, updateStyle: t } } else if (typeof OffscreenCanvas < "u" && n instanceof OffscreenCanvas) return { width: n.width, height: n.height, top: 0, left: 0, updateStyle: t }; return { width: 0, height: 0, top: 0, left: 0 } } function Wz(n) { const e = nc.get(n), t = e == null ? void 0 : e.fiber, i = e == null ? void 0 : e.store; e && console.warn("R3F.createRoot should only be called once!"); const r = typeof reportError == "function" ? reportError : console.error, s = i || Oz(qM, YM), a = t || Rp.createContainer(s, zl.ConcurrentRoot, null, !1, null, "", r, null); e || nc.set(n, { fiber: a, store: s }); let o, u = !1, d; return { configure(h = {}) { let { gl: f, size: p, scene: x, events: y, onCreated: b, shadows: S = !1, linear: g = !1, flat: w = !1, legacy: M = !1, orthographic: T = !1, frameloop: k = "always", dpr: R = [1, 2], performance: N, raycaster: L, camera: P, onPointerMissed: A } = h, O = s.getState(), Y = O.gl; O.gl || O.set({ gl: Y = Hz(f, n) }); let V = O.raycaster; V || O.set({ raycaster: V = new LA }); const { params: $, ...se } = L || {}; if (Xt.equ(se, V, xl) || gl(V, { ...se }), Xt.equ($, V.params, xl) || gl(V, { params: { ...V.params, ...$ } }), !O.camera || O.camera === d && !Xt.equ(d, P, xl)) { d = P; const j = P instanceof pd, Q = j ? P : T ? new da(0, 0, 0, 0, .1, 1e3) : new pn(75, 0, .1, 1e3); j || (Q.position.z = 5, P && (gl(Q, P), ("aspect" in P || "left" in P || "right" in P || "bottom" in P || "top" in P) && (Q.manual = !0, Q.updateProjectionMatrix())), !O.camera && !(P != null && P.rotation) && Q.lookAt(0, 0, 0)), O.set({ camera: Q }), V.camera = Q } if (!O.scene) { let j; x != null && x.isScene ? j = x : (j = new Yy, x && gl(j, x)), O.set({ scene: vl(j) }) } if (!O.xr) { var he; const j = (De, ee) => { const _e = s.getState(); _e.frameloop !== "never" && YM(De, !0, _e, ee) }, Q = () => { const De = s.getState(); De.gl.xr.enabled = De.gl.xr.isPresenting, De.gl.xr.setAnimationLoop(De.gl.xr.isPresenting ? j : null), De.gl.xr.isPresenting || qM(De) }, Se = { connect() { const De = s.getState().gl; De.xr.addEventListener("sessionstart", Q), De.xr.addEventListener("sessionend", Q) }, disconnect() { const De = s.getState().gl; De.xr.removeEventListener("sessionstart", Q), De.xr.removeEventListener("sessionend", Q) } }; typeof ((he = Y.xr) == null ? void 0 : he.addEventListener) == "function" && Se.connect(), O.set({ xr: Se }) } if (Y.shadowMap) { const j = Y.shadowMap.enabled, Q = Y.shadowMap.type; if (Y.shadowMap.enabled = !!S, Xt.boo(S)) Y.shadowMap.type = mu; else if (Xt.str(S)) { var ve; const Se = { basic: w2, percentage: Yp, soft: mu, variance: wr }; Y.shadowMap.type = (ve = Se[S]) != null ? ve : mu } else Xt.obj(S) && Object.assign(Y.shadowMap, S); (j !== Y.shadowMap.enabled || Q !== Y.shadowMap.type) && (Y.shadowMap.needsUpdate = !0) } const U = BA(); U && ("enabled" in U ? U.enabled = !M : "legacyMode" in U && (U.legacyMode = M)), u || gl(Y, { outputEncoding: g ? 3e3 : 3001, toneMapping: w ? Xr : Cy }), O.legacy !== M && O.set(() => ({ legacy: M })), O.linear !== g && O.set(() => ({ linear: g })), O.flat !== w && O.set(() => ({ flat: w })), f && !Xt.fun(f) && !YA(f) && !Xt.equ(f, Y, xl) && gl(Y, f), y && !O.events.handlers && O.set({ events: y(s) }); const X = Gz(n, p); return Xt.equ(X, O.size, xl) || O.setSize(X.width, X.height, X.updateStyle, X.top, X.left), R && O.viewport.dpr !== WA(R) && O.setDpr(R), O.frameloop !== k && O.setFrameloop(k), O.onPointerMissed || O.set({ onPointerMissed: A }), N && !Xt.equ(N, O.performance, xl) && O.set(j => ({ performance: { ...j.performance, ...N } })), o = b, u = !0, this }, render(h) { return u || this.configure(), Rp.updateContainer(v.jsx(Xz, { store: s, children: h, onCreated: o, rootElement: n }), a, null, () => { }), s }, unmount() { JA(n) } } } function Xz({ store: n, children: e, onCreated: t, rootElement: i }) { return wd(() => { const r = n.getState(); r.set(s => ({ internal: { ...s.internal, active: !0 } })), t && t(r), n.getState().events.connected || r.events.connect == null || r.events.connect(i) }, []), v.jsx(ZA.Provider, { value: n, children: e }) } function JA(n, e) { const t = nc.get(n), i = t == null ? void 0 : t.fiber; if (i) { const r = t == null ? void 0 : t.store.getState(); r && (r.internal.active = !1), Rp.updateContainer(null, i, null, () => { r && setTimeout(() => { try { var s, a, o, u; r.events.disconnect == null || r.events.disconnect(), (s = r.gl) == null || (a = s.renderLists) == null || a.dispose == null || a.dispose(), (o = r.gl) == null || o.forceContextLoss == null || o.forceContextLoss(), (u = r.gl) != null && u.xr && r.xr.disconnect(), Iz(r), nc.delete(n) } catch { } }, 500) }) } } Rp.injectIntoDevTools({ bundleType: 0, rendererPackageName: "@react-three/fiber", version: G.version }); const qx = { onClick: ["click", !1], onContextMenu: ["contextmenu", !1], onDoubleClick: ["dblclick", !1], onWheel: ["wheel", !0], onPointerDown: ["pointerdown", !0], onPointerUp: ["pointerup", !0], onPointerLeave: ["pointerleave", !0], onPointerMove: ["pointermove", !0], onPointerCancel: ["pointercancel", !0], onLostPointerCapture: ["lostpointercapture", !0] }; function qz(n) { const { handlePointer: e } = zz(n); return { priority: 1, enabled: !0, compute(t, i, r) { i.pointer.set(t.offsetX / i.size.width * 2 - 1, -(t.offsetY / i.size.height) * 2 + 1), i.raycaster.setFromCamera(i.pointer, i.camera) }, connected: void 0, handlers: Object.keys(qx).reduce((t, i) => ({ ...t, [i]: e(i) }), {}), update: () => { var t; const { events: i, internal: r } = n.getState(); (t = r.lastEvent) != null && t.current && i.handlers && i.handlers.onPointerMove(r.lastEvent.current) }, connect: t => { var i; const { set: r, events: s } = n.getState(); s.disconnect == null || s.disconnect(), r(a => ({ events: { ...a.events, connected: t } })), Object.entries((i = s.handlers) != null ? i : []).forEach(([a, o]) => { const [u, d] = qx[a]; t.addEventListener(u, o, { passive: d }) }) }, disconnect: () => { const { set: t, events: i } = n.getState(); if (i.connected) { var r; Object.entries((r = i.handlers) != null ? r : []).forEach(([s, a]) => { if (i && i.connected instanceof HTMLElement) { const [o] = qx[s]; i.connected.removeEventListener(o, a) } }), t(s => ({ events: { ...s.events, connected: void 0 } })) } } } } function ZM(n, e) { let t; return (...i) => { window.clearTimeout(t), t = window.setTimeout(() => n(...i), e) } } function Yz({ debounce: n, scroll: e, polyfill: t, offsetSize: i } = { debounce: 0, scroll: !1, offsetSize: !1 }) { const r = t || (typeof window > "u" ? class { } : window.ResizeObserver); if (!r) throw new Error("This browser does not support ResizeObserver out of the box. See: https://github.com/react-spring/react-use-measure/#resize-observer-polyfills"); const [s, a] = G.useState({ left: 0, top: 0, width: 0, height: 0, bottom: 0, right: 0, x: 0, y: 0 }), o = G.useRef({ element: null, scrollContainers: null, resizeObserver: null, lastBounds: s, orientationHandler: null }), u = n ? typeof n == "number" ? n : n.scroll : null, d = n ? typeof n == "number" ? n : n.resize : null, h = G.useRef(!1); G.useEffect(() => (h.current = !0, () => void (h.current = !1))); const [f, p, x] = G.useMemo(() => { const g = () => { if (!o.current.element) return; const { left: w, top: M, width: T, height: k, bottom: R, right: N, x: L, y: P } = o.current.element.getBoundingClientRect(), A = { left: w, top: M, width: T, height: k, bottom: R, right: N, x: L, y: P }; o.current.element instanceof HTMLElement && i && (A.height = o.current.element.offsetHeight, A.width = o.current.element.offsetWidth), Object.freeze(A), h.current && !Qz(o.current.lastBounds, A) && a(o.current.lastBounds = A) }; return [g, d ? ZM(g, d) : g, u ? ZM(g, u) : g] }, [a, i, u, d]); function y() { o.current.scrollContainers && (o.current.scrollContainers.forEach(g => g.removeEventListener("scroll", x, !0)), o.current.scrollContainers = null), o.current.resizeObserver && (o.current.resizeObserver.disconnect(), o.current.resizeObserver = null), o.current.orientationHandler && ("orientation" in screen && "removeEventListener" in screen.orientation ? screen.orientation.removeEventListener("change", o.current.orientationHandler) : "onorientationchange" in window && window.removeEventListener("orientationchange", o.current.orientationHandler)) } function b() { o.current.element && (o.current.resizeObserver = new r(x), o.current.resizeObserver.observe(o.current.element), e && o.current.scrollContainers && o.current.scrollContainers.forEach(g => g.addEventListener("scroll", x, { capture: !0, passive: !0 })), o.current.orientationHandler = () => { x() }, "orientation" in screen && "addEventListener" in screen.orientation ? screen.orientation.addEventListener("change", o.current.orientationHandler) : "onorientationchange" in window && window.addEventListener("orientationchange", o.current.orientationHandler)) } const S = g => { !g || g === o.current.element || (y(), o.current.element = g, o.current.scrollContainers = QA(g), b()) }; return Kz(x, !!e), Zz(p), G.useEffect(() => { y(), b() }, [e, x, p]), G.useEffect(() => y, []), [S, s, f] } function Zz(n) { G.useEffect(() => { const e = n; return window.addEventListener("resize", e), () => void window.removeEventListener("resize", e) }, [n]) } function Kz(n, e) { G.useEffect(() => { if (e) { const t = n; return window.addEventListener("scroll", t, { capture: !0, passive: !0 }), () => void window.removeEventListener("scroll", t, !0) } }, [n, e]) } function QA(n) { const e = []; if (!n || n === document.body) return e; const { overflow: t, overflowX: i, overflowY: r } = window.getComputedStyle(n); return [t, i, r].some(s => s === "auto" || s === "scroll") && e.push(n), [...e, ...QA(n.parentElement)] } const Jz = ["x", "y", "top", "bottom", "left", "right", "width", "height"], Qz = (n, e) => Jz.every(t => n[t] === e[t]); var $z = Object.defineProperty, eO = Object.defineProperties, tO = Object.getOwnPropertyDescriptors, KM = Object.getOwnPropertySymbols, nO = Object.prototype.hasOwnProperty, iO = Object.prototype.propertyIsEnumerable, JM = (n, e, t) => e in n ? $z(n, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : n[e] = t, QM = (n, e) => { for (var t in e || (e = {})) nO.call(e, t) && JM(n, t, e[t]); if (KM) for (var t of KM(e)) iO.call(e, t) && JM(n, t, e[t]); return n }, rO = (n, e) => eO(n, tO(e)), $M, eb; typeof window < "u" && (($M = window.document) != null && $M.createElement || ((eb = window.navigator) == null ? void 0 : eb.product) === "ReactNative") ? G.useLayoutEffect : G.useEffect; function $A(n, e, t) { if (!n) return; if (t(n) === !0) return n; let i = n.child; for (; i;) { const r = $A(i, e, t); if (r) return r; i = i.sibling } } function eC(n) { try { return Object.defineProperties(n, { _currentRenderer: { get() { return null }, set() { } }, _currentRenderer2: { get() { return null }, set() { } } }) } catch { return n } } const tb = console.error; console.error = function () { const n = [...arguments].join(""); if (n != null && n.startsWith("Warning:") && n.includes("useContext")) { console.error = tb; return } return tb.apply(this, arguments) }; const m1 = eC(G.createContext(null)); class tC extends G.Component { render() { return G.createElement(m1.Provider, { value: this._reactInternals }, this.props.children) } } function sO() { const n = G.useContext(m1); if (n === null) throw new Error("its-fine: useFiber must be called within a <FiberProvider />!"); const e = G.useId(); return G.useMemo(() => { for (const i of [n, n == null ? void 0 : n.alternate]) { if (!i) continue; const r = $A(i, !1, s => { let a = s.memoizedState; for (; a;) { if (a.memoizedState === e) return !0; a = a.next } }); if (r) return r } }, [n, e]) } function aO() { const n = sO(), [e] = G.useState(() => new Map); e.clear(); let t = n; for (; t;) { if (t.type && typeof t.type == "object") { const r = t.type._context === void 0 && t.type.Provider === t.type ? t.type : t.type._context; r && r !== m1 && !e.has(r) && e.set(r, G.useContext(eC(r))) } t = t.return } return e } function oO() { const n = aO(); return G.useMemo(() => Array.from(n.keys()).reduce((e, t) => i => G.createElement(e, null, G.createElement(t.Provider, rO(QM({}, i), { value: n.get(t) }))), e => G.createElement(tC, QM({}, e))), [n]) } const lO = G.forwardRef(function ({ children: e, fallback: t, resize: i, style: r, gl: s, events: a = qz, eventSource: o, eventPrefix: u, shadows: d, linear: h, flat: f, legacy: p, orthographic: x, frameloop: y, dpr: b, performance: S, raycaster: g, camera: w, scene: M, onPointerMissed: T, onCreated: k, ...R }, N) { G.useMemo(() => Cz(wz), []); const L = oO(), [P, A] = Yz({ scroll: !0, debounce: { scroll: 50, resize: 0 }, ...i }), O = G.useRef(null), Y = G.useRef(null); G.useImperativeHandle(N, () => O.current); const V = VA(T), [$, se] = G.useState(!1), [he, ve] = G.useState(!1); if ($) throw $; if (he) throw he; const U = G.useRef(null); wd(() => { const j = O.current; A.width > 0 && A.height > 0 && j && (U.current || (U.current = Wz(j)), U.current.configure({ gl: s, events: a, shadows: d, linear: h, flat: f, legacy: p, orthographic: x, frameloop: y, dpr: b, performance: S, raycaster: g, camera: w, scene: M, size: A, onPointerMissed: (...Q) => V.current == null ? void 0 : V.current(...Q), onCreated: Q => { Q.events.connect == null || Q.events.connect(o ? Pz(o) ? o.current : o : Y.current), u && Q.setEvents({ compute: (Se, De) => { const ee = Se[u + "X"], _e = Se[u + "Y"]; De.pointer.set(ee / De.size.width * 2 - 1, -(_e / De.size.height) * 2 + 1), De.raycaster.setFromCamera(De.pointer, De.camera) } }), k == null || k(Q) } }), U.current.render(v.jsx(L, { children: v.jsx(HA, { set: ve, children: v.jsx(G.Suspense, { fallback: v.jsx(Nz, { set: se }), children: e ?? null }) }) }))) }), G.useEffect(() => { const j = O.current; if (j) return () => JA(j) }, []); const X = o ? "none" : "auto"; return v.jsx("div", { ref: Y, style: { position: "relative", width: "100%", height: "100%", overflow: "hidden", pointerEvents: X, ...r }, ...R, children: v.jsx("div", { ref: P, style: { width: "100%", height: "100%" }, children: v.jsx("canvas", { ref: O, style: { display: "block" }, children: t }) }) }) }), wm = G.forwardRef(function (e, t) { return v.jsx(tC, { children: v.jsx(lO, { ...e, ref: t }) }) }); function cO({ mousePos: n = { x: 0, y: 0 } }) { const t = G.useMemo(() => { const r = new Float32Array(225); for (let s = 0; s < 75; s++)r[s * 3] = (Math.random() - .5) * 12, r[s * 3 + 1] = (Math.random() - .5) * 10, r[s * 3 + 2] = (Math.random() - .5) * 6; return r }, [75]), i = G.useRef(); return dc(r => { i.current && (i.current.rotation.y = r.clock.elapsedTime * .015 + n.x * .05, i.current.rotation.x = Math.sin(r.clock.elapsedTime * .01) * .03 + n.y * .05) }), v.jsxs("points", { ref: i, children: [v.jsx("bufferGeometry", { children: v.jsx("bufferAttribute", { attach: "attributes-position", count: 75, array: t, itemSize: 3 }) }), v.jsx("pointsMaterial", { size: .03, color: "#e04b70", transparent: !0, opacity: .35, sizeAttenuation: !0, blending: Sp })] }) } function uO({ scrollProgress: n = 0, className: e = "" }) { const [t, i] = G.useState({ x: 0, y: 0 }); return G.useEffect(() => { const r = s => { const a = s.clientX / window.innerWidth * 2 - 1, o = -(s.clientY / window.innerHeight) * 2 + 1; i({ x: a, y: o }) }; return window.addEventListener("mousemove", r, { passive: !0 }), () => window.removeEventListener("mousemove", r) }, []), v.jsx("div", { className: `fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-60 ${e}`, children: v.jsxs(wm, { camera: { position: [0, 0, 5], fov: 45 }, dpr: [1, 1.5], gl: { antialias: !0, alpha: !0, powerPreference: "high-performance" }, children: [v.jsx("ambientLight", { intensity: 1 }), v.jsx("directionalLight", { position: [5, 5, 5], intensity: 1.2, color: "#f8c3cd" }), v.jsx(cO, { mousePos: t })] }) }) } function dO() { const [n, e] = G.useState(!1), [t, i] = G.useState("default"), [r, s] = G.useState(""), [a, o] = G.useState(!1), u = G.useRef(null), d = G.useRef(null), h = G.useRef({ x: -100, y: -100 }), f = G.useRef({ x: -100, y: -100 }); return G.useEffect(() => { if (!window.matchMedia("(pointer: fine)").matches) return; e(!0), document.body.classList.add("has-custom-cursor"); const x = w => { h.current = { x: w.clientX, y: w.clientY }, a || o(!0); const M = w.target, T = M.closest('button, a, input, select, [role="button"]'), k = M.closest('canvas, [data-cursor="3d"]'), R = M.closest("[data-cursor]"); if (R) { const N = R.getAttribute("data-cursor"); i(N), s(R.getAttribute("data-cursor-text") || "") } else k ? (i("3d"), s("DRAG 3D")) : T ? (i("hover"), s("")) : (i("default"), s("")) }, y = () => o(!1), b = () => o(!0); window.addEventListener("mousemove", x, { passive: !0 }), document.addEventListener("mouseleave", y), document.addEventListener("mouseenter", b); let S; const g = () => { f.current.x += (h.current.x - f.current.x) * .18, f.current.y += (h.current.y - f.current.y) * .18, u.current && (u.current.style.transform = `translate3d(${h.current.x}px, ${h.current.y}px, 0)`), d.current && (d.current.style.transform = `translate3d(${f.current.x}px, ${f.current.y}px, 0)`), S = requestAnimationFrame(g) }; return S = requestAnimationFrame(g), () => { document.body.classList.remove("has-custom-cursor"), window.removeEventListener("mousemove", x), document.removeEventListener("mouseleave", y), document.removeEventListener("mouseenter", b), cancelAnimationFrame(S) } }, [a]), n ? v.jsxs("div", { className: `pointer-events-none fixed inset-0 z-50 transition-opacity duration-300 ${a ? "opacity-100" : "opacity-0"}`, "aria-hidden": "true", children: [v.jsx("div", { ref: u, className: "fixed top-0 left-0 -ml-1 -mt-1 size-2 rounded-full bg-primary will-change-transform shadow-[0_0_8px_rgba(139,21,50,0.6)]" }), v.jsx("div", { ref: d, className: `fixed top-0 left-0 flex items-center justify-center rounded-full border will-change-transform transition-[width,height,background-color,border-color] duration-200 ease-out ${t === "3d" ? "-ml-9 -mt-9 size-[72px] border-primary/60 bg-primary/15 backdrop-blur-[2px]" : t === "hover" ? "-ml-6 -mt-6 size-12 border-primary/70 bg-primary/10" : t === "view" ? "-ml-8 -mt-8 size-16 border-primary bg-primary text-white" : "-ml-4 -mt-4 size-8 border-primary/35 bg-primary/5"}`, children: r && v.jsx("span", { className: "text-[9px] font-mono font-extrabold tracking-widest text-primary uppercase select-none text-center px-1", children: r }) })] }) : null } function nC({ className: n = "", variant: e = "dark" }) { return v.jsx("div", { className: `flex items-center select-none group ${n}`, children: v.jsx("img", { src: "/assets/plezzy-brand-logo-transparent.png", alt: "plezzy", className: "h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" }) }) } function hO({ onComplete: n }) { const [e, t] = G.useState(12), [i, r] = G.useState(!1); return G.useEffect(() => { const s = setInterval(() => { t(a => { if (a >= 100) return clearInterval(s), setTimeout(() => r(!0), 250), setTimeout(() => n == null ? void 0 : n(), 800), 100; const o = a < 50 ? Math.floor(Math.random() * 8 + 4) : Math.floor(Math.random() * 15 + 8); return Math.min(100, a + o) }) }, 45); return () => clearInterval(s) }, [n]), v.jsxs("div", { className: `fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#fdf2ee] dark:bg-[#120509] transition-all duration-700 ease-in-out ${i ? "opacity-0 pointer-events-none scale-105" : "opacity-100"}`, children: [v.jsx("div", { className: "absolute inset-0 bg-contour-pattern opacity-30 pointer-events-none" }), v.jsx("div", { className: "absolute inset-0 bg-film-grain pointer-events-none" }), v.jsx("div", { className: "absolute size-96 rounded-full bg-primary/15 blur-3xl animate-pulse pointer-events-none" }), v.jsxs("div", { className: "relative z-10 flex flex-col items-center gap-8 px-6 text-center max-w-md", children: [v.jsxs("div", { className: "relative animate-float-slow", children: [v.jsx(nC, { variant: "wordmark", className: "h-16 sm:h-20 w-auto", showBadge: !1 }), v.jsx("div", { className: "absolute -inset-4 rounded-3xl bg-primary/5 blur-xl -z-10" })] }), v.jsxs("div", { className: "flex flex-col items-center gap-3", children: [v.jsxs("div", { className: "flex items-center gap-3 text-xs tracking-[0.3em] font-mono uppercase text-muted-foreground font-semibold", children: [v.jsx("span", { className: "inline-block size-1.5 rounded-full bg-primary animate-ping" }), v.jsx("span", { children: "01 — INITIALIZING EXPERIENCE" })] }), v.jsx("div", { className: "w-56 h-[2px] bg-border rounded-full overflow-hidden relative", children: v.jsx("div", { className: "h-full bg-primary transition-all duration-150 ease-out", style: { width: `${e}%` } }) }), v.jsxs("div", { className: "text-[11px] font-mono tracking-widest text-primary font-bold", children: [e, "%"] })] }), v.jsx("p", { className: "text-[11px] uppercase tracking-[0.25em] text-muted-foreground/70 font-sans", children: "Everyday Essentials, Done Well" })] })] }) } const sr = [{ id: "1998024a-cea4-4b52-b646-a4163937ee0d", slug: "angel-skin-puff", name: "angel skin puff", role: "discreet sonic puff", tagline: "velvet touch meets rhythmic sonic therapy", description: "designed to disguise on any vanity desk while delivering deeply soothing, multi-frequency rhythmic wellness. an everyday pleasure essential crafted with cloud-soft tactile silicone.", priceINR: 3e3, priceUSD: 36, priceEUR: 34, category: "sonic therapy", badge: "best seller", rating: 4.9, reviewCount: 342, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/7d2de89b-1af6-463d-b9fb-a6039d12dd11-IMG_4785.jpeg", modelType: "puff", defaultColor: "#e5ded9", colorways: [{ name: "oat", hex: "#e5ded9", accent: "#d3cbbf" }, { name: "sand", hex: "#dfd6cb", accent: "#cbbfae" }, { name: "soft rose", hex: "#e8cfcb", accent: "#d8b9b4" }, { name: "slate noir", hex: "#383633", accent: "#67645e" }], specs: [{ label: "material", value: "medical-grade velvet silicone + ABS" }, { label: "dimensions", value: "33 × 85 mm" }, { label: "modes", value: "10 sonic frequencies + wireless remote" }, { label: "charging", value: "magnetic usb fast charge (60 mins)" }, { label: "acoustics", value: "< 28 db (whisper silent)" }, { label: "waterproof", value: "ipx7 fully submersible" }, { label: "runtime", value: "up to 2.5 hours continuous" }], features: ["inconspicuous makeup puff aesthetic", "silky velvet tactile finish", "wireless stealth remote included", "10 distinct therapeutic pulsation modes"] }, { id: "6c988985-4244-44eb-8364-cfe826f5d59f", slug: "whisper-wand", name: "whisper wand", role: "acoustic resonance wand", tagline: "targeted air-pulse suction and smooth resonance", description: "sculpted for ergonomic comfort and discreet daily satisfaction. features 10 distinct sonic pulse modes with intuitive single-button navigation and whisper-quiet operation.", priceINR: 2e3, priceUSD: 24, priceEUR: 22, category: "suction & pulse", badge: "award winner", rating: 4.8, reviewCount: 289, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/cc786079-e259-4317-94fd-d2aa296e52c1-IMG_4783.JPG.jpeg", modelType: "classic", defaultColor: "#d8b9b4", colorways: [{ name: "dusty rose", hex: "#d8b9b4", accent: "#c69fa0" }, { name: "warm linen", hex: "#ede7e0", accent: "#ded5cb" }, { name: "terracotta", hex: "#c4887b", accent: "#b07365" }, { name: "charcoal", hex: "#2b2927", accent: "#67645e" }], specs: [{ label: "material", value: "body-safe satin silicone + ABS" }, { label: "dimensions", value: "100 × 60 mm" }, { label: "modes", value: "10 pressure-tuned pulse rhythms" }, { label: "weight", value: "56g featherlight travel ready" }, { label: "waterproof", value: "ipx7 rated submersible" }, { label: "acoustics", value: "< 26 db acoustic chamber" }], features: ["ergonomic palm-grip contour", "10 pressure-tuned suction intensities", "featherlight 56g travel weight", "hypoallergenic satin coating"] }, { id: "9daefd51-9dd4-4113-b264-a0c00a0c83e4", slug: "bloom-suction-pebble", name: "bloom suction pebble", role: "harmonic pulse blossom", tagline: "discreet floral bloom with harmonic pulse waves", description: "a playful secret that looks just like an ornamental blossom. beneath its soft petals lies a powerful dual-frequency motor engineered for deeply resonant personal bliss.", priceINR: 2500, priceUSD: 30, priceEUR: 28, category: "suction & pulse", badge: "community fave", rating: 5, reviewCount: 412, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/4327845c-a360-4b4f-9546-1593f5f0464d-IMG_4778.JPG.jpeg", modelType: "rose", defaultColor: "#e8cfcb", colorways: [{ name: "rose petal", hex: "#e8cfcb", accent: "#d3b0ac" }, { name: "lavender oat", hex: "#dfd7e2", accent: "#c5b8cc" }, { name: "apricot stone", hex: "#ebd9cb", accent: "#d4bcab" }, { name: "pure chalk", hex: "#f5f3f0", accent: "#dddedc" }], specs: [{ label: "material", value: "ultra-soft hypoallergenic silicone" }, { label: "dimensions", value: "92 × 48 mm" }, { label: "modes", value: "8 harmonic vibration & suction waves" }, { label: "charging", value: "magnetic contact rapid charge" }, { label: "waterproof", value: "ipx7 100% submersible" }, { label: "acoustics", value: "< 29 db library quiet" }], features: ["floral decorative disguise for absolute privacy", "ipx7 waterproof for bath & shower use", "magnetic gold contact charging", "whisper quiet sub-30db motor"] }, { id: "3ae7be7c-9b4d-4e3d-b641-7e889855e79c", slug: "velvet-heat-bullet", name: "velvet heat bullet", role: "thermal warming resonance", tagline: "sculptural luxury with intelligent thermal warming", description: "the pinnacle of modern wellness aesthetics. sculptural fluid lines coated in satin-touch silicone with brushed accents and soothing body-temperature thermal warmth.", priceINR: 5e3, priceUSD: 60, priceEUR: 56, category: "sonic therapy", badge: "studio edition", rating: 5, reviewCount: 518, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/9b55fb0b-e1e7-42cc-a80f-b03f61fe7fd3-IMG_4781.JPG.jpeg", modelType: "sculpt", defaultColor: "#4a4642", colorways: [{ name: "slate espresso", hex: "#4a4642", accent: "#67645e" }, { name: "warm clay", hex: "#8d7870", accent: "#6e5d56" }, { name: "champagne nude", hex: "#d8cebf", accent: "#b9ad9b" }, { name: "pure obsidian", hex: "#1c1c1b", accent: "#3a3937" }], specs: [{ label: "material", value: "medical grade satin silicone + matte alloy" }, { label: "dimensions", value: "115 × 52 mm" }, { label: "thermal warming", value: "gentle 38°c body-temperature rise in 90s" }, { label: "charging", value: "qi wireless & magnetic dock" }, { label: "waterproof", value: "ipx8 fully submersible" }, { label: "acoustics", value: "< 27 db ultra silent" }], features: ["body-temperature thermal warming in 90 seconds", "12 acoustic resonance wave patterns", "sculptural aesthetic fit for luxury nightstands", "ipx8 submersible & magnetic wireless base"] }, { id: "7f1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d", slug: "the-plezzy-kit", name: "the plezzy kit", role: "the complete 3-step ritual set", tagline: "one of everything really good for your daily ritual", description: "our full restorative wellness system in one curated set. includes angel skin puff, bloom suction pebble, and velvet heat bullet packaged in a custom reusable unbranded linen storage pouch.", priceINR: 8500, priceUSD: 105, priceEUR: 98, category: "sets & kits", badge: "complete ritual", rating: 5, reviewCount: 684, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/7d2de89b-1af6-463d-b9fb-a6039d12dd11-IMG_4785.jpeg", modelType: "puff", defaultColor: "#e5ded9", colorways: [{ name: "the signature oat trio", hex: "#e5ded9", accent: "#d3cbbf" }, { name: "the soft rose trio", hex: "#e8cfcb", accent: "#d8b9b4" }, { name: "the monochrome slate trio", hex: "#383633", accent: "#67645e" }], specs: [{ label: "contents", value: "3 full-size wellness devices + charging docks" }, { label: "packaging", value: "tactile recyclable unbranded gift box" }, { label: "savings", value: "save $21 compared to purchasing individually" }, { label: "warranty", value: "2-year complete replacement warranty" }], features: ["complete 3-step wellness ritual", "includes all charging accessories and travel pouch", "free express worldwide discreet shipping", "delivers full spectrum sonic & suction therapy"] }, { id: "8a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6e", slug: "tactile-travel-case", name: "tactile travel case", role: "minimalist silicone vault", tagline: "sculptural unbranded magnetic travel protection", description: "molded from seamless waterproof silicone to house any plezzy device on the go. zero external logos, dust-proof magnetic seal, and easy-clean interior.", priceINR: 1500, priceUSD: 18, priceEUR: 16, category: "accessories", badge: "essential", rating: 4.8, reviewCount: 196, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/cc786079-e259-4317-94fd-d2aa296e52c1-IMG_4783.JPG.jpeg", modelType: "classic", defaultColor: "#dfd6cb", colorways: [{ name: "sand", hex: "#dfd6cb", accent: "#cbbfae" }, { name: "oat", hex: "#e5ded9", accent: "#d3cbbf" }, { name: "slate", hex: "#4a4642", accent: "#67645e" }], specs: [{ label: "material", value: "100% food-grade molded silicone" }, { label: "closure", value: "magnetic stealth snap" }, { label: "washable", value: "dishwasher and warm water safe" }], features: ["zero external branding for privacy", "impact-resistant cushioned silicone", "fits neatly in handbags or carry-on luggage"] }], iC = G.createContext(), Yx = { INR: { symbol: "₹", rate: 1, freeShipThreshold: 2500, standardShipping: 150 }, USD: { symbol: "$", rate: .012, freeShipThreshold: 30, standardShipping: 5 }, EUR: { symbol: "€", rate: .011, freeShipThreshold: 28, standardShipping: 4.5 } }; function fO({ children: n }) { const [e, t] = G.useState(() => { try { const j = localStorage.getItem("plezzy_cart"); return j ? JSON.parse(j) : [] } catch { return [] } }), [i, r] = G.useState("INR"), [s, a] = G.useState(!1), [o, u] = G.useState(null), [d, h] = G.useState(""), [f, p] = G.useState(!1), [x, y] = G.useState(null), [b, S] = G.useState(null), [g, w] = G.useState(() => { try { const j = localStorage.getItem("plezzy_orders"); return j ? JSON.parse(j).filter(q => q.id !== "PLZ-89241").map(q => ({ ...q, totalINR: q.totalINR ?? (q.pricing ? q.pricing.total : 0), items: (q.items || []).map(k => ({ ...k, priceINR: k.priceINR ?? k.price ?? 0 })) })) : [] } catch { return [] } }); G.useEffect(() => { localStorage.setItem("plezzy_cart", JSON.stringify(e)) }, [e]), G.useEffect(() => { localStorage.setItem("plezzy_orders", JSON.stringify(g)) }, [g]), G.useEffect(() => { const j = Q => { Q.key === "Escape" && p(Se => !Se) }; return window.addEventListener("keydown", j), () => window.removeEventListener("keydown", j) }, []); const M = (j, Q = null, Se = 1) => { const De = Q || (j.colorways ? j.colorways[0].name : "Default"), ee = `${j.id}-${De}`, unitPrice = j.priceINR || j.price || 2499; t(_e => _e.find(we => we.cartItemId === ee || we.id === ee) ? _e.map(we => (we.cartItemId === ee || we.id === ee) ? { ...we, quantity: we.quantity + Se } : we) : [..._e, { cartItemId: ee, id: j.id, productId: j.id, slug: j.slug, name: j.name, price: unitPrice, priceINR: unitPrice, priceUSD: j.priceUSD, priceEUR: j.priceEUR, image: j.image, color: De, selectedColor: De, quantity: Se }]) }, T = (j, clr = null) => { t(Q => Q.filter(Se => Se.cartItemId !== j && Se.id !== j && !(clr && Se.productId === j && (Se.selectedColor === clr || Se.color === clr)))) }, k = (j, Q, third = null) => { let qty = typeof third === "number" ? third : Q; if (qty <= 0) { T(j); return; } t(Se => Se.map(De => (De.cartItemId === j || De.id === j) ? { ...De, quantity: qty } : De)) }, R = () => { t([]), u(null) }, N = j => { h(""); const Q = j.trim().toUpperCase(); return Q === "PLEZZY10" ? (u({ code: "PLEZZY10", discountPercent: 10, freeShip: !1 }), !0) : Q === "SECRET20" ? (u({ code: "SECRET20", discountPercent: 20, freeShip: !1 }), !0) : Q === "FREESHIP" ? (u({ code: "FREESHIP", discountPercent: 0, freeShip: !0 }), !0) : (h("Invalid promo code. Try PLEZZY10 or SECRET20"), !1) }, L = () => { u(null), h("") }, P = j => { const Q = Yx[i] || Yx.INR; return i === "INR" ? `₹${j.toLocaleString("en-IN")}` : i === "USD" ? `$${(j * Q.rate).toFixed(2)}` : i === "EUR" ? `€${(j * Q.rate).toFixed(2)}` : `₹${j}` }, A = e.reduce((j, Q) => j + Q.priceINR * Q.quantity, 0), O = o ? A * o.discountPercent / 100 : 0, Y = Math.max(0, A - O), V = Yx[i], $ = Y >= V.freeShipThreshold || (o == null ? void 0 : o.freeShip), se = $ || e.length === 0 ? 0 : V.standardShipping, he = Y + se, ve = e.reduce((j, Q) => j + Q.quantity, 0), U = j => { S(j), y("productDetail") }, X = j => { const Q = { id: `PLZ-${Math.floor(1e4 + Math.random() * 9e4)}`, date: new Date().toISOString().split("T")[0], status: "Stealth Packaged", carrier: "BlueDart Discreet Express", trackingNumber: `BD-${Math.floor(1e8 + Math.random() * 9e8)}`, estimatedDelivery: "2-3 Business Days (Plain Box)", items: [...e], totalINR: he, stealthPackaging: !0, discreetBilling: "PLZ-WLNS CO", ...j }; return w(Se => [Q, ...Se]), R(), Q }; return v.jsx(iC.Provider, { value: { cart: e, addToCart: M, removeFromCart: T, updateQuantity: k, clearCart: R, isCartOpen: s, setIsCartOpen: a, currency: i, setCurrency: r, formatPrice: P, appliedPromo: o, promoError: d, applyPromoCode: N, removePromoCode: L, rawSubtotalINR: A, discountAmountINR: O, discountedSubtotalINR: Y, shippingCostINR: se, totalAmountINR: he, totalItemsCount: ve, isFreeShip: $, freeShipThresholdINR: V.freeShipThreshold, isPanicActive: f, setIsPanicActive: p, activeModal: x, setActiveModal: y, selectedProductDetail: b, setSelectedProductDetail: S, openProductDetail: U, userOrders: g, recordNewOrder: X }, children: n }) } function xi() { const n = G.useContext(iC); if (!n) throw new Error("useCart must be used within CartProvider"); return n } const rC = G.createContext(); function pO({ children: n }) { const [e, t] = G.useState(() => { const r = localStorage.getItem("plezzy_theme"); return r || "light" }); G.useEffect(() => { const r = document.documentElement; e === "dark" ? r.classList.add("dark") : r.classList.remove("dark"), localStorage.setItem("plezzy_theme", e) }, [e]); const i = () => { t(r => r === "light" ? "dark" : "light") }; return v.jsx(rC.Provider, { value: { theme: e, setTheme: t, toggleTheme: i, isDark: e === "dark" }, children: n }) } function mO() { const n = G.useContext(rC); if (!n) throw new Error("useTheme must be used within ThemeProvider"); return n } const sC = G.createContext(); function gO({ children: n }) { const [e, t] = G.useState(!1), [i, r] = G.useState(!1), [s, a] = G.useState(1), o = G.useRef(null), u = G.useRef(null), d = G.useRef(null), h = G.useRef(null), f = G.useRef(null), p = G.useRef(null), x = () => { if (!o.current) { const w = window.AudioContext || window.webkitAudioContext; w && (o.current = new w) } o.current && o.current.state === "suspended" && o.current.resume() }, y = (w = 140, M = "smooth") => { if (!e) try { if (x(), !o.current) return; b(); const T = o.current, k = T.createOscillator(), R = T.createGain(), N = T.createBiquadFilter(); if (N.type = "lowpass", N.frequency.setValueAtTime(320, T.currentTime), N.Q.setValueAtTime(2, T.currentTime), k.type = "triangle", k.frequency.setValueAtTime(w, T.currentTime), R.gain.setValueAtTime(.001, T.currentTime), R.gain.exponentialRampToValueAtTime(.08, T.currentTime + .15), M !== "smooth") { const L = T.createOscillator(), P = T.createGain(); let A = 3; M === "pulse" && (A = 4), M === "wave" && (A = 1.5), M === "staircase" && (A = 6), M === "heart" && (A = 2), M === "flutter" && (A = 12), M === "surge" && (A = 2.5), L.frequency.setValueAtTime(A, T.currentTime), L.type = M === "heart" ? "sawtooth" : "sine", P.gain.setValueAtTime(.05, T.currentTime), L.connect(P), P.connect(R.gain), L.start(), f.current = L, p.current = P } k.connect(N), N.connect(R), R.connect(T.destination), k.start(), u.current = k, d.current = R, h.current = N, r(!0) } catch (T) { console.warn("Web Audio playback error:", T) } }, b = () => { try { if (d.current && o.current) { const w = o.current; d.current.gain.exponentialRampToValueAtTime(1e-4, w.currentTime + .1) } setTimeout(() => { u.current && (u.current.stop(), u.current.disconnect(), u.current = null), f.current && (f.current.stop(), f.current.disconnect(), f.current = null), r(!1) }, 120) } catch { r(!1) } }, S = () => { if (!e) try { if (x(), !o.current) return; const w = o.current, M = w.createOscillator(), T = w.createGain(); M.type = "sine", M.frequency.setValueAtTime(600, w.currentTime), M.frequency.exponentialRampToValueAtTime(200, w.currentTime + .05), T.gain.setValueAtTime(.04, w.currentTime), T.gain.exponentialRampToValueAtTime(.001, w.currentTime + .05), M.connect(T), T.connect(w.destination), M.start(), M.stop(w.currentTime + .06) } catch { } }, g = () => { i && b(), t(w => !w) }; return G.useEffect(() => () => { b() }, []), v.jsx(sC.Provider, { value: { isMuted: e, toggleMute: g, isPlaying: i, currentMode: s, setCurrentMode: a, startVibrationSound: y, stopVibrationSound: b, playClickFeedback: S }, children: n }) } function Pn() { const n = G.useContext(sC); if (!n) throw new Error("useAudio must be used within AudioProvider"); return n }/**
+}; zA.exports = Ez; var Tz = zA.exports; const Az = sb(Tz), p1 = {}, Cz = n => void Object.assign(p1, n); function Rz(n, e) { function t(h, { args: f = [], attach: p, ...x }, y) { let b = `${h[0].toUpperCase()}${h.slice(1)}`, S; if (h === "primitive") { if (x.object === void 0) throw new Error("R3F: Primitives without 'object' are invalid!"); const g = x.object; S = vl(g, { type: h, root: y, attach: p, primitive: !0 }) } else { const g = p1[b]; if (!g) throw new Error(`R3F: ${b} is not part of the THREE namespace! Did you forget to extend? See: https://docs.pmnd.rs/react-three-fiber/api/objects#using-3rd-party-objects-declaratively`); if (!Array.isArray(f)) throw new Error("R3F: The args prop must be an array!"); S = vl(new g(...f), { type: h, root: y, attach: p, memoizedProps: { args: f } }) } return S.__r3f.attach === void 0 && (S.isBufferGeometry ? S.__r3f.attach = "geometry" : S.isMaterial && (S.__r3f.attach = "material")), b !== "inject" && Vx(S, x), S } function i(h, f) { let p = !1; if (f) { var x, y; (x = f.__r3f) != null && x.attach ? jx(h, f, f.__r3f.attach) : f.isObject3D && h.isObject3D && (h.add(f), p = !0), p || (y = h.__r3f) == null || y.objects.push(f), f.__r3f || vl(f, {}), f.__r3f.parent = h, Iv(f), yl(f) } } function r(h, f, p) { let x = !1; if (f) { var y, b; if ((y = f.__r3f) != null && y.attach) jx(h, f, f.__r3f.attach); else if (f.isObject3D && h.isObject3D) { f.parent = h, f.dispatchEvent({ type: "added" }), h.dispatchEvent({ type: "childadded", child: f }); const S = h.children.filter(w => w !== f), g = S.indexOf(p); h.children = [...S.slice(0, g), f, ...S.slice(g)], x = !0 } x || (b = h.__r3f) == null || b.objects.push(f), f.__r3f || vl(f, {}), f.__r3f.parent = h, Iv(f), yl(f) } } function s(h, f, p = !1) { h && [...h].forEach(x => a(f, x, p)) } function a(h, f, p) { if (f) { var x, y, b; if (f.__r3f && (f.__r3f.parent = null), (x = h.__r3f) != null && x.objects && (h.__r3f.objects = h.__r3f.objects.filter(T => T !== f)), (y = f.__r3f) != null && y.attach) XM(h, f, f.__r3f.attach); else if (f.isObject3D && h.isObject3D) { var S; h.remove(f), (S = f.__r3f) != null && S.root && Uz(Jf(f), f) } const w = (b = f.__r3f) == null ? void 0 : b.primitive, M = !w && (p === void 0 ? f.dispose !== null : p); if (!w) { var g; s((g = f.__r3f) == null ? void 0 : g.objects, f, M), s(f.children, f, M) } if (delete f.__r3f, M && f.dispose && f.type !== "Scene") { const T = () => { try { f.dispose() } catch { } }; typeof IS_REACT_ACT_ENVIRONMENT > "u" ? Nv.unstable_scheduleCallback(Nv.unstable_IdlePriority, T) : T() } yl(h) } } function o(h, f, p, x) { var y; const b = (y = h.__r3f) == null ? void 0 : y.parent; if (!b) return; const S = t(f, p, h.__r3f.root); if (h.children) { for (const g of h.children) g.__r3f && i(S, g); h.children = h.children.filter(g => !g.__r3f) } h.__r3f.objects.forEach(g => i(S, g)), h.__r3f.objects = [], h.__r3f.autoRemovedBeforeAppend || a(b, h), S.parent && (S.__r3f.autoRemovedBeforeAppend = !0), i(b, S), S.raycast && S.__r3f.eventCount && Jf(S).getState().internal.interaction.push(S), [x, x.alternate].forEach(g => { g !== null && (g.stateNode = S, g.ref && (typeof g.ref == "function" ? g.ref(S) : g.ref.current = S)) }) } const u = () => { }; return { reconciler: Az({ createInstance: t, removeChild: a, appendChild: i, appendInitialChild: i, insertBefore: r, supportsMutation: !0, isPrimaryRenderer: !1, supportsPersistence: !1, supportsHydration: !1, noTimeout: -1, appendChildToContainer: (h, f) => { if (!f) return; const p = h.getState().scene; p.__r3f && (p.__r3f.root = h, i(p, f)) }, removeChildFromContainer: (h, f) => { f && a(h.getState().scene, f) }, insertInContainerBefore: (h, f, p) => { if (!f || !p) return; const x = h.getState().scene; x.__r3f && r(x, f, p) }, getRootHostContext: () => null, getChildHostContext: h => h, finalizeInitialChildren(h) { var f; return !!((f = h == null ? void 0 : h.__r3f) != null ? f : {}).handlers }, prepareUpdate(h, f, p, x) { var y; if (((y = h == null ? void 0 : h.__r3f) != null ? y : {}).primitive && x.object && x.object !== h) return [!0]; { const { args: S = [], children: g, ...w } = x, { args: M = [], children: T, ...k } = p; if (!Array.isArray(S)) throw new Error("R3F: the args prop must be an array!"); if (S.some((N, L) => N !== M[L])) return [!0]; const R = XA(h, w, k, !0); return R.changes.length ? [!1, R] : null } }, commitUpdate(h, [f, p], x, y, b, S) { f ? o(h, x, b, S) : Vx(h, p) }, commitMount(h, f, p, x) { var y; const b = (y = h.__r3f) != null ? y : {}; h.raycast && b.handlers && b.eventCount && Jf(h).getState().internal.interaction.push(h) }, getPublicInstance: h => h, prepareForCommit: () => null, preparePortalMount: h => vl(h.getState().scene), resetAfterCommit: () => { }, shouldSetTextContent: () => !1, clearContainer: () => !1, hideInstance(h) { var f; const { attach: p, parent: x } = (f = h.__r3f) != null ? f : {}; p && x && XM(x, h, p), h.isObject3D && (h.visible = !1), yl(h) }, unhideInstance(h, f) { var p; const { attach: x, parent: y } = (p = h.__r3f) != null ? p : {}; x && y && jx(y, h, x), (h.isObject3D && f.visible == null || f.visible) && (h.visible = !0), yl(h) }, createTextInstance: u, hideTextInstance: u, unhideTextInstance: u, getCurrentEventPriority: () => e ? e() : zl.DefaultEventPriority, beforeActiveInstanceBlur: () => { }, afterActiveInstanceBlur: () => { }, detachDeletedInstance: () => { }, now: typeof performance < "u" && Xt.fun(performance.now) ? performance.now : Xt.fun(Date.now) ? Date.now : () => 0, scheduleTimeout: Xt.fun(setTimeout) ? setTimeout : void 0, cancelTimeout: Xt.fun(clearTimeout) ? clearTimeout : void 0 }), applyProps: Vx } } var VM, HM; const Bx = n => "colorSpace" in n || "outputColorSpace" in n, BA = () => { var n; return (n = p1.ColorManagement) != null ? n : null }, jA = n => n && n.isOrthographicCamera, Pz = n => n && n.hasOwnProperty("current"), wd = typeof window < "u" && ((VM = window.document) != null && VM.createElement || ((HM = window.navigator) == null ? void 0 : HM.product) === "ReactNative") ? G.useLayoutEffect : G.useEffect; function VA(n) { const e = G.useRef(n); return wd(() => void (e.current = n), [n]), e } function Nz({ set: n }) { return wd(() => (n(new Promise(() => null)), () => n(!1)), [n]), null } class HA extends G.Component { constructor(...e) { super(...e), this.state = { error: !1 } } componentDidCatch(e) { this.props.set(e) } render() { return this.state.error ? null : this.props.children } } HA.getDerivedStateFromError = () => ({ error: !0 }); const GA = "__default", GM = new Map, kz = n => n && !!n.memoized && !!n.changes; function WA(n) { var e; const t = typeof window < "u" ? (e = window.devicePixelRatio) != null ? e : 2 : 1; return Array.isArray(n) ? Math.min(Math.max(n[0], t), n[1]) : n } const Qc = n => { var e; return (e = n.__r3f) == null ? void 0 : e.root.getState() }; function Jf(n) { let e = n.__r3f.root; for (; e.getState().previousRoot;)e = e.getState().previousRoot; return e } const Xt = { obj: n => n === Object(n) && !Xt.arr(n) && typeof n != "function", fun: n => typeof n == "function", str: n => typeof n == "string", num: n => typeof n == "number", boo: n => typeof n == "boolean", und: n => n === void 0, arr: n => Array.isArray(n), equ(n, e, { arrays: t = "shallow", objects: i = "reference", strict: r = !0 } = {}) { if (typeof n != typeof e || !!n != !!e) return !1; if (Xt.str(n) || Xt.num(n) || Xt.boo(n)) return n === e; const s = Xt.obj(n); if (s && i === "reference") return n === e; const a = Xt.arr(n); if (a && t === "reference") return n === e; if ((a || s) && n === e) return !0; let o; for (o in n) if (!(o in e)) return !1; if (s && t === "shallow" && i === "shallow") { for (o in r ? e : n) if (!Xt.equ(n[o], e[o], { strict: r, objects: "reference" })) return !1 } else for (o in r ? e : n) if (n[o] !== e[o]) return !1; if (Xt.und(o)) { if (a && n.length === 0 && e.length === 0 || s && Object.keys(n).length === 0 && Object.keys(e).length === 0) return !0; if (n !== e) return !1 } return !0 } }; function Iz(n) { n.dispose && n.type !== "Scene" && n.dispose(); for (const e in n) e.dispose == null || e.dispose(), delete n[e] } function vl(n, e) { const t = n; return t.__r3f = { type: "", root: null, previousAttach: null, memoizedProps: {}, eventCount: 0, handlers: {}, objects: [], parent: null, ...e }, n } function kv(n, e) { let t = n; if (e.includes("-")) { const i = e.split("-"), r = i.pop(); return t = i.reduce((s, a) => s[a], n), { target: t, key: r } } else return { target: t, key: e } } const WM = /-\d+$/; function jx(n, e, t) { if (Xt.str(t)) { if (WM.test(t)) { const s = t.replace(WM, ""), { target: a, key: o } = kv(n, s); Array.isArray(a[o]) || (a[o] = []) } const { target: i, key: r } = kv(n, t); e.__r3f.previousAttach = i[r], i[r] = e } else e.__r3f.previousAttach = t(n, e) } function XM(n, e, t) { var i, r; if (Xt.str(t)) { const { target: s, key: a } = kv(n, t), o = e.__r3f.previousAttach; o === void 0 ? delete s[a] : s[a] = o } else (i = e.__r3f) == null || i.previousAttach == null || i.previousAttach(n, e); (r = e.__r3f) == null || delete r.previousAttach } function XA(n, { children: e, key: t, ref: i, ...r }, { children: s, key: a, ref: o, ...u } = {}, d = !1) { const h = n.__r3f, f = Object.entries(r), p = []; if (d) { const y = Object.keys(u); for (let b = 0; b < y.length; b++)r.hasOwnProperty(y[b]) || f.unshift([y[b], GA + "remove"]) } f.forEach(([y, b]) => { var S; if ((S = n.__r3f) != null && S.primitive && y === "object" || Xt.equ(b, u[y])) return; if (/^on(Pointer|Click|DoubleClick|ContextMenu|Wheel)/.test(y)) return p.push([y, b, !0, []]); let g = []; y.includes("-") && (g = y.split("-")), p.push([y, b, !1, g]); for (const w in r) { const M = r[w]; w.startsWith(`${y}-`) && p.push([w, M, !1, w.split("-")]) } }); const x = { ...r }; return h != null && h.memoizedProps && h != null && h.memoizedProps.args && (x.args = h.memoizedProps.args), h != null && h.memoizedProps && h != null && h.memoizedProps.attach && (x.attach = h.memoizedProps.attach), { memoized: x, changes: p } } function Vx(n, e) { var t; const i = n.__r3f, r = i == null ? void 0 : i.root, s = r == null || r.getState == null ? void 0 : r.getState(), { memoized: a, changes: o } = kz(e) ? e : XA(n, e), u = i == null ? void 0 : i.eventCount; n.__r3f && (n.__r3f.memoizedProps = a); for (let p = 0; p < o.length; p++) { let [x, y, b, S] = o[p]; if (Bx(n)) { const T = "srgb", k = "srgb-linear"; x === "encoding" ? (x = "colorSpace", y = y === 3001 ? T : k) : x === "outputEncoding" && (x = "outputColorSpace", y = y === 3001 ? T : k) } let g = n, w = g[x]; if (S.length && (w = S.reduce((M, T) => M[T], n), !(w && w.set))) { const [M, ...T] = S.reverse(); g = T.reverse().reduce((k, R) => k[R], n), x = M } if (y === GA + "remove") if (g.constructor) { let M = GM.get(g.constructor); M || (M = new g.constructor, GM.set(g.constructor, M)), y = M[x] } else y = 0; if (b && i) y ? i.handlers[x] = y : delete i.handlers[x], i.eventCount = Object.keys(i.handlers).length; else if (w && w.set && (w.copy || w instanceof ho)) { if (Array.isArray(y)) w.fromArray ? w.fromArray(y) : w.set(...y); else if (w.copy && y && y.constructor && w.constructor === y.constructor) w.copy(y); else if (y !== void 0) { var d; const M = (d = w) == null ? void 0 : d.isColor; !M && w.setScalar ? w.setScalar(y) : w instanceof ho && y instanceof ho ? w.mask = y.mask : w.set(y), !BA() && s && !s.linear && M && w.convertSRGBToLinear() } } else { var h; if (g[x] = y, (h = g[x]) != null && h.isTexture && g[x].format === bi && g[x].type === Yr && s) { const M = g[x]; Bx(M) && Bx(s.gl) ? M.colorSpace = s.gl.outputColorSpace : M.encoding = s.gl.outputEncoding } } yl(n) } if (i && i.parent && n.raycast && u !== i.eventCount) { const p = Jf(n).getState().internal, x = p.interaction.indexOf(n); x > -1 && p.interaction.splice(x, 1), i.eventCount && p.interaction.push(n) } return !(o.length === 1 && o[0][0] === "onUpdate") && o.length && (t = n.__r3f) != null && t.parent && Iv(n), n } function yl(n) { var e, t; const i = (e = n.__r3f) == null || (t = e.root) == null || t.getState == null ? void 0 : t.getState(); i && i.internal.frames === 0 && i.invalidate() } function Iv(n) { n.onUpdate == null || n.onUpdate(n) } function Lz(n, e) { n.manual || (jA(n) ? (n.left = e.width / -2, n.right = e.width / 2, n.top = e.height / 2, n.bottom = e.height / -2) : n.aspect = e.width / e.height, n.updateProjectionMatrix(), n.updateMatrixWorld()) } function Cf(n) { return (n.eventObject || n.object).uuid + "/" + n.index + n.instanceId } function Dz() { var n; const e = typeof self < "u" && self || typeof window < "u" && window; if (!e) return zl.DefaultEventPriority; switch ((n = e.event) == null ? void 0 : n.type) { case "click": case "contextmenu": case "dblclick": case "pointercancel": case "pointerdown": case "pointerup": return zl.DiscreteEventPriority; case "pointermove": case "pointerout": case "pointerover": case "pointerenter": case "pointerleave": case "wheel": return zl.ContinuousEventPriority; default: return zl.DefaultEventPriority } } function qA(n, e, t, i) { const r = t.get(e); r && (t.delete(e), t.size === 0 && (n.delete(i), r.target.releasePointerCapture(i))) } function Uz(n, e) { const { internal: t } = n.getState(); t.interaction = t.interaction.filter(i => i !== e), t.initialHits = t.initialHits.filter(i => i !== e), t.hovered.forEach((i, r) => { (i.eventObject === e || i.object === e) && t.hovered.delete(r) }), t.capturedMap.forEach((i, r) => { qA(t.capturedMap, e, i, r) }) } function zz(n) { function e(u) { const { internal: d } = n.getState(), h = u.offsetX - d.initialClick[0], f = u.offsetY - d.initialClick[1]; return Math.round(Math.sqrt(h * h + f * f)) } function t(u) { return u.filter(d => ["Move", "Over", "Enter", "Out", "Leave"].some(h => { var f; return (f = d.__r3f) == null ? void 0 : f.handlers["onPointer" + h] })) } function i(u, d) { const h = n.getState(), f = new Set, p = [], x = d ? d(h.internal.interaction) : h.internal.interaction; for (let g = 0; g < x.length; g++) { const w = Qc(x[g]); w && (w.raycaster.camera = void 0) } h.previousRoot || h.events.compute == null || h.events.compute(u, h); function y(g) { const w = Qc(g); if (!w || !w.events.enabled || w.raycaster.camera === null) return []; if (w.raycaster.camera === void 0) { var M; w.events.compute == null || w.events.compute(u, w, (M = w.previousRoot) == null ? void 0 : M.getState()), w.raycaster.camera === void 0 && (w.raycaster.camera = null) } return w.raycaster.camera ? w.raycaster.intersectObject(g, !0) : [] } let b = x.flatMap(y).sort((g, w) => { const M = Qc(g.object), T = Qc(w.object); return !M || !T ? g.distance - w.distance : T.events.priority - M.events.priority || g.distance - w.distance }).filter(g => { const w = Cf(g); return f.has(w) ? !1 : (f.add(w), !0) }); h.events.filter && (b = h.events.filter(b, h)); for (const g of b) { let w = g.object; for (; w;) { var S; (S = w.__r3f) != null && S.eventCount && p.push({ ...g, eventObject: w }), w = w.parent } } if ("pointerId" in u && h.internal.capturedMap.has(u.pointerId)) for (let g of h.internal.capturedMap.get(u.pointerId).values()) f.has(Cf(g.intersection)) || p.push(g.intersection); return p } function r(u, d, h, f) { const p = n.getState(); if (u.length) { const x = { stopped: !1 }; for (const y of u) { const b = Qc(y.object) || p, { raycaster: S, pointer: g, camera: w, internal: M } = b, T = new z(g.x, g.y, 0).unproject(w), k = A => { var O, Y; return (O = (Y = M.capturedMap.get(A)) == null ? void 0 : Y.has(y.eventObject)) != null ? O : !1 }, R = A => { const O = { intersection: y, target: d.target }; M.capturedMap.has(A) ? M.capturedMap.get(A).set(y.eventObject, O) : M.capturedMap.set(A, new Map([[y.eventObject, O]])), d.target.setPointerCapture(A) }, N = A => { const O = M.capturedMap.get(A); O && qA(M.capturedMap, y.eventObject, O, A) }; let L = {}; for (let A in d) { let O = d[A]; typeof O != "function" && (L[A] = O) } let P = { ...y, ...L, pointer: g, intersections: u, stopped: x.stopped, delta: h, unprojectedPoint: T, ray: S.ray, camera: w, stopPropagation() { const A = "pointerId" in d && M.capturedMap.get(d.pointerId); if ((!A || A.has(y.eventObject)) && (P.stopped = x.stopped = !0, M.hovered.size && Array.from(M.hovered.values()).find(O => O.eventObject === y.eventObject))) { const O = u.slice(0, u.indexOf(y)); s([...O, y]) } }, target: { hasPointerCapture: k, setPointerCapture: R, releasePointerCapture: N }, currentTarget: { hasPointerCapture: k, setPointerCapture: R, releasePointerCapture: N }, nativeEvent: d }; if (f(P), x.stopped === !0) break } } return u } function s(u) { const { internal: d } = n.getState(); for (const h of d.hovered.values()) if (!u.length || !u.find(f => f.object === h.object && f.index === h.index && f.instanceId === h.instanceId)) { const p = h.eventObject.__r3f, x = p == null ? void 0 : p.handlers; if (d.hovered.delete(Cf(h)), p != null && p.eventCount) { const y = { ...h, intersections: u }; x.onPointerOut == null || x.onPointerOut(y), x.onPointerLeave == null || x.onPointerLeave(y) } } } function a(u, d) { for (let h = 0; h < d.length; h++) { const f = d[h].__r3f; f == null || f.handlers.onPointerMissed == null || f.handlers.onPointerMissed(u) } } function o(u) { switch (u) { case "onPointerLeave": case "onPointerCancel": return () => s([]); case "onLostPointerCapture": return d => { const { internal: h } = n.getState(); "pointerId" in d && h.capturedMap.has(d.pointerId) && requestAnimationFrame(() => { h.capturedMap.has(d.pointerId) && (h.capturedMap.delete(d.pointerId), s([])) }) } }return function (h) { const { onPointerMissed: f, internal: p } = n.getState(); p.lastEvent.current = h; const x = u === "onPointerMove", y = u === "onClick" || u === "onContextMenu" || u === "onDoubleClick", S = i(h, x ? t : void 0), g = y ? e(h) : 0; u === "onPointerDown" && (p.initialClick = [h.offsetX, h.offsetY], p.initialHits = S.map(M => M.eventObject)), y && !S.length && g <= 2 && (a(h, p.interaction), f && f(h)), x && s(S); function w(M) { const T = M.eventObject, k = T.__r3f, R = k == null ? void 0 : k.handlers; if (k != null && k.eventCount) if (x) { if (R.onPointerOver || R.onPointerEnter || R.onPointerOut || R.onPointerLeave) { const N = Cf(M), L = p.hovered.get(N); L ? L.stopped && M.stopPropagation() : (p.hovered.set(N, M), R.onPointerOver == null || R.onPointerOver(M), R.onPointerEnter == null || R.onPointerEnter(M)) } R.onPointerMove == null || R.onPointerMove(M) } else { const N = R[u]; N ? (!y || p.initialHits.includes(T)) && (a(h, p.interaction.filter(L => !p.initialHits.includes(L))), N(M)) : y && p.initialHits.includes(T) && a(h, p.interaction.filter(L => !p.initialHits.includes(L))) } } r(S, h, g, w) } } return { handlePointer: o } } const YA = n => !!(n != null && n.render), ZA = G.createContext(null), Oz = (n, e) => { const t = bz((o, u) => { const d = new z, h = new z, f = new z; function p(g = u().camera, w = h, M = u().size) { const { width: T, height: k, top: R, left: N } = M, L = T / k; w.isVector3 ? f.copy(w) : f.set(...w); const P = g.getWorldPosition(d).distanceTo(f); if (jA(g)) return { width: T / g.zoom, height: k / g.zoom, top: R, left: N, factor: 1, distance: P, aspect: L }; { const A = g.fov * Math.PI / 180, O = 2 * Math.tan(A / 2) * P, Y = O * (T / k); return { width: Y, height: O, top: R, left: N, factor: T / Y, distance: P, aspect: L } } } let x; const y = g => o(w => ({ performance: { ...w.performance, current: g } })), b = new pe; return { set: o, get: u, gl: null, camera: null, raycaster: null, events: { priority: 1, enabled: !0, connected: !1 }, xr: null, scene: null, invalidate: (g = 1) => n(u(), g), advance: (g, w) => e(g, w, u()), legacy: !1, linear: !1, flat: !1, controls: null, clock: new u1, pointer: b, mouse: b, frameloop: "always", onPointerMissed: void 0, performance: { current: 1, min: .5, max: 1, debounce: 200, regress: () => { const g = u(); x && clearTimeout(x), g.performance.current !== g.performance.min && y(g.performance.min), x = setTimeout(() => y(u().performance.max), g.performance.debounce) } }, size: { width: 0, height: 0, top: 0, left: 0, updateStyle: !1 }, viewport: { initialDpr: 0, dpr: 0, width: 0, height: 0, top: 0, left: 0, aspect: 0, distance: 0, factor: 0, getCurrentViewport: p }, setEvents: g => o(w => ({ ...w, events: { ...w.events, ...g } })), setSize: (g, w, M, T, k) => { const R = u().camera, N = { width: g, height: w, top: T || 0, left: k || 0, updateStyle: M }; o(L => ({ size: N, viewport: { ...L.viewport, ...p(R, h, N) } })) }, setDpr: g => o(w => { const M = WA(g); return { viewport: { ...w.viewport, dpr: M, initialDpr: w.viewport.initialDpr || M } } }), setFrameloop: (g = "always") => { const w = u().clock; w.stop(), w.elapsedTime = 0, g !== "never" && (w.start(), w.elapsedTime = 0), o(() => ({ frameloop: g })) }, previousRoot: void 0, internal: { active: !1, priority: 0, frames: 0, lastEvent: G.createRef(), interaction: [], hovered: new Map, subscribers: [], initialClick: [0, 0], initialHits: [], capturedMap: new Map, subscribe: (g, w, M) => { const T = u().internal; return T.priority = T.priority + (w > 0 ? 1 : 0), T.subscribers.push({ ref: g, priority: w, store: M }), T.subscribers = T.subscribers.sort((k, R) => k.priority - R.priority), () => { const k = u().internal; k != null && k.subscribers && (k.priority = k.priority - (w > 0 ? 1 : 0), k.subscribers = k.subscribers.filter(R => R.ref !== g)) } } } } }), i = t.getState(); let r = i.size, s = i.viewport.dpr, a = i.camera; return t.subscribe(() => { const { camera: o, size: u, viewport: d, gl: h, set: f } = t.getState(); if (u.width !== r.width || u.height !== r.height || d.dpr !== s) { var p; r = u, s = d.dpr, Lz(o, u), h.setPixelRatio(d.dpr); const x = (p = u.updateStyle) != null ? p : typeof HTMLCanvasElement < "u" && h.domElement instanceof HTMLCanvasElement; h.setSize(u.width, u.height, x) } o !== a && (a = o, f(x => ({ viewport: { ...x.viewport, ...x.viewport.getCurrentViewport(o) } }))) }), t.subscribe(o => n(o)), t }; let Rf, Fz = new Set, Bz = new Set, jz = new Set; function Hx(n, e) { if (n.size) for (const { callback: t } of n.values()) t(e) } function $c(n, e) { switch (n) { case "before": return Hx(Fz, e); case "after": return Hx(Bz, e); case "tail": return Hx(jz, e) } } let Gx, Wx; function Xx(n, e, t) { let i = e.clock.getDelta(); for (e.frameloop === "never" && typeof n == "number" && (i = n - e.clock.elapsedTime, e.clock.oldTime = e.clock.elapsedTime, e.clock.elapsedTime = n), Gx = e.internal.subscribers, Rf = 0; Rf < Gx.length; Rf++)Wx = Gx[Rf], Wx.ref.current(Wx.store.getState(), i, t); return !e.internal.priority && e.gl.render && e.gl.render(e.scene, e.camera), e.internal.frames = Math.max(0, e.internal.frames - 1), e.frameloop === "always" ? 1 : e.internal.frames } function Vz(n) { let e = !1, t = !1, i, r, s; function a(d) { r = requestAnimationFrame(a), e = !0, i = 0, $c("before", d), t = !0; for (const f of n.values()) { var h; s = f.store.getState(), s.internal.active && (s.frameloop === "always" || s.internal.frames > 0) && !((h = s.gl.xr) != null && h.isPresenting) && (i += Xx(d, s)) } if (t = !1, $c("after", d), i === 0) return $c("tail", d), e = !1, cancelAnimationFrame(r) } function o(d, h = 1) { var f; if (!d) return n.forEach(p => o(p.store.getState(), h)); (f = d.gl.xr) != null && f.isPresenting || !d.internal.active || d.frameloop === "never" || (h > 1 ? d.internal.frames = Math.min(60, d.internal.frames + h) : t ? d.internal.frames = 2 : d.internal.frames = 1, e || (e = !0, requestAnimationFrame(a))) } function u(d, h = !0, f, p) { if (h && $c("before", d), f) Xx(d, f, p); else for (const x of n.values()) Xx(d, x.store.getState()); h && $c("after", d) } return { loop: a, invalidate: o, advance: u } } function KA() { const n = G.useContext(ZA); if (!n) throw new Error("R3F: Hooks can only be used within the Canvas component!"); return n } function Br(n = t => t, e) { return KA()(n, e) } function dc(n, e = 0) { const t = KA(), i = t.getState().internal.subscribe, r = VA(n); return wd(() => i(r, e, t), [e, i, t]), null } const nc = new Map, { invalidate: qM, advance: YM } = Vz(nc), { reconciler: Rp, applyProps: gl } = Rz(nc, Dz), xl = { objects: "shallow", strict: !1 }, Hz = (n, e) => { const t = typeof n == "function" ? n(e) : n; return YA(t) ? t : new VT({ powerPreference: "high-performance", canvas: e, antialias: !0, alpha: !0, ...n }) }; function Gz(n, e) { const t = typeof HTMLCanvasElement < "u" && n instanceof HTMLCanvasElement; if (e) { const { width: i, height: r, top: s, left: a, updateStyle: o = t } = e; return { width: i, height: r, top: s, left: a, updateStyle: o } } else if (typeof HTMLCanvasElement < "u" && n instanceof HTMLCanvasElement && n.parentElement) { const { width: i, height: r, top: s, left: a } = n.parentElement.getBoundingClientRect(); return { width: i, height: r, top: s, left: a, updateStyle: t } } else if (typeof OffscreenCanvas < "u" && n instanceof OffscreenCanvas) return { width: n.width, height: n.height, top: 0, left: 0, updateStyle: t }; return { width: 0, height: 0, top: 0, left: 0 } } function Wz(n) { const e = nc.get(n), t = e == null ? void 0 : e.fiber, i = e == null ? void 0 : e.store; e && console.warn("R3F.createRoot should only be called once!"); const r = typeof reportError == "function" ? reportError : console.error, s = i || Oz(qM, YM), a = t || Rp.createContainer(s, zl.ConcurrentRoot, null, !1, null, "", r, null); e || nc.set(n, { fiber: a, store: s }); let o, u = !1, d; return { configure(h = {}) { let { gl: f, size: p, scene: x, events: y, onCreated: b, shadows: S = !1, linear: g = !1, flat: w = !1, legacy: M = !1, orthographic: T = !1, frameloop: k = "always", dpr: R = [1, 2], performance: N, raycaster: L, camera: P, onPointerMissed: A } = h, O = s.getState(), Y = O.gl; O.gl || O.set({ gl: Y = Hz(f, n) }); let V = O.raycaster; V || O.set({ raycaster: V = new LA }); const { params: $, ...se } = L || {}; if (Xt.equ(se, V, xl) || gl(V, { ...se }), Xt.equ($, V.params, xl) || gl(V, { params: { ...V.params, ...$ } }), !O.camera || O.camera === d && !Xt.equ(d, P, xl)) { d = P; const j = P instanceof pd, Q = j ? P : T ? new da(0, 0, 0, 0, .1, 1e3) : new pn(75, 0, .1, 1e3); j || (Q.position.z = 5, P && (gl(Q, P), ("aspect" in P || "left" in P || "right" in P || "bottom" in P || "top" in P) && (Q.manual = !0, Q.updateProjectionMatrix())), !O.camera && !(P != null && P.rotation) && Q.lookAt(0, 0, 0)), O.set({ camera: Q }), V.camera = Q } if (!O.scene) { let j; x != null && x.isScene ? j = x : (j = new Yy, x && gl(j, x)), O.set({ scene: vl(j) }) } if (!O.xr) { var he; const j = (De, ee) => { const _e = s.getState(); _e.frameloop !== "never" && YM(De, !0, _e, ee) }, Q = () => { const De = s.getState(); De.gl.xr.enabled = De.gl.xr.isPresenting, De.gl.xr.setAnimationLoop(De.gl.xr.isPresenting ? j : null), De.gl.xr.isPresenting || qM(De) }, Se = { connect() { const De = s.getState().gl; De.xr.addEventListener("sessionstart", Q), De.xr.addEventListener("sessionend", Q) }, disconnect() { const De = s.getState().gl; De.xr.removeEventListener("sessionstart", Q), De.xr.removeEventListener("sessionend", Q) } }; typeof ((he = Y.xr) == null ? void 0 : he.addEventListener) == "function" && Se.connect(), O.set({ xr: Se }) } if (Y.shadowMap) { const j = Y.shadowMap.enabled, Q = Y.shadowMap.type; if (Y.shadowMap.enabled = !!S, Xt.boo(S)) Y.shadowMap.type = mu; else if (Xt.str(S)) { var ve; const Se = { basic: w2, percentage: Yp, soft: mu, variance: wr }; Y.shadowMap.type = (ve = Se[S]) != null ? ve : mu } else Xt.obj(S) && Object.assign(Y.shadowMap, S); (j !== Y.shadowMap.enabled || Q !== Y.shadowMap.type) && (Y.shadowMap.needsUpdate = !0) } const U = BA(); U && ("enabled" in U ? U.enabled = !M : "legacyMode" in U && (U.legacyMode = M)), u || gl(Y, { outputEncoding: g ? 3e3 : 3001, toneMapping: w ? Xr : Cy }), O.legacy !== M && O.set(() => ({ legacy: M })), O.linear !== g && O.set(() => ({ linear: g })), O.flat !== w && O.set(() => ({ flat: w })), f && !Xt.fun(f) && !YA(f) && !Xt.equ(f, Y, xl) && gl(Y, f), y && !O.events.handlers && O.set({ events: y(s) }); const X = Gz(n, p); return Xt.equ(X, O.size, xl) || O.setSize(X.width, X.height, X.updateStyle, X.top, X.left), R && O.viewport.dpr !== WA(R) && O.setDpr(R), O.frameloop !== k && O.setFrameloop(k), O.onPointerMissed || O.set({ onPointerMissed: A }), N && !Xt.equ(N, O.performance, xl) && O.set(j => ({ performance: { ...j.performance, ...N } })), o = b, u = !0, this }, render(h) { return u || this.configure(), Rp.updateContainer(v.jsx(Xz, { store: s, children: h, onCreated: o, rootElement: n }), a, null, () => { }), s }, unmount() { JA(n) } } } function Xz({ store: n, children: e, onCreated: t, rootElement: i }) { return wd(() => { const r = n.getState(); r.set(s => ({ internal: { ...s.internal, active: !0 } })), t && t(r), n.getState().events.connected || r.events.connect == null || r.events.connect(i) }, []), v.jsx(ZA.Provider, { value: n, children: e }) } function JA(n, e) { const t = nc.get(n), i = t == null ? void 0 : t.fiber; if (i) { const r = t == null ? void 0 : t.store.getState(); r && (r.internal.active = !1), Rp.updateContainer(null, i, null, () => { r && setTimeout(() => { try { var s, a, o, u; r.events.disconnect == null || r.events.disconnect(), (s = r.gl) == null || (a = s.renderLists) == null || a.dispose == null || a.dispose(), (o = r.gl) == null || o.forceContextLoss == null || o.forceContextLoss(), (u = r.gl) != null && u.xr && r.xr.disconnect(), Iz(r), nc.delete(n) } catch { } }, 500) }) } } Rp.injectIntoDevTools({ bundleType: 0, rendererPackageName: "@react-three/fiber", version: G.version }); const qx = { onClick: ["click", !1], onContextMenu: ["contextmenu", !1], onDoubleClick: ["dblclick", !1], onWheel: ["wheel", !0], onPointerDown: ["pointerdown", !0], onPointerUp: ["pointerup", !0], onPointerLeave: ["pointerleave", !0], onPointerMove: ["pointermove", !0], onPointerCancel: ["pointercancel", !0], onLostPointerCapture: ["lostpointercapture", !0] }; function qz(n) { const { handlePointer: e } = zz(n); return { priority: 1, enabled: !0, compute(t, i, r) { i.pointer.set(t.offsetX / i.size.width * 2 - 1, -(t.offsetY / i.size.height) * 2 + 1), i.raycaster.setFromCamera(i.pointer, i.camera) }, connected: void 0, handlers: Object.keys(qx).reduce((t, i) => ({ ...t, [i]: e(i) }), {}), update: () => { var t; const { events: i, internal: r } = n.getState(); (t = r.lastEvent) != null && t.current && i.handlers && i.handlers.onPointerMove(r.lastEvent.current) }, connect: t => { var i; const { set: r, events: s } = n.getState(); s.disconnect == null || s.disconnect(), r(a => ({ events: { ...a.events, connected: t } })), Object.entries((i = s.handlers) != null ? i : []).forEach(([a, o]) => { const [u, d] = qx[a]; t.addEventListener(u, o, { passive: d }) }) }, disconnect: () => { const { set: t, events: i } = n.getState(); if (i.connected) { var r; Object.entries((r = i.handlers) != null ? r : []).forEach(([s, a]) => { if (i && i.connected instanceof HTMLElement) { const [o] = qx[s]; i.connected.removeEventListener(o, a) } }), t(s => ({ events: { ...s.events, connected: void 0 } })) } } } } function ZM(n, e) { let t; return (...i) => { window.clearTimeout(t), t = window.setTimeout(() => n(...i), e) } } function Yz({ debounce: n, scroll: e, polyfill: t, offsetSize: i } = { debounce: 0, scroll: !1, offsetSize: !1 }) { const r = t || (typeof window > "u" ? class { } : window.ResizeObserver); if (!r) throw new Error("This browser does not support ResizeObserver out of the box. See: https://github.com/react-spring/react-use-measure/#resize-observer-polyfills"); const [s, a] = G.useState({ left: 0, top: 0, width: 0, height: 0, bottom: 0, right: 0, x: 0, y: 0 }), o = G.useRef({ element: null, scrollContainers: null, resizeObserver: null, lastBounds: s, orientationHandler: null }), u = n ? typeof n == "number" ? n : n.scroll : null, d = n ? typeof n == "number" ? n : n.resize : null, h = G.useRef(!1); G.useEffect(() => (h.current = !0, () => void (h.current = !1))); const [f, p, x] = G.useMemo(() => { const g = () => { if (!o.current.element) return; const { left: w, top: M, width: T, height: k, bottom: R, right: N, x: L, y: P } = o.current.element.getBoundingClientRect(), A = { left: w, top: M, width: T, height: k, bottom: R, right: N, x: L, y: P }; o.current.element instanceof HTMLElement && i && (A.height = o.current.element.offsetHeight, A.width = o.current.element.offsetWidth), Object.freeze(A), h.current && !Qz(o.current.lastBounds, A) && a(o.current.lastBounds = A) }; return [g, d ? ZM(g, d) : g, u ? ZM(g, u) : g] }, [a, i, u, d]); function y() { o.current.scrollContainers && (o.current.scrollContainers.forEach(g => g.removeEventListener("scroll", x, !0)), o.current.scrollContainers = null), o.current.resizeObserver && (o.current.resizeObserver.disconnect(), o.current.resizeObserver = null), o.current.orientationHandler && ("orientation" in screen && "removeEventListener" in screen.orientation ? screen.orientation.removeEventListener("change", o.current.orientationHandler) : "onorientationchange" in window && window.removeEventListener("orientationchange", o.current.orientationHandler)) } function b() { o.current.element && (o.current.resizeObserver = new r(x), o.current.resizeObserver.observe(o.current.element), e && o.current.scrollContainers && o.current.scrollContainers.forEach(g => g.addEventListener("scroll", x, { capture: !0, passive: !0 })), o.current.orientationHandler = () => { x() }, "orientation" in screen && "addEventListener" in screen.orientation ? screen.orientation.addEventListener("change", o.current.orientationHandler) : "onorientationchange" in window && window.addEventListener("orientationchange", o.current.orientationHandler)) } const S = g => { !g || g === o.current.element || (y(), o.current.element = g, o.current.scrollContainers = QA(g), b()) }; return Kz(x, !!e), Zz(p), G.useEffect(() => { y(), b() }, [e, x, p]), G.useEffect(() => y, []), [S, s, f] } function Zz(n) { G.useEffect(() => { const e = n; return window.addEventListener("resize", e), () => void window.removeEventListener("resize", e) }, [n]) } function Kz(n, e) { G.useEffect(() => { if (e) { const t = n; return window.addEventListener("scroll", t, { capture: !0, passive: !0 }), () => void window.removeEventListener("scroll", t, !0) } }, [n, e]) } function QA(n) { const e = []; if (!n || n === document.body) return e; const { overflow: t, overflowX: i, overflowY: r } = window.getComputedStyle(n); return [t, i, r].some(s => s === "auto" || s === "scroll") && e.push(n), [...e, ...QA(n.parentElement)] } const Jz = ["x", "y", "top", "bottom", "left", "right", "width", "height"], Qz = (n, e) => Jz.every(t => n[t] === e[t]); var $z = Object.defineProperty, eO = Object.defineProperties, tO = Object.getOwnPropertyDescriptors, KM = Object.getOwnPropertySymbols, nO = Object.prototype.hasOwnProperty, iO = Object.prototype.propertyIsEnumerable, JM = (n, e, t) => e in n ? $z(n, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : n[e] = t, QM = (n, e) => { for (var t in e || (e = {})) nO.call(e, t) && JM(n, t, e[t]); if (KM) for (var t of KM(e)) iO.call(e, t) && JM(n, t, e[t]); return n }, rO = (n, e) => eO(n, tO(e)), $M, eb; typeof window < "u" && (($M = window.document) != null && $M.createElement || ((eb = window.navigator) == null ? void 0 : eb.product) === "ReactNative") ? G.useLayoutEffect : G.useEffect; function $A(n, e, t) { if (!n) return; if (t(n) === !0) return n; let i = n.child; for (; i;) { const r = $A(i, e, t); if (r) return r; i = i.sibling } } function eC(n) { try { return Object.defineProperties(n, { _currentRenderer: { get() { return null }, set() { } }, _currentRenderer2: { get() { return null }, set() { } } }) } catch { return n } } const tb = console.error; console.error = function () { const n = [...arguments].join(""); if (n != null && n.startsWith("Warning:") && n.includes("useContext")) { console.error = tb; return } return tb.apply(this, arguments) }; const m1 = eC(G.createContext(null)); class tC extends G.Component { render() { return G.createElement(m1.Provider, { value: this._reactInternals }, this.props.children) } } function sO() { const n = G.useContext(m1); if (n === null) throw new Error("its-fine: useFiber must be called within a <FiberProvider />!"); const e = G.useId(); return G.useMemo(() => { for (const i of [n, n == null ? void 0 : n.alternate]) { if (!i) continue; const r = $A(i, !1, s => { let a = s.memoizedState; for (; a;) { if (a.memoizedState === e) return !0; a = a.next } }); if (r) return r } }, [n, e]) } function aO() { const n = sO(), [e] = G.useState(() => new Map); e.clear(); let t = n; for (; t;) { if (t.type && typeof t.type == "object") { const r = t.type._context === void 0 && t.type.Provider === t.type ? t.type : t.type._context; r && r !== m1 && !e.has(r) && e.set(r, G.useContext(eC(r))) } t = t.return } return e } function oO() { const n = aO(); return G.useMemo(() => Array.from(n.keys()).reduce((e, t) => i => G.createElement(e, null, G.createElement(t.Provider, rO(QM({}, i), { value: n.get(t) }))), e => G.createElement(tC, QM({}, e))), [n]) } const lO = G.forwardRef(function ({ children: e, fallback: t, resize: i, style: r, gl: s, events: a = qz, eventSource: o, eventPrefix: u, shadows: d, linear: h, flat: f, legacy: p, orthographic: x, frameloop: y, dpr: b, performance: S, raycaster: g, camera: w, scene: M, onPointerMissed: T, onCreated: k, ...R }, N) { G.useMemo(() => Cz(wz), []); const L = oO(), [P, A] = Yz({ scroll: !0, debounce: { scroll: 50, resize: 0 }, ...i }), O = G.useRef(null), Y = G.useRef(null); G.useImperativeHandle(N, () => O.current); const V = VA(T), [$, se] = G.useState(!1), [he, ve] = G.useState(!1); if ($) throw $; if (he) throw he; const U = G.useRef(null); wd(() => { const j = O.current; A.width > 0 && A.height > 0 && j && (U.current || (U.current = Wz(j)), U.current.configure({ gl: s, events: a, shadows: d, linear: h, flat: f, legacy: p, orthographic: x, frameloop: y, dpr: b, performance: S, raycaster: g, camera: w, scene: M, size: A, onPointerMissed: (...Q) => V.current == null ? void 0 : V.current(...Q), onCreated: Q => { Q.events.connect == null || Q.events.connect(o ? Pz(o) ? o.current : o : Y.current), u && Q.setEvents({ compute: (Se, De) => { const ee = Se[u + "X"], _e = Se[u + "Y"]; De.pointer.set(ee / De.size.width * 2 - 1, -(_e / De.size.height) * 2 + 1), De.raycaster.setFromCamera(De.pointer, De.camera) } }), k == null || k(Q) } }), U.current.render(v.jsx(L, { children: v.jsx(HA, { set: ve, children: v.jsx(G.Suspense, { fallback: v.jsx(Nz, { set: se }), children: e ?? null }) }) }))) }), G.useEffect(() => { const j = O.current; if (j) return () => JA(j) }, []); const X = o ? "none" : "auto"; return v.jsx("div", { ref: Y, style: { position: "relative", width: "100%", height: "100%", overflow: "hidden", pointerEvents: X, ...r }, ...R, children: v.jsx("div", { ref: P, style: { width: "100%", height: "100%" }, children: v.jsx("canvas", { ref: O, style: { display: "block" }, children: t }) }) }) }), wm = G.forwardRef(function (e, t) { return v.jsx(tC, { children: v.jsx(lO, { ...e, ref: t }) }) }); function cO({ mousePos: n = { x: 0, y: 0 } }) { const t = G.useMemo(() => { const r = new Float32Array(225); for (let s = 0; s < 75; s++)r[s * 3] = (Math.random() - .5) * 12, r[s * 3 + 1] = (Math.random() - .5) * 10, r[s * 3 + 2] = (Math.random() - .5) * 6; return r }, [75]), i = G.useRef(); return dc(r => { i.current && (i.current.rotation.y = r.clock.elapsedTime * .015 + n.x * .05, i.current.rotation.x = Math.sin(r.clock.elapsedTime * .01) * .03 + n.y * .05) }), v.jsxs("points", { ref: i, children: [v.jsx("bufferGeometry", { children: v.jsx("bufferAttribute", { attach: "attributes-position", count: 75, array: t, itemSize: 3 }) }), v.jsx("pointsMaterial", { size: .03, color: "#c65b89", transparent: !0, opacity: .35, sizeAttenuation: !0, blending: Sp })] }) } function uO({ scrollProgress: n = 0, className: e = "" }) { const [t, i] = G.useState({ x: 0, y: 0 }); return G.useEffect(() => { const r = s => { const a = s.clientX / window.innerWidth * 2 - 1, o = -(s.clientY / window.innerHeight) * 2 + 1; i({ x: a, y: o }) }; return window.addEventListener("mousemove", r, { passive: !0 }), () => window.removeEventListener("mousemove", r) }, []), v.jsx("div", { className: `fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-60 ${e}`, children: v.jsxs(wm, { camera: { position: [0, 0, 5], fov: 45 }, dpr: [1, 1.5], gl: { antialias: !0, alpha: !0, powerPreference: "high-performance" }, children: [v.jsx("ambientLight", { intensity: 1 }), v.jsx("directionalLight", { position: [5, 5, 5], intensity: 1.2, color: "#ebc4d5" }), v.jsx(cO, { mousePos: t })] }) }) } function dO() { const [n, e] = G.useState(!1), [t, i] = G.useState("default"), [r, s] = G.useState(""), [a, o] = G.useState(!1), u = G.useRef(null), d = G.useRef(null), h = G.useRef({ x: -100, y: -100 }), f = G.useRef({ x: -100, y: -100 }); return G.useEffect(() => { if (!window.matchMedia("(pointer: fine)").matches) return; e(!0), document.body.classList.add("has-custom-cursor"); const x = w => { h.current = { x: w.clientX, y: w.clientY }, a || o(!0); const M = w.target, T = M.closest('button, a, input, select, [role="button"]'), k = M.closest('canvas, [data-cursor="3d"]'), R = M.closest("[data-cursor]"); if (R) { const N = R.getAttribute("data-cursor"); i(N), s(R.getAttribute("data-cursor-text") || "") } else k ? (i("3d"), s("DRAG 3D")) : T ? (i("hover"), s("")) : (i("default"), s("")) }, y = () => o(!1), b = () => o(!0); window.addEventListener("mousemove", x, { passive: !0 }), document.addEventListener("mouseleave", y), document.addEventListener("mouseenter", b); let S; const g = () => { f.current.x += (h.current.x - f.current.x) * .18, f.current.y += (h.current.y - f.current.y) * .18, u.current && (u.current.style.transform = `translate3d(${h.current.x}px, ${h.current.y}px, 0)`), d.current && (d.current.style.transform = `translate3d(${f.current.x}px, ${f.current.y}px, 0)`), S = requestAnimationFrame(g) }; return S = requestAnimationFrame(g), () => { document.body.classList.remove("has-custom-cursor"), window.removeEventListener("mousemove", x), document.removeEventListener("mouseleave", y), document.removeEventListener("mouseenter", b), cancelAnimationFrame(S) } }, [a]), n ? v.jsxs("div", { className: `pointer-events-none fixed inset-0 z-50 transition-opacity duration-300 ${a ? "opacity-100" : "opacity-0"}`, "aria-hidden": "true", children: [v.jsx("div", { ref: u, className: "fixed top-0 left-0 -ml-1 -mt-1 size-2 rounded-full bg-primary will-change-transform shadow-[0_0_8px_rgba(139,21,50,0.6)]" }), v.jsx("div", { ref: d, className: `fixed top-0 left-0 flex items-center justify-center rounded-full border will-change-transform transition-[width,height,background-color,border-color] duration-200 ease-out ${t === "3d" ? "-ml-9 -mt-9 size-[72px] border-primary/60 bg-primary/15 backdrop-blur-[2px]" : t === "hover" ? "-ml-6 -mt-6 size-12 border-primary/70 bg-primary/10" : t === "view" ? "-ml-8 -mt-8 size-16 border-primary bg-primary text-white" : "-ml-4 -mt-4 size-8 border-primary/35 bg-primary/5"}`, children: r && v.jsx("span", { className: "text-[9px] font-mono font-extrabold tracking-widest text-primary uppercase select-none text-center px-1", children: r }) })] }) : null } function nC({ className: n = "", variant: e = "dark" }) { return v.jsx("div", { className: `flex items-center select-none group ${n}`, children: v.jsx("img", { src: "/assets/plezzy-brand-logo-transparent.png", alt: "plezzy", className: "h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105" }) }) } function hO({ onComplete: n }) { const [e, t] = G.useState(12), [i, r] = G.useState(!1); return G.useEffect(() => { const s = setInterval(() => { t(a => { if (a >= 100) return clearInterval(s), setTimeout(() => r(!0), 250), setTimeout(() => n == null ? void 0 : n(), 800), 100; const o = a < 50 ? Math.floor(Math.random() * 8 + 4) : Math.floor(Math.random() * 15 + 8); return Math.min(100, a + o) }) }, 45); return () => clearInterval(s) }, [n]), v.jsxs("div", { className: `fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#fff1e6] dark:bg-[#120509] transition-all duration-700 ease-in-out ${i ? "opacity-0 pointer-events-none scale-105" : "opacity-100"}`, children: [v.jsx("div", { className: "absolute inset-0 bg-contour-pattern opacity-30 pointer-events-none" }), v.jsx("div", { className: "absolute inset-0 bg-film-grain pointer-events-none" }), v.jsx("div", { className: "absolute size-96 rounded-full bg-primary/15 blur-3xl animate-pulse pointer-events-none" }), v.jsxs("div", { className: "relative z-10 flex flex-col items-center gap-8 px-6 text-center max-w-md", children: [v.jsxs("div", { className: "relative animate-float-slow", children: [v.jsx(nC, { variant: "wordmark", className: "h-16 sm:h-20 w-auto", showBadge: !1 }), v.jsx("div", { className: "absolute -inset-4 rounded-3xl bg-primary/5 blur-xl -z-10" })] }), v.jsxs("div", { className: "flex flex-col items-center gap-3", children: [v.jsxs("div", { className: "flex items-center gap-3 text-xs tracking-[0.3em] font-mono uppercase text-muted-foreground font-semibold", children: [v.jsx("span", { className: "inline-block size-1.5 rounded-full bg-primary animate-ping" }), v.jsx("span", { children: "01 — INITIALIZING EXPERIENCE" })] }), v.jsx("div", { className: "w-56 h-[2px] bg-border rounded-full overflow-hidden relative", children: v.jsx("div", { className: "h-full bg-primary transition-all duration-150 ease-out", style: { width: `${e}%` } }) }), v.jsxs("div", { className: "text-[11px] font-mono tracking-widest text-primary font-bold", children: [e, "%"] })] }), v.jsx("p", { className: "text-[11px] uppercase tracking-[0.25em] text-muted-foreground/70 font-sans", children: "Everyday Essentials, Done Well" })] })] }) } const sr = [{ id: "1998024a-cea4-4b52-b646-a4163937ee0d", slug: "angel-skin-puff", name: "angel skin puff", role: "discreet sonic puff", tagline: "velvet touch meets rhythmic sonic therapy", description: "designed to disguise on any vanity desk while delivering deeply soothing, multi-frequency rhythmic wellness. an everyday pleasure essential crafted with cloud-soft tactile silicone.", priceINR: 3e3, priceUSD: 36, priceEUR: 34, category: "sonic therapy", badge: "best seller", rating: 4.9, reviewCount: 342, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/7d2de89b-1af6-463d-b9fb-a6039d12dd11-IMG_4785.jpeg", modelType: "puff", defaultColor: "#e5ded9", colorways: [{ name: "oat", hex: "#e5ded9", accent: "#d3cbbf" }, { name: "sand", hex: "#dfd6cb", accent: "#cbbfae" }, { name: "soft rose", hex: "#e8cfcb", accent: "#d8b9b4" }, { name: "slate noir", hex: "#383633", accent: "#6b4a58" }], specs: [{ label: "material", value: "medical-grade velvet silicone + ABS" }, { label: "dimensions", value: "33 × 85 mm" }, { label: "modes", value: "10 sonic frequencies + wireless remote" }, { label: "charging", value: "magnetic usb fast charge (60 mins)" }, { label: "acoustics", value: "< 28 db (whisper silent)" }, { label: "waterproof", value: "ipx7 fully submersible" }, { label: "runtime", value: "up to 2.5 hours continuous" }], features: ["inconspicuous makeup puff aesthetic", "silky velvet tactile finish", "wireless stealth remote included", "10 distinct therapeutic pulsation modes"] }, { id: "6c988985-4244-44eb-8364-cfe826f5d59f", slug: "whisper-wand", name: "whisper wand", role: "acoustic resonance wand", tagline: "targeted air-pulse suction and smooth resonance", description: "sculpted for ergonomic comfort and discreet daily satisfaction. features 10 distinct sonic pulse modes with intuitive single-button navigation and whisper-quiet operation.", priceINR: 2e3, priceUSD: 24, priceEUR: 22, category: "suction & pulse", badge: "award winner", rating: 4.8, reviewCount: 289, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/cc786079-e259-4317-94fd-d2aa296e52c1-IMG_4783.JPG.jpeg", modelType: "classic", defaultColor: "#d8b9b4", colorways: [{ name: "dusty rose", hex: "#d8b9b4", accent: "#da95b3" }, { name: "warm linen", hex: "#ede7e0", accent: "#ded5cb" }, { name: "terracotta", hex: "#c4887b", accent: "#b07365" }, { name: "charcoal", hex: "#2b2927", accent: "#6b4a58" }], specs: [{ label: "material", value: "body-safe satin silicone + ABS" }, { label: "dimensions", value: "100 × 60 mm" }, { label: "modes", value: "10 pressure-tuned pulse rhythms" }, { label: "weight", value: "56g featherlight travel ready" }, { label: "waterproof", value: "ipx7 rated submersible" }, { label: "acoustics", value: "< 26 db acoustic chamber" }], features: ["ergonomic palm-grip contour", "10 pressure-tuned suction intensities", "featherlight 56g travel weight", "hypoallergenic satin coating"] }, { id: "9daefd51-9dd4-4113-b264-a0c00a0c83e4", slug: "bloom-suction-pebble", name: "bloom suction pebble", role: "harmonic pulse blossom", tagline: "discreet floral bloom with harmonic pulse waves", description: "a playful secret that looks just like an ornamental blossom. beneath its soft petals lies a powerful dual-frequency motor engineered for deeply resonant personal bliss.", priceINR: 2500, priceUSD: 30, priceEUR: 28, category: "suction & pulse", badge: "community fave", rating: 5, reviewCount: 412, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/4327845c-a360-4b4f-9546-1593f5f0464d-IMG_4778.JPG.jpeg", modelType: "rose", defaultColor: "#e8cfcb", colorways: [{ name: "rose petal", hex: "#e8cfcb", accent: "#d3b0ac" }, { name: "lavender oat", hex: "#dfd7e2", accent: "#c5b8cc" }, { name: "apricot stone", hex: "#ebd9cb", accent: "#d4bcab" }, { name: "pure chalk", hex: "#f5f3f0", accent: "#dddedc" }], specs: [{ label: "material", value: "ultra-soft hypoallergenic silicone" }, { label: "dimensions", value: "92 × 48 mm" }, { label: "modes", value: "8 harmonic vibration & suction waves" }, { label: "charging", value: "magnetic contact rapid charge" }, { label: "waterproof", value: "ipx7 100% submersible" }, { label: "acoustics", value: "< 29 db library quiet" }], features: ["floral decorative disguise for absolute privacy", "ipx7 waterproof for bath & shower use", "magnetic gold contact charging", "whisper quiet sub-30db motor"] }, { id: "3ae7be7c-9b4d-4e3d-b641-7e889855e79c", slug: "velvet-heat-bullet", name: "velvet heat bullet", role: "thermal warming resonance", tagline: "sculptural luxury with intelligent thermal warming", description: "the pinnacle of modern wellness aesthetics. sculptural fluid lines coated in satin-touch silicone with brushed accents and soothing body-temperature thermal warmth.", priceINR: 5e3, priceUSD: 60, priceEUR: 56, category: "sonic therapy", badge: "studio edition", rating: 5, reviewCount: 518, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/9b55fb0b-e1e7-42cc-a80f-b03f61fe7fd3-IMG_4781.JPG.jpeg", modelType: "sculpt", defaultColor: "#4a4642", colorways: [{ name: "slate espresso", hex: "#4a4642", accent: "#6b4a58" }, { name: "warm clay", hex: "#8d7870", accent: "#6e5d56" }, { name: "champagne nude", hex: "#d8cebf", accent: "#b9ad9b" }, { name: "pure obsidian", hex: "#1c1c1b", accent: "#3a3937" }], specs: [{ label: "material", value: "medical grade satin silicone + matte alloy" }, { label: "dimensions", value: "115 × 52 mm" }, { label: "thermal warming", value: "gentle 38°c body-temperature rise in 90s" }, { label: "charging", value: "qi wireless & magnetic dock" }, { label: "waterproof", value: "ipx8 fully submersible" }, { label: "acoustics", value: "< 27 db ultra silent" }], features: ["body-temperature thermal warming in 90 seconds", "12 acoustic resonance wave patterns", "sculptural aesthetic fit for luxury nightstands", "ipx8 submersible & magnetic wireless base"] }, { id: "7f1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d", slug: "the-plezzy-kit", name: "the plezzy kit", role: "the complete 3-step ritual set", tagline: "one of everything really good for your daily ritual", description: "our full restorative wellness system in one curated set. includes angel skin puff, bloom suction pebble, and velvet heat bullet packaged in a custom reusable unbranded linen storage pouch.", priceINR: 8500, priceUSD: 105, priceEUR: 98, category: "sets & kits", badge: "complete ritual", rating: 5, reviewCount: 684, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/7d2de89b-1af6-463d-b9fb-a6039d12dd11-IMG_4785.jpeg", modelType: "puff", defaultColor: "#e5ded9", colorways: [{ name: "the signature oat trio", hex: "#e5ded9", accent: "#d3cbbf" }, { name: "the soft rose trio", hex: "#e8cfcb", accent: "#d8b9b4" }, { name: "the monochrome slate trio", hex: "#383633", accent: "#6b4a58" }], specs: [{ label: "contents", value: "3 full-size wellness devices + charging docks" }, { label: "packaging", value: "tactile recyclable unbranded gift box" }, { label: "savings", value: "save $21 compared to purchasing individually" }, { label: "warranty", value: "2-year complete replacement warranty" }], features: ["complete 3-step wellness ritual", "includes all charging accessories and travel pouch", "free express worldwide discreet shipping", "delivers full spectrum sonic & suction therapy"] }, { id: "8a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6e", slug: "tactile-travel-case", name: "tactile travel case", role: "minimalist silicone vault", tagline: "sculptural unbranded magnetic travel protection", description: "molded from seamless waterproof silicone to house any plezzy device on the go. zero external logos, dust-proof magnetic seal, and easy-clean interior.", priceINR: 1500, priceUSD: 18, priceEUR: 16, category: "accessories", badge: "essential", rating: 4.8, reviewCount: 196, image: "https://doitdgwkcjjponinpdwy.supabase.co/storage/v1/object/public/product-images/cc786079-e259-4317-94fd-d2aa296e52c1-IMG_4783.JPG.jpeg", modelType: "classic", defaultColor: "#dfd6cb", colorways: [{ name: "sand", hex: "#dfd6cb", accent: "#cbbfae" }, { name: "oat", hex: "#e5ded9", accent: "#d3cbbf" }, { name: "slate", hex: "#4a4642", accent: "#6b4a58" }], specs: [{ label: "material", value: "100% food-grade molded silicone" }, { label: "closure", value: "magnetic stealth snap" }, { label: "washable", value: "dishwasher and warm water safe" }], features: ["zero external branding for privacy", "impact-resistant cushioned silicone", "fits neatly in handbags or carry-on luggage"] }], iC = G.createContext(), Yx = { INR: { symbol: "₹", rate: 1, freeShipThreshold: 2500, standardShipping: 150 }, USD: { symbol: "$", rate: .012, freeShipThreshold: 30, standardShipping: 5 }, EUR: { symbol: "€", rate: .011, freeShipThreshold: 28, standardShipping: 4.5 } }; function fO({ children: n }) { const [e, t] = G.useState(() => { try { const j = localStorage.getItem("plezzy_cart"); return j ? JSON.parse(j) : [] } catch { return [] } }), [i, r] = G.useState("INR"), [s, a] = G.useState(!1), [o, u] = G.useState(null), [d, h] = G.useState(""), [f, p] = G.useState(!1), [x, y] = G.useState(null), [b, S] = G.useState(null), [g, w] = G.useState(() => { try { const j = localStorage.getItem("plezzy_orders"); return j ? JSON.parse(j).filter(q => q.id !== "PLZ-89241").map(q => ({ ...q, totalINR: q.totalINR ?? (q.pricing ? q.pricing.total : 0), items: (q.items || []).map(k => ({ ...k, priceINR: k.priceINR ?? k.price ?? 0 })) })) : [] } catch { return [] } }); G.useEffect(() => { localStorage.setItem("plezzy_cart", JSON.stringify(e)) }, [e]), G.useEffect(() => { localStorage.setItem("plezzy_orders", JSON.stringify(g)) }, [g]), G.useEffect(() => { const j = Q => { Q.key === "Escape" && p(Se => !Se) }; return window.addEventListener("keydown", j), () => window.removeEventListener("keydown", j) }, []); const M = (j, Q = null, Se = 1) => { const De = Q || (j.colorways ? j.colorways[0].name : "Default"), ee = `${j.id}-${De}`, unitPrice = j.priceINR || j.price || 2499; t(_e => _e.find(we => we.cartItemId === ee || we.id === ee) ? _e.map(we => (we.cartItemId === ee || we.id === ee) ? { ...we, quantity: we.quantity + Se } : we) : [..._e, { cartItemId: ee, id: j.id, productId: j.id, slug: j.slug, name: j.name, price: unitPrice, priceINR: unitPrice, priceUSD: j.priceUSD, priceEUR: j.priceEUR, image: j.image, color: De, selectedColor: De, quantity: Se }]) }, T = (j, clr = null) => { t(Q => Q.filter(Se => Se.cartItemId !== j && Se.id !== j && !(clr && Se.productId === j && (Se.selectedColor === clr || Se.color === clr)))) }, k = (j, Q, third = null) => { let qty = typeof third === "number" ? third : Q; if (qty <= 0) { T(j); return; } t(Se => Se.map(De => (De.cartItemId === j || De.id === j) ? { ...De, quantity: qty } : De)) }, R = () => { t([]), u(null) }, N = j => { h(""); const Q = j.trim().toUpperCase(); return Q === "PLEZZY10" ? (u({ code: "PLEZZY10", discountPercent: 10, freeShip: !1 }), !0) : Q === "SECRET20" ? (u({ code: "SECRET20", discountPercent: 20, freeShip: !1 }), !0) : Q === "FREESHIP" ? (u({ code: "FREESHIP", discountPercent: 0, freeShip: !0 }), !0) : (h("Invalid promo code. Try PLEZZY10 or SECRET20"), !1) }, L = () => { u(null), h("") }, P = j => { const Q = Yx[i] || Yx.INR; return i === "INR" ? `₹${j.toLocaleString("en-IN")}` : i === "USD" ? `$${(j * Q.rate).toFixed(2)}` : i === "EUR" ? `€${(j * Q.rate).toFixed(2)}` : `₹${j}` }, A = e.reduce((j, Q) => j + Q.priceINR * Q.quantity, 0), O = o ? A * o.discountPercent / 100 : 0, Y = Math.max(0, A - O), V = Yx[i], $ = Y >= V.freeShipThreshold || (o == null ? void 0 : o.freeShip), se = $ || e.length === 0 ? 0 : V.standardShipping, he = Y + se, ve = e.reduce((j, Q) => j + Q.quantity, 0), U = j => { S(j), y("productDetail") }, X = j => { const Q = { id: `PLZ-${Math.floor(1e4 + Math.random() * 9e4)}`, date: new Date().toISOString().split("T")[0], status: "Stealth Packaged", carrier: "BlueDart Discreet Express", trackingNumber: `BD-${Math.floor(1e8 + Math.random() * 9e8)}`, estimatedDelivery: "2-3 Business Days (Plain Box)", items: [...e], totalINR: he, stealthPackaging: !0, discreetBilling: "PLZ-WLNS CO", ...j }; return w(Se => [Q, ...Se]), R(), Q }; return v.jsx(iC.Provider, { value: { cart: e, addToCart: M, removeFromCart: T, updateQuantity: k, clearCart: R, isCartOpen: s, setIsCartOpen: a, currency: i, setCurrency: r, formatPrice: P, appliedPromo: o, promoError: d, applyPromoCode: N, removePromoCode: L, rawSubtotalINR: A, discountAmountINR: O, discountedSubtotalINR: Y, shippingCostINR: se, totalAmountINR: he, totalItemsCount: ve, isFreeShip: $, freeShipThresholdINR: V.freeShipThreshold, isPanicActive: f, setIsPanicActive: p, activeModal: x, setActiveModal: y, selectedProductDetail: b, setSelectedProductDetail: S, openProductDetail: U, userOrders: g, recordNewOrder: X }, children: n }) } function xi() { const n = G.useContext(iC); if (!n) throw new Error("useCart must be used within CartProvider"); return n } const rC = G.createContext(); function pO({ children: n }) { const [e, t] = G.useState(() => { const r = localStorage.getItem("plezzy_theme"); return r || "light" }); G.useEffect(() => { const r = document.documentElement; e === "dark" ? r.classList.add("dark") : r.classList.remove("dark"), localStorage.setItem("plezzy_theme", e) }, [e]); const i = () => { t(r => r === "light" ? "dark" : "light") }; return v.jsx(rC.Provider, { value: { theme: e, setTheme: t, toggleTheme: i, isDark: e === "dark" }, children: n }) } function mO() { const n = G.useContext(rC); if (!n) throw new Error("useTheme must be used within ThemeProvider"); return n } const sC = G.createContext(); function gO({ children: n }) { const [e, t] = G.useState(!1), [i, r] = G.useState(!1), [s, a] = G.useState(1), o = G.useRef(null), u = G.useRef(null), d = G.useRef(null), h = G.useRef(null), f = G.useRef(null), p = G.useRef(null), x = () => { if (!o.current) { const w = window.AudioContext || window.webkitAudioContext; w && (o.current = new w) } o.current && o.current.state === "suspended" && o.current.resume() }, y = (w = 140, M = "smooth") => { if (!e) try { if (x(), !o.current) return; b(); const T = o.current, k = T.createOscillator(), R = T.createGain(), N = T.createBiquadFilter(); if (N.type = "lowpass", N.frequency.setValueAtTime(320, T.currentTime), N.Q.setValueAtTime(2, T.currentTime), k.type = "triangle", k.frequency.setValueAtTime(w, T.currentTime), R.gain.setValueAtTime(.001, T.currentTime), R.gain.exponentialRampToValueAtTime(.08, T.currentTime + .15), M !== "smooth") { const L = T.createOscillator(), P = T.createGain(); let A = 3; M === "pulse" && (A = 4), M === "wave" && (A = 1.5), M === "staircase" && (A = 6), M === "heart" && (A = 2), M === "flutter" && (A = 12), M === "surge" && (A = 2.5), L.frequency.setValueAtTime(A, T.currentTime), L.type = M === "heart" ? "sawtooth" : "sine", P.gain.setValueAtTime(.05, T.currentTime), L.connect(P), P.connect(R.gain), L.start(), f.current = L, p.current = P } k.connect(N), N.connect(R), R.connect(T.destination), k.start(), u.current = k, d.current = R, h.current = N, r(!0) } catch (T) { console.warn("Web Audio playback error:", T) } }, b = () => { try { if (d.current && o.current) { const w = o.current; d.current.gain.exponentialRampToValueAtTime(1e-4, w.currentTime + .1) } setTimeout(() => { u.current && (u.current.stop(), u.current.disconnect(), u.current = null), f.current && (f.current.stop(), f.current.disconnect(), f.current = null), r(!1) }, 120) } catch { r(!1) } }, S = () => { if (!e) try { if (x(), !o.current) return; const w = o.current, M = w.createOscillator(), T = w.createGain(); M.type = "sine", M.frequency.setValueAtTime(600, w.currentTime), M.frequency.exponentialRampToValueAtTime(200, w.currentTime + .05), T.gain.setValueAtTime(.04, w.currentTime), T.gain.exponentialRampToValueAtTime(.001, w.currentTime + .05), M.connect(T), T.connect(w.destination), M.start(), M.stop(w.currentTime + .06) } catch { } }, g = () => { i && b(), t(w => !w) }; return G.useEffect(() => () => { b() }, []), v.jsx(sC.Provider, { value: { isMuted: e, toggleMute: g, isPlaying: i, currentMode: s, setCurrentMode: a, startVibrationSound: y, stopVibrationSound: b, playClickFeedback: S }, children: n }) } function Pn() { const n = G.useContext(sC); if (!n) throw new Error("useAudio must be used within AudioProvider"); return n }/**
  * @license lucide-react v0.378.0 - ISC
  *
  * This source code is licensed under the ISC license.
@@ -4183,7 +4183,7 @@ No matching component was found for:
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
- */const Ts = bt("X", [["path", { d: "M18 6 6 18", key: "1bl5f8" }], ["path", { d: "m6 6 12 12", key: "d8bk6v" }]]); function GO({ activeSection: n, onNavigate: e }) { const { totalItemsCount: t, setIsCartOpen: i, setActiveModal: r, setIsPanicActive: s, openProductDetail: opd, setSelectedProductDetail: spd } = xi(), { theme: a, toggleTheme: o } = mO(), { isMuted: u, toggleMute: d, playClickFeedback: h } = Pn(), [f, p] = G.useState(!1), [x, y] = G.useState(!1); G.useEffect(() => { const g = () => { y(window.scrollY > 20) }; return window.addEventListener("scroll", g, { passive: !0 }), () => window.removeEventListener("scroll", g) }, []); const b = [{ id: "why", label: "the standard" }, { id: "story", label: "our philosophy" }, { id: "testimonials", label: "reviews" }], S = g => { h(), e(g), p(!1) }; return v.jsx(v.Fragment, { children: v.jsxs("header", { className: `sticky top-0 z-40 w-full transition-all duration-300 ${x ? "bg-[#faf9f7]/95 dark:bg-[#141413]/95 backdrop-blur-md border-b border-[#ebe9e6] dark:border-[#2d2c29] shadow-sm py-3 px-3 sm:px-8" : "bg-[#faf9f7] dark:bg-[#141413] border-b border-[#ebe9e6]/80 dark:border-[#2d2c29]/80 py-3.5 px-3 sm:px-8"}`, children: [v.jsxs("div", { className: "relative mx-auto max-w-7xl flex items-center justify-between min-h-[40px]", children: [v.jsxs("div", { className: "flex items-center gap-3 lg:gap-6 justify-start shrink-0", children: [v.jsx("button", { onClick: () => p(!f), className: "lg:hidden p-1.5 text-[#1a1a1a] dark:text-white flex items-center justify-center focus:outline-none", "aria-label": "Toggle Menu", children: f ? v.jsx(Ts, { className: "size-5" }) : v.jsx(kO, { className: "size-5" }) }), v.jsxs("nav", { className: "hidden lg:flex items-center gap-5 xl:gap-6", children: [v.jsxs("div", { className: "nav-hover-group relative py-2", children: [v.jsxs("button", { onClick: () => { h(), opd("lux-1") }, className: "text-[13px] font-medium lowercase tracking-[-0.015em] flex items-center gap-1.5 py-1 text-[#1a1a1a] dark:text-white hover:text-amber-500 transition-colors", children: ["shop", v.jsx("span", { className: "text-[10px] px-1.5 py-0.2 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 font-cursive", children: "luxe collection" }), v.jsx("svg", { className: "size-3 opacity-60", fill: "none", viewBox: "0 0 24 24", strokeWidth: 2, stroke: "currentColor", children: v.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M19.5 8.25l-7.5 7.5-7.5-7.5" }) })] }), v.jsx("div", { className: "nav-hover-menu absolute top-full left-0 pt-2 z-50 w-80", children: v.jsxs("div", { className: "rounded-2xl bg-white dark:bg-[#181716] border border-[#dddedc] dark:border-[#2d2c29] p-3.5 shadow-2xl flex flex-col gap-2", children: [v.jsxs("button", { onClick: () => { h(), opd("lux-1") }, className: "flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#f5f4f0] dark:hover:bg-[#252422] text-left transition-colors group/lux border border-transparent hover:border-[#ebe9e6] dark:hover:border-[#333]", children: [v.jsx("span", { className: "w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-500 flex items-center justify-center shrink-0 font-medium text-xs", children: "★" }), v.jsxs("div", { className: "space-y-0.5", children: [v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("span", { className: "text-xs font-semibold lowercase tracking-tight text-[#1a1a1a] dark:text-white group-hover/lux:text-amber-600", children: "luxe collection" }), v.jsx("span", { className: "text-[11px] font-cursive text-amber-500", children: "artistry" })] }), v.jsx("p", { className: "text-[11px] text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-snug", children: "sculptural liquid silicone, dual wave resonance & sets." })] })] }), v.jsx("div", { className: "pt-2.5 border-t border-[#ebe9e6] dark:border-[#2d2c29] flex items-center justify-between px-2", children: v.jsxs("button", { onClick: () => { h(), opd("lux-1") }, className: "text-[11px] font-medium text-[#67645e] hover:text-[#1a1a1a] dark:text-[#a39f9a] dark:hover:text-white lowercase transition-colors flex items-center gap-1", children: [v.jsx("span", { children: "browse all essentials" }), v.jsx("svg", { className: "size-3", fill: "none", viewBox: "0 0 24 24", strokeWidth: 2, stroke: "currentColor", children: v.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" }) })] }) })] }) })] }), b.slice(0, 2).map(g => { const w = n === g.id; return v.jsxs("div", { key: g.id, className: "nav-hover-group relative py-2", children: [v.jsxs("button", { onClick: () => S(g.id), className: `text-[13px] font-medium lowercase tracking-[-0.015em] transition-colors relative py-1 ${w ? "text-[#1a1a1a] dark:text-white font-semibold" : "text-[#67645e] hover:text-[#1a1a1a] dark:text-[#a39f9a] dark:hover:text-white"}`, children: [g.label, w && v.jsx("span", { className: "absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#67645e] dark:bg-white rounded-full" })] }), v.jsx("div", { className: "nav-hover-menu absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 pointer-events-none", children: v.jsx("div", { className: "px-3 py-1.5 rounded-full bg-black/85 text-white dark:bg-white/95 dark:text-black text-[11px] font-normal lowercase tracking-tight whitespace-nowrap shadow-lg", children: g.id === "why" ? "whisper <28db & liquid silicone" : "one of everything really good" }) })] }) })] })] }), v.jsx("button", { onClick: () => S("home"), className: "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center focus:outline-none hover:opacity-85 transition-opacity z-20 pointer-events-auto", "aria-label": "plezzy home", children: v.jsx(nC, {}) }), v.jsxs("div", { className: "flex items-center gap-2 sm:gap-3 justify-end shrink-0", children: [v.jsxs("nav", { className: "hidden lg:flex items-center gap-4 xl:gap-5 mr-1", children: [b.slice(2).map(g => { const w = n === g.id; return v.jsxs("div", { key: g.id, className: "nav-hover-group relative py-2", children: [v.jsxs("button", { onClick: () => S(g.id), className: `text-[13px] font-medium lowercase tracking-[-0.015em] transition-colors relative py-1 ${w ? "text-[#1a1a1a] dark:text-white font-semibold" : "text-[#67645e] hover:text-[#1a1a1a] dark:text-[#a39f9a] dark:hover:text-white"}`, children: [g.label, w && v.jsx("span", { className: "absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#67645e] dark:bg-white rounded-full" })] }), v.jsx("div", { className: "nav-hover-menu absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 pointer-events-none", children: v.jsx("div", { className: "px-3 py-1.5 rounded-full bg-black/85 text-white dark:bg-white/95 dark:text-black text-[11px] font-normal lowercase tracking-tight whitespace-nowrap shadow-lg", children: "4.9â˜… verified community reviews" }) })] }) }), v.jsx("button", { onClick: () => { h(), r("quiz") }, className: "text-[13px] font-medium lowercase tracking-[-0.015em] text-[#8b8782] hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "find your match" })] }), v.jsx("button", { onClick: () => d(), className: "hidden sm:flex p-1.5 rounded-full text-[#8b8782] hover:text-[#1a1a1a] dark:hover:text-white transition-colors", title: u ? "unmute" : "mute", "aria-label": "Sound Toggle", children: u ? v.jsx(uC, { className: "size-4" }) : v.jsx(cC, { className: "size-4" }) }), v.jsx("button", { onClick: () => { h(), o() }, className: "p-1.5 rounded-full text-[#8b8782] hover:text-[#1a1a1a] dark:hover:text-white transition-colors", title: "toggle light / dark", "aria-label": "Toggle Theme", children: a === "dark" ? v.jsx(VO, { className: "size-4" }) : v.jsx(IO, { className: "size-4" }) }), v.jsx("button", { onClick: () => s(!0), className: "hidden sm:flex p-1.5 rounded-full text-[#8b8782] hover:text-[#1a1a1a] dark:hover:text-white transition-colors", title: "quick panic disguise (esc)", "aria-label": "Panic Mask", children: v.jsx(nb, { className: "size-4" }) }), v.jsxs("button", { onClick: () => { h(), i(!0) }, className: "btn-rhode btn-rhode-dark text-[11px] sm:text-[13px] py-1.5 px-2.5 sm:px-4 flex items-center gap-1.5 shrink-0", "aria-label": "Shopping Bag", children: [v.jsx(_1, { className: "size-3.5" }), v.jsxs("span", { children: ["bag (", t, ")"] })] })] })] }), f && v.jsxs("div", { className: "lg:hidden mt-4 pt-4 border-t border-[#ebe9e6] dark:border-[#2d2c29] flex flex-col gap-3 animate-in slide-in-from-top-2 duration-200", children: [v.jsxs("div", { className: "flex flex-col gap-2", children: [v.jsx("button", { onClick: () => { opd("lux-1"), p(!1) }, className: "text-left py-2 px-2 text-base font-medium lowercase text-[#1a1a1a] dark:text-white flex items-center justify-between", children: [v.jsx("span", { children: "shop: luxe collection" }), v.jsx("span", { className: "font-cursive text-xs text-amber-500", children: "artistry" })] }), b.map(g => v.jsx("button", { onClick: () => S(g.id), className: `text-left py-2 px-2 text-base font-medium lowercase tracking-tight transition-colors ${n === g.id ? "text-[#1a1a1a] dark:text-white font-semibold" : "text-[#67645e] dark:text-[#a39f9a]"}`, children: g.label }, g.id)), v.jsx("button", { onClick: () => { r("quiz"), p(!1) }, className: "text-left py-2 px-2 text-base font-medium lowercase text-[#8b8782]", children: "find your match quiz" })] }), v.jsxs("div", { className: "pt-3 flex items-center justify-between border-t border-[#ebe9e6] dark:border-[#2d2c29] text-xs text-[#67645e]", children: [v.jsxs("button", { onClick: () => { s(!0), p(!1) }, className: "flex items-center gap-1 text-[#67645e] hover:text-[#1a1a1a] lowercase", children: [v.jsx(nb, { className: "size-3.5" }), v.jsx("span", { children: "panic mask (esc)" })] }), v.jsx("span", { className: "text-[#8b8782] lowercase", children: "100% discreet packaging" })] })] })] }) }) } function WO() { const { isPanicActive: n, setIsPanicActive: e } = xi(); return n ? v.jsx("div", { className: "fixed inset-0 z-[999999] bg-white text-slate-900 overflow-y-auto font-sans p-6 sm:p-12 selection:bg-blue-100", children: v.jsxs("div", { className: "max-w-4xl mx-auto space-y-6", children: [v.jsxs("div", { className: "flex items-center justify-between border-b border-slate-200 pb-4", children: [v.jsxs("div", { className: "flex items-center gap-3", children: [v.jsx(wO, { className: "size-6 text-slate-600" }), v.jsxs("div", { children: [v.jsx("h1", { className: "text-xl font-serif font-bold text-slate-900", children: "Wikipedia — Cellular Respiration & Botany" }), v.jsx("p", { className: "text-xs text-slate-500", children: "From Wikipedia, the free encyclopedia" })] })] }), v.jsxs("button", { onClick: () => e(!1), className: "flex items-center gap-2 px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-md transition-colors", children: [v.jsx(OO, { className: "size-3.5" }), "Resume Browsing (Esc)"] })] }), v.jsxs("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-8", children: [v.jsxs("div", { className: "md:col-span-2 space-y-4 text-sm leading-relaxed text-slate-700", children: [v.jsx("p", { className: "first-letter:text-4xl first-letter:font-bold first-letter:mr-2 first-letter:float-left first-letter:text-slate-900", children: "Photosynthesis is a biological process utilized by plants and other organisms to convert light energy into chemical energy that, through cellular respiration, can later be released to fuel the organism's metabolic activities." }), v.jsx("h2", { className: "text-base font-bold text-slate-900 pt-2 border-b border-slate-100 pb-1", children: "1. Light-dependent reactions" }), v.jsx("p", { children: "In the light-dependent reactions, one molecule of the pigment chlorophyll absorbs one photon and loses one electron. This electron is passed to a modified form of chlorophyll called pheophytin, which passes the electron to a quinone molecule, starting the flow of electrons down an electron transport chain." }), v.jsx("h2", { className: "text-base font-bold text-slate-900 pt-2 border-b border-slate-100 pb-1", children: "2. Carbon fixation pathways" }), v.jsx("p", { children: "Carbon dioxide is converted into sugars in a process called carbon fixation; photosynthesis captures energy from sunlight to convert carbon dioxide into carbohydrate. Carbon fixation is an endothermic redox reaction." })] }), v.jsxs("div", { className: "border border-slate-200 bg-slate-50 p-4 rounded-lg text-xs space-y-3 h-fit", children: [v.jsx("div", { className: "font-bold text-slate-900 text-center border-b border-slate-200 pb-2", children: "Botanical Taxonomy Overview" }), v.jsxs("div", { className: "flex justify-between py-1 border-b border-slate-200/60", children: [v.jsx("span", { className: "text-slate-500", children: "Domain:" }), v.jsx("span", { className: "font-medium text-slate-800", children: "Eukaryota" })] }), v.jsxs("div", { className: "flex justify-between py-1 border-b border-slate-200/60", children: [v.jsx("span", { className: "text-slate-500", children: "Kingdom:" }), v.jsx("span", { className: "font-medium text-slate-800", children: "Plantae" })] }), v.jsxs("div", { className: "flex justify-between py-1 border-b border-slate-200/60", children: [v.jsx("span", { className: "text-slate-500", children: "Classification:" }), v.jsx("span", { className: "font-medium text-slate-800", children: "Angiosperms" })] }), v.jsxs("div", { className: "pt-4 text-[11px] text-slate-400 text-center", children: ["Press ", v.jsx("kbd", { className: "px-1 py-0.5 bg-slate-200 rounded text-slate-700 font-mono", children: "Esc" }), " to exit stealth mode."] })] })] })] }) }) : null } function XO({ onNavigate: n }) { const { playClickFeedback: e } = Pn(), { selectedCurrency: t, setSelectedCurrency: i } = xi(), r = s => { e(), n(s) }; return v.jsx("footer", { className: "bg-[#f1f0ed] dark:bg-[#141413] transition-colors border-t border-[#dddedc] dark:border-[#2d2c29] pt-16 pb-8 overflow-hidden select-none", children: v.jsxs("div", { className: "mx-auto max-w-6xl px-4 sm:px-6", children: [v.jsxs("div", { className: "grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 pb-16 text-xs", children: [v.jsxs("div", { className: "space-y-3", children: [v.jsx("h4", { className: "font-sans font-medium text-xs text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: "shop" }), v.jsxs("ul", { className: "space-y-2 text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("li", { children: v.jsx("button", { onClick: () => r("products"), className: "hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "angel skin puff" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("products"), className: "hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "whisper wand" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("products"), className: "hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "bloom suction pebble" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("products"), className: "hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "the plezzy kit" }) })] })] }), v.jsxs("div", { className: "space-y-3", children: [v.jsx("h4", { className: "font-sans font-medium text-xs text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: "about" }), v.jsxs("ul", { className: "space-y-2 text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("li", { children: v.jsx("button", { onClick: () => r("story"), className: "hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "our philosophy" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("why"), className: "hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "the plezzy standard" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("acoustics"), className: "hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "acoustic isolation" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("testimonials"), className: "hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "community reviews" }) })] })] }), v.jsxs("div", { className: "space-y-3", children: [v.jsx("h4", { className: "font-sans font-medium text-xs text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: "help" }), v.jsxs("ul", { className: "space-y-2 text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("li", { children: v.jsx("button", { onClick: () => r("orders"), className: "hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "track your order" }) }), v.jsx("li", { children: v.jsx("a", { href: "mailto:care@plezzy.in", className: "hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "contact us" }) })] })] }), v.jsxs("div", { className: "space-y-3", children: [v.jsx("h4", { className: "font-sans font-medium text-xs text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: "social" }), v.jsxs("ul", { className: "space-y-2 text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("li", { children: v.jsxs("a", { href: "https://instagram.com", target: "_blank", rel: "noreferrer", className: "inline-flex items-center gap-1 hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: [v.jsx("span", { children: "instagram" }), v.jsx(Zx, { className: "size-3 opacity-60" })] }) }), v.jsx("li", { children: v.jsxs("a", { href: "https://tiktok.com", target: "_blank", rel: "noreferrer", className: "inline-flex items-center gap-1 hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: [v.jsx("span", { children: "tiktok" }), v.jsx(Zx, { className: "size-3 opacity-60" })] }) }), v.jsx("li", { children: v.jsxs("a", { href: "https://youtube.com", target: "_blank", rel: "noreferrer", className: "inline-flex items-center gap-1 hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: [v.jsx("span", { children: "youtube" }), v.jsx(Zx, { className: "size-3 opacity-60" })] }) })] })] }), v.jsxs("div", { className: "space-y-3 col-span-2 md:col-span-4 lg:col-span-1", children: [v.jsx("h4", { className: "font-sans font-medium text-xs text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: "region" }), v.jsxs("div", { className: "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] text-[#1a1a1a] dark:text-white text-xs", children: [v.jsx(TO, { className: "size-3 text-[#67645e]" }), v.jsxs("select", { value: t, onChange: s => i(s.target.value), className: "bg-transparent text-xs outline-none cursor-pointer lowercase", children: [v.jsx("option", { value: "USD", children: "united states (usd $)" }), v.jsx("option", { value: "EUR", children: "european union (eur €)" }), v.jsx("option", { value: "GBP", children: "united kingdom (gbp £)" }), v.jsx("option", { value: "CAD", children: "canada (cad $)" }), v.jsx("option", { value: "INR", children: "india (inr ₹)" })] })] })] })] }), v.jsx("div", { className: "pt-8 border-t border-[#dddedc] dark:border-[#2d2c29] flex justify-center", children: v.jsx("img", { src: "/assets/plezzy-brand-logo-transparent.png", alt: "plezzy", className: "max-w-[400px] w-4/5 sm:w-1/2 h-auto object-contain mx-auto py-6 opacity-85 hover:opacity-100 hover:scale-[1.02] transition-all select-none" }) }), v.jsxs("div", { className: "pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("div", { children: "plezzy © 2026. everyday essentials, done well. all rights reserved." }), v.jsxs("div", { className: "flex items-center gap-4", children: [v.jsx("span", { className: "cursor-pointer hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "privacy policy" }), v.jsx("span", { children: "•" }), v.jsx("span", { className: "cursor-pointer hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "terms of service" }), v.jsx("span", { children: "•" }), v.jsx("span", { className: "cursor-pointer hover:text-[#1a1a1a] dark:hover:text-white transition-colors", children: "accessibility" })] })] })] }) }) } function qO({ onScrollNext: n, onShopClick: e }) { const t = G.useRef(null), [i, r] = G.useState(!0), [s, a] = G.useState(!0), o = () => { t.current && (t.current.muted = !t.current.muted, r(t.current.muted)) }, u = () => { t.current && (t.current.paused ? (t.current.play(), a(!0)) : (t.current.pause(), a(!1))) }; return v.jsx("section", { className: "w-full px-3 sm:px-6 pt-2 pb-6 select-none", children: v.jsxs("div", { className: "relative w-full min-h-[82vh] sm:min-h-[88vh] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#e8e6e1] dark:bg-[#1a1918] border border-[#ebe9e6] dark:border-[#2a2927] flex flex-col justify-between p-6 sm:p-12 shadow-sm", children: [v.jsxs("div", { className: "absolute inset-0 z-0", children: [v.jsx("video", { ref: t, src: "/plezzy-hero-video.mp4", autoPlay: !0, loop: !0, muted: !0, playsInline: !0, className: "w-full h-full object-cover object-center", title: "plezzy campaign film" }), v.jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/30" })] }), v.jsxs("div", { className: "relative z-10 flex items-center justify-between", children: [v.jsx("span", { className: "inline-flex items-center px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-[11px] font-medium lowercase tracking-tight border border-white/20", children: v.jsxs(v.Fragment, { children: ["new: ", v.jsx("span", { className: "font-cursive text-sm text-[#5A0C1A]", children: "the restorative ritual" })] }) }), v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("button", { onClick: u, className: "size-9 rounded-full bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-white/30 transition-colors", title: s ? "pause video" : "play video", "aria-label": "Play/Pause", children: s ? v.jsx(DO, { className: "size-3.5" }) : v.jsx(UO, { className: "size-3.5 ml-0.5" }) }), v.jsx("button", { onClick: o, className: "size-9 rounded-full bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-white/30 transition-colors", title: i ? "unmute" : "mute", "aria-label": "Mute/Unmute", children: i ? v.jsx(uC, { className: "size-3.5" }) : v.jsx(cC, { className: "size-3.5" }) })] })] }), v.jsxs("div", { className: "relative z-10 max-w-2xl mt-auto pt-24 text-white", children: [v.jsx("h1", { className: "font-serif font-medium text-3xl sm:text-5xl md:text-6xl lowercase tracking-[-0.04em] leading-[1.08] mb-4 text-white", children: v.jsxs(v.Fragment, { children: ["everyday essentials, ", v.jsx("span", { className: "font-cursive text-[#5A0C1A] text-4xl sm:text-6xl md:text-7xl italic font-normal block sm:inline", children: "done well." })] }) }), v.jsx("p", { className: "text-white/90 text-sm sm:text-base font-normal max-w-lg mb-7 lowercase tracking-[-0.015em] leading-relaxed", children: "sculptural personal wellness developed with thoughtful intention. dewy, discreet, and made to nourish your daily ritual." }), v.jsxs("div", { className: "flex flex-wrap items-center gap-3", children: [v.jsx("button", { onClick: n, className: "btn-rhode bg-white text-[#1a1a1a] hover:bg-[#f1f0ed] shadow-sm text-xs sm:text-sm font-medium", children: "explore our philosophy" })] })] })] }) }) } function YO({ onShopClick: n, onQuizClick: e }) { const { playClickFeedback: t } = Pn(), i = ["body-safe medical silicone", "whisper quiet <28db", "100% waterproof ipx7", "unbranded discreet shipping", "rechargeable magnetic usb", "2-year complete warranty", "dermatologist & ob-gyn approved", "one of everything really good"]; return v.jsxs("section", { id: "brand-intro", className: "py-16 sm:py-24 bg-[#faf9f7] dark:bg-[#141413] select-none transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: [v.jsxs("div", { className: "mx-auto max-w-4xl px-4 sm:px-6 text-center flex flex-col items-center", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#67645e] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60 mb-6", children: "our philosophy" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl md:text-6xl lowercase tracking-[-0.04em] text-[#1a1a1a] dark:text-white mb-5 leading-[1.1]", children: v.jsxs(v.Fragment, { children: ["one of everything ", v.jsx("span", { className: "font-cursive text-[#5A0C1A] dark:text-[#ff7597] text-4xl sm:text-6xl md:text-7xl italic font-normal", children: "really good." })] }) }), v.jsx("p", { className: "max-w-xl mx-auto text-sm sm:text-base text-[#67645e] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed mb-8", children: "a small, intentional collection of curated wellness essentials. designed to feel intuitive in your hand, look effortless on your nightstand, and deliver deep restorative pleasure." }), v.jsxs("div", { className: "flex flex-wrap items-center justify-center gap-3 mb-16", children: [v.jsx("button", { onClick: () => { t(), e() }, className: "btn-rhode btn-rhode-dark text-xs sm:text-sm py-2.5 px-8", children: "find your match quiz" })] })] }), v.jsx("div", { className: "border-t border-[#ebe9e6] dark:border-[#2d2c29] pt-6 pb-2 overflow-hidden bg-[#f1f0ed] dark:bg-[#1a1918]", children: v.jsx("div", { className: "rhode-marquee-container", children: v.jsx("div", { className: "rhode-marquee-track", children: i.concat(i).map((r, s) => v.jsxs("div", { className: "flex items-center gap-3 text-xs sm:text-[13px] font-medium text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("span", { children: r }), v.jsx("span", { className: "inline-block w-1.5 h-1.5 rounded-full bg-[#67645e]/30" })] }, s)) }) }) })] }) } function ZO() { const n = [{ outlet: "VOGUE", quote: "transforming personal wellness into sculptural objects you proudly keep on your nightstand." }, { outlet: "ELLE", quote: "the most aesthetic, whisper-quiet wellness essentials we have experienced." }, { outlet: "HARPER’S BAZAAR", quote: "serene, tactile, and wonderfully discreet. everyday luxury done right." }, { outlet: "GQ", quote: "mastering acoustic resonance and medical-grade tactile craftsmanship." }, { outlet: "VANITY FAIR", quote: "a breath of fresh air in intimate care — zero awkwardness, pure intention." }], [e, t] = G.useState(0); return v.jsx("section", { className: "py-12 sm:py-16 bg-[#f1f0ed] dark:bg-[#1f1e1c] border-y border-[#ebe9e6] dark:border-[#2d2c29] select-none transition-colors", children: v.jsxs("div", { className: "mx-auto max-w-4xl px-4 sm:px-6 text-center", children: [v.jsx("div", { className: "min-h-[90px] sm:min-h-[100px] flex items-center justify-center", children: v.jsxs("blockquote", { className: "font-serif italic text-lg sm:text-2xl text-[#1a1a1a] dark:text-white leading-relaxed max-w-2xl mx-auto lowercase", children: ["“", n[e].quote, "”"] }) }), v.jsx("div", { className: "mt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-12", children: n.map((i, r) => v.jsxs("button", { onClick: () => t(r), className: `text-xs sm:text-sm tracking-[0.18em] font-semibold transition-all py-1 relative ${e === r ? "text-[#1a1a1a] dark:text-white" : "text-[#8b8782] hover:text-[#67645e] dark:hover:text-white"}`, children: [i.outlet, e === r && v.jsx("span", { className: "absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[1.5px] bg-[#67645e] dark:bg-white rounded-full" })] }, i.outlet)) })] }) }) } function sd() { return sd = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var i in t) ({}).hasOwnProperty.call(t, i) && (n[i] = t[i]) } return n }, sd.apply(null, arguments) } var KO = Object.defineProperty, JO = (n, e, t) => e in n ? KO(n, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : n[e] = t, QO = (n, e, t) => (JO(n, e + "", t), t); class $O { constructor() { QO(this, "_listeners") } addEventListener(e, t) { this._listeners === void 0 && (this._listeners = {}); const i = this._listeners; i[e] === void 0 && (i[e] = []), i[e].indexOf(t) === -1 && i[e].push(t) } hasEventListener(e, t) { if (this._listeners === void 0) return !1; const i = this._listeners; return i[e] !== void 0 && i[e].indexOf(t) !== -1 } removeEventListener(e, t) { if (this._listeners === void 0) return; const r = this._listeners[e]; if (r !== void 0) { const s = r.indexOf(t); s !== -1 && r.splice(s, 1) } } dispatchEvent(e) { if (this._listeners === void 0) return; const i = this._listeners[e.type]; if (i !== void 0) { e.target = this; const r = i.slice(0); for (let s = 0, a = r.length; s < a; s++)r[s].call(this, e); e.target = null } } } var eF = Object.defineProperty, tF = (n, e, t) => e in n ? eF(n, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : n[e] = t, et = (n, e, t) => (tF(n, typeof e != "symbol" ? e + "" : e, t), t); const Pf = new Eo, ib = new ds, nF = Math.cos(70 * (Math.PI / 180)), rb = (n, e) => (n % e + e) % e; let iF = class extends $O { constructor(e, t) { super(), et(this, "object"), et(this, "domElement"), et(this, "enabled", !0), et(this, "target", new z), et(this, "minDistance", 0), et(this, "maxDistance", 1 / 0), et(this, "minZoom", 0), et(this, "maxZoom", 1 / 0), et(this, "minPolarAngle", 0), et(this, "maxPolarAngle", Math.PI), et(this, "minAzimuthAngle", -1 / 0), et(this, "maxAzimuthAngle", 1 / 0), et(this, "enableDamping", !1), et(this, "dampingFactor", .05), et(this, "enableZoom", !0), et(this, "zoomSpeed", 1), et(this, "enableRotate", !0), et(this, "rotateSpeed", 1), et(this, "enablePan", !0), et(this, "panSpeed", 1), et(this, "screenSpacePanning", !0), et(this, "keyPanSpeed", 7), et(this, "zoomToCursor", !1), et(this, "autoRotate", !1), et(this, "autoRotateSpeed", 2), et(this, "reverseOrbit", !1), et(this, "reverseHorizontalOrbit", !1), et(this, "reverseVerticalOrbit", !1), et(this, "keys", { LEFT: "ArrowLeft", UP: "ArrowUp", RIGHT: "ArrowRight", BOTTOM: "ArrowDown" }), et(this, "mouseButtons", { LEFT: Ya.ROTATE, MIDDLE: Ya.DOLLY, RIGHT: Ya.PAN }), et(this, "touches", { ONE: Za.ROTATE, TWO: Za.DOLLY_PAN }), et(this, "target0"), et(this, "position0"), et(this, "zoom0"), et(this, "_domElementKeyEvents", null), et(this, "getPolarAngle"), et(this, "getAzimuthalAngle"), et(this, "setPolarAngle"), et(this, "setAzimuthalAngle"), et(this, "getDistance"), et(this, "getZoomScale"), et(this, "listenToKeyEvents"), et(this, "stopListenToKeyEvents"), et(this, "saveState"), et(this, "reset"), et(this, "update"), et(this, "connect"), et(this, "dispose"), et(this, "dollyIn"), et(this, "dollyOut"), et(this, "getScale"), et(this, "setScale"), this.object = e, this.domElement = t, this.target0 = this.target.clone(), this.position0 = this.object.position.clone(), this.zoom0 = this.object.zoom, this.getPolarAngle = () => h.phi, this.getAzimuthalAngle = () => h.theta, this.setPolarAngle = W => { let fe = rb(W, 2 * Math.PI), H = h.phi; H < 0 && (H += 2 * Math.PI), fe < 0 && (fe += 2 * Math.PI); let le = Math.abs(fe - H); 2 * Math.PI - le < le && (fe < H ? fe += 2 * Math.PI : H += 2 * Math.PI), f.phi = fe - H, i.update() }, this.setAzimuthalAngle = W => { let fe = rb(W, 2 * Math.PI), H = h.theta; H < 0 && (H += 2 * Math.PI), fe < 0 && (fe += 2 * Math.PI); let le = Math.abs(fe - H); 2 * Math.PI - le < le && (fe < H ? fe += 2 * Math.PI : H += 2 * Math.PI), f.theta = fe - H, i.update() }, this.getDistance = () => i.object.position.distanceTo(i.target), this.listenToKeyEvents = W => { W.addEventListener("keydown", at), this._domElementKeyEvents = W }, this.stopListenToKeyEvents = () => { this._domElementKeyEvents.removeEventListener("keydown", at), this._domElementKeyEvents = null }, this.saveState = () => { i.target0.copy(i.target), i.position0.copy(i.object.position), i.zoom0 = i.object.zoom }, this.reset = () => { i.target.copy(i.target0), i.object.position.copy(i.position0), i.object.zoom = i.zoom0, i.object.updateProjectionMatrix(), i.dispatchEvent(r), i.update(), u = o.NONE }, this.update = (() => { const W = new z, fe = new z(0, 1, 0), H = new ei().setFromUnitVectors(e.up, fe), le = H.clone().invert(), ce = new z, Re = new ei, Ie = 2 * Math.PI; return function () { const Dt = i.object.position; H.setFromUnitVectors(e.up, fe), le.copy(H).invert(), W.copy(Dt).sub(i.target), W.applyQuaternion(H), h.setFromVector3(W), i.autoRotate && u === o.NONE && $(Y()), i.enableDamping ? (h.theta += f.theta * i.dampingFactor, h.phi += f.phi * i.dampingFactor) : (h.theta += f.theta, h.phi += f.phi); let Ct = i.minAzimuthAngle, jt = i.maxAzimuthAngle; isFinite(Ct) && isFinite(jt) && (Ct < -Math.PI ? Ct += Ie : Ct > Math.PI && (Ct -= Ie), jt < -Math.PI ? jt += Ie : jt > Math.PI && (jt -= Ie), Ct <= jt ? h.theta = Math.max(Ct, Math.min(jt, h.theta)) : h.theta = h.theta > (Ct + jt) / 2 ? Math.max(Ct, h.theta) : Math.min(jt, h.theta)), h.phi = Math.max(i.minPolarAngle, Math.min(i.maxPolarAngle, h.phi)), h.makeSafe(), i.enableDamping === !0 ? i.target.addScaledVector(x, i.dampingFactor) : i.target.add(x), i.zoomToCursor && P || i.object.isOrthographicCamera ? h.radius = De(h.radius) : h.radius = De(h.radius * p), W.setFromSpherical(h), W.applyQuaternion(le), Dt.copy(i.target).add(W), i.object.matrixAutoUpdate || i.object.updateMatrix(), i.object.lookAt(i.target), i.enableDamping === !0 ? (f.theta *= 1 - i.dampingFactor, f.phi *= 1 - i.dampingFactor, x.multiplyScalar(1 - i.dampingFactor)) : (f.set(0, 0, 0), x.set(0, 0, 0)); let Mt = !1; if (i.zoomToCursor && P) { let Mn = null; if (i.object instanceof pn && i.object.isPerspectiveCamera) { const Yt = W.length(); Mn = De(Yt * p); const Kr = Yt - Mn; i.object.position.addScaledVector(N, Kr), i.object.updateMatrixWorld() } else if (i.object.isOrthographicCamera) { const Yt = new z(L.x, L.y, 0); Yt.unproject(i.object), i.object.zoom = Math.max(i.minZoom, Math.min(i.maxZoom, i.object.zoom / p)), i.object.updateProjectionMatrix(), Mt = !0; const Kr = new z(L.x, L.y, 0); Kr.unproject(i.object), i.object.position.sub(Kr).add(Yt), i.object.updateMatrixWorld(), Mn = W.length() } else console.warn("WARNING: OrbitControls.js encountered an unknown camera type - zoom to cursor disabled."), i.zoomToCursor = !1; Mn !== null && (i.screenSpacePanning ? i.target.set(0, 0, -1).transformDirection(i.object.matrix).multiplyScalar(Mn).add(i.object.position) : (Pf.origin.copy(i.object.position), Pf.direction.set(0, 0, -1).transformDirection(i.object.matrix), Math.abs(i.object.up.dot(Pf.direction)) < nF ? e.lookAt(i.target) : (ib.setFromNormalAndCoplanarPoint(i.object.up, i.target), Pf.intersectPlane(ib, i.target)))) } else i.object instanceof da && i.object.isOrthographicCamera && (Mt = p !== 1, Mt && (i.object.zoom = Math.max(i.minZoom, Math.min(i.maxZoom, i.object.zoom / p)), i.object.updateProjectionMatrix())); return p = 1, P = !1, Mt || ce.distanceToSquared(i.object.position) > d || 8 * (1 - Re.dot(i.object.quaternion)) > d ? (i.dispatchEvent(r), ce.copy(i.object.position), Re.copy(i.object.quaternion), Mt = !1, !0) : !1 } })(), this.connect = W => { i.domElement = W, i.domElement.style.touchAction = "none", i.domElement.addEventListener("contextmenu", xt), i.domElement.addEventListener("pointerdown", me), i.domElement.addEventListener("pointercancel", xe), i.domElement.addEventListener("wheel", Ne) }, this.dispose = () => { var W, fe, H, le, ce, Re; i.domElement && (i.domElement.style.touchAction = "auto"), (W = i.domElement) == null || W.removeEventListener("contextmenu", xt), (fe = i.domElement) == null || fe.removeEventListener("pointerdown", me), (H = i.domElement) == null || H.removeEventListener("pointercancel", xe), (le = i.domElement) == null || le.removeEventListener("wheel", Ne), (ce = i.domElement) == null || ce.ownerDocument.removeEventListener("pointermove", Me), (Re = i.domElement) == null || Re.ownerDocument.removeEventListener("pointerup", xe), i._domElementKeyEvents !== null && i._domElementKeyEvents.removeEventListener("keydown", at) }; const i = this, r = { type: "change" }, s = { type: "start" }, a = { type: "end" }, o = { NONE: -1, ROTATE: 0, DOLLY: 1, PAN: 2, TOUCH_ROTATE: 3, TOUCH_PAN: 4, TOUCH_DOLLY_PAN: 5, TOUCH_DOLLY_ROTATE: 6 }; let u = o.NONE; const d = 1e-6, h = new Pv, f = new Pv; let p = 1; const x = new z, y = new pe, b = new pe, S = new pe, g = new pe, w = new pe, M = new pe, T = new pe, k = new pe, R = new pe, N = new z, L = new pe; let P = !1; const A = [], O = {}; function Y() { return 2 * Math.PI / 60 / 60 * i.autoRotateSpeed } function V() { return Math.pow(.95, i.zoomSpeed) } function $(W) { i.reverseOrbit || i.reverseHorizontalOrbit ? f.theta += W : f.theta -= W } function se(W) { i.reverseOrbit || i.reverseVerticalOrbit ? f.phi += W : f.phi -= W } const he = (() => { const W = new z; return function (H, le) { W.setFromMatrixColumn(le, 0), W.multiplyScalar(-H), x.add(W) } })(), ve = (() => { const W = new z; return function (H, le) { i.screenSpacePanning === !0 ? W.setFromMatrixColumn(le, 1) : (W.setFromMatrixColumn(le, 0), W.crossVectors(i.object.up, W)), W.multiplyScalar(H), x.add(W) } })(), U = (() => { const W = new z; return function (H, le) { const ce = i.domElement; if (ce && i.object instanceof pn && i.object.isPerspectiveCamera) { const Re = i.object.position; W.copy(Re).sub(i.target); let Ie = W.length(); Ie *= Math.tan(i.object.fov / 2 * Math.PI / 180), he(2 * H * Ie / ce.clientHeight, i.object.matrix), ve(2 * le * Ie / ce.clientHeight, i.object.matrix) } else ce && i.object instanceof da && i.object.isOrthographicCamera ? (he(H * (i.object.right - i.object.left) / i.object.zoom / ce.clientWidth, i.object.matrix), ve(le * (i.object.top - i.object.bottom) / i.object.zoom / ce.clientHeight, i.object.matrix)) : (console.warn("WARNING: OrbitControls.js encountered an unknown camera type - pan disabled."), i.enablePan = !1) } })(); function X(W) { i.object instanceof pn && i.object.isPerspectiveCamera || i.object instanceof da && i.object.isOrthographicCamera ? p = W : (console.warn("WARNING: OrbitControls.js encountered an unknown camera type - dolly/zoom disabled."), i.enableZoom = !1) } function j(W) { X(p / W) } function Q(W) { X(p * W) } function Se(W) { if (!i.zoomToCursor || !i.domElement) return; P = !0; const fe = i.domElement.getBoundingClientRect(), H = W.clientX - fe.left, le = W.clientY - fe.top, ce = fe.width, Re = fe.height; L.x = H / ce * 2 - 1, L.y = -(le / Re) * 2 + 1, N.set(L.x, L.y, 1).unproject(i.object).sub(i.object.position).normalize() } function De(W) { return Math.max(i.minDistance, Math.min(i.maxDistance, W)) } function ee(W) { y.set(W.clientX, W.clientY) } function _e(W) { Se(W), T.set(W.clientX, W.clientY) } function Ae(W) { g.set(W.clientX, W.clientY) } function we(W) { b.set(W.clientX, W.clientY), S.subVectors(b, y).multiplyScalar(i.rotateSpeed); const fe = i.domElement; fe && ($(2 * Math.PI * S.x / fe.clientHeight), se(2 * Math.PI * S.y / fe.clientHeight)), y.copy(b), i.update() } function ot(W) { k.set(W.clientX, W.clientY), R.subVectors(k, T), R.y > 0 ? j(V()) : R.y < 0 && Q(V()), T.copy(k), i.update() } function ht(W) { w.set(W.clientX, W.clientY), M.subVectors(w, g).multiplyScalar(i.panSpeed), U(M.x, M.y), g.copy(w), i.update() } function K(W) { Se(W), W.deltaY < 0 ? Q(V()) : W.deltaY > 0 && j(V()), i.update() } function st(W) { let fe = !1; switch (W.code) { case i.keys.UP: U(0, i.keyPanSpeed), fe = !0; break; case i.keys.BOTTOM: U(0, -i.keyPanSpeed), fe = !0; break; case i.keys.LEFT: U(i.keyPanSpeed, 0), fe = !0; break; case i.keys.RIGHT: U(-i.keyPanSpeed, 0), fe = !0; break }fe && (W.preventDefault(), i.update()) } function de() { if (A.length == 1) y.set(A[0].pageX, A[0].pageY); else { const W = .5 * (A[0].pageX + A[1].pageX), fe = .5 * (A[0].pageY + A[1].pageY); y.set(W, fe) } } function ye() { if (A.length == 1) g.set(A[0].pageX, A[0].pageY); else { const W = .5 * (A[0].pageX + A[1].pageX), fe = .5 * (A[0].pageY + A[1].pageY); g.set(W, fe) } } function ge() { const W = A[0].pageX - A[1].pageX, fe = A[0].pageY - A[1].pageY, H = Math.sqrt(W * W + fe * fe); T.set(0, H) } function Pe() { i.enableZoom && ge(), i.enablePan && ye() } function be() { i.enableZoom && ge(), i.enableRotate && de() } function Be(W) { if (A.length == 1) b.set(W.pageX, W.pageY); else { const H = vt(W), le = .5 * (W.pageX + H.x), ce = .5 * (W.pageY + H.y); b.set(le, ce) } S.subVectors(b, y).multiplyScalar(i.rotateSpeed); const fe = i.domElement; fe && ($(2 * Math.PI * S.x / fe.clientHeight), se(2 * Math.PI * S.y / fe.clientHeight)), y.copy(b) } function Ke(W) { if (A.length == 1) w.set(W.pageX, W.pageY); else { const fe = vt(W), H = .5 * (W.pageX + fe.x), le = .5 * (W.pageY + fe.y); w.set(H, le) } M.subVectors(w, g).multiplyScalar(i.panSpeed), U(M.x, M.y), g.copy(w) } function B(W) { const fe = vt(W), H = W.pageX - fe.x, le = W.pageY - fe.y, ce = Math.sqrt(H * H + le * le); k.set(0, ce), R.set(0, Math.pow(k.y / T.y, i.zoomSpeed)), j(R.y), T.copy(k) } function I(W) { i.enableZoom && B(W), i.enablePan && Ke(W) } function te(W) { i.enableZoom && B(W), i.enableRotate && Be(W) } function me(W) { var fe, H; i.enabled !== !1 && (A.length === 0 && ((fe = i.domElement) == null || fe.ownerDocument.addEventListener("pointermove", Me), (H = i.domElement) == null || H.ownerDocument.addEventListener("pointerup", xe)), Qe(W), W.pointerType === "touch" ? Ce(W) : qe(W)) } function Me(W) { i.enabled !== !1 && (W.pointerType === "touch" ? Xe(W) : ke(W)) } function xe(W) { var fe, H, le; je(W), A.length === 0 && ((fe = i.domElement) == null || fe.releasePointerCapture(W.pointerId), (H = i.domElement) == null || H.ownerDocument.removeEventListener("pointermove", Me), (le = i.domElement) == null || le.ownerDocument.removeEventListener("pointerup", xe)), i.dispatchEvent(a), u = o.NONE } function qe(W) { let fe; switch (W.button) { case 0: fe = i.mouseButtons.LEFT; break; case 1: fe = i.mouseButtons.MIDDLE; break; case 2: fe = i.mouseButtons.RIGHT; break; default: fe = -1 }switch (fe) { case Ya.DOLLY: if (i.enableZoom === !1) return; _e(W), u = o.DOLLY; break; case Ya.ROTATE: if (W.ctrlKey || W.metaKey || W.shiftKey) { if (i.enablePan === !1) return; Ae(W), u = o.PAN } else { if (i.enableRotate === !1) return; ee(W), u = o.ROTATE } break; case Ya.PAN: if (W.ctrlKey || W.metaKey || W.shiftKey) { if (i.enableRotate === !1) return; ee(W), u = o.ROTATE } else { if (i.enablePan === !1) return; Ae(W), u = o.PAN } break; default: u = o.NONE }u !== o.NONE && i.dispatchEvent(s) } function ke(W) { if (i.enabled !== !1) switch (u) { case o.ROTATE: if (i.enableRotate === !1) return; we(W); break; case o.DOLLY: if (i.enableZoom === !1) return; ot(W); break; case o.PAN: if (i.enablePan === !1) return; ht(W); break } } function Ne(W) { i.enabled === !1 || i.enableZoom === !1 || u !== o.NONE && u !== o.ROTATE || (W.preventDefault(), i.dispatchEvent(s), K(W), i.dispatchEvent(a)) } function at(W) { i.enabled === !1 || i.enablePan === !1 || st(W) } function Ce(W) { switch (lt(W), A.length) { case 1: switch (i.touches.ONE) { case Za.ROTATE: if (i.enableRotate === !1) return; de(), u = o.TOUCH_ROTATE; break; case Za.PAN: if (i.enablePan === !1) return; ye(), u = o.TOUCH_PAN; break; default: u = o.NONE }break; case 2: switch (i.touches.TWO) { case Za.DOLLY_PAN: if (i.enableZoom === !1 && i.enablePan === !1) return; Pe(), u = o.TOUCH_DOLLY_PAN; break; case Za.DOLLY_ROTATE: if (i.enableZoom === !1 && i.enableRotate === !1) return; be(), u = o.TOUCH_DOLLY_ROTATE; break; default: u = o.NONE }break; default: u = o.NONE }u !== o.NONE && i.dispatchEvent(s) } function Xe(W) { switch (lt(W), u) { case o.TOUCH_ROTATE: if (i.enableRotate === !1) return; Be(W), i.update(); break; case o.TOUCH_PAN: if (i.enablePan === !1) return; Ke(W), i.update(); break; case o.TOUCH_DOLLY_PAN: if (i.enableZoom === !1 && i.enablePan === !1) return; I(W), i.update(); break; case o.TOUCH_DOLLY_ROTATE: if (i.enableZoom === !1 && i.enableRotate === !1) return; te(W), i.update(); break; default: u = o.NONE } } function xt(W) { i.enabled !== !1 && W.preventDefault() } function Qe(W) { A.push(W) } function je(W) { delete O[W.pointerId]; for (let fe = 0; fe < A.length; fe++)if (A[fe].pointerId == W.pointerId) { A.splice(fe, 1); return } } function lt(W) { let fe = O[W.pointerId]; fe === void 0 && (fe = new pe, O[W.pointerId] = fe), fe.set(W.pageX, W.pageY) } function vt(W) { const fe = W.pointerId === A[0].pointerId ? A[1] : A[0]; return O[fe.pointerId] } this.dollyIn = (W = V()) => { Q(W), i.update() }, this.dollyOut = (W = V()) => { j(W), i.update() }, this.getScale = () => p, this.setScale = W => { X(W), i.update() }, this.getZoomScale = () => V(), t !== void 0 && this.connect(t), this.update() } }; const rF = {
+ */const Ts = bt("X", [["path", { d: "M18 6 6 18", key: "1bl5f8" }], ["path", { d: "m6 6 12 12", key: "d8bk6v" }]]); function GO({ activeSection: n, onNavigate: e }) { const { totalItemsCount: t, setIsCartOpen: i, setActiveModal: r, setIsPanicActive: s, openProductDetail: opd, setSelectedProductDetail: spd } = xi(), { theme: a, toggleTheme: o } = mO(), { isMuted: u, toggleMute: d, playClickFeedback: h } = Pn(), [f, p] = G.useState(!1), [x, y] = G.useState(!1); G.useEffect(() => { const g = () => { y(window.scrollY > 20) }; return window.addEventListener("scroll", g, { passive: !0 }), () => window.removeEventListener("scroll", g) }, []); const b = [{ id: "why", label: "the standard" }, { id: "story", label: "our philosophy" }, { id: "testimonials", label: "reviews" }], S = g => { h(), e(g), p(!1) }; return v.jsx(v.Fragment, { children: v.jsxs("header", { className: `sticky top-0 z-40 w-full transition-all duration-300 ${x ? "bg-[#faf9f7]/95 dark:bg-[#141413]/95 backdrop-blur-md border-b border-[#ebe9e6] dark:border-[#2d2c29] shadow-sm py-3 px-3 sm:px-8" : "bg-[#faf9f7] dark:bg-[#141413] border-b border-[#ebe9e6]/80 dark:border-[#2d2c29]/80 py-3.5 px-3 sm:px-8"}`, children: [v.jsxs("div", { className: "relative mx-auto max-w-7xl flex items-center justify-between min-h-[40px]", children: [v.jsxs("div", { className: "flex items-center gap-3 lg:gap-6 justify-start shrink-0", children: [v.jsx("button", { onClick: () => p(!f), className: "lg:hidden p-1.5 text-[#1a030d] dark:text-white flex items-center justify-center focus:outline-none", "aria-label": "Toggle Menu", children: f ? v.jsx(Ts, { className: "size-5" }) : v.jsx(kO, { className: "size-5" }) }), v.jsxs("nav", { className: "hidden lg:flex items-center gap-5 xl:gap-6", children: [v.jsxs("div", { className: "nav-hover-group relative py-2", children: [v.jsxs("button", { onClick: () => { h(), opd("lux-1") }, className: "text-[13px] font-medium lowercase tracking-[-0.015em] flex items-center gap-1.5 py-1 text-[#1a030d] dark:text-white hover:text-amber-500 transition-colors", children: ["shop", v.jsx("span", { className: "text-[10px] px-1.5 py-0.2 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 font-cursive", children: "luxe collection" }), v.jsx("svg", { className: "size-3 opacity-60", fill: "none", viewBox: "0 0 24 24", strokeWidth: 2, stroke: "currentColor", children: v.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M19.5 8.25l-7.5 7.5-7.5-7.5" }) })] }), v.jsx("div", { className: "nav-hover-menu absolute top-full left-0 pt-2 z-50 w-80", children: v.jsxs("div", { className: "rounded-2xl bg-white dark:bg-[#181716] border border-[#dddedc] dark:border-[#2d2c29] p-3.5 shadow-2xl flex flex-col gap-2", children: [v.jsxs("button", { onClick: () => { h(), opd("lux-1") }, className: "flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#f5f4f0] dark:hover:bg-[#252422] text-left transition-colors group/lux border border-transparent hover:border-[#ebe9e6] dark:hover:border-[#333]", children: [v.jsx("span", { className: "w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-500 flex items-center justify-center shrink-0 font-medium text-xs", children: "★" }), v.jsxs("div", { className: "space-y-0.5", children: [v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("span", { className: "text-xs font-semibold lowercase tracking-tight text-[#1a030d] dark:text-white group-hover/lux:text-amber-600", children: "luxe collection" }), v.jsx("span", { className: "text-[11px] font-cursive text-amber-500", children: "artistry" })] }), v.jsx("p", { className: "text-[11px] text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-snug", children: "sculptural liquid silicone, dual wave resonance & sets." })] })] }), v.jsx("div", { className: "pt-2.5 border-t border-[#ebe9e6] dark:border-[#2d2c29] flex items-center justify-between px-2", children: v.jsxs("button", { onClick: () => { h(), opd("lux-1") }, className: "text-[11px] font-medium text-[#6b4a58] hover:text-[#1a030d] dark:text-[#a39f9a] dark:hover:text-white lowercase transition-colors flex items-center gap-1", children: [v.jsx("span", { children: "browse all essentials" }), v.jsx("svg", { className: "size-3", fill: "none", viewBox: "0 0 24 24", strokeWidth: 2, stroke: "currentColor", children: v.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" }) })] }) })] }) })] }), b.slice(0, 2).map(g => { const w = n === g.id; return v.jsxs("div", { key: g.id, className: "nav-hover-group relative py-2", children: [v.jsxs("button", { onClick: () => S(g.id), className: `text-[13px] font-medium lowercase tracking-[-0.015em] transition-colors relative py-1 ${w ? "text-[#1a030d] dark:text-white font-semibold" : "text-[#6b4a58] hover:text-[#1a030d] dark:text-[#a39f9a] dark:hover:text-white"}`, children: [g.label, w && v.jsx("span", { className: "absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#6b4a58] dark:bg-white rounded-full" })] }), v.jsx("div", { className: "nav-hover-menu absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 pointer-events-none", children: v.jsx("div", { className: "px-3 py-1.5 rounded-full bg-black/85 text-white dark:bg-white/95 dark:text-black text-[11px] font-normal lowercase tracking-tight whitespace-nowrap shadow-lg", children: g.id === "why" ? "whisper <28db & liquid silicone" : "one of everything really good" }) })] }) })] })] }), v.jsx("button", { onClick: () => S("home"), className: "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center focus:outline-none hover:opacity-85 transition-opacity z-20 pointer-events-auto", "aria-label": "plezzy home", children: v.jsx(nC, {}) }), v.jsxs("div", { className: "flex items-center gap-2 sm:gap-3 justify-end shrink-0", children: [v.jsxs("nav", { className: "hidden lg:flex items-center gap-4 xl:gap-5 mr-1", children: [b.slice(2).map(g => { const w = n === g.id; return v.jsxs("div", { key: g.id, className: "nav-hover-group relative py-2", children: [v.jsxs("button", { onClick: () => S(g.id), className: `text-[13px] font-medium lowercase tracking-[-0.015em] transition-colors relative py-1 ${w ? "text-[#1a030d] dark:text-white font-semibold" : "text-[#6b4a58] hover:text-[#1a030d] dark:text-[#a39f9a] dark:hover:text-white"}`, children: [g.label, w && v.jsx("span", { className: "absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#6b4a58] dark:bg-white rounded-full" })] }), v.jsx("div", { className: "nav-hover-menu absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 pointer-events-none", children: v.jsx("div", { className: "px-3 py-1.5 rounded-full bg-black/85 text-white dark:bg-white/95 dark:text-black text-[11px] font-normal lowercase tracking-tight whitespace-nowrap shadow-lg", children: "4.9â˜… verified community reviews" }) })] }) }), v.jsx("button", { onClick: () => { h(), r("quiz") }, className: "text-[13px] font-medium lowercase tracking-[-0.015em] text-[#8b8782] hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "find your match" })] }), v.jsx("button", { onClick: () => d(), className: "hidden sm:flex p-1.5 rounded-full text-[#8b8782] hover:text-[#1a030d] dark:hover:text-white transition-colors", title: u ? "unmute" : "mute", "aria-label": "Sound Toggle", children: u ? v.jsx(uC, { className: "size-4" }) : v.jsx(cC, { className: "size-4" }) }), v.jsx("button", { onClick: () => { h(), o() }, className: "p-1.5 rounded-full text-[#8b8782] hover:text-[#1a030d] dark:hover:text-white transition-colors", title: "toggle light / dark", "aria-label": "Toggle Theme", children: a === "dark" ? v.jsx(VO, { className: "size-4" }) : v.jsx(IO, { className: "size-4" }) }), v.jsx("button", { onClick: () => s(!0), className: "hidden sm:flex p-1.5 rounded-full text-[#8b8782] hover:text-[#1a030d] dark:hover:text-white transition-colors", title: "quick panic disguise (esc)", "aria-label": "Panic Mask", children: v.jsx(nb, { className: "size-4" }) }), v.jsxs("button", { onClick: () => { h(), i(!0) }, className: "btn-rhode btn-rhode-dark text-[11px] sm:text-[13px] py-1.5 px-2.5 sm:px-4 flex items-center gap-1.5 shrink-0", "aria-label": "Shopping Bag", children: [v.jsx(_1, { className: "size-3.5" }), v.jsxs("span", { children: ["bag (", t, ")"] })] })] })] }), f && v.jsxs("div", { className: "lg:hidden mt-4 pt-4 border-t border-[#ebe9e6] dark:border-[#2d2c29] flex flex-col gap-3 animate-in slide-in-from-top-2 duration-200", children: [v.jsxs("div", { className: "flex flex-col gap-2", children: [v.jsx("button", { onClick: () => { opd("lux-1"), p(!1) }, className: "text-left py-2 px-2 text-base font-medium lowercase text-[#1a030d] dark:text-white flex items-center justify-between", children: [v.jsx("span", { children: "shop: luxe collection" }), v.jsx("span", { className: "font-cursive text-xs text-amber-500", children: "artistry" })] }), b.map(g => v.jsx("button", { onClick: () => S(g.id), className: `text-left py-2 px-2 text-base font-medium lowercase tracking-tight transition-colors ${n === g.id ? "text-[#1a030d] dark:text-white font-semibold" : "text-[#6b4a58] dark:text-[#a39f9a]"}`, children: g.label }, g.id)), v.jsx("button", { onClick: () => { r("quiz"), p(!1) }, className: "text-left py-2 px-2 text-base font-medium lowercase text-[#8b8782]", children: "find your match quiz" })] }), v.jsxs("div", { className: "pt-3 flex items-center justify-between border-t border-[#ebe9e6] dark:border-[#2d2c29] text-xs text-[#6b4a58]", children: [v.jsxs("button", { onClick: () => { s(!0), p(!1) }, className: "flex items-center gap-1 text-[#6b4a58] hover:text-[#1a030d] lowercase", children: [v.jsx(nb, { className: "size-3.5" }), v.jsx("span", { children: "panic mask (esc)" })] }), v.jsx("span", { className: "text-[#8b8782] lowercase", children: "100% discreet packaging" })] })] })] }) }) } function WO() { const { isPanicActive: n, setIsPanicActive: e } = xi(); return n ? v.jsx("div", { className: "fixed inset-0 z-[999999] bg-white text-slate-900 overflow-y-auto font-sans p-6 sm:p-12 selection:bg-blue-100", children: v.jsxs("div", { className: "max-w-4xl mx-auto space-y-6", children: [v.jsxs("div", { className: "flex items-center justify-between border-b border-slate-200 pb-4", children: [v.jsxs("div", { className: "flex items-center gap-3", children: [v.jsx(wO, { className: "size-6 text-slate-600" }), v.jsxs("div", { children: [v.jsx("h1", { className: "text-xl font-serif font-bold text-slate-900", children: "Wikipedia — Cellular Respiration & Botany" }), v.jsx("p", { className: "text-xs text-slate-500", children: "From Wikipedia, the free encyclopedia" })] })] }), v.jsxs("button", { onClick: () => e(!1), className: "flex items-center gap-2 px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded-md transition-colors", children: [v.jsx(OO, { className: "size-3.5" }), "Resume Browsing (Esc)"] })] }), v.jsxs("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-8", children: [v.jsxs("div", { className: "md:col-span-2 space-y-4 text-sm leading-relaxed text-slate-700", children: [v.jsx("p", { className: "first-letter:text-4xl first-letter:font-bold first-letter:mr-2 first-letter:float-left first-letter:text-slate-900", children: "Photosynthesis is a biological process utilized by plants and other organisms to convert light energy into chemical energy that, through cellular respiration, can later be released to fuel the organism's metabolic activities." }), v.jsx("h2", { className: "text-base font-bold text-slate-900 pt-2 border-b border-slate-100 pb-1", children: "1. Light-dependent reactions" }), v.jsx("p", { children: "In the light-dependent reactions, one molecule of the pigment chlorophyll absorbs one photon and loses one electron. This electron is passed to a modified form of chlorophyll called pheophytin, which passes the electron to a quinone molecule, starting the flow of electrons down an electron transport chain." }), v.jsx("h2", { className: "text-base font-bold text-slate-900 pt-2 border-b border-slate-100 pb-1", children: "2. Carbon fixation pathways" }), v.jsx("p", { children: "Carbon dioxide is converted into sugars in a process called carbon fixation; photosynthesis captures energy from sunlight to convert carbon dioxide into carbohydrate. Carbon fixation is an endothermic redox reaction." })] }), v.jsxs("div", { className: "border border-slate-200 bg-slate-50 p-4 rounded-lg text-xs space-y-3 h-fit", children: [v.jsx("div", { className: "font-bold text-slate-900 text-center border-b border-slate-200 pb-2", children: "Botanical Taxonomy Overview" }), v.jsxs("div", { className: "flex justify-between py-1 border-b border-slate-200/60", children: [v.jsx("span", { className: "text-slate-500", children: "Domain:" }), v.jsx("span", { className: "font-medium text-slate-800", children: "Eukaryota" })] }), v.jsxs("div", { className: "flex justify-between py-1 border-b border-slate-200/60", children: [v.jsx("span", { className: "text-slate-500", children: "Kingdom:" }), v.jsx("span", { className: "font-medium text-slate-800", children: "Plantae" })] }), v.jsxs("div", { className: "flex justify-between py-1 border-b border-slate-200/60", children: [v.jsx("span", { className: "text-slate-500", children: "Classification:" }), v.jsx("span", { className: "font-medium text-slate-800", children: "Angiosperms" })] }), v.jsxs("div", { className: "pt-4 text-[11px] text-slate-400 text-center", children: ["Press ", v.jsx("kbd", { className: "px-1 py-0.5 bg-slate-200 rounded text-slate-700 font-mono", children: "Esc" }), " to exit stealth mode."] })] })] })] }) }) : null } function XO({ onNavigate: n }) { const { playClickFeedback: e } = Pn(), { selectedCurrency: t, setSelectedCurrency: i } = xi(), r = s => { e(), n(s) }; return v.jsx("footer", { className: "bg-[#f1f0ed] dark:bg-[#141413] transition-colors border-t border-[#dddedc] dark:border-[#2d2c29] pt-16 pb-8 overflow-hidden select-none", children: v.jsxs("div", { className: "mx-auto max-w-6xl px-4 sm:px-6", children: [v.jsxs("div", { className: "grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 pb-16 text-xs", children: [v.jsxs("div", { className: "space-y-3", children: [v.jsx("h4", { className: "font-sans font-medium text-xs text-[#1a030d] dark:text-white lowercase tracking-tight", children: "shop" }), v.jsxs("ul", { className: "space-y-2 text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("li", { children: v.jsx("button", { onClick: () => r("products"), className: "hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "angel skin puff" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("products"), className: "hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "whisper wand" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("products"), className: "hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "bloom suction pebble" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("products"), className: "hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "the plezzy kit" }) })] })] }), v.jsxs("div", { className: "space-y-3", children: [v.jsx("h4", { className: "font-sans font-medium text-xs text-[#1a030d] dark:text-white lowercase tracking-tight", children: "about" }), v.jsxs("ul", { className: "space-y-2 text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("li", { children: v.jsx("button", { onClick: () => r("story"), className: "hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "our philosophy" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("why"), className: "hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "the plezzy standard" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("acoustics"), className: "hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "acoustic isolation" }) }), v.jsx("li", { children: v.jsx("button", { onClick: () => r("testimonials"), className: "hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "community reviews" }) })] })] }), v.jsxs("div", { className: "space-y-3", children: [v.jsx("h4", { className: "font-sans font-medium text-xs text-[#1a030d] dark:text-white lowercase tracking-tight", children: "help" }), v.jsxs("ul", { className: "space-y-2 text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("li", { children: v.jsx("button", { onClick: () => r("orders"), className: "hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "track your order" }) }), v.jsx("li", { children: v.jsx("a", { href: "mailto:care@plezzy.in", className: "hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "contact us" }) })] })] }), v.jsxs("div", { className: "space-y-3", children: [v.jsx("h4", { className: "font-sans font-medium text-xs text-[#1a030d] dark:text-white lowercase tracking-tight", children: "social" }), v.jsxs("ul", { className: "space-y-2 text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("li", { children: v.jsxs("a", { href: "https://instagram.com", target: "_blank", rel: "noreferrer", className: "inline-flex items-center gap-1 hover:text-[#1a030d] dark:hover:text-white transition-colors", children: [v.jsx("span", { children: "instagram" }), v.jsx(Zx, { className: "size-3 opacity-60" })] }) }), v.jsx("li", { children: v.jsxs("a", { href: "https://tiktok.com", target: "_blank", rel: "noreferrer", className: "inline-flex items-center gap-1 hover:text-[#1a030d] dark:hover:text-white transition-colors", children: [v.jsx("span", { children: "tiktok" }), v.jsx(Zx, { className: "size-3 opacity-60" })] }) }), v.jsx("li", { children: v.jsxs("a", { href: "https://youtube.com", target: "_blank", rel: "noreferrer", className: "inline-flex items-center gap-1 hover:text-[#1a030d] dark:hover:text-white transition-colors", children: [v.jsx("span", { children: "youtube" }), v.jsx(Zx, { className: "size-3 opacity-60" })] }) })] })] }), v.jsxs("div", { className: "space-y-3 col-span-2 md:col-span-4 lg:col-span-1", children: [v.jsx("h4", { className: "font-sans font-medium text-xs text-[#1a030d] dark:text-white lowercase tracking-tight", children: "region" }), v.jsxs("div", { className: "inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] text-[#1a030d] dark:text-white text-xs", children: [v.jsx(TO, { className: "size-3 text-[#6b4a58]" }), v.jsxs("select", { value: t, onChange: s => i(s.target.value), className: "bg-transparent text-xs outline-none cursor-pointer lowercase", children: [v.jsx("option", { value: "USD", children: "united states (usd $)" }), v.jsx("option", { value: "EUR", children: "european union (eur €)" }), v.jsx("option", { value: "GBP", children: "united kingdom (gbp £)" }), v.jsx("option", { value: "CAD", children: "canada (cad $)" }), v.jsx("option", { value: "INR", children: "india (inr ₹)" })] })] })] })] }), v.jsx("div", { className: "pt-8 border-t border-[#dddedc] dark:border-[#2d2c29] flex justify-center", children: v.jsx("img", { src: "/assets/plezzy-brand-logo-transparent.png", alt: "plezzy", className: "max-w-[400px] w-4/5 sm:w-1/2 h-auto object-contain mx-auto py-6 opacity-85 hover:opacity-100 hover:scale-[1.02] transition-all select-none" }) }), v.jsxs("div", { className: "pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("div", { children: "plezzy © 2026. everyday essentials, done well. all rights reserved." }), v.jsxs("div", { className: "flex items-center gap-4", children: [v.jsx("span", { className: "cursor-pointer hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "privacy policy" }), v.jsx("span", { children: "•" }), v.jsx("span", { className: "cursor-pointer hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "terms of service" }), v.jsx("span", { children: "•" }), v.jsx("span", { className: "cursor-pointer hover:text-[#1a030d] dark:hover:text-white transition-colors", children: "accessibility" })] })] })] }) }) } function qO({ onScrollNext: n, onShopClick: e }) { const t = G.useRef(null), [i, r] = G.useState(!0), [s, a] = G.useState(!0), o = () => { t.current && (t.current.muted = !t.current.muted, r(t.current.muted)) }, u = () => { t.current && (t.current.paused ? (t.current.play(), a(!0)) : (t.current.pause(), a(!1))) }; return v.jsx("section", { className: "w-full px-3 sm:px-6 pt-2 pb-6 select-none", children: v.jsxs("div", { className: "relative w-full min-h-[82vh] sm:min-h-[88vh] rounded-2xl sm:rounded-3xl overflow-hidden bg-[#e8e6e1] dark:bg-[#1a1918] border border-[#ebe9e6] dark:border-[#2a2927] flex flex-col justify-between p-6 sm:p-12 shadow-sm", children: [v.jsxs("div", { className: "absolute inset-0 z-0", children: [v.jsx("video", { ref: t, src: "/plezzy-hero-video.mp4", autoPlay: !0, loop: !0, muted: !0, playsInline: !0, className: "w-full h-full object-cover object-center", title: "plezzy campaign film" }), v.jsx("div", { className: "absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/30" })] }), v.jsxs("div", { className: "relative z-10 flex items-center justify-between", children: [v.jsx("span", { className: "inline-flex items-center px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-[11px] font-medium lowercase tracking-tight border border-white/20", children: v.jsxs(v.Fragment, { children: ["new: ", v.jsx("span", { className: "font-cursive text-sm text-[#570a2c]", children: "the restorative ritual" })] }) }), v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("button", { onClick: u, className: "size-9 rounded-full bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-white/30 transition-colors", title: s ? "pause video" : "play video", "aria-label": "Play/Pause", children: s ? v.jsx(DO, { className: "size-3.5" }) : v.jsx(UO, { className: "size-3.5 ml-0.5" }) }), v.jsx("button", { onClick: o, className: "size-9 rounded-full bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-white/30 transition-colors", title: i ? "unmute" : "mute", "aria-label": "Mute/Unmute", children: i ? v.jsx(uC, { className: "size-3.5" }) : v.jsx(cC, { className: "size-3.5" }) })] })] }), v.jsxs("div", { className: "relative z-10 max-w-2xl mt-auto pt-24 text-white", children: [v.jsx("h1", { className: "font-serif font-medium text-3xl sm:text-5xl md:text-6xl lowercase tracking-[-0.04em] leading-[1.08] mb-4 text-white", children: v.jsxs(v.Fragment, { children: ["everyday essentials, ", v.jsx("span", { className: "font-cursive text-[#570a2c] text-4xl sm:text-6xl md:text-7xl italic font-normal block sm:inline", children: "done well." })] }) }), v.jsx("p", { className: "text-white/90 text-sm sm:text-base font-normal max-w-lg mb-7 lowercase tracking-[-0.015em] leading-relaxed", children: "sculptural personal wellness developed with thoughtful intention. dewy, discreet, and made to nourish your daily ritual." }), v.jsxs("div", { className: "flex flex-wrap items-center gap-3", children: [v.jsx("button", { onClick: n, className: "btn-rhode bg-white text-[#1a030d] hover:bg-[#f1f0ed] shadow-sm text-xs sm:text-sm font-medium", children: "explore our philosophy" })] })] })] }) }) } function YO({ onShopClick: n, onQuizClick: e }) { const { playClickFeedback: t } = Pn(), i = ["body-safe medical silicone", "whisper quiet <28db", "100% waterproof ipx7", "unbranded discreet shipping", "rechargeable magnetic usb", "2-year complete warranty", "dermatologist & ob-gyn approved", "one of everything really good"]; return v.jsxs("section", { id: "brand-intro", className: "py-16 sm:py-24 bg-[#faf9f7] dark:bg-[#141413] select-none transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: [v.jsxs("div", { className: "mx-auto max-w-4xl px-4 sm:px-6 text-center flex flex-col items-center", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60 mb-6", children: "our philosophy" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl md:text-6xl lowercase tracking-[-0.04em] text-[#1a030d] dark:text-white mb-5 leading-[1.1]", children: v.jsxs(v.Fragment, { children: ["one of everything ", v.jsx("span", { className: "font-cursive text-[#570a2c] dark:text-[#d68aab] text-4xl sm:text-6xl md:text-7xl italic font-normal", children: "really good." })] }) }), v.jsx("p", { className: "max-w-xl mx-auto text-sm sm:text-base text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed mb-8", children: "a small, intentional collection of curated wellness essentials. designed to feel intuitive in your hand, look effortless on your nightstand, and deliver deep restorative pleasure." }), v.jsxs("div", { className: "flex flex-wrap items-center justify-center gap-3 mb-16", children: [v.jsx("button", { onClick: () => { t(), e() }, className: "btn-rhode btn-rhode-dark text-xs sm:text-sm py-2.5 px-8", children: "find your match quiz" })] })] }), v.jsx("div", { className: "border-t border-[#ebe9e6] dark:border-[#2d2c29] pt-6 pb-2 overflow-hidden bg-[#f1f0ed] dark:bg-[#1a1918]", children: v.jsx("div", { className: "rhode-marquee-container", children: v.jsx("div", { className: "rhode-marquee-track", children: i.concat(i).map((r, s) => v.jsxs("div", { className: "flex items-center gap-3 text-xs sm:text-[13px] font-medium text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("span", { children: r }), v.jsx("span", { className: "inline-block w-1.5 h-1.5 rounded-full bg-[#6b4a58]/30" })] }, s)) }) }) })] }) } function ZO() { const n = [{ outlet: "VOGUE", quote: "transforming personal wellness into sculptural objects you proudly keep on your nightstand." }, { outlet: "ELLE", quote: "the most aesthetic, whisper-quiet wellness essentials we have experienced." }, { outlet: "HARPER’S BAZAAR", quote: "serene, tactile, and wonderfully discreet. everyday luxury done right." }, { outlet: "GQ", quote: "mastering acoustic resonance and medical-grade tactile craftsmanship." }, { outlet: "VANITY FAIR", quote: "a breath of fresh air in intimate care — zero awkwardness, pure intention." }], [e, t] = G.useState(0); return v.jsx("section", { className: "py-12 sm:py-16 bg-[#f1f0ed] dark:bg-[#1f1e1c] border-y border-[#ebe9e6] dark:border-[#2d2c29] select-none transition-colors", children: v.jsxs("div", { className: "mx-auto max-w-4xl px-4 sm:px-6 text-center", children: [v.jsx("div", { className: "min-h-[90px] sm:min-h-[100px] flex items-center justify-center", children: v.jsxs("blockquote", { className: "font-serif italic text-lg sm:text-2xl text-[#1a030d] dark:text-white leading-relaxed max-w-2xl mx-auto lowercase", children: ["“", n[e].quote, "”"] }) }), v.jsx("div", { className: "mt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-12", children: n.map((i, r) => v.jsxs("button", { onClick: () => t(r), className: `text-xs sm:text-sm tracking-[0.18em] font-semibold transition-all py-1 relative ${e === r ? "text-[#1a030d] dark:text-white" : "text-[#8b8782] hover:text-[#6b4a58] dark:hover:text-white"}`, children: [i.outlet, e === r && v.jsx("span", { className: "absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-[1.5px] bg-[#6b4a58] dark:bg-white rounded-full" })] }, i.outlet)) })] }) }) } function sd() { return sd = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var i in t) ({}).hasOwnProperty.call(t, i) && (n[i] = t[i]) } return n }, sd.apply(null, arguments) } var KO = Object.defineProperty, JO = (n, e, t) => e in n ? KO(n, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : n[e] = t, QO = (n, e, t) => (JO(n, e + "", t), t); class $O { constructor() { QO(this, "_listeners") } addEventListener(e, t) { this._listeners === void 0 && (this._listeners = {}); const i = this._listeners; i[e] === void 0 && (i[e] = []), i[e].indexOf(t) === -1 && i[e].push(t) } hasEventListener(e, t) { if (this._listeners === void 0) return !1; const i = this._listeners; return i[e] !== void 0 && i[e].indexOf(t) !== -1 } removeEventListener(e, t) { if (this._listeners === void 0) return; const r = this._listeners[e]; if (r !== void 0) { const s = r.indexOf(t); s !== -1 && r.splice(s, 1) } } dispatchEvent(e) { if (this._listeners === void 0) return; const i = this._listeners[e.type]; if (i !== void 0) { e.target = this; const r = i.slice(0); for (let s = 0, a = r.length; s < a; s++)r[s].call(this, e); e.target = null } } } var eF = Object.defineProperty, tF = (n, e, t) => e in n ? eF(n, e, { enumerable: !0, configurable: !0, writable: !0, value: t }) : n[e] = t, et = (n, e, t) => (tF(n, typeof e != "symbol" ? e + "" : e, t), t); const Pf = new Eo, ib = new ds, nF = Math.cos(70 * (Math.PI / 180)), rb = (n, e) => (n % e + e) % e; let iF = class extends $O { constructor(e, t) { super(), et(this, "object"), et(this, "domElement"), et(this, "enabled", !0), et(this, "target", new z), et(this, "minDistance", 0), et(this, "maxDistance", 1 / 0), et(this, "minZoom", 0), et(this, "maxZoom", 1 / 0), et(this, "minPolarAngle", 0), et(this, "maxPolarAngle", Math.PI), et(this, "minAzimuthAngle", -1 / 0), et(this, "maxAzimuthAngle", 1 / 0), et(this, "enableDamping", !1), et(this, "dampingFactor", .05), et(this, "enableZoom", !0), et(this, "zoomSpeed", 1), et(this, "enableRotate", !0), et(this, "rotateSpeed", 1), et(this, "enablePan", !0), et(this, "panSpeed", 1), et(this, "screenSpacePanning", !0), et(this, "keyPanSpeed", 7), et(this, "zoomToCursor", !1), et(this, "autoRotate", !1), et(this, "autoRotateSpeed", 2), et(this, "reverseOrbit", !1), et(this, "reverseHorizontalOrbit", !1), et(this, "reverseVerticalOrbit", !1), et(this, "keys", { LEFT: "ArrowLeft", UP: "ArrowUp", RIGHT: "ArrowRight", BOTTOM: "ArrowDown" }), et(this, "mouseButtons", { LEFT: Ya.ROTATE, MIDDLE: Ya.DOLLY, RIGHT: Ya.PAN }), et(this, "touches", { ONE: Za.ROTATE, TWO: Za.DOLLY_PAN }), et(this, "target0"), et(this, "position0"), et(this, "zoom0"), et(this, "_domElementKeyEvents", null), et(this, "getPolarAngle"), et(this, "getAzimuthalAngle"), et(this, "setPolarAngle"), et(this, "setAzimuthalAngle"), et(this, "getDistance"), et(this, "getZoomScale"), et(this, "listenToKeyEvents"), et(this, "stopListenToKeyEvents"), et(this, "saveState"), et(this, "reset"), et(this, "update"), et(this, "connect"), et(this, "dispose"), et(this, "dollyIn"), et(this, "dollyOut"), et(this, "getScale"), et(this, "setScale"), this.object = e, this.domElement = t, this.target0 = this.target.clone(), this.position0 = this.object.position.clone(), this.zoom0 = this.object.zoom, this.getPolarAngle = () => h.phi, this.getAzimuthalAngle = () => h.theta, this.setPolarAngle = W => { let fe = rb(W, 2 * Math.PI), H = h.phi; H < 0 && (H += 2 * Math.PI), fe < 0 && (fe += 2 * Math.PI); let le = Math.abs(fe - H); 2 * Math.PI - le < le && (fe < H ? fe += 2 * Math.PI : H += 2 * Math.PI), f.phi = fe - H, i.update() }, this.setAzimuthalAngle = W => { let fe = rb(W, 2 * Math.PI), H = h.theta; H < 0 && (H += 2 * Math.PI), fe < 0 && (fe += 2 * Math.PI); let le = Math.abs(fe - H); 2 * Math.PI - le < le && (fe < H ? fe += 2 * Math.PI : H += 2 * Math.PI), f.theta = fe - H, i.update() }, this.getDistance = () => i.object.position.distanceTo(i.target), this.listenToKeyEvents = W => { W.addEventListener("keydown", at), this._domElementKeyEvents = W }, this.stopListenToKeyEvents = () => { this._domElementKeyEvents.removeEventListener("keydown", at), this._domElementKeyEvents = null }, this.saveState = () => { i.target0.copy(i.target), i.position0.copy(i.object.position), i.zoom0 = i.object.zoom }, this.reset = () => { i.target.copy(i.target0), i.object.position.copy(i.position0), i.object.zoom = i.zoom0, i.object.updateProjectionMatrix(), i.dispatchEvent(r), i.update(), u = o.NONE }, this.update = (() => { const W = new z, fe = new z(0, 1, 0), H = new ei().setFromUnitVectors(e.up, fe), le = H.clone().invert(), ce = new z, Re = new ei, Ie = 2 * Math.PI; return function () { const Dt = i.object.position; H.setFromUnitVectors(e.up, fe), le.copy(H).invert(), W.copy(Dt).sub(i.target), W.applyQuaternion(H), h.setFromVector3(W), i.autoRotate && u === o.NONE && $(Y()), i.enableDamping ? (h.theta += f.theta * i.dampingFactor, h.phi += f.phi * i.dampingFactor) : (h.theta += f.theta, h.phi += f.phi); let Ct = i.minAzimuthAngle, jt = i.maxAzimuthAngle; isFinite(Ct) && isFinite(jt) && (Ct < -Math.PI ? Ct += Ie : Ct > Math.PI && (Ct -= Ie), jt < -Math.PI ? jt += Ie : jt > Math.PI && (jt -= Ie), Ct <= jt ? h.theta = Math.max(Ct, Math.min(jt, h.theta)) : h.theta = h.theta > (Ct + jt) / 2 ? Math.max(Ct, h.theta) : Math.min(jt, h.theta)), h.phi = Math.max(i.minPolarAngle, Math.min(i.maxPolarAngle, h.phi)), h.makeSafe(), i.enableDamping === !0 ? i.target.addScaledVector(x, i.dampingFactor) : i.target.add(x), i.zoomToCursor && P || i.object.isOrthographicCamera ? h.radius = De(h.radius) : h.radius = De(h.radius * p), W.setFromSpherical(h), W.applyQuaternion(le), Dt.copy(i.target).add(W), i.object.matrixAutoUpdate || i.object.updateMatrix(), i.object.lookAt(i.target), i.enableDamping === !0 ? (f.theta *= 1 - i.dampingFactor, f.phi *= 1 - i.dampingFactor, x.multiplyScalar(1 - i.dampingFactor)) : (f.set(0, 0, 0), x.set(0, 0, 0)); let Mt = !1; if (i.zoomToCursor && P) { let Mn = null; if (i.object instanceof pn && i.object.isPerspectiveCamera) { const Yt = W.length(); Mn = De(Yt * p); const Kr = Yt - Mn; i.object.position.addScaledVector(N, Kr), i.object.updateMatrixWorld() } else if (i.object.isOrthographicCamera) { const Yt = new z(L.x, L.y, 0); Yt.unproject(i.object), i.object.zoom = Math.max(i.minZoom, Math.min(i.maxZoom, i.object.zoom / p)), i.object.updateProjectionMatrix(), Mt = !0; const Kr = new z(L.x, L.y, 0); Kr.unproject(i.object), i.object.position.sub(Kr).add(Yt), i.object.updateMatrixWorld(), Mn = W.length() } else console.warn("WARNING: OrbitControls.js encountered an unknown camera type - zoom to cursor disabled."), i.zoomToCursor = !1; Mn !== null && (i.screenSpacePanning ? i.target.set(0, 0, -1).transformDirection(i.object.matrix).multiplyScalar(Mn).add(i.object.position) : (Pf.origin.copy(i.object.position), Pf.direction.set(0, 0, -1).transformDirection(i.object.matrix), Math.abs(i.object.up.dot(Pf.direction)) < nF ? e.lookAt(i.target) : (ib.setFromNormalAndCoplanarPoint(i.object.up, i.target), Pf.intersectPlane(ib, i.target)))) } else i.object instanceof da && i.object.isOrthographicCamera && (Mt = p !== 1, Mt && (i.object.zoom = Math.max(i.minZoom, Math.min(i.maxZoom, i.object.zoom / p)), i.object.updateProjectionMatrix())); return p = 1, P = !1, Mt || ce.distanceToSquared(i.object.position) > d || 8 * (1 - Re.dot(i.object.quaternion)) > d ? (i.dispatchEvent(r), ce.copy(i.object.position), Re.copy(i.object.quaternion), Mt = !1, !0) : !1 } })(), this.connect = W => { i.domElement = W, i.domElement.style.touchAction = "none", i.domElement.addEventListener("contextmenu", xt), i.domElement.addEventListener("pointerdown", me), i.domElement.addEventListener("pointercancel", xe), i.domElement.addEventListener("wheel", Ne) }, this.dispose = () => { var W, fe, H, le, ce, Re; i.domElement && (i.domElement.style.touchAction = "auto"), (W = i.domElement) == null || W.removeEventListener("contextmenu", xt), (fe = i.domElement) == null || fe.removeEventListener("pointerdown", me), (H = i.domElement) == null || H.removeEventListener("pointercancel", xe), (le = i.domElement) == null || le.removeEventListener("wheel", Ne), (ce = i.domElement) == null || ce.ownerDocument.removeEventListener("pointermove", Me), (Re = i.domElement) == null || Re.ownerDocument.removeEventListener("pointerup", xe), i._domElementKeyEvents !== null && i._domElementKeyEvents.removeEventListener("keydown", at) }; const i = this, r = { type: "change" }, s = { type: "start" }, a = { type: "end" }, o = { NONE: -1, ROTATE: 0, DOLLY: 1, PAN: 2, TOUCH_ROTATE: 3, TOUCH_PAN: 4, TOUCH_DOLLY_PAN: 5, TOUCH_DOLLY_ROTATE: 6 }; let u = o.NONE; const d = 1e-6, h = new Pv, f = new Pv; let p = 1; const x = new z, y = new pe, b = new pe, S = new pe, g = new pe, w = new pe, M = new pe, T = new pe, k = new pe, R = new pe, N = new z, L = new pe; let P = !1; const A = [], O = {}; function Y() { return 2 * Math.PI / 60 / 60 * i.autoRotateSpeed } function V() { return Math.pow(.95, i.zoomSpeed) } function $(W) { i.reverseOrbit || i.reverseHorizontalOrbit ? f.theta += W : f.theta -= W } function se(W) { i.reverseOrbit || i.reverseVerticalOrbit ? f.phi += W : f.phi -= W } const he = (() => { const W = new z; return function (H, le) { W.setFromMatrixColumn(le, 0), W.multiplyScalar(-H), x.add(W) } })(), ve = (() => { const W = new z; return function (H, le) { i.screenSpacePanning === !0 ? W.setFromMatrixColumn(le, 1) : (W.setFromMatrixColumn(le, 0), W.crossVectors(i.object.up, W)), W.multiplyScalar(H), x.add(W) } })(), U = (() => { const W = new z; return function (H, le) { const ce = i.domElement; if (ce && i.object instanceof pn && i.object.isPerspectiveCamera) { const Re = i.object.position; W.copy(Re).sub(i.target); let Ie = W.length(); Ie *= Math.tan(i.object.fov / 2 * Math.PI / 180), he(2 * H * Ie / ce.clientHeight, i.object.matrix), ve(2 * le * Ie / ce.clientHeight, i.object.matrix) } else ce && i.object instanceof da && i.object.isOrthographicCamera ? (he(H * (i.object.right - i.object.left) / i.object.zoom / ce.clientWidth, i.object.matrix), ve(le * (i.object.top - i.object.bottom) / i.object.zoom / ce.clientHeight, i.object.matrix)) : (console.warn("WARNING: OrbitControls.js encountered an unknown camera type - pan disabled."), i.enablePan = !1) } })(); function X(W) { i.object instanceof pn && i.object.isPerspectiveCamera || i.object instanceof da && i.object.isOrthographicCamera ? p = W : (console.warn("WARNING: OrbitControls.js encountered an unknown camera type - dolly/zoom disabled."), i.enableZoom = !1) } function j(W) { X(p / W) } function Q(W) { X(p * W) } function Se(W) { if (!i.zoomToCursor || !i.domElement) return; P = !0; const fe = i.domElement.getBoundingClientRect(), H = W.clientX - fe.left, le = W.clientY - fe.top, ce = fe.width, Re = fe.height; L.x = H / ce * 2 - 1, L.y = -(le / Re) * 2 + 1, N.set(L.x, L.y, 1).unproject(i.object).sub(i.object.position).normalize() } function De(W) { return Math.max(i.minDistance, Math.min(i.maxDistance, W)) } function ee(W) { y.set(W.clientX, W.clientY) } function _e(W) { Se(W), T.set(W.clientX, W.clientY) } function Ae(W) { g.set(W.clientX, W.clientY) } function we(W) { b.set(W.clientX, W.clientY), S.subVectors(b, y).multiplyScalar(i.rotateSpeed); const fe = i.domElement; fe && ($(2 * Math.PI * S.x / fe.clientHeight), se(2 * Math.PI * S.y / fe.clientHeight)), y.copy(b), i.update() } function ot(W) { k.set(W.clientX, W.clientY), R.subVectors(k, T), R.y > 0 ? j(V()) : R.y < 0 && Q(V()), T.copy(k), i.update() } function ht(W) { w.set(W.clientX, W.clientY), M.subVectors(w, g).multiplyScalar(i.panSpeed), U(M.x, M.y), g.copy(w), i.update() } function K(W) { Se(W), W.deltaY < 0 ? Q(V()) : W.deltaY > 0 && j(V()), i.update() } function st(W) { let fe = !1; switch (W.code) { case i.keys.UP: U(0, i.keyPanSpeed), fe = !0; break; case i.keys.BOTTOM: U(0, -i.keyPanSpeed), fe = !0; break; case i.keys.LEFT: U(i.keyPanSpeed, 0), fe = !0; break; case i.keys.RIGHT: U(-i.keyPanSpeed, 0), fe = !0; break }fe && (W.preventDefault(), i.update()) } function de() { if (A.length == 1) y.set(A[0].pageX, A[0].pageY); else { const W = .5 * (A[0].pageX + A[1].pageX), fe = .5 * (A[0].pageY + A[1].pageY); y.set(W, fe) } } function ye() { if (A.length == 1) g.set(A[0].pageX, A[0].pageY); else { const W = .5 * (A[0].pageX + A[1].pageX), fe = .5 * (A[0].pageY + A[1].pageY); g.set(W, fe) } } function ge() { const W = A[0].pageX - A[1].pageX, fe = A[0].pageY - A[1].pageY, H = Math.sqrt(W * W + fe * fe); T.set(0, H) } function Pe() { i.enableZoom && ge(), i.enablePan && ye() } function be() { i.enableZoom && ge(), i.enableRotate && de() } function Be(W) { if (A.length == 1) b.set(W.pageX, W.pageY); else { const H = vt(W), le = .5 * (W.pageX + H.x), ce = .5 * (W.pageY + H.y); b.set(le, ce) } S.subVectors(b, y).multiplyScalar(i.rotateSpeed); const fe = i.domElement; fe && ($(2 * Math.PI * S.x / fe.clientHeight), se(2 * Math.PI * S.y / fe.clientHeight)), y.copy(b) } function Ke(W) { if (A.length == 1) w.set(W.pageX, W.pageY); else { const fe = vt(W), H = .5 * (W.pageX + fe.x), le = .5 * (W.pageY + fe.y); w.set(H, le) } M.subVectors(w, g).multiplyScalar(i.panSpeed), U(M.x, M.y), g.copy(w) } function B(W) { const fe = vt(W), H = W.pageX - fe.x, le = W.pageY - fe.y, ce = Math.sqrt(H * H + le * le); k.set(0, ce), R.set(0, Math.pow(k.y / T.y, i.zoomSpeed)), j(R.y), T.copy(k) } function I(W) { i.enableZoom && B(W), i.enablePan && Ke(W) } function te(W) { i.enableZoom && B(W), i.enableRotate && Be(W) } function me(W) { var fe, H; i.enabled !== !1 && (A.length === 0 && ((fe = i.domElement) == null || fe.ownerDocument.addEventListener("pointermove", Me), (H = i.domElement) == null || H.ownerDocument.addEventListener("pointerup", xe)), Qe(W), W.pointerType === "touch" ? Ce(W) : qe(W)) } function Me(W) { i.enabled !== !1 && (W.pointerType === "touch" ? Xe(W) : ke(W)) } function xe(W) { var fe, H, le; je(W), A.length === 0 && ((fe = i.domElement) == null || fe.releasePointerCapture(W.pointerId), (H = i.domElement) == null || H.ownerDocument.removeEventListener("pointermove", Me), (le = i.domElement) == null || le.ownerDocument.removeEventListener("pointerup", xe)), i.dispatchEvent(a), u = o.NONE } function qe(W) { let fe; switch (W.button) { case 0: fe = i.mouseButtons.LEFT; break; case 1: fe = i.mouseButtons.MIDDLE; break; case 2: fe = i.mouseButtons.RIGHT; break; default: fe = -1 }switch (fe) { case Ya.DOLLY: if (i.enableZoom === !1) return; _e(W), u = o.DOLLY; break; case Ya.ROTATE: if (W.ctrlKey || W.metaKey || W.shiftKey) { if (i.enablePan === !1) return; Ae(W), u = o.PAN } else { if (i.enableRotate === !1) return; ee(W), u = o.ROTATE } break; case Ya.PAN: if (W.ctrlKey || W.metaKey || W.shiftKey) { if (i.enableRotate === !1) return; ee(W), u = o.ROTATE } else { if (i.enablePan === !1) return; Ae(W), u = o.PAN } break; default: u = o.NONE }u !== o.NONE && i.dispatchEvent(s) } function ke(W) { if (i.enabled !== !1) switch (u) { case o.ROTATE: if (i.enableRotate === !1) return; we(W); break; case o.DOLLY: if (i.enableZoom === !1) return; ot(W); break; case o.PAN: if (i.enablePan === !1) return; ht(W); break } } function Ne(W) { i.enabled === !1 || i.enableZoom === !1 || u !== o.NONE && u !== o.ROTATE || (W.preventDefault(), i.dispatchEvent(s), K(W), i.dispatchEvent(a)) } function at(W) { i.enabled === !1 || i.enablePan === !1 || st(W) } function Ce(W) { switch (lt(W), A.length) { case 1: switch (i.touches.ONE) { case Za.ROTATE: if (i.enableRotate === !1) return; de(), u = o.TOUCH_ROTATE; break; case Za.PAN: if (i.enablePan === !1) return; ye(), u = o.TOUCH_PAN; break; default: u = o.NONE }break; case 2: switch (i.touches.TWO) { case Za.DOLLY_PAN: if (i.enableZoom === !1 && i.enablePan === !1) return; Pe(), u = o.TOUCH_DOLLY_PAN; break; case Za.DOLLY_ROTATE: if (i.enableZoom === !1 && i.enableRotate === !1) return; be(), u = o.TOUCH_DOLLY_ROTATE; break; default: u = o.NONE }break; default: u = o.NONE }u !== o.NONE && i.dispatchEvent(s) } function Xe(W) { switch (lt(W), u) { case o.TOUCH_ROTATE: if (i.enableRotate === !1) return; Be(W), i.update(); break; case o.TOUCH_PAN: if (i.enablePan === !1) return; Ke(W), i.update(); break; case o.TOUCH_DOLLY_PAN: if (i.enableZoom === !1 && i.enablePan === !1) return; I(W), i.update(); break; case o.TOUCH_DOLLY_ROTATE: if (i.enableZoom === !1 && i.enableRotate === !1) return; te(W), i.update(); break; default: u = o.NONE } } function xt(W) { i.enabled !== !1 && W.preventDefault() } function Qe(W) { A.push(W) } function je(W) { delete O[W.pointerId]; for (let fe = 0; fe < A.length; fe++)if (A[fe].pointerId == W.pointerId) { A.splice(fe, 1); return } } function lt(W) { let fe = O[W.pointerId]; fe === void 0 && (fe = new pe, O[W.pointerId] = fe), fe.set(W.pageX, W.pageY) } function vt(W) { const fe = W.pointerId === A[0].pointerId ? A[1] : A[0]; return O[fe.pointerId] } this.dollyIn = (W = V()) => { Q(W), i.update() }, this.dollyOut = (W = V()) => { j(W), i.update() }, this.getScale = () => p, this.setScale = W => { X(W), i.update() }, this.getZoomScale = () => V(), t !== void 0 && this.connect(t), this.update() } }; const rF = {
   uniforms: { tDiffuse: { value: null }, h: { value: 1 / 512 } }, vertexShader: `
       varying vec2 vUv;
 
@@ -4258,7 +4258,7 @@ No matching component was found for:
           `), Q.fragmentShader = Q.fragmentShader.replace("vec4( vec3( 1.0 - fragCoordZ ), opacity );", "vec4( ucolor * fragCoordZ * 2.0, ( 1.0 - fragCoordZ ) * 1.0 );")
         }; const X = new Gi(rF), j = new Gi(sF); return j.depthTest = X.depthTest = !1, [$, he, U, ve, X, j, se]
       }, [u, i, r, n, h]), A = $ => { R.visible = !0, R.material = N, N.uniforms.tDiffuse.value = M.texture, N.uniforms.h.value = $ * 1 / 256, g.setRenderTarget(P), g.render(R, w.current), R.material = L, L.uniforms.tDiffuse.value = P.texture, L.uniforms.v.value = $ * 1 / 256, g.setRenderTarget(M), g.render(R, w.current), R.visible = !1 }; let O = 0, Y, V; return dc(() => { w.current && (e === 1 / 0 || O < e) && (O++, Y = S.background, V = S.overrideMaterial, b.current.visible = !1, S.background = null, S.overrideMaterial = k, g.setRenderTarget(M), g.render(S, w.current), A(s), d && A(s * .4), g.setRenderTarget(null), b.current.visible = !0, S.overrideMaterial = V, S.background = Y) }), G.useImperativeHandle(y, () => b.current, []), G.createElement("group", sd({ "rotation-x": Math.PI / 2 }, x, { ref: b }), G.createElement("mesh", { renderOrder: p, geometry: T, scale: [1, -1, 1], rotation: [-Math.PI / 2, 0, 0] }, G.createElement("meshBasicMaterial", { transparent: !0, map: M.texture, opacity: t, depthWrite: f })), G.createElement("orthographicCamera", { ref: w, args: [-i / 2, i / 2, r / 2, -r / 2, a, o] }))
-    }); function oF({ product: n, onSelect: e }) { const { addToCart: t, formatPrice: i, openProductDetail: r, setIsCartOpen: s } = xi(), { playClickFeedback: a } = Pn(), [o, u] = G.useState(n.colorways ? n.colorways[0].name : "Default"), [d, h] = G.useState(!1), f = p => { p.stopPropagation(), a(), t(n, o, 1), h(!0), setTimeout(() => { h(!1), s(!0) }, 400) }; return v.jsxs("div", { onClick: () => { a(), r(n) }, className: "group cursor-pointer rounded-2xl sm:rounded-3xl bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#ebe9e6] dark:border-[#2d2c29] p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-md hover:border-[#dddedc] select-none", children: [v.jsxs("div", { className: "relative aspect-[4/5] sm:aspect-square overflow-hidden rounded-xl sm:rounded-2xl bg-[#eae7e1] dark:bg-[#282724] mb-4 flex items-center justify-center", children: [v.jsx("img", { src: n.image, alt: n.name, loading: "lazy", className: "size-full object-cover object-center transition-transform duration-700 group-hover:scale-105" }), n.badge && v.jsx("span", { className: "absolute top-3 left-3 rounded-full bg-[#faf9f7]/90 dark:bg-[#141413]/90 backdrop-blur-md px-3 py-1 text-[10px] font-medium lowercase tracking-tight text-[#67645e] dark:text-[#a39f9a] border border-[#dddedc]/60", children: n.badge })] }), v.jsxs("div", { className: "flex-1 flex flex-col justify-between", children: [v.jsxs("div", { children: [v.jsx("p", { className: "text-[11px] font-medium lowercase tracking-tight text-[#8b8782] mb-1", children: n.role || n.category }), v.jsx("h3", { className: "font-sans font-medium text-base sm:text-lg lowercase tracking-[-0.03em] text-[#1a1a1a] dark:text-white mb-1.5 leading-snug", children: n.name }), v.jsxs("div", { className: "flex items-center gap-1.5 mb-3", children: [v.jsx("div", { className: "flex items-center text-[#67645e] dark:text-[#a39f9a]", children: [...Array(5)].map((p, x) => v.jsx(Pp, { className: "size-3 fill-current" }, x)) }), v.jsxs("span", { className: "text-[11px] font-medium text-[#8b8782] tracking-tight", children: ["(", n.reviewCount || 300, ")"] })] }), n.colorways && n.colorways.length > 0 && v.jsxs("div", { className: "flex items-center gap-2 mb-4", onClick: p => p.stopPropagation(), children: [n.colorways.map(p => v.jsx("button", { onClick: () => { a(), u(p.name) }, className: `size-3.5 sm:size-4 rounded-full border transition-all ${o === p.name ? "scale-125 ring-1.5 ring-[#67645e] border-white shadow-sm" : "border-transparent opacity-75 hover:opacity-100"}`, style: { backgroundColor: p.hex }, title: p.name, "aria-label": p.name }, p.name)), v.jsx("span", { className: "text-[10px] text-[#8b8782] lowercase tracking-tight ml-1", children: o })] })] }), v.jsxs("div", { className: "pt-3 border-t border-[#e2e0dc]/70 dark:border-[#2d2c29] flex items-center justify-between gap-3", children: [v.jsx("span", { className: "font-sans font-medium text-sm sm:text-base text-[#1a1a1a] dark:text-white tracking-tight", children: i(n.priceINR) }), v.jsx("button", { onClick: f, className: "btn-rhode btn-rhode-dark text-xs py-1.5 px-4 flex items-center gap-1.5", "aria-label": `add ${n.name} to bag`, children: d ? v.jsxs(v.Fragment, { children: [v.jsx(Sd, { className: "size-3.5" }), v.jsx("span", { children: "added" })] }) : v.jsx(v.Fragment, { children: v.jsx("span", { children: "add to bag" }) }) })] })] })] }) } function hC({ type: n = "puff", color: e = "#f472b6", accentColor: t = "#fb7185", isVibrating: i = !1, vibrationIntensity: r = 1, showHotspots: s = !1, onHotspotClick: a = () => { }, ...o }) { const u = G.useRef(); G.useRef(); const d = G.useRef(); dc((p, x) => { if (u.current) if (i) { const y = 45 * r, b = .015 * r; u.current.position.x = Math.sin(p.clock.elapsedTime * y) * b, u.current.position.y = Math.cos(p.clock.elapsedTime * y * 1.3) * b, u.current.position.z = Math.sin(p.clock.elapsedTime * y * .7) * (b * .5) } else u.current.position.y = Math.sin(p.clock.elapsedTime * 1.2) * .04; if (d.current) { const y = 1 + Math.sin(p.clock.elapsedTime * (i ? 8 : 2)) * .05; d.current.scale.set(y, y, y) } }); const h = new Cp({ color: new Oe(e), roughness: .35, metalness: .05, clearcoat: .4, clearcoatRoughness: .25, transmission: .15, ior: 1.45, thickness: 1.2, sheen: .8, sheenColor: new Oe(t) }), f = new po({ color: new Oe(t || "#e2b170"), metalness: .85, roughness: .2 }); return new Cp({ color: new Oe("#ffffff"), roughness: .1, transmission: .9, transparent: !0, opacity: .6 }), v.jsxs("group", { ref: u, ...o, children: [n === "puff" && v.jsxs("group", { scale: 1.2, children: [v.jsx("mesh", { position: [0, .2, 0], material: h, castShadow: !0, receiveShadow: !0, children: v.jsx("sphereGeometry", { args: [.9, 64, 64] }) }), v.jsx("mesh", { position: [0, -.65, 0], material: f, children: v.jsx("cylinderGeometry", { args: [.7, .75, .25, 64] }) }), v.jsxs("mesh", { position: [0, -.8, 0], children: [v.jsx("cylinderGeometry", { args: [.4, .4, .08, 32] }), v.jsx("meshStandardMaterial", { color: "#333333", metalness: .9, roughness: .3 })] }), v.jsxs("mesh", { position: [0, -.5, 0], ref: d, children: [v.jsx("torusGeometry", { args: [.72, .02, 16, 64] }), v.jsx("meshBasicMaterial", { color: i ? "#f43f5e" : "#ffffff" })] })] }), n === "classic" && v.jsxs("group", { scale: 1.15, rotation: [.2, .4, 0], children: [v.jsx("mesh", { position: [0, 0, 0], material: h, castShadow: !0, receiveShadow: !0, children: v.jsx("capsuleGeometry", { args: [.55, 1.1, 32, 64] }) }), v.jsx("mesh", { position: [.42, .35, 0], rotation: [0, 0, -Math.PI / 3], material: h, children: v.jsx("torusGeometry", { args: [.26, .09, 24, 48] }) }), v.jsxs("mesh", { position: [.42, .35, 0], rotation: [0, 0, -Math.PI / 3], children: [v.jsx("sphereGeometry", { args: [.18, 32, 32] }), v.jsx("meshStandardMaterial", { color: "#2d121f", roughness: .6 })] }), v.jsx("mesh", { position: [-.45, 0, 0], rotation: [0, 0, Math.PI / 2], material: f, children: v.jsx("cylinderGeometry", { args: [.14, .14, .08, 32] }) }), v.jsx("mesh", { position: [0, -.9, 0], material: f, children: v.jsx("sphereGeometry", { args: [.35, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2] }) })] }), n === "rose" && v.jsxs("group", { scale: 1.1, children: [v.jsx("mesh", { position: [0, .2, 0], material: h, castShadow: !0, receiveShadow: !0, children: v.jsx("sphereGeometry", { args: [.75, 48, 48] }) }), [0, 60, 120, 180, 240, 300].map((p, x) => { const y = p * Math.PI / 180; return v.jsx("mesh", { position: [Math.sin(y) * .45, .1 + x % 2 * .1, Math.cos(y) * .45], rotation: [.3, y, .2], material: h, children: v.jsx("sphereGeometry", { args: [.45, 24, 24, 0, Math.PI] }) }, x) }), v.jsx("mesh", { position: [0, -.7, 0], material: h, children: v.jsx("cylinderGeometry", { args: [.35, .42, .9, 32] }) }), v.jsx("mesh", { position: [0, -.3, 0], material: f, children: v.jsx("torusGeometry", { args: [.38, .03, 16, 48] }) })] }), n === "sculpt" && v.jsxs("group", { scale: 1.05, rotation: [.1, -.3, .1], children: [v.jsx("mesh", { position: [0, .2, 0], material: h, castShadow: !0, receiveShadow: !0, children: v.jsx("torusKnotGeometry", { args: [.65, .22, 128, 32, 2, 3] }) }), v.jsx("mesh", { position: [0, 0, 0], material: f, children: v.jsx("cylinderGeometry", { args: [.12, .12, 1.6, 32] }) }), v.jsxs("mesh", { position: [0, .3, 0], ref: d, children: [v.jsx("sphereGeometry", { args: [.28, 32, 32] }), v.jsx("meshStandardMaterial", { color: i ? "#ff4400" : "#e11d48", emissive: i ? "#ff2200" : "#881337", emissiveIntensity: i ? 1.5 : .6, transparent: !0, opacity: .7 })] })] }), s && v.jsxs("group", { children: [v.jsx(Kx, { position: [.8, .5, 0], title: "IPX8 Waterproof", detail: "Sealed seamless silicone casing", onClick: () => a("Waterproof", "Seamless submersible unibody enclosure") }), v.jsx(Kx, { position: [-.8, .1, 0], title: "Tactile Silicone", detail: "Hypoallergenic velvet touch", onClick: () => a("Material", "Medical grade soft-touch silicone") }), v.jsx(Kx, { position: [0, -.9, .6], title: "Magnetic Dock", detail: "Rapid magnetic charging", onClick: () => a("Charging", "Magnetic contact quick charge") })] })] }) } function Kx({ position: n, title: e, detail: t, onClick: i }) { const [r, s] = gb.useState(!1); return v.jsxs("group", { position: n, onClick: i, children: [v.jsxs("mesh", { onPointerOver: () => s(!0), onPointerOut: () => s(!1), children: [v.jsx("sphereGeometry", { args: [.08, 16, 16] }), v.jsx("meshBasicMaterial", { color: r ? "#1a1a1a" : "#67645e" })] }), v.jsxs("mesh", { scale: r ? 1.5 : 1.2, children: [v.jsx("ringGeometry", { args: [.1, .13, 32] }), v.jsx("meshBasicMaterial", { color: "#67645e", side: Er, transparent: !0, opacity: .8 })] })] }) } function lF() { return null; } function cF() { return null; const { playClickFeedback: n } = Pn(), { addToCart: e, products: t, formatPrice: i } = xi(), [r, s] = G.useState(0), [a, o] = G.useState(!1), u = [{ stepNumber: "01", tag: "step 01 • calibrate", title: "unwind & warm up", subtitle: "gentle thermal calibration", description: "begin with low-frequency sonic resonance to relax surface muscle tension and signal the nervous system that it is time to slow down.", duration: "3 - 5 min", focus: "grounding & relaxation", image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80", specs: ["thermal gentle pulse", "sub-25db whisper hum", "lymphatic drainage rhythm"] }, { stepNumber: "02", tag: "step 02 • immerse", title: "sensory immersion", subtitle: "angel skin puff & whisper wand", description: "deep, rhythmic acoustic waves designed to resonate naturally without numbness. seamless transitions through 8 harmonic pulsation modes.", duration: "10 - 20 min", focus: "deep clitoral & sensory release", image: "https://images.unsplash.com/photo-1512290900672-1f49615a1376?auto=format&fit=crop&w=900&q=80", specs: ["body-safe velvet silicone", "dual harmonic motors", "custom resonance curve"] }, { stepNumber: "03", tag: "step 03 • restore", title: "restorative bliss", subtitle: "magnetic dock & calm recovery", description: "conclude with slow, tapering frequencies that leave your body in a serene, glowing post-climax euphoria. place back on its magnetic oat dock.", duration: "pure calm", focus: "sleep prep & restorative glow", image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80", specs: ["magnetic wireless charging", "easy antibacterial rinse", "countertop ready"] }], d = () => { n(); const f = t.find(p => p.id === 5) || t[0]; e(f, "oat", 1), o(!0), setTimeout(() => o(!1), 2200) }, h = u[r]; return v.jsx("section", { id: "the-routine", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-6xl", children: [v.jsxs("div", { className: "flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16", children: [v.jsxs("div", { className: "space-y-3", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#67645e] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60", children: "the ritual" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl lowercase tracking-[-0.04em] text-[#1a1a1a] dark:text-white leading-[1.1]", children: "the plezzy routine." }), v.jsx("p", { className: "text-sm sm:text-base text-[#67645e] dark:text-[#a39f9a] lowercase tracking-[-0.015em] max-w-lg", children: "three intentional steps to glazed relaxation. curated to be used together for the ultimate sensory reset." })] }), v.jsx("div", { children: v.jsx("button", { onClick: d, className: "btn-rhode btn-rhode-dark text-xs sm:text-sm py-3 px-7 shadow-sm flex items-center gap-2", children: a ? v.jsxs(v.Fragment, { children: [v.jsx(Sd, { className: "size-4" }), v.jsx("span", { children: "routine added to bag" })] }) : v.jsxs(v.Fragment, { children: [v.jsx("span", { children: "add the full routine" }), v.jsx("span", { className: "opacity-70", children: "• $149" })] }) }) })] }), v.jsx("div", { className: "grid grid-cols-3 gap-2 sm:gap-4 mb-8", children: u.map((f, p) => { const x = r === p; return v.jsxs("button", { onClick: () => { n(), s(p) }, className: `py-3.5 sm:py-4 px-3 sm:px-6 rounded-2xl text-left transition-all border ${x ? "bg-[#f1f0ed] dark:bg-[#1f1e1c] border-[#67645e]/30 shadow-sm" : "bg-white/70 dark:bg-[#181716]/60 border-[#ebe9e6] dark:border-[#2d2c29] hover:bg-[#f8f7f5]"}`, children: [v.jsxs("div", { className: "flex items-center justify-between mb-1.5", children: [v.jsxs("span", { className: `text-[11px] font-medium uppercase tracking-wider ${x ? "text-[#1a1a1a] dark:text-white" : "text-[#a39f9a]"}`, children: ["step ", f.stepNumber] }), v.jsx("span", { className: `text-[10px] hidden sm:inline-block px-2 py-0.5 rounded-full ${x ? "bg-[#1a1a1a] text-white dark:bg-white dark:text-[#1a1a1a]" : "bg-[#ebe9e6] text-[#67645e]"}`, children: f.duration })] }), v.jsx("div", { className: "font-sans text-xs sm:text-sm font-medium lowercase tracking-tight text-[#1a1a1a] dark:text-white truncate", children: f.title })] }, p) }) }), v.jsx("div", { className: "rounded-3xl bg-[#f1f0ed] dark:bg-[#1c1b19] border border-[#dddedc] dark:border-[#2d2c29] p-6 sm:p-10 md:p-12 overflow-hidden", children: v.jsxs("div", { className: "grid md:grid-cols-12 gap-8 lg:gap-12 items-center", children: [v.jsxs("div", { className: "md:col-span-6 relative aspect-square sm:aspect-[4/3] md:aspect-square rounded-2xl overflow-hidden bg-white/40 dark:bg-black/20 border border-[#dddedc]/80 shadow-inner", children: [v.jsx("img", { src: h.image, alt: h.title, className: "w-full h-full object-cover transition-transform duration-700 hover:scale-105" }), v.jsx("div", { className: "absolute top-4 left-4", children: v.jsx("span", { className: "inline-flex items-center px-3 py-1 rounded-full bg-white/90 dark:bg-black/70 backdrop-blur text-[11px] font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: h.tag }) })] }), v.jsxs("div", { className: "md:col-span-6 space-y-6", children: [v.jsxs("div", { className: "space-y-2", children: [v.jsx("span", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] font-medium lowercase tracking-wide", children: h.subtitle }), v.jsx("h3", { className: "font-sans font-medium text-2xl sm:text-4xl lowercase tracking-[-0.035em] text-[#1a1a1a] dark:text-white leading-tight", children: h.title })] }), v.jsx("p", { className: "text-sm sm:text-base text-[#67645e] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: h.description }), v.jsx("div", { className: "space-y-2.5 pt-2 border-t border-[#dddedc] dark:border-[#2d2c29]", children: h.specs.map((f, p) => v.jsxs("div", { className: "flex items-center gap-2.5 text-xs text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#67645e] shrink-0" }), v.jsx("span", { children: f })] }, p)) }), v.jsxs("div", { className: "pt-4 flex items-center gap-3", children: [v.jsx("button", { onClick: d, className: "btn-rhode btn-rhode-dark text-xs sm:text-sm py-2.5 px-6", children: "shop the routine" }), v.jsx("span", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: "includes puff, wand & charger" })] })] })] }) })] }) }) } function uF() { const n = [{ tag: "zero awkwardness", title: "100% plain packaging", description: "zero brand names or product references on the exterior box. looks identical to any standard parcel delivery." }, { tag: "discreet billing", title: "stealth bank billing", description: "your bank or card statement only shows a neutral merchant identifier (plz-wlns co). absolute privacy." }, { tag: "body safe", title: "medical grade velvet silicone", description: "ultra-hygienic, hypoallergenic, phthalate-free silky touch silicone engineered for supreme skin comfort." }, { tag: "ultra quiet", title: "whisper silent <28db", description: "sound-dampened acoustic chamber insulates the motor, keeping vibration sound softer than ambient room whispers." }, { tag: "guaranteed", title: "2-year replacement warranty", description: "every plezzy essential is backed by our direct 2-year warranty with seamless, question-free support." }, { tag: "seamless unibody", title: "magnetic waterproof ipx7", description: "fully submersible magnetic sealed unibody for effortless cleaning under warm water and quick inductive charging." }]; return v.jsx("section", { id: "the-standard", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-6xl", children: [v.jsxs("div", { className: "text-center max-w-xl mx-auto space-y-3 mb-12 sm:mb-16", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#67645e] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60", children: "the plezzy standard" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl lowercase tracking-[-0.04em] text-[#1a1a1a] dark:text-white leading-[1.1]", children: "thoughtfully made for modern living." }), v.jsx("p", { className: "text-sm sm:text-base text-[#67645e] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: "from tactile touch to discreet doorstep delivery, every single detail is built around your comfort and privacy." })] }), v.jsx("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6", children: n.map((e, t) => v.jsx("div", { className: "rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] p-6 sm:p-7 flex flex-col justify-between hover:border-[#67645e]/40 transition-colors", children: v.jsxs("div", { children: [v.jsxs("div", { className: "flex items-center justify-between mb-4", children: [v.jsx("span", { className: "text-[11px] font-medium lowercase tracking-tight px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-black/40 text-[#67645e] dark:text-[#a39f9a] border border-[#dddedc]/80", children: e.tag }), v.jsxs("span", { className: "text-xs text-[#a39f9a] font-mono", children: ["0", t + 1] })] }), v.jsx("h3", { className: "font-sans font-medium text-base sm:text-lg text-[#1a1a1a] dark:text-white lowercase tracking-[-0.025em] mb-2", children: e.title }), v.jsx("p", { className: "text-xs sm:text-[13px] text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: e.description })] }) }, t)) })] }) }) } function dF({ onShopClick: n }) { const { playClickFeedback: e } = Pn(), t = [{ title: "playful discretion", desc: "sculpted after cosmetic puffs and decorative stones. absolute privacy without sacrificing aesthetic delight." }, { title: "100% plain unbranded shipping", desc: "shipped in a completely unmarked eco-kraft box with a neutral billing descriptor. your secret is always safe." }, { title: "body-safe velvet silicone", desc: "certified medical-grade liquid silicone. warm to the touch, non-porous, hypoallergenic, and effortless to sanitize." }]; return v.jsx("section", { id: "story-section", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsx("div", { className: "mx-auto max-w-6xl", children: v.jsx("div", { className: "rounded-3xl bg-[#f1f0ed] dark:bg-[#1a1918] border border-[#dddedc] dark:border-[#2d2c29] p-6 sm:p-12 md:p-16 overflow-hidden", children: v.jsxs("div", { className: "grid lg:grid-cols-12 gap-10 lg:gap-14 items-center", children: [v.jsxs("div", { className: "lg:col-span-6 relative aspect-square sm:aspect-[4/3] lg:aspect-square rounded-2xl overflow-hidden bg-white/50 dark:bg-black/30 border border-[#dddedc]/70 shadow-inner", children: [v.jsx("img", { src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80", alt: "plezzy tactile lifestyle on nightstand", className: "w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105" }), v.jsx("div", { className: "absolute top-4 left-4", children: v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-white/90 dark:bg-black/80 backdrop-blur text-[11px] font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: "everyday essentials, done well" }) })] }), v.jsxs("div", { className: "lg:col-span-6 space-y-6", children: [v.jsx("span", { className: "inline-flex items-center px-3 py-0.5 rounded-full bg-[#faf9f7] dark:bg-[#252422] text-[#67645e] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]", children: "our story" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-4xl lg:text-5xl lowercase tracking-[-0.04em] text-[#1a1a1a] dark:text-white leading-[1.15]", children: "a little secret hiding in plain sight." }), v.jsx("p", { className: "text-sm sm:text-base text-[#67645e] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: "we believe personal pleasure should feel as natural and design-forward as your favorite skincare routine. sculpted with soft, organic curves and finished in warm neutral tones, each plezzy piece rests comfortably on your bedside table or travels effortlessly in your carry-on." }), v.jsx("div", { className: "space-y-3.5 pt-2 border-t border-[#dddedc] dark:border-[#2d2c29]", children: t.map((i, r) => v.jsxs("div", { className: "flex items-start gap-3", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#67645e] shrink-0 mt-2" }), v.jsxs("div", { children: [v.jsx("h4", { className: "text-xs sm:text-sm font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: i.title }), v.jsx("p", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: i.desc })] })] }, r)) }), v.jsx("div", { className: "pt-3", children: v.jsx("button", { onClick: () => { e(), n() }, className: "btn-rhode btn-rhode-dark text-xs sm:text-sm py-2.5 px-7", children: "shop the collection" }) })] })] }) }) }) }) } function hF() { const [n, e] = G.useState(28), { playClickFeedback: t } = Pn(), i = [{ db: 10, label: "soft breathing", context: "nearly undetectable human breath", icon: "🍃" }, { db: 28, label: "plezzy whisper wand", context: "silicone-dampened whisper motor (inaudible behind closed door)", icon: "🫧", isPlezzy: !0 }, { db: 45, label: "quiet library room", context: "ambient murmur of book pages turning", icon: "📚" }, { db: 65, label: "smartphone vibration", context: "buzzing on a wooden bedside table", icon: "📱" }, { db: 85, label: "standard hair dryer", context: "loud everyday household appliance", icon: "💨" }]; return v.jsx("section", { id: "acoustics-section", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsx("div", { className: "mx-auto max-w-5xl", children: v.jsxs("div", { className: "rounded-3xl bg-[#f1f0ed] dark:bg-[#1a1918] border border-[#dddedc] dark:border-[#2d2c29] p-6 sm:p-12 md:p-14", children: [v.jsxs("div", { className: "max-w-xl mx-auto text-center space-y-3 mb-10 sm:mb-12", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-white/80 dark:bg-black/40 text-[#67645e] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/80", children: "acoustic isolation" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl lowercase tracking-[-0.04em] text-[#1a1a1a] dark:text-white leading-[1.1]", children: "quieter than a quiet room." }), v.jsx("p", { className: "text-sm sm:text-base text-[#67645e] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: "our multi-layer sound dampeners insulate the motor inside thick medical-grade silicone, ensuring sub-28db whisper performance even at peak resonance." })] }), v.jsx("div", { className: "space-y-3 max-w-2xl mx-auto", children: i.map(r => { const s = n === r.db, a = r.isPlezzy; return v.jsxs("div", { onClick: () => { t(), e(r.db) }, className: `cursor-pointer rounded-2xl p-4 transition-all border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${a ? "border-[#1a1a1a] dark:border-white bg-white dark:bg-[#252422] shadow-sm" : s ? "border-[#67645e]/40 bg-white/60 dark:bg-black/20" : "border-[#dddedc]/80 dark:border-[#2d2c29] bg-white/40 dark:bg-black/10 hover:bg-white/70"}`, children: [v.jsxs("div", { className: "flex items-center gap-3.5", children: [v.jsx("span", { className: "text-xl", children: r.icon }), v.jsxs("div", { children: [v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("h4", { className: "text-xs sm:text-sm font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: r.label }), a && v.jsx("span", { className: "px-2 py-0.5 rounded-full bg-[#1a1a1a] text-white dark:bg-white dark:text-[#1a1a1a] text-[10px] font-medium lowercase tracking-tight", children: "plezzy standard" })] }), v.jsx("p", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight mt-0.5", children: r.context })] })] }), v.jsxs("div", { className: "flex items-center gap-3 self-end sm:self-center", children: [v.jsx("div", { className: "w-24 sm:w-32 h-1.5 rounded-full bg-[#dddedc] dark:bg-[#333] overflow-hidden", children: v.jsx("div", { className: `h-full rounded-full transition-all duration-300 ${a ? "bg-[#1a1a1a] dark:bg-white" : "bg-[#67645e]/50"}`, style: { width: `${r.db / 90 * 100}%` } }) }), v.jsxs("span", { className: "text-xs font-mono font-medium w-12 text-right text-[#1a1a1a] dark:text-white", children: [r.db, " db"] })] })] }, r.db) }) })] }) }) }) } function fF({ isOpen: n }) { const e = G.useRef(), t = G.useRef(); dc((a, o) => { if (t.current) { const u = n ? -Math.PI / 1.4 : 0; t.current.rotation.x = jy.lerp(t.current.rotation.x, u, o * 4) } }); const i = new po({ color: "#d4b483", roughness: .9, metalness: .05 }), r = new po({ color: "#c29c66", roughness: .4, metalness: .1 }), s = new po({ color: "#f8fafc", roughness: .7 }); return v.jsxs("group", { ref: e, scale: 1.2, children: [v.jsx("mesh", { position: [0, -.4, 0], material: i, castShadow: !0, receiveShadow: !0, children: v.jsx("boxGeometry", { args: [2.2, 1, 1.6] }) }), v.jsxs("group", { position: [0, .1, -.8], ref: t, children: [v.jsx("mesh", { position: [0, 0, .8], material: i, children: v.jsx("boxGeometry", { args: [2.22, .08, 1.62] }) }), v.jsx("mesh", { position: [0, .05, .8], material: r, children: v.jsx("boxGeometry", { args: [2.24, .02, .35] }) })] }), v.jsx("mesh", { position: [0, .12, 0], rotation: [-Math.PI / 2, 0, 0], material: s, children: v.jsx("planeGeometry", { args: [1, .7] }) }), v.jsxs("mesh", { position: [-.2, .125, .15], rotation: [-Math.PI / 2, 0, 0], children: [v.jsx("planeGeometry", { args: [.5, .15] }), v.jsx("meshBasicMaterial", { color: "#334155" })] })] }) } function pF() { const { setActiveModal: e, openProductDetail: opd } = xi(); const { playClickFeedback: t } = Pn(); const [activePhoto, setActivePhoto] = G.useState("/assets/photoshoot-pouch-discrete.jpg"); const thumbs = [{ src: "/assets/photoshoot-pouch-discrete.jpg", label: "pouch carry" }, { src: "/assets/front_view.png", label: "sculptural front" }, { src: "/assets/angled_side_view.png", label: "ergonomic contour" }, { src: "/assets/base_controls.png", label: "magnetic dock" }]; return v.jsx("section", { id: "photoshoot-showcase", className: "py-20 sm:py-28 px-4 sm:px-8 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-6xl", children: [v.jsxs("div", { className: "text-center max-w-2xl mx-auto mb-14 space-y-3", children: [v.jsxs("span", { className: "inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#67645e] dark:text-[#a39f9a] text-xs font-medium lowercase tracking-tight border border-[#dddedc]/60", children: ["tactile photoshoot â€¢ ", v.jsx("span", { className: "font-cursive text-sm text-rose-500 font-semibold", children: "on the go" })] }), v.jsxs("h2", { className: "font-serif font-medium text-3xl sm:text-5xl lowercase tracking-tight text-[#1a1a1a] dark:text-white leading-[1.12]", children: ["compact & discreet, ", v.jsx("span", { className: "font-cursive text-[#5A0C1A] dark:text-[#ff7597] italic block sm:inline text-4xl sm:text-6xl", children: "for pleasure on the go." })] }), v.jsx("p", { className: "text-sm sm:text-base text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed max-w-lg mx-auto", children: "crafted for spontaneous intimacy and everyday carry. slips effortlessly into any handbag, cosmetic pouch, or nightstand with zero awkwardness." })] }), v.jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center", children: [v.jsxs("div", { className: "lg:col-span-7 relative aspect-square rounded-3xl overflow-hidden bg-[#e8e5df] dark:bg-[#201f1d] border border-[#ebe9e6] dark:border-[#2d2c29] shadow-lg group", children: [v.jsx("img", { src: activePhoto, alt: "plezzy discreet photoshoot", className: "size-full object-cover object-center transition-all duration-500 group-hover:scale-105" }), v.jsxs("div", { className: "absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs p-3.5 rounded-2xl bg-white/90 dark:bg-black/85 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-md flex items-center gap-3", children: [v.jsx("span", { className: "size-3 rounded-full bg-rose-500 animate-ping shrink-0" }), v.jsxs("div", { children: [v.jsx("div", { className: "text-xs font-semibold text-[#1a1a1a] dark:text-white lowercase", children: "handbag-ready silhouette" }), v.jsx("div", { className: "text-[11px] text-[#67645e] dark:text-[#a39f9a] lowercase", children: "inaudible whisper motor & stealth carry" })] })] })] }), v.jsxs("div", { className: "lg:col-span-5 space-y-6", children: [v.jsxs("div", { className: "space-y-4", children: [v.jsxs("div", { className: "p-4 rounded-2xl bg-[#f1f0ed]/80 dark:bg-[#1c1b19] border border-[#ebe9e6] dark:border-[#2d2c29] space-y-1 hover:border-rose-300/60 transition-colors", children: [v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("svg", { className: "size-3.5 text-rose-500", viewBox: "0 0 24 24", fill: "currentColor", children: v.jsx("path", { d: "M12 2l2.4 7.2h7.6l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3-6.2-4.5h7.6z" }) }), v.jsx("h4", { className: "font-medium text-xs sm:text-sm text-[#1a1a1a] dark:text-white lowercase", children: "whisper acoustic motor (<28 db)" })] }), v.jsx("p", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: "engineered with sound-dampening silicone barriers so you can unwind anywhere with complete peace of mind." })] }), v.jsxs("div", { className: "p-4 rounded-2xl bg-[#f1f0ed]/80 dark:bg-[#1c1b19] border border-[#ebe9e6] dark:border-[#2d2c29] space-y-1 hover:border-rose-300/60 transition-colors", children: [v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("svg", { className: "size-3.5 text-rose-500", viewBox: "0 0 24 24", fill: "currentColor", children: v.jsx("path", { d: "M12 2l2.4 7.2h7.6l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3-6.2-4.5h7.6z" }) }), v.jsx("h4", { className: "font-medium text-xs sm:text-sm text-[#1a1a1a] dark:text-white lowercase", children: "medical-grade liquid silicone" })] }), v.jsx("p", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: "ultra-hygienic, hypoallergenic, body-safe velvet touch that warms gently to body temperature." })] })] }), v.jsxs("div", { className: "pt-2", children: [v.jsx("span", { className: "text-[11px] font-medium text-[#8b8782] lowercase block mb-2", children: "interactive angle views:" }), v.jsx("div", { className: "grid grid-cols-4 gap-2", children: thumbs.map((thumb, idx) => v.jsx("button", { key: idx, onClick: () => { t(); setActivePhoto(thumb.src) }, className: `aspect-square rounded-xl overflow-hidden border-2 transition-all p-1 bg-white dark:bg-[#1c1b19] ${activePhoto === thumb.src ? "border-rose-500 scale-105 shadow-sm" : "border-[#ebe9e6] dark:border-[#2d2c29] opacity-70 hover:opacity-100"}`, title: thumb.label, children: v.jsx("img", { src: thumb.src, alt: thumb.label, className: "size-full object-contain" }) })) })] }), v.jsxs("div", { className: "pt-3 flex flex-wrap items-center gap-3", children: [v.jsx("button", { onClick: () => { t(); opd("std-1") }, className: "btn-rhode btn-rhode-dark text-xs sm:text-sm py-2.5 px-6 shadow-sm lowercase flex items-center gap-1.5", children: "explore standard collection" }), v.jsx("button", { onClick: () => { t(); opd("lux-1") }, className: "btn-rhode bg-white dark:bg-[#252422] border border-[#dddedc] dark:border-[#333] text-[#1a1a1a] dark:text-white text-xs sm:text-sm py-2.5 px-6 hover:bg-[#f1f0ed] transition-colors lowercase", children: "explore luxe collection" })] })] })] })] }) }); } function mF() { return null; const [n, e] = G.useState(!1), { playClickFeedback: t } = Pn(), i = () => { t(), e(r => !r) }; return v.jsx("section", { id: "packaging-section", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsx("div", { className: "mx-auto max-w-6xl", children: v.jsx("div", { className: "rounded-3xl bg-[#f1f0ed] dark:bg-[#1a1918] border border-[#dddedc] dark:border-[#2d2c29] p-6 sm:p-12 md:p-16 overflow-hidden", children: v.jsxs("div", { className: "grid lg:grid-cols-12 gap-10 lg:gap-14 items-center", children: [v.jsxs("div", { className: "lg:col-span-6 relative aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden bg-white/60 dark:bg-black/30 border border-[#dddedc] p-4 flex flex-col justify-between shadow-inner", children: [v.jsxs("div", { className: "flex items-center justify-between z-20", children: [v.jsx("span", { className: "px-3 py-1 rounded-full bg-white/90 dark:bg-black/80 backdrop-blur text-[11px] font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight border border-[#dddedc]/80", children: "3d box simulator • drag to rotate" }), v.jsx("button", { onClick: i, className: "btn-rhode btn-rhode-dark text-[11px] py-1.5 px-4", children: n ? "close carton lid" : "open & inspect" })] }), v.jsx("div", { className: "absolute inset-0 z-10", children: v.jsx(pF, { isOpen: n, onToggleOpen: i }) }), v.jsx("div", { className: "z-20 text-center text-[11px] text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: n ? "padded custom-molded interior with tamper-proof seal" : "100% plain eco-kraft exterior with zero branding" })] }), v.jsxs("div", { className: "lg:col-span-6 space-y-6", children: [v.jsx("span", { className: "inline-flex items-center px-3 py-0.5 rounded-full bg-[#faf9f7] dark:bg-[#252422] text-[#67645e] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]", children: "discreet shipping" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-4xl lg:text-5xl lowercase tracking-[-0.04em] text-[#1a1a1a] dark:text-white leading-[1.15]", children: "delivered in plain sight." }), v.jsx("p", { className: "text-sm sm:text-base text-[#67645e] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: "we understand that privacy is non-negotiable. every plezzy parcel arrives in a neutral brown kraft box with zero exterior branding, zero product mentions, and no indication of what is inside." }), v.jsxs("div", { className: "space-y-3.5 pt-2 border-t border-[#dddedc] dark:border-[#2d2c29]", children: [v.jsxs("div", { className: "flex items-start gap-3", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#67645e] shrink-0 mt-2" }), v.jsxs("div", { children: [v.jsx("h4", { className: "text-xs sm:text-sm font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: "zero brand markings" }), v.jsx("p", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: "the package looks identical to an everyday tech accessory or book delivery." })] })] }), v.jsxs("div", { className: "flex items-start gap-3", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#67645e] shrink-0 mt-2" }), v.jsxs("div", { children: [v.jsx("h4", { className: "text-xs sm:text-sm font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: "stealth statement descriptor" }), v.jsx("p", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: 'your bank or card statement only reflects "plz-wlns co".' })] })] }), v.jsxs("div", { className: "flex items-start gap-3", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#67645e] shrink-0 mt-2" }), v.jsxs("div", { children: [v.jsx("h4", { className: "text-xs sm:text-sm font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: "tamper-evident seal" }), v.jsx("p", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: "reinforced security tape ensures only you are the first to break the seal." })] })] })] })] })] }) }) }) }) } const Zs = [{ id: 1, author: "claire m.", city: "new york", product: "angel skin puff", shade: "oat", rating: 5, date: "2 days ago", verified: !0, title: "an absolute staple on my nightstand.", body: "the puff feels like soft silk in your palm. it blends into my bedside table alongside my le labo perfumes and ceramic trays so effortlessly. whisper quiet and deeply relaxing." }, { id: 2, author: "sophia r.", city: "london", product: "whisper wand", shade: "slate", rating: 5, date: "4 days ago", verified: !0, title: "completely silent and pure luxury.", body: "i was genuinely skeptical about the acoustics claims until i turned it on. you literally cannot hear it in the next room. the silicone texture feels like second skin." }, { id: 3, author: "ananya s.", city: "mumbai", product: "the plezzy kit", shade: "sand", rating: 5, date: "1 week ago", verified: !0, title: "discreet packaging was 10/10.", body: "came in a completely unmarked brown kraft box with a neutral shipping label. zero awkward moments with building reception. everything inside was impeccably wrapped." }, { id: 4, author: "elena k.", city: "melbourne", product: "bloom suction pebble", shade: "dusty rose", rating: 5, date: "1 week ago", verified: !0, title: "the design is pure sculpture.", body: "ergonomically it fits the hand so naturally. the gentle suction pulses are completely different from cheap buzzer toys. feels calm, intentional, and transformative." }, { id: 5, author: "maya d.", city: "toronto", product: "velvet heat bullet", shade: "terracotta", rating: 5, date: "2 weeks ago", verified: !0, title: "thermal warming is next level.", body: "the gentle warmth relaxes you within seconds. definitely the best investment i have made in my evening wind-down routine this year." }, { id: 6, author: "rhea p.", city: "delhi ncr", product: "angel skin puff", shade: "oat", rating: 5, date: "3 weeks ago", verified: !0, title: "high-end aesthetic meets real relief.", body: "finally a wellness brand that treats sensual health with the same respect and minimalist restraint as luxury skincare. obsessed." }]; function gF() { const [n, e] = G.useState(0), { playClickFeedback: t } = Pn(), { setActiveModal: i } = xi(), r = () => { t(), e(o => (o - 1 + Zs.length) % Zs.length) }, s = () => { t(), e(o => (o + 1) % Zs.length) }, a = [Zs[n], Zs[(n + 1) % Zs.length], Zs[(n + 2) % Zs.length]]; return v.jsx("section", { id: "testimonials-section", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-6xl", children: [v.jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 border-b border-[#ebe9e6] dark:border-[#2d2c29] pb-8", children: [v.jsxs("div", { className: "space-y-3", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#67645e] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60", children: "community reviews" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl lowercase tracking-[-0.04em] text-[#1a1a1a] dark:text-white leading-[1.1]", children: "real words from real routines." }), v.jsxs("div", { className: "flex items-center gap-3 pt-1", children: [v.jsx("div", { className: "flex text-[#1a1a1a] dark:text-white", children: [...Array(5)].map((o, u) => v.jsx(Pp, { className: "size-4 fill-current text-current" }, u)) }), v.jsx("span", { className: "text-xs sm:text-sm font-medium text-[#1a1a1a] dark:text-white tracking-tight", children: "4.9 / 5.0" }), v.jsx("span", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: "(based on 14,800+ verified customer reviews)" })] })] }), v.jsxs("div", { className: "flex items-center gap-3", children: [v.jsx("button", { onClick: () => { t(), i("review") }, className: "btn-rhode btn-rhode-outline text-xs py-2 px-5", children: "write a review" }), v.jsxs("div", { className: "flex items-center gap-1.5 ml-2", children: [v.jsx("button", { onClick: r, "aria-label": "previous review", className: "w-9 h-9 rounded-full border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] flex items-center justify-center text-[#1a1a1a] dark:text-white hover:bg-[#f1f0ed] transition-colors", children: v.jsx(SO, { className: "size-4" }) }), v.jsx("button", { onClick: s, "aria-label": "next review", className: "w-9 h-9 rounded-full border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] flex items-center justify-center text-[#1a1a1a] dark:text-white hover:bg-[#f1f0ed] transition-colors", children: v.jsx(MO, { className: "size-4" }) })] })] })] }), v.jsx("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-6", children: a.map((o, u) => v.jsxs("div", { className: "rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] p-6 sm:p-7 flex flex-col justify-between transition-all hover:border-[#67645e]/30", children: [v.jsxs("div", { className: "space-y-4", children: [v.jsxs("div", { className: "flex items-center justify-between", children: [v.jsx("div", { className: "flex text-[#1a1a1a] dark:text-white", children: [...Array(o.rating)].map((d, h) => v.jsx(Pp, { className: "size-3.5 fill-current text-current" }, h)) }), o.verified && v.jsxs("span", { className: "inline-flex items-center gap-1 text-[10px] font-medium text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx(Sd, { className: "size-3 text-emerald-600" }), v.jsx("span", { children: "verified buyer" })] })] }), v.jsxs("div", { className: "text-[11px] text-[#67645e] dark:text-[#a39f9a] font-medium lowercase tracking-tight", children: ["product: ", v.jsx("span", { className: "text-[#1a1a1a] dark:text-white", children: o.product }), " • shade: ", o.shade] }), v.jsxs("h3", { className: "font-sans font-medium text-base text-[#1a1a1a] dark:text-white lowercase tracking-[-0.02em] leading-snug", children: ['"', o.title, '"'] }), v.jsx("p", { className: "text-xs sm:text-[13px] text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: o.body })] }), v.jsxs("div", { className: "pt-6 mt-6 border-t border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-between text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsxs("span", { className: "font-medium text-[#1a1a1a] dark:text-white", children: [o.author, " • ", o.city] }), v.jsx("span", { className: "text-[11px] opacity-70", children: o.date })] })] }, `${o.id}-${u}`)) })] }) }) } function xF() { return null; const [n, e] = G.useState(0), { playClickFeedback: t } = Pn(), i = [{ q: "how discreet is the shipping carton and billing statement?", a: 'every order is packed in a 100% plain, unmarked brown eco-kraft box with reinforced tamper-evident security tape. there are zero logos, zero product names, and no descriptions on the exterior shipping label. your bank or card statement will only show a neutral merchant identifier ("plz-wlns co").' }, { q: "what materials are plezzy essentials crafted from?", a: "all plezzy devices are sculpted from 100% medical-grade, non-porous liquid silicone and body-safe ABS. they are velvety-soft to touch, phthalate-free, hypoallergenic, and formulated to never irritate delicate tissue." }, { q: "how quiet are the motors? can someone hear it from another room?", a: "our patented sound-dampening acoustic casing insulates the harmonic motor, maintaining volume levels strictly below 28dB (softer than a library whisper). it is completely inaudible through any closed bedroom door." }, { q: "are plezzy devices waterproof?", a: "yes, all models are certified IPX7 waterproof. you can safely enjoy them in the bath or shower and rinse them thoroughly with warm water and mild soap under running taps." }, { q: "how does the 2-year warranty work?", a: "every plezzy product comes with a complimentary 2-year replacement warranty. if your device encounters any motor or battery defect within 24 months, our private care team will issue a direct brand-new replacement with zero awkward questions." }, { q: "how do i clean and store my essentials?", a: "clean thoroughly after every use with warm water and gentle antibacterial soap or silicone-safe cleanser. pat dry with a clean, lint-free cloth and store inside the breathable plezzy tactile travel pouch away from direct heat." }]; return v.jsx("section", { id: "faq-section", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-4xl", children: [v.jsxs("div", { className: "text-center max-w-xl mx-auto space-y-3 mb-12 sm:mb-16", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#67645e] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60", children: "faqs" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl lowercase tracking-[-0.04em] text-[#1a1a1a] dark:text-white leading-[1.1]", children: "frequently asked questions." }), v.jsx("p", { className: "text-sm sm:text-base text-[#67645e] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: "everything you need to know about discretion, body-safe materials, and care." })] }), v.jsx("div", { className: "space-y-3", children: i.map((r, s) => { const a = n === s; return v.jsxs("div", { className: "rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] transition-all overflow-hidden", children: [v.jsxs("button", { onClick: () => { t(), e(a ? -1 : s) }, className: "w-full flex items-center justify-between p-5 sm:p-6 text-left transition-colors hover:bg-white/40 dark:hover:bg-black/20", children: [v.jsx("span", { className: "text-sm sm:text-base font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight pr-4", children: r.q }), v.jsx("span", { className: "w-7 h-7 rounded-full border border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-center shrink-0 text-[#1a1a1a] dark:text-white", children: a ? v.jsx(x1, { className: "size-3.5" }) : v.jsx(v1, { className: "size-3.5" }) })] }), a && v.jsx("div", { className: "px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-[13px] text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed border-t border-[#dddedc]/60 dark:border-[#2d2c29]/60", children: r.a })] }, s) }) })] }) }) } function vF({ onShopClick: n }) { const { playClickFeedback: e } = Pn(), [t, i] = G.useState(""), [r, s] = G.useState(!1), a = o => { o.preventDefault(), e(), t && (s(!0), i(""), setTimeout(() => s(!1), 4e3)) }; return v.jsx("section", { className: "py-24 sm:py-36 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-4xl text-center flex flex-col items-center", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#67645e] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60 mb-6", children: "insider access" }), v.jsx("h2", { className: "font-sans font-medium text-4xl sm:text-6xl md:text-7xl lowercase tracking-[-0.045em] text-[#1a1a1a] dark:text-white leading-[1.05] mb-5", children: "join the club." }), v.jsx("p", { className: "max-w-lg mx-auto text-sm sm:text-base text-[#67645e] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed mb-8", children: "sign up to receive early access to new drops, secret restocks, and intimate wellness routines. no spam, only essentials." }), v.jsxs("form", { onSubmit: a, className: "w-full max-w-md mb-6", children: [v.jsxs("div", { className: "flex items-center p-1.5 rounded-full border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] shadow-sm focus-within:border-[#1a1a1a] dark:focus-within:border-white transition-colors", children: [v.jsx("input", { type: "email", required: !0, placeholder: "enter your email address", value: t, onChange: o => i(o.target.value), className: "flex-1 px-4 py-2 text-xs sm:text-sm bg-transparent outline-none text-[#1a1a1a] dark:text-white placeholder:text-[#a39f9a] lowercase tracking-tight" }), v.jsx("button", { type: "submit", className: "btn-rhode btn-rhode-dark text-xs py-2 px-5 shrink-0", children: r ? "subscribed" : "submit" })] }), r && v.jsxs("p", { className: "text-xs text-emerald-600 dark:text-emerald-400 mt-2 lowercase tracking-tight", children: ["welcome to plezzy insider. use code ", v.jsx("strong", { className: "font-semibold", children: "PLEZZY10" }), " at checkout."] })] }), v.jsx("p", { className: "text-[11px] text-[#a39f9a] lowercase tracking-tight mb-12", children: "by submitting your email you agree to our privacy policy and terms." }), v.jsxs("div", { className: "flex flex-wrap items-center justify-center gap-6 sm:gap-8 pt-8 border-t border-[#ebe9e6] dark:border-[#2d2c29] w-full text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsxs("span", { className: "flex items-center gap-2", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#67645e]" }), "100% plain unbranded shipping"] }), v.jsxs("span", { className: "flex items-center gap-2", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#67645e]" }), "discreet billing descriptor"] }), v.jsxs("span", { className: "flex items-center gap-2", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#67645e]" }), "2-year replacement warranty"] })] })] }) }) } function yF({ product: n, selectedColor: e, isVibrating: t = !1, vibrationIntensity: i = 1, lightingMood: r = "studio", showHotspots: s = !0, onHotspotClick: a = () => { }, className: o = "" }) { var p; const u = G.useRef(), d = { studio: { ambient: 1.4, keyColor: "#ffffff", keyIntensity: 2.2, fillColor: "#fbcfe8", fillIntensity: 1.5, bg: "transparent" }, midnight: { ambient: .6, keyColor: "#e879f9", keyIntensity: 2.8, fillColor: "#6366f1", fillIntensity: 2, bg: "transparent" }, sunset: { ambient: 1.1, keyColor: "#fb923c", keyIntensity: 2.5, fillColor: "#f43f5e", fillIntensity: 1.8, bg: "transparent" }, minimal: { ambient: 1.8, keyColor: "#ffffff", keyIntensity: 1.6, fillColor: "#ffffff", fillIntensity: 1, bg: "transparent" } }, h = d[r] || d.studio, f = ((p = n.colorways) == null ? void 0 : p.find(x => x.name === e)) || { hex: n.defaultColor || "#f472b6", accent: "#fb7185" }; return v.jsx("div", { className: `w-full h-full relative ${o}`, children: v.jsxs(wm, { camera: { position: [0, .5, 3.8], fov: 42 }, dpr: [1, 1.5], gl: { antialias: !0, alpha: !0 }, children: [v.jsx("ambientLight", { intensity: h.ambient }), v.jsx("directionalLight", { position: [5, 8, 5], intensity: h.keyIntensity, color: h.keyColor, castShadow: !0 }), v.jsx("directionalLight", { position: [-5, 3, -3], intensity: h.fillIntensity, color: h.fillColor }), v.jsx("pointLight", { position: [0, -2, 2], intensity: .8, color: "#ffffff" }), v.jsx(dC, { children: v.jsx(S1, { speed: t ? 0 : 1.5, rotationIntensity: t ? 0 : .2, floatIntensity: t ? 0 : .4, children: v.jsx(hC, { type: n.modelType || "puff", color: f.hex, accentColor: f.accent, isVibrating: t, vibrationIntensity: i, showHotspots: s, onHotspotClick: a }) }) }), v.jsx(aF, { position: [0, -1.3, 0], opacity: .4, scale: 5, blur: 2.4, far: 4, color: f.hex }), v.jsx(w1, { ref: u, enablePan: !1, minDistance: 2.2, maxDistance: 5.5, autoRotate: !t, autoRotateSpeed: 1.2, enableDamping: !0, dampingFactor: .05 })] }) }) }
+    }); function oF({ product: n, onSelect: e }) { const { addToCart: t, formatPrice: i, openProductDetail: r, setIsCartOpen: s } = xi(), { playClickFeedback: a } = Pn(), [o, u] = G.useState(n.colorways ? n.colorways[0].name : "Default"), [d, h] = G.useState(!1), f = p => { p.stopPropagation(), a(), t(n, o, 1), h(!0), setTimeout(() => { h(!1), s(!0) }, 400) }; return v.jsxs("div", { onClick: () => { a(), r(n) }, className: "group cursor-pointer rounded-2xl sm:rounded-3xl bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#ebe9e6] dark:border-[#2d2c29] p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-md hover:border-[#dddedc] select-none", children: [v.jsxs("div", { className: "relative aspect-[4/5] sm:aspect-square overflow-hidden rounded-xl sm:rounded-2xl bg-[#eae7e1] dark:bg-[#282724] mb-4 flex items-center justify-center", children: [v.jsx("img", { src: n.image, alt: n.name, loading: "lazy", className: "size-full object-cover object-center transition-transform duration-700 group-hover:scale-105" }), n.badge && v.jsx("span", { className: "absolute top-3 left-3 rounded-full bg-[#faf9f7]/90 dark:bg-[#141413]/90 backdrop-blur-md px-3 py-1 text-[10px] font-medium lowercase tracking-tight text-[#6b4a58] dark:text-[#a39f9a] border border-[#dddedc]/60", children: n.badge })] }), v.jsxs("div", { className: "flex-1 flex flex-col justify-between", children: [v.jsxs("div", { children: [v.jsx("p", { className: "text-[11px] font-medium lowercase tracking-tight text-[#8b8782] mb-1", children: n.role || n.category }), v.jsx("h3", { className: "font-sans font-medium text-base sm:text-lg lowercase tracking-[-0.03em] text-[#1a030d] dark:text-white mb-1.5 leading-snug", children: n.name }), v.jsxs("div", { className: "flex items-center gap-1.5 mb-3", children: [v.jsx("div", { className: "flex items-center text-[#6b4a58] dark:text-[#a39f9a]", children: [...Array(5)].map((p, x) => v.jsx(Pp, { className: "size-3 fill-current" }, x)) }), v.jsxs("span", { className: "text-[11px] font-medium text-[#8b8782] tracking-tight", children: ["(", n.reviewCount || 300, ")"] })] }), n.colorways && n.colorways.length > 0 && v.jsxs("div", { className: "flex items-center gap-2 mb-4", onClick: p => p.stopPropagation(), children: [n.colorways.map(p => v.jsx("button", { onClick: () => { a(), u(p.name) }, className: `size-3.5 sm:size-4 rounded-full border transition-all ${o === p.name ? "scale-125 ring-1.5 ring-[#6b4a58] border-white shadow-sm" : "border-transparent opacity-75 hover:opacity-100"}`, style: { backgroundColor: p.hex }, title: p.name, "aria-label": p.name }, p.name)), v.jsx("span", { className: "text-[10px] text-[#8b8782] lowercase tracking-tight ml-1", children: o })] })] }), v.jsxs("div", { className: "pt-3 border-t border-[#e2e0dc]/70 dark:border-[#2d2c29] flex items-center justify-between gap-3", children: [v.jsx("span", { className: "font-sans font-medium text-sm sm:text-base text-[#1a030d] dark:text-white tracking-tight", children: i(n.priceINR) }), v.jsx("button", { onClick: f, className: "btn-rhode btn-rhode-dark text-xs py-1.5 px-4 flex items-center gap-1.5", "aria-label": `add ${n.name} to bag`, children: d ? v.jsxs(v.Fragment, { children: [v.jsx(Sd, { className: "size-3.5" }), v.jsx("span", { children: "added" })] }) : v.jsx(v.Fragment, { children: v.jsx("span", { children: "add to bag" }) }) })] })] })] }) } function hC({ type: n = "puff", color: e = "#d68aab", accentColor: t = "#fb7185", isVibrating: i = !1, vibrationIntensity: r = 1, showHotspots: s = !1, onHotspotClick: a = () => { }, ...o }) { const u = G.useRef(); G.useRef(); const d = G.useRef(); dc((p, x) => { if (u.current) if (i) { const y = 45 * r, b = .015 * r; u.current.position.x = Math.sin(p.clock.elapsedTime * y) * b, u.current.position.y = Math.cos(p.clock.elapsedTime * y * 1.3) * b, u.current.position.z = Math.sin(p.clock.elapsedTime * y * .7) * (b * .5) } else u.current.position.y = Math.sin(p.clock.elapsedTime * 1.2) * .04; if (d.current) { const y = 1 + Math.sin(p.clock.elapsedTime * (i ? 8 : 2)) * .05; d.current.scale.set(y, y, y) } }); const h = new Cp({ color: new Oe(e), roughness: .35, metalness: .05, clearcoat: .4, clearcoatRoughness: .25, transmission: .15, ior: 1.45, thickness: 1.2, sheen: .8, sheenColor: new Oe(t) }), f = new po({ color: new Oe(t || "#e2b170"), metalness: .85, roughness: .2 }); return new Cp({ color: new Oe("#ffffff"), roughness: .1, transmission: .9, transparent: !0, opacity: .6 }), v.jsxs("group", { ref: u, ...o, children: [n === "puff" && v.jsxs("group", { scale: 1.2, children: [v.jsx("mesh", { position: [0, .2, 0], material: h, castShadow: !0, receiveShadow: !0, children: v.jsx("sphereGeometry", { args: [.9, 64, 64] }) }), v.jsx("mesh", { position: [0, -.65, 0], material: f, children: v.jsx("cylinderGeometry", { args: [.7, .75, .25, 64] }) }), v.jsxs("mesh", { position: [0, -.8, 0], children: [v.jsx("cylinderGeometry", { args: [.4, .4, .08, 32] }), v.jsx("meshStandardMaterial", { color: "#333333", metalness: .9, roughness: .3 })] }), v.jsxs("mesh", { position: [0, -.5, 0], ref: d, children: [v.jsx("torusGeometry", { args: [.72, .02, 16, 64] }), v.jsx("meshBasicMaterial", { color: i ? "#f43f5e" : "#ffffff" })] })] }), n === "classic" && v.jsxs("group", { scale: 1.15, rotation: [.2, .4, 0], children: [v.jsx("mesh", { position: [0, 0, 0], material: h, castShadow: !0, receiveShadow: !0, children: v.jsx("capsuleGeometry", { args: [.55, 1.1, 32, 64] }) }), v.jsx("mesh", { position: [.42, .35, 0], rotation: [0, 0, -Math.PI / 3], material: h, children: v.jsx("torusGeometry", { args: [.26, .09, 24, 48] }) }), v.jsxs("mesh", { position: [.42, .35, 0], rotation: [0, 0, -Math.PI / 3], children: [v.jsx("sphereGeometry", { args: [.18, 32, 32] }), v.jsx("meshStandardMaterial", { color: "#3d071e", roughness: .6 })] }), v.jsx("mesh", { position: [-.45, 0, 0], rotation: [0, 0, Math.PI / 2], material: f, children: v.jsx("cylinderGeometry", { args: [.14, .14, .08, 32] }) }), v.jsx("mesh", { position: [0, -.9, 0], material: f, children: v.jsx("sphereGeometry", { args: [.35, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2] }) })] }), n === "rose" && v.jsxs("group", { scale: 1.1, children: [v.jsx("mesh", { position: [0, .2, 0], material: h, castShadow: !0, receiveShadow: !0, children: v.jsx("sphereGeometry", { args: [.75, 48, 48] }) }), [0, 60, 120, 180, 240, 300].map((p, x) => { const y = p * Math.PI / 180; return v.jsx("mesh", { position: [Math.sin(y) * .45, .1 + x % 2 * .1, Math.cos(y) * .45], rotation: [.3, y, .2], material: h, children: v.jsx("sphereGeometry", { args: [.45, 24, 24, 0, Math.PI] }) }, x) }), v.jsx("mesh", { position: [0, -.7, 0], material: h, children: v.jsx("cylinderGeometry", { args: [.35, .42, .9, 32] }) }), v.jsx("mesh", { position: [0, -.3, 0], material: f, children: v.jsx("torusGeometry", { args: [.38, .03, 16, 48] }) })] }), n === "sculpt" && v.jsxs("group", { scale: 1.05, rotation: [.1, -.3, .1], children: [v.jsx("mesh", { position: [0, .2, 0], material: h, castShadow: !0, receiveShadow: !0, children: v.jsx("torusKnotGeometry", { args: [.65, .22, 128, 32, 2, 3] }) }), v.jsx("mesh", { position: [0, 0, 0], material: f, children: v.jsx("cylinderGeometry", { args: [.12, .12, 1.6, 32] }) }), v.jsxs("mesh", { position: [0, .3, 0], ref: d, children: [v.jsx("sphereGeometry", { args: [.28, 32, 32] }), v.jsx("meshStandardMaterial", { color: i ? "#ff4400" : "#e11d48", emissive: i ? "#ff2200" : "#881337", emissiveIntensity: i ? 1.5 : .6, transparent: !0, opacity: .7 })] })] }), s && v.jsxs("group", { children: [v.jsx(Kx, { position: [.8, .5, 0], title: "IPX8 Waterproof", detail: "Sealed seamless silicone casing", onClick: () => a("Waterproof", "Seamless submersible unibody enclosure") }), v.jsx(Kx, { position: [-.8, .1, 0], title: "Tactile Silicone", detail: "Hypoallergenic velvet touch", onClick: () => a("Material", "Medical grade soft-touch silicone") }), v.jsx(Kx, { position: [0, -.9, .6], title: "Magnetic Dock", detail: "Rapid magnetic charging", onClick: () => a("Charging", "Magnetic contact quick charge") })] })] }) } function Kx({ position: n, title: e, detail: t, onClick: i }) { const [r, s] = gb.useState(!1); return v.jsxs("group", { position: n, onClick: i, children: [v.jsxs("mesh", { onPointerOver: () => s(!0), onPointerOut: () => s(!1), children: [v.jsx("sphereGeometry", { args: [.08, 16, 16] }), v.jsx("meshBasicMaterial", { color: r ? "#1a030d" : "#6b4a58" })] }), v.jsxs("mesh", { scale: r ? 1.5 : 1.2, children: [v.jsx("ringGeometry", { args: [.1, .13, 32] }), v.jsx("meshBasicMaterial", { color: "#6b4a58", side: Er, transparent: !0, opacity: .8 })] })] }) } function lF() { return null; } function cF() { return null; const { playClickFeedback: n } = Pn(), { addToCart: e, products: t, formatPrice: i } = xi(), [r, s] = G.useState(0), [a, o] = G.useState(!1), u = [{ stepNumber: "01", tag: "step 01 • calibrate", title: "unwind & warm up", subtitle: "gentle thermal calibration", description: "begin with low-frequency sonic resonance to relax surface muscle tension and signal the nervous system that it is time to slow down.", duration: "3 - 5 min", focus: "grounding & relaxation", image: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80", specs: ["thermal gentle pulse", "sub-25db whisper hum", "lymphatic drainage rhythm"] }, { stepNumber: "02", tag: "step 02 • immerse", title: "sensory immersion", subtitle: "angel skin puff & whisper wand", description: "deep, rhythmic acoustic waves designed to resonate naturally without numbness. seamless transitions through 8 harmonic pulsation modes.", duration: "10 - 20 min", focus: "deep clitoral & sensory release", image: "https://images.unsplash.com/photo-1512290900672-1f49615a1376?auto=format&fit=crop&w=900&q=80", specs: ["body-safe velvet silicone", "dual harmonic motors", "custom resonance curve"] }, { stepNumber: "03", tag: "step 03 • restore", title: "restorative bliss", subtitle: "magnetic dock & calm recovery", description: "conclude with slow, tapering frequencies that leave your body in a serene, glowing post-climax euphoria. place back on its magnetic oat dock.", duration: "pure calm", focus: "sleep prep & restorative glow", image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=80", specs: ["magnetic wireless charging", "easy antibacterial rinse", "countertop ready"] }], d = () => { n(); const f = t.find(p => p.id === 5) || t[0]; e(f, "oat", 1), o(!0), setTimeout(() => o(!1), 2200) }, h = u[r]; return v.jsx("section", { id: "the-routine", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-6xl", children: [v.jsxs("div", { className: "flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16", children: [v.jsxs("div", { className: "space-y-3", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60", children: "the ritual" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl lowercase tracking-[-0.04em] text-[#1a030d] dark:text-white leading-[1.1]", children: "the plezzy routine." }), v.jsx("p", { className: "text-sm sm:text-base text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-[-0.015em] max-w-lg", children: "three intentional steps to glazed relaxation. curated to be used together for the ultimate sensory reset." })] }), v.jsx("div", { children: v.jsx("button", { onClick: d, className: "btn-rhode btn-rhode-dark text-xs sm:text-sm py-3 px-7 shadow-sm flex items-center gap-2", children: a ? v.jsxs(v.Fragment, { children: [v.jsx(Sd, { className: "size-4" }), v.jsx("span", { children: "routine added to bag" })] }) : v.jsxs(v.Fragment, { children: [v.jsx("span", { children: "add the full routine" }), v.jsx("span", { className: "opacity-70", children: "• $149" })] }) }) })] }), v.jsx("div", { className: "grid grid-cols-3 gap-2 sm:gap-4 mb-8", children: u.map((f, p) => { const x = r === p; return v.jsxs("button", { onClick: () => { n(), s(p) }, className: `py-3.5 sm:py-4 px-3 sm:px-6 rounded-2xl text-left transition-all border ${x ? "bg-[#f1f0ed] dark:bg-[#1f1e1c] border-[#6b4a58]/30 shadow-sm" : "bg-white/70 dark:bg-[#181716]/60 border-[#ebe9e6] dark:border-[#2d2c29] hover:bg-[#f8f7f5]"}`, children: [v.jsxs("div", { className: "flex items-center justify-between mb-1.5", children: [v.jsxs("span", { className: `text-[11px] font-medium uppercase tracking-wider ${x ? "text-[#1a030d] dark:text-white" : "text-[#a39f9a]"}`, children: ["step ", f.stepNumber] }), v.jsx("span", { className: `text-[10px] hidden sm:inline-block px-2 py-0.5 rounded-full ${x ? "bg-[#1a030d] text-white dark:bg-white dark:text-[#1a030d]" : "bg-[#ebe9e6] text-[#6b4a58]"}`, children: f.duration })] }), v.jsx("div", { className: "font-sans text-xs sm:text-sm font-medium lowercase tracking-tight text-[#1a030d] dark:text-white truncate", children: f.title })] }, p) }) }), v.jsx("div", { className: "rounded-3xl bg-[#f1f0ed] dark:bg-[#1c1b19] border border-[#dddedc] dark:border-[#2d2c29] p-6 sm:p-10 md:p-12 overflow-hidden", children: v.jsxs("div", { className: "grid md:grid-cols-12 gap-8 lg:gap-12 items-center", children: [v.jsxs("div", { className: "md:col-span-6 relative aspect-square sm:aspect-[4/3] md:aspect-square rounded-2xl overflow-hidden bg-white/40 dark:bg-black/20 border border-[#dddedc]/80 shadow-inner", children: [v.jsx("img", { src: h.image, alt: h.title, className: "w-full h-full object-cover transition-transform duration-700 hover:scale-105" }), v.jsx("div", { className: "absolute top-4 left-4", children: v.jsx("span", { className: "inline-flex items-center px-3 py-1 rounded-full bg-white/90 dark:bg-black/70 backdrop-blur text-[11px] font-medium text-[#1a030d] dark:text-white lowercase tracking-tight", children: h.tag }) })] }), v.jsxs("div", { className: "md:col-span-6 space-y-6", children: [v.jsxs("div", { className: "space-y-2", children: [v.jsx("span", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] font-medium lowercase tracking-wide", children: h.subtitle }), v.jsx("h3", { className: "font-sans font-medium text-2xl sm:text-4xl lowercase tracking-[-0.035em] text-[#1a030d] dark:text-white leading-tight", children: h.title })] }), v.jsx("p", { className: "text-sm sm:text-base text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: h.description }), v.jsx("div", { className: "space-y-2.5 pt-2 border-t border-[#dddedc] dark:border-[#2d2c29]", children: h.specs.map((f, p) => v.jsxs("div", { className: "flex items-center gap-2.5 text-xs text-[#1a030d] dark:text-white lowercase tracking-tight", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#6b4a58] shrink-0" }), v.jsx("span", { children: f })] }, p)) }), v.jsxs("div", { className: "pt-4 flex items-center gap-3", children: [v.jsx("button", { onClick: d, className: "btn-rhode btn-rhode-dark text-xs sm:text-sm py-2.5 px-6", children: "shop the routine" }), v.jsx("span", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: "includes puff, wand & charger" })] })] })] }) })] }) }) } function uF() { const n = [{ tag: "zero awkwardness", title: "100% plain packaging", description: "zero brand names or product references on the exterior box. looks identical to any standard parcel delivery." }, { tag: "discreet billing", title: "stealth bank billing", description: "your bank or card statement only shows a neutral merchant identifier (plz-wlns co). absolute privacy." }, { tag: "body safe", title: "medical grade velvet silicone", description: "ultra-hygienic, hypoallergenic, phthalate-free silky touch silicone engineered for supreme skin comfort." }, { tag: "ultra quiet", title: "whisper silent <28db", description: "sound-dampened acoustic chamber insulates the motor, keeping vibration sound softer than ambient room whispers." }, { tag: "guaranteed", title: "2-year replacement warranty", description: "every plezzy essential is backed by our direct 2-year warranty with seamless, question-free support." }, { tag: "seamless unibody", title: "magnetic waterproof ipx7", description: "fully submersible magnetic sealed unibody for effortless cleaning under warm water and quick inductive charging." }]; return v.jsx("section", { id: "the-standard", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-6xl", children: [v.jsxs("div", { className: "text-center max-w-xl mx-auto space-y-3 mb-12 sm:mb-16", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60", children: "the plezzy standard" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl lowercase tracking-[-0.04em] text-[#1a030d] dark:text-white leading-[1.1]", children: "thoughtfully made for modern living." }), v.jsx("p", { className: "text-sm sm:text-base text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: "from tactile touch to discreet doorstep delivery, every single detail is built around your comfort and privacy." })] }), v.jsx("div", { className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6", children: n.map((e, t) => v.jsx("div", { className: "rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] p-6 sm:p-7 flex flex-col justify-between hover:border-[#6b4a58]/40 transition-colors", children: v.jsxs("div", { children: [v.jsxs("div", { className: "flex items-center justify-between mb-4", children: [v.jsx("span", { className: "text-[11px] font-medium lowercase tracking-tight px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-black/40 text-[#6b4a58] dark:text-[#a39f9a] border border-[#dddedc]/80", children: e.tag }), v.jsxs("span", { className: "text-xs text-[#a39f9a] font-mono", children: ["0", t + 1] })] }), v.jsx("h3", { className: "font-sans font-medium text-base sm:text-lg text-[#1a030d] dark:text-white lowercase tracking-[-0.025em] mb-2", children: e.title }), v.jsx("p", { className: "text-xs sm:text-[13px] text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: e.description })] }) }, t)) })] }) }) } function dF({ onShopClick: n }) { const { playClickFeedback: e } = Pn(), t = [{ title: "playful discretion", desc: "sculpted after cosmetic puffs and decorative stones. absolute privacy without sacrificing aesthetic delight." }, { title: "100% plain unbranded shipping", desc: "shipped in a completely unmarked eco-kraft box with a neutral billing descriptor. your secret is always safe." }, { title: "body-safe velvet silicone", desc: "certified medical-grade liquid silicone. warm to the touch, non-porous, hypoallergenic, and effortless to sanitize." }]; return v.jsx("section", { id: "story-section", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsx("div", { className: "mx-auto max-w-6xl", children: v.jsx("div", { className: "rounded-3xl bg-[#f1f0ed] dark:bg-[#1a1918] border border-[#dddedc] dark:border-[#2d2c29] p-6 sm:p-12 md:p-16 overflow-hidden", children: v.jsxs("div", { className: "grid lg:grid-cols-12 gap-10 lg:gap-14 items-center", children: [v.jsxs("div", { className: "lg:col-span-6 relative aspect-square sm:aspect-[4/3] lg:aspect-square rounded-2xl overflow-hidden bg-white/50 dark:bg-black/30 border border-[#dddedc]/70 shadow-inner", children: [v.jsx("img", { src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80", alt: "plezzy tactile lifestyle on nightstand", className: "w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105" }), v.jsx("div", { className: "absolute top-4 left-4", children: v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-white/90 dark:bg-black/80 backdrop-blur text-[11px] font-medium text-[#1a030d] dark:text-white lowercase tracking-tight", children: "everyday essentials, done well" }) })] }), v.jsxs("div", { className: "lg:col-span-6 space-y-6", children: [v.jsx("span", { className: "inline-flex items-center px-3 py-0.5 rounded-full bg-[#faf9f7] dark:bg-[#252422] text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]", children: "our story" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-4xl lg:text-5xl lowercase tracking-[-0.04em] text-[#1a030d] dark:text-white leading-[1.15]", children: "a little secret hiding in plain sight." }), v.jsx("p", { className: "text-sm sm:text-base text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: "we believe personal pleasure should feel as natural and design-forward as your favorite skincare routine. sculpted with soft, organic curves and finished in warm neutral tones, each plezzy piece rests comfortably on your bedside table or travels effortlessly in your carry-on." }), v.jsx("div", { className: "space-y-3.5 pt-2 border-t border-[#dddedc] dark:border-[#2d2c29]", children: t.map((i, r) => v.jsxs("div", { className: "flex items-start gap-3", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#6b4a58] shrink-0 mt-2" }), v.jsxs("div", { children: [v.jsx("h4", { className: "text-xs sm:text-sm font-medium text-[#1a030d] dark:text-white lowercase tracking-tight", children: i.title }), v.jsx("p", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: i.desc })] })] }, r)) }), v.jsx("div", { className: "pt-3", children: v.jsx("button", { onClick: () => { e(), n() }, className: "btn-rhode btn-rhode-dark text-xs sm:text-sm py-2.5 px-7", children: "shop the collection" }) })] })] }) }) }) }) } function hF() { const [n, e] = G.useState(28), { playClickFeedback: t } = Pn(), i = [{ db: 10, label: "soft breathing", context: "nearly undetectable human breath", icon: "🍃" }, { db: 28, label: "plezzy whisper wand", context: "silicone-dampened whisper motor (inaudible behind closed door)", icon: "🫧", isPlezzy: !0 }, { db: 45, label: "quiet library room", context: "ambient murmur of book pages turning", icon: "📚" }, { db: 65, label: "smartphone vibration", context: "buzzing on a wooden bedside table", icon: "📱" }, { db: 85, label: "standard hair dryer", context: "loud everyday household appliance", icon: "💨" }]; return v.jsx("section", { id: "acoustics-section", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsx("div", { className: "mx-auto max-w-5xl", children: v.jsxs("div", { className: "rounded-3xl bg-[#f1f0ed] dark:bg-[#1a1918] border border-[#dddedc] dark:border-[#2d2c29] p-6 sm:p-12 md:p-14", children: [v.jsxs("div", { className: "max-w-xl mx-auto text-center space-y-3 mb-10 sm:mb-12", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-white/80 dark:bg-black/40 text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/80", children: "acoustic isolation" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl lowercase tracking-[-0.04em] text-[#1a030d] dark:text-white leading-[1.1]", children: "quieter than a quiet room." }), v.jsx("p", { className: "text-sm sm:text-base text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: "our multi-layer sound dampeners insulate the motor inside thick medical-grade silicone, ensuring sub-28db whisper performance even at peak resonance." })] }), v.jsx("div", { className: "space-y-3 max-w-2xl mx-auto", children: i.map(r => { const s = n === r.db, a = r.isPlezzy; return v.jsxs("div", { onClick: () => { t(), e(r.db) }, className: `cursor-pointer rounded-2xl p-4 transition-all border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${a ? "border-[#1a030d] dark:border-white bg-white dark:bg-[#252422] shadow-sm" : s ? "border-[#6b4a58]/40 bg-white/60 dark:bg-black/20" : "border-[#dddedc]/80 dark:border-[#2d2c29] bg-white/40 dark:bg-black/10 hover:bg-white/70"}`, children: [v.jsxs("div", { className: "flex items-center gap-3.5", children: [v.jsx("span", { className: "text-xl", children: r.icon }), v.jsxs("div", { children: [v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("h4", { className: "text-xs sm:text-sm font-medium text-[#1a030d] dark:text-white lowercase tracking-tight", children: r.label }), a && v.jsx("span", { className: "px-2 py-0.5 rounded-full bg-[#1a030d] text-white dark:bg-white dark:text-[#1a030d] text-[10px] font-medium lowercase tracking-tight", children: "plezzy standard" })] }), v.jsx("p", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight mt-0.5", children: r.context })] })] }), v.jsxs("div", { className: "flex items-center gap-3 self-end sm:self-center", children: [v.jsx("div", { className: "w-24 sm:w-32 h-1.5 rounded-full bg-[#dddedc] dark:bg-[#333] overflow-hidden", children: v.jsx("div", { className: `h-full rounded-full transition-all duration-300 ${a ? "bg-[#1a030d] dark:bg-white" : "bg-[#6b4a58]/50"}`, style: { width: `${r.db / 90 * 100}%` } }) }), v.jsxs("span", { className: "text-xs font-mono font-medium w-12 text-right text-[#1a030d] dark:text-white", children: [r.db, " db"] })] })] }, r.db) }) })] }) }) }) } function fF({ isOpen: n }) { const e = G.useRef(), t = G.useRef(); dc((a, o) => { if (t.current) { const u = n ? -Math.PI / 1.4 : 0; t.current.rotation.x = jy.lerp(t.current.rotation.x, u, o * 4) } }); const i = new po({ color: "#d4b483", roughness: .9, metalness: .05 }), r = new po({ color: "#c29c66", roughness: .4, metalness: .1 }), s = new po({ color: "#f8fafc", roughness: .7 }); return v.jsxs("group", { ref: e, scale: 1.2, children: [v.jsx("mesh", { position: [0, -.4, 0], material: i, castShadow: !0, receiveShadow: !0, children: v.jsx("boxGeometry", { args: [2.2, 1, 1.6] }) }), v.jsxs("group", { position: [0, .1, -.8], ref: t, children: [v.jsx("mesh", { position: [0, 0, .8], material: i, children: v.jsx("boxGeometry", { args: [2.22, .08, 1.62] }) }), v.jsx("mesh", { position: [0, .05, .8], material: r, children: v.jsx("boxGeometry", { args: [2.24, .02, .35] }) })] }), v.jsx("mesh", { position: [0, .12, 0], rotation: [-Math.PI / 2, 0, 0], material: s, children: v.jsx("planeGeometry", { args: [1, .7] }) }), v.jsxs("mesh", { position: [-.2, .125, .15], rotation: [-Math.PI / 2, 0, 0], children: [v.jsx("planeGeometry", { args: [.5, .15] }), v.jsx("meshBasicMaterial", { color: "#334155" })] })] }) } function pF() { const { setActiveModal: e, openProductDetail: opd } = xi(); const { playClickFeedback: t } = Pn(); const [activePhoto, setActivePhoto] = G.useState("/assets/photoshoot-pouch-discrete.jpg"); const thumbs = [{ src: "/assets/photoshoot-pouch-discrete.jpg", label: "pouch carry" }, { src: "/assets/front_view.png", label: "sculptural front" }, { src: "/assets/angled_side_view.png", label: "ergonomic contour" }, { src: "/assets/base_controls.png", label: "magnetic dock" }]; return v.jsx("section", { id: "photoshoot-showcase", className: "py-20 sm:py-28 px-4 sm:px-8 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-6xl", children: [v.jsxs("div", { className: "text-center max-w-2xl mx-auto mb-14 space-y-3", children: [v.jsxs("span", { className: "inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#6b4a58] dark:text-[#a39f9a] text-xs font-medium lowercase tracking-tight border border-[#dddedc]/60", children: ["tactile photoshoot â€¢ ", v.jsx("span", { className: "font-cursive text-sm text-rose-500 font-semibold", children: "on the go" })] }), v.jsxs("h2", { className: "font-serif font-medium text-3xl sm:text-5xl lowercase tracking-tight text-[#1a030d] dark:text-white leading-[1.12]", children: ["compact & discreet, ", v.jsx("span", { className: "font-cursive text-[#570a2c] dark:text-[#d68aab] italic block sm:inline text-4xl sm:text-6xl", children: "for pleasure on the go." })] }), v.jsx("p", { className: "text-sm sm:text-base text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed max-w-lg mx-auto", children: "crafted for spontaneous intimacy and everyday carry. slips effortlessly into any handbag, cosmetic pouch, or nightstand with zero awkwardness." })] }), v.jsxs("div", { className: "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center", children: [v.jsxs("div", { className: "lg:col-span-7 relative aspect-square rounded-3xl overflow-hidden bg-[#e8e5df] dark:bg-[#201f1d] border border-[#ebe9e6] dark:border-[#2d2c29] shadow-lg group", children: [v.jsx("img", { src: activePhoto, alt: "plezzy discreet photoshoot", className: "size-full object-cover object-center transition-all duration-500 group-hover:scale-105" }), v.jsxs("div", { className: "absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-xs p-3.5 rounded-2xl bg-white/90 dark:bg-black/85 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-md flex items-center gap-3", children: [v.jsx("span", { className: "size-3 rounded-full bg-rose-500 animate-ping shrink-0" }), v.jsxs("div", { children: [v.jsx("div", { className: "text-xs font-semibold text-[#1a030d] dark:text-white lowercase", children: "handbag-ready silhouette" }), v.jsx("div", { className: "text-[11px] text-[#6b4a58] dark:text-[#a39f9a] lowercase", children: "inaudible whisper motor & stealth carry" })] })] })] }), v.jsxs("div", { className: "lg:col-span-5 space-y-6", children: [v.jsxs("div", { className: "space-y-4", children: [v.jsxs("div", { className: "p-4 rounded-2xl bg-[#f1f0ed]/80 dark:bg-[#1c1b19] border border-[#ebe9e6] dark:border-[#2d2c29] space-y-1 hover:border-rose-300/60 transition-colors", children: [v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("svg", { className: "size-3.5 text-rose-500", viewBox: "0 0 24 24", fill: "currentColor", children: v.jsx("path", { d: "M12 2l2.4 7.2h7.6l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3-6.2-4.5h7.6z" }) }), v.jsx("h4", { className: "font-medium text-xs sm:text-sm text-[#1a030d] dark:text-white lowercase", children: "whisper acoustic motor (<28 db)" })] }), v.jsx("p", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: "engineered with sound-dampening silicone barriers so you can unwind anywhere with complete peace of mind." })] }), v.jsxs("div", { className: "p-4 rounded-2xl bg-[#f1f0ed]/80 dark:bg-[#1c1b19] border border-[#ebe9e6] dark:border-[#2d2c29] space-y-1 hover:border-rose-300/60 transition-colors", children: [v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("svg", { className: "size-3.5 text-rose-500", viewBox: "0 0 24 24", fill: "currentColor", children: v.jsx("path", { d: "M12 2l2.4 7.2h7.6l-6.2 4.5 2.4 7.3-6.2-4.5-6.2 4.5 2.4-7.3-6.2-4.5h7.6z" }) }), v.jsx("h4", { className: "font-medium text-xs sm:text-sm text-[#1a030d] dark:text-white lowercase", children: "medical-grade liquid silicone" })] }), v.jsx("p", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: "ultra-hygienic, hypoallergenic, body-safe velvet touch that warms gently to body temperature." })] })] }), v.jsxs("div", { className: "pt-2", children: [v.jsx("span", { className: "text-[11px] font-medium text-[#8b8782] lowercase block mb-2", children: "interactive angle views:" }), v.jsx("div", { className: "grid grid-cols-4 gap-2", children: thumbs.map((thumb, idx) => v.jsx("button", { key: idx, onClick: () => { t(); setActivePhoto(thumb.src) }, className: `aspect-square rounded-xl overflow-hidden border-2 transition-all p-1 bg-white dark:bg-[#1c1b19] ${activePhoto === thumb.src ? "border-rose-500 scale-105 shadow-sm" : "border-[#ebe9e6] dark:border-[#2d2c29] opacity-70 hover:opacity-100"}`, title: thumb.label, children: v.jsx("img", { src: thumb.src, alt: thumb.label, className: "size-full object-contain" }) })) })] }), v.jsxs("div", { className: "pt-3 flex flex-wrap items-center gap-3", children: [v.jsx("button", { onClick: () => { t(); opd("std-1") }, className: "btn-rhode btn-rhode-dark text-xs sm:text-sm py-2.5 px-6 shadow-sm lowercase flex items-center gap-1.5", children: "explore standard collection" }), v.jsx("button", { onClick: () => { t(); opd("lux-1") }, className: "btn-rhode bg-white dark:bg-[#252422] border border-[#dddedc] dark:border-[#333] text-[#1a030d] dark:text-white text-xs sm:text-sm py-2.5 px-6 hover:bg-[#f1f0ed] transition-colors lowercase", children: "explore luxe collection" })] })] })] })] }) }); } function mF() { return null; const [n, e] = G.useState(!1), { playClickFeedback: t } = Pn(), i = () => { t(), e(r => !r) }; return v.jsx("section", { id: "packaging-section", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsx("div", { className: "mx-auto max-w-6xl", children: v.jsx("div", { className: "rounded-3xl bg-[#f1f0ed] dark:bg-[#1a1918] border border-[#dddedc] dark:border-[#2d2c29] p-6 sm:p-12 md:p-16 overflow-hidden", children: v.jsxs("div", { className: "grid lg:grid-cols-12 gap-10 lg:gap-14 items-center", children: [v.jsxs("div", { className: "lg:col-span-6 relative aspect-square sm:aspect-[4/3] rounded-2xl overflow-hidden bg-white/60 dark:bg-black/30 border border-[#dddedc] p-4 flex flex-col justify-between shadow-inner", children: [v.jsxs("div", { className: "flex items-center justify-between z-20", children: [v.jsx("span", { className: "px-3 py-1 rounded-full bg-white/90 dark:bg-black/80 backdrop-blur text-[11px] font-medium text-[#1a030d] dark:text-white lowercase tracking-tight border border-[#dddedc]/80", children: "3d box simulator • drag to rotate" }), v.jsx("button", { onClick: i, className: "btn-rhode btn-rhode-dark text-[11px] py-1.5 px-4", children: n ? "close carton lid" : "open & inspect" })] }), v.jsx("div", { className: "absolute inset-0 z-10", children: v.jsx(pF, { isOpen: n, onToggleOpen: i }) }), v.jsx("div", { className: "z-20 text-center text-[11px] text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: n ? "padded custom-molded interior with tamper-proof seal" : "100% plain eco-kraft exterior with zero branding" })] }), v.jsxs("div", { className: "lg:col-span-6 space-y-6", children: [v.jsx("span", { className: "inline-flex items-center px-3 py-0.5 rounded-full bg-[#faf9f7] dark:bg-[#252422] text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]", children: "discreet shipping" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-4xl lg:text-5xl lowercase tracking-[-0.04em] text-[#1a030d] dark:text-white leading-[1.15]", children: "delivered in plain sight." }), v.jsx("p", { className: "text-sm sm:text-base text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: "we understand that privacy is non-negotiable. every plezzy parcel arrives in a neutral brown kraft box with zero exterior branding, zero product mentions, and no indication of what is inside." }), v.jsxs("div", { className: "space-y-3.5 pt-2 border-t border-[#dddedc] dark:border-[#2d2c29]", children: [v.jsxs("div", { className: "flex items-start gap-3", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#6b4a58] shrink-0 mt-2" }), v.jsxs("div", { children: [v.jsx("h4", { className: "text-xs sm:text-sm font-medium text-[#1a030d] dark:text-white lowercase tracking-tight", children: "zero brand markings" }), v.jsx("p", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: "the package looks identical to an everyday tech accessory or book delivery." })] })] }), v.jsxs("div", { className: "flex items-start gap-3", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#6b4a58] shrink-0 mt-2" }), v.jsxs("div", { children: [v.jsx("h4", { className: "text-xs sm:text-sm font-medium text-[#1a030d] dark:text-white lowercase tracking-tight", children: "stealth statement descriptor" }), v.jsx("p", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: 'your bank or card statement only reflects "plz-wlns co".' })] })] }), v.jsxs("div", { className: "flex items-start gap-3", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#6b4a58] shrink-0 mt-2" }), v.jsxs("div", { children: [v.jsx("h4", { className: "text-xs sm:text-sm font-medium text-[#1a030d] dark:text-white lowercase tracking-tight", children: "tamper-evident seal" }), v.jsx("p", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: "reinforced security tape ensures only you are the first to break the seal." })] })] })] })] })] }) }) }) }) } const Zs = [{ id: 1, author: "claire m.", city: "new york", product: "angel skin puff", shade: "oat", rating: 5, date: "2 days ago", verified: !0, title: "an absolute staple on my nightstand.", body: "the puff feels like soft silk in your palm. it blends into my bedside table alongside my le labo perfumes and ceramic trays so effortlessly. whisper quiet and deeply relaxing." }, { id: 2, author: "sophia r.", city: "london", product: "whisper wand", shade: "slate", rating: 5, date: "4 days ago", verified: !0, title: "completely silent and pure luxury.", body: "i was genuinely skeptical about the acoustics claims until i turned it on. you literally cannot hear it in the next room. the silicone texture feels like second skin." }, { id: 3, author: "ananya s.", city: "mumbai", product: "the plezzy kit", shade: "sand", rating: 5, date: "1 week ago", verified: !0, title: "discreet packaging was 10/10.", body: "came in a completely unmarked brown kraft box with a neutral shipping label. zero awkward moments with building reception. everything inside was impeccably wrapped." }, { id: 4, author: "elena k.", city: "melbourne", product: "bloom suction pebble", shade: "dusty rose", rating: 5, date: "1 week ago", verified: !0, title: "the design is pure sculpture.", body: "ergonomically it fits the hand so naturally. the gentle suction pulses are completely different from cheap buzzer toys. feels calm, intentional, and transformative." }, { id: 5, author: "maya d.", city: "toronto", product: "velvet heat bullet", shade: "terracotta", rating: 5, date: "2 weeks ago", verified: !0, title: "thermal warming is next level.", body: "the gentle warmth relaxes you within seconds. definitely the best investment i have made in my evening wind-down routine this year." }, { id: 6, author: "rhea p.", city: "delhi ncr", product: "angel skin puff", shade: "oat", rating: 5, date: "3 weeks ago", verified: !0, title: "high-end aesthetic meets real relief.", body: "finally a wellness brand that treats sensual health with the same respect and minimalist restraint as luxury skincare. obsessed." }]; function gF() { const [n, e] = G.useState(0), { playClickFeedback: t } = Pn(), { setActiveModal: i } = xi(), r = () => { t(), e(o => (o - 1 + Zs.length) % Zs.length) }, s = () => { t(), e(o => (o + 1) % Zs.length) }, a = [Zs[n], Zs[(n + 1) % Zs.length], Zs[(n + 2) % Zs.length]]; return v.jsx("section", { id: "testimonials-section", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-6xl", children: [v.jsxs("div", { className: "flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 border-b border-[#ebe9e6] dark:border-[#2d2c29] pb-8", children: [v.jsxs("div", { className: "space-y-3", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60", children: "community reviews" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl lowercase tracking-[-0.04em] text-[#1a030d] dark:text-white leading-[1.1]", children: "real words from real routines." }), v.jsxs("div", { className: "flex items-center gap-3 pt-1", children: [v.jsx("div", { className: "flex text-[#1a030d] dark:text-white", children: [...Array(5)].map((o, u) => v.jsx(Pp, { className: "size-4 fill-current text-current" }, u)) }), v.jsx("span", { className: "text-xs sm:text-sm font-medium text-[#1a030d] dark:text-white tracking-tight", children: "4.9 / 5.0" }), v.jsx("span", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: "(based on 14,800+ verified customer reviews)" })] })] }), v.jsxs("div", { className: "flex items-center gap-3", children: [v.jsx("button", { onClick: () => { t(), i("review") }, className: "btn-rhode btn-rhode-outline text-xs py-2 px-5", children: "write a review" }), v.jsxs("div", { className: "flex items-center gap-1.5 ml-2", children: [v.jsx("button", { onClick: r, "aria-label": "previous review", className: "w-9 h-9 rounded-full border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] flex items-center justify-center text-[#1a030d] dark:text-white hover:bg-[#f1f0ed] transition-colors", children: v.jsx(SO, { className: "size-4" }) }), v.jsx("button", { onClick: s, "aria-label": "next review", className: "w-9 h-9 rounded-full border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] flex items-center justify-center text-[#1a030d] dark:text-white hover:bg-[#f1f0ed] transition-colors", children: v.jsx(MO, { className: "size-4" }) })] })] })] }), v.jsx("div", { className: "grid grid-cols-1 md:grid-cols-3 gap-6", children: a.map((o, u) => v.jsxs("div", { className: "rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] p-6 sm:p-7 flex flex-col justify-between transition-all hover:border-[#6b4a58]/30", children: [v.jsxs("div", { className: "space-y-4", children: [v.jsxs("div", { className: "flex items-center justify-between", children: [v.jsx("div", { className: "flex text-[#1a030d] dark:text-white", children: [...Array(o.rating)].map((d, h) => v.jsx(Pp, { className: "size-3.5 fill-current text-current" }, h)) }), o.verified && v.jsxs("span", { className: "inline-flex items-center gap-1 text-[10px] font-medium text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx(Sd, { className: "size-3 text-emerald-600" }), v.jsx("span", { children: "verified buyer" })] })] }), v.jsxs("div", { className: "text-[11px] text-[#6b4a58] dark:text-[#a39f9a] font-medium lowercase tracking-tight", children: ["product: ", v.jsx("span", { className: "text-[#1a030d] dark:text-white", children: o.product }), " • shade: ", o.shade] }), v.jsxs("h3", { className: "font-sans font-medium text-base text-[#1a030d] dark:text-white lowercase tracking-[-0.02em] leading-snug", children: ['"', o.title, '"'] }), v.jsx("p", { className: "text-xs sm:text-[13px] text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed", children: o.body })] }), v.jsxs("div", { className: "pt-6 mt-6 border-t border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-between text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsxs("span", { className: "font-medium text-[#1a030d] dark:text-white", children: [o.author, " • ", o.city] }), v.jsx("span", { className: "text-[11px] opacity-70", children: o.date })] })] }, `${o.id}-${u}`)) })] }) }) } function xF() { return null; const [n, e] = G.useState(0), { playClickFeedback: t } = Pn(), i = [{ q: "how discreet is the shipping carton and billing statement?", a: 'every order is packed in a 100% plain, unmarked brown eco-kraft box with reinforced tamper-evident security tape. there are zero logos, zero product names, and no descriptions on the exterior shipping label. your bank or card statement will only show a neutral merchant identifier ("plz-wlns co").' }, { q: "what materials are plezzy essentials crafted from?", a: "all plezzy devices are sculpted from 100% medical-grade, non-porous liquid silicone and body-safe ABS. they are velvety-soft to touch, phthalate-free, hypoallergenic, and formulated to never irritate delicate tissue." }, { q: "how quiet are the motors? can someone hear it from another room?", a: "our patented sound-dampening acoustic casing insulates the harmonic motor, maintaining volume levels strictly below 28dB (softer than a library whisper). it is completely inaudible through any closed bedroom door." }, { q: "are plezzy devices waterproof?", a: "yes, all models are certified IPX7 waterproof. you can safely enjoy them in the bath or shower and rinse them thoroughly with warm water and mild soap under running taps." }, { q: "how does the 2-year warranty work?", a: "every plezzy product comes with a complimentary 2-year replacement warranty. if your device encounters any motor or battery defect within 24 months, our private care team will issue a direct brand-new replacement with zero awkward questions." }, { q: "how do i clean and store my essentials?", a: "clean thoroughly after every use with warm water and gentle antibacterial soap or silicone-safe cleanser. pat dry with a clean, lint-free cloth and store inside the breathable plezzy tactile travel pouch away from direct heat." }]; return v.jsx("section", { id: "faq-section", className: "py-20 sm:py-32 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-4xl", children: [v.jsxs("div", { className: "text-center max-w-xl mx-auto space-y-3 mb-12 sm:mb-16", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60", children: "faqs" }), v.jsx("h2", { className: "font-sans font-medium text-3xl sm:text-5xl lowercase tracking-[-0.04em] text-[#1a030d] dark:text-white leading-[1.1]", children: "frequently asked questions." }), v.jsx("p", { className: "text-sm sm:text-base text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed", children: "everything you need to know about discretion, body-safe materials, and care." })] }), v.jsx("div", { className: "space-y-3", children: i.map((r, s) => { const a = n === s; return v.jsxs("div", { className: "rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] transition-all overflow-hidden", children: [v.jsxs("button", { onClick: () => { t(), e(a ? -1 : s) }, className: "w-full flex items-center justify-between p-5 sm:p-6 text-left transition-colors hover:bg-white/40 dark:hover:bg-black/20", children: [v.jsx("span", { className: "text-sm sm:text-base font-medium text-[#1a030d] dark:text-white lowercase tracking-tight pr-4", children: r.q }), v.jsx("span", { className: "w-7 h-7 rounded-full border border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-center shrink-0 text-[#1a030d] dark:text-white", children: a ? v.jsx(x1, { className: "size-3.5" }) : v.jsx(v1, { className: "size-3.5" }) })] }), a && v.jsx("div", { className: "px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-[13px] text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight leading-relaxed border-t border-[#dddedc]/60 dark:border-[#2d2c29]/60", children: r.a })] }, s) }) })] }) }) } function vF({ onShopClick: n }) { const { playClickFeedback: e } = Pn(), [t, i] = G.useState(""), [r, s] = G.useState(!1), a = o => { o.preventDefault(), e(), t && (s(!0), i(""), setTimeout(() => s(!1), 4e3)) }; return v.jsx("section", { className: "py-24 sm:py-36 px-4 sm:px-6 bg-[#faf9f7] dark:bg-[#141413] transition-colors border-b border-[#ebe9e6] dark:border-[#2d2c29]", children: v.jsxs("div", { className: "mx-auto max-w-4xl text-center flex flex-col items-center", children: [v.jsx("span", { className: "inline-flex items-center px-3.5 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium lowercase tracking-tight border border-[#dddedc]/60 mb-6", children: "insider access" }), v.jsx("h2", { className: "font-sans font-medium text-4xl sm:text-6xl md:text-7xl lowercase tracking-[-0.045em] text-[#1a030d] dark:text-white leading-[1.05] mb-5", children: "join the club." }), v.jsx("p", { className: "max-w-lg mx-auto text-sm sm:text-base text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-[-0.015em] leading-relaxed mb-8", children: "sign up to receive early access to new drops, secret restocks, and intimate wellness routines. no spam, only essentials." }), v.jsxs("form", { onSubmit: a, className: "w-full max-w-md mb-6", children: [v.jsxs("div", { className: "flex items-center p-1.5 rounded-full border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] shadow-sm focus-within:border-[#1a030d] dark:focus-within:border-white transition-colors", children: [v.jsx("input", { type: "email", required: !0, placeholder: "enter your email address", value: t, onChange: o => i(o.target.value), className: "flex-1 px-4 py-2 text-xs sm:text-sm bg-transparent outline-none text-[#1a030d] dark:text-white placeholder:text-[#a39f9a] lowercase tracking-tight" }), v.jsx("button", { type: "submit", className: "btn-rhode btn-rhode-dark text-xs py-2 px-5 shrink-0", children: r ? "subscribed" : "submit" })] }), r && v.jsxs("p", { className: "text-xs text-emerald-600 dark:text-emerald-400 mt-2 lowercase tracking-tight", children: ["welcome to plezzy insider. use code ", v.jsx("strong", { className: "font-semibold", children: "PLEZZY10" }), " at checkout."] })] }), v.jsx("p", { className: "text-[11px] text-[#a39f9a] lowercase tracking-tight mb-12", children: "by submitting your email you agree to our privacy policy and terms." }), v.jsxs("div", { className: "flex flex-wrap items-center justify-center gap-6 sm:gap-8 pt-8 border-t border-[#ebe9e6] dark:border-[#2d2c29] w-full text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsxs("span", { className: "flex items-center gap-2", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#6b4a58]" }), "100% plain unbranded shipping"] }), v.jsxs("span", { className: "flex items-center gap-2", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#6b4a58]" }), "discreet billing descriptor"] }), v.jsxs("span", { className: "flex items-center gap-2", children: [v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#6b4a58]" }), "2-year replacement warranty"] })] })] }) }) } function yF({ product: n, selectedColor: e, isVibrating: t = !1, vibrationIntensity: i = 1, lightingMood: r = "studio", showHotspots: s = !0, onHotspotClick: a = () => { }, className: o = "" }) { var p; const u = G.useRef(), d = { studio: { ambient: 1.4, keyColor: "#ffffff", keyIntensity: 2.2, fillColor: "#fbcfe8", fillIntensity: 1.5, bg: "transparent" }, midnight: { ambient: .6, keyColor: "#e879f9", keyIntensity: 2.8, fillColor: "#6366f1", fillIntensity: 2, bg: "transparent" }, sunset: { ambient: 1.1, keyColor: "#fb923c", keyIntensity: 2.5, fillColor: "#f43f5e", fillIntensity: 1.8, bg: "transparent" }, minimal: { ambient: 1.8, keyColor: "#ffffff", keyIntensity: 1.6, fillColor: "#ffffff", fillIntensity: 1, bg: "transparent" } }, h = d[r] || d.studio, f = ((p = n.colorways) == null ? void 0 : p.find(x => x.name === e)) || { hex: n.defaultColor || "#d68aab", accent: "#fb7185" }; return v.jsx("div", { className: `w-full h-full relative ${o}`, children: v.jsxs(wm, { camera: { position: [0, .5, 3.8], fov: 42 }, dpr: [1, 1.5], gl: { antialias: !0, alpha: !0 }, children: [v.jsx("ambientLight", { intensity: h.ambient }), v.jsx("directionalLight", { position: [5, 8, 5], intensity: h.keyIntensity, color: h.keyColor, castShadow: !0 }), v.jsx("directionalLight", { position: [-5, 3, -3], intensity: h.fillIntensity, color: h.fillColor }), v.jsx("pointLight", { position: [0, -2, 2], intensity: .8, color: "#ffffff" }), v.jsx(dC, { children: v.jsx(S1, { speed: t ? 0 : 1.5, rotationIntensity: t ? 0 : .2, floatIntensity: t ? 0 : .4, children: v.jsx(hC, { type: n.modelType || "puff", color: f.hex, accentColor: f.accent, isVibrating: t, vibrationIntensity: i, showHotspots: s, onHotspotClick: a }) }) }), v.jsx(aF, { position: [0, -1.3, 0], opacity: .4, scale: 5, blur: 2.4, far: 4, color: f.hex }), v.jsx(w1, { ref: u, enablePan: !1, minDistance: 2.2, maxDistance: 5.5, autoRotate: !t, autoRotateSpeed: 1.2, enableDamping: !0, dampingFactor: .05 })] }) }) }
 /* PLEZZY_RELIABILITY_GUARD_V126 */
 (function() {
   if (typeof window === "undefined") return;
@@ -4306,10 +4306,10 @@ No matching component was found for:
 // ── Shared Product Availability Helpers ────────────────────────────────────
 const PLEZZY_AVAILABILITY_OPTIONS = [
   { value: "in_stock", label: "Available", short: "Available", badge: "", dot: "#16a34a", bg: "#eaf8f1", text: "#146c43", border: "#b8e3cd" },
-  { value: "limited", label: "Limited Stock", short: "Limited", badge: "LIMITED", dot: "#d97706", bg: "#fef6e7", text: "#8a5a12", border: "#f2d69f" },
-  { value: "out_of_stock", label: "Out of Stock", short: "Out of Stock", badge: "OUT OF STOCK", dot: "#be123c", bg: "#fdeef2", text: "#9b2640", border: "#f4c3cf" },
-  { value: "coming_soon", label: "Coming Soon", short: "Coming Soon", badge: "COMING SOON", dot: "#7e22ce", bg: "#f7eff8", text: "#6d3770", border: "#e0c6e3" },
-  { value: "unavailable", label: "Unavailable", short: "Unavailable", badge: "UNAVAILABLE", dot: "#6b7280", bg: "#f2edf0", text: "#5a4d55", border: "#dad1d6" }
+  { value: "limited", label: "Limited Stock", short: "Limited", badge: "LIMITED", dot: "#d95e02", bg: "#fff1e6", text: "#994301", border: "#ffd4b3" },
+  { value: "out_of_stock", label: "Out of Stock", short: "Out of Stock", badge: "OUT OF STOCK", dot: "#be123c", bg: "#fbf3f7", text: "#8a1046", border: "#ebc4d5" },
+  { value: "coming_soon", label: "Coming Soon", short: "Coming Soon", badge: "COMING SOON", dot: "#7e22ce", bg: "#fbf3f7", text: "#93114a", border: "#ebc4d5" },
+  { value: "unavailable", label: "Unavailable", short: "Unavailable", badge: "UNAVAILABLE", dot: "#6b7280", bg: "#f7e8ee", text: "#5a4d55", border: "#dad1d6" }
 ];
 
 function getProductStatus(prodOrStatus) {
@@ -4425,7 +4425,7 @@ function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
             className: "space-y-2",
             children: [
               v.jsx("h2", {
-                className: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#2c2128] leading-tight",
+                className: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#2b0516] leading-tight",
                 style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif", letterSpacing: "-0.03em" },
                 children: "Shot on set"
               }),
@@ -4444,11 +4444,11 @@ function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
               v.jsxs("button", {
                 type: "button",
                 onClick: () => setIsPaused(p => !p),
-                className: "plezzy-marquee-ctrl-pill px-4 py-2 rounded-full bg-white/90 hover:bg-[#fbf0f5] text-[#2c2128] border border-[#2c2128]/12 backdrop-blur-md shadow-xs flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95",
+                className: "plezzy-marquee-ctrl-pill px-4 py-2 rounded-full bg-white/90 hover:bg-[#fbf3f7] text-[#2b0516] border border-[#2b0516]/12 backdrop-blur-md shadow-xs flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95",
                 "aria-label": isPaused ? "Resume animation" : "Pause animation",
                 children: [
                   v.jsx("span", {
-                    className: `size-2 rounded-full ${isPaused ? "bg-amber-400" : "bg-[#ad3a68] animate-pulse"}`
+                    className: `size-2 rounded-full ${isPaused ? "bg-amber-400" : "bg-[#ad1457] animate-pulse"}`
                   }),
                   isPaused ? "RESUME" : "PAUSE"
                 ]
@@ -4459,7 +4459,7 @@ function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
                 onClick: () => { setIsReversed(true); setIsPaused(false); },
                 "aria-label": "Scroll backwards",
                 title: "Scroll backwards",
-                className: `w-9 h-9 rounded-full ${isReversed ? "bg-[#ad3a68] text-white border-[#ad3a68]" : "bg-white/90 text-[#2c2128] border-[#2c2128]/12 hover:bg-[#ad3a68] hover:text-white hover:border-[#ad3a68]"} border shadow-xs flex items-center justify-center transition-all cursor-pointer active:scale-90`,
+                className: `w-9 h-9 rounded-full ${isReversed ? "bg-[#ad1457] text-white border-[#ad1457]" : "bg-white/90 text-[#2b0516] border-[#2b0516]/12 hover:bg-[#ad1457] hover:text-white hover:border-[#ad1457]"} border shadow-xs flex items-center justify-center transition-all cursor-pointer active:scale-90`,
                 children: v.jsx("svg", {
                   width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round",
                   children: v.jsx("polyline", { points: "15 18 9 12 15 6" })
@@ -4470,7 +4470,7 @@ function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
                 onClick: () => { setIsReversed(false); setIsPaused(false); },
                 "aria-label": "Scroll forward",
                 title: "Scroll forward",
-                className: `w-9 h-9 rounded-full ${!isReversed ? "bg-[#ad3a68] text-white border-[#ad3a68]" : "bg-white/90 text-[#2c2128] border-[#2c2128]/12 hover:bg-[#ad3a68] hover:text-white hover:border-[#ad3a68]"} border shadow-xs flex items-center justify-center transition-all cursor-pointer active:scale-90`,
+                className: `w-9 h-9 rounded-full ${!isReversed ? "bg-[#ad1457] text-white border-[#ad1457]" : "bg-white/90 text-[#2b0516] border-[#2b0516]/12 hover:bg-[#ad1457] hover:text-white hover:border-[#ad1457]"} border shadow-xs flex items-center justify-center transition-all cursor-pointer active:scale-90`,
                 children: v.jsx("svg", {
                   width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round",
                   children: v.jsx("polyline", { points: "9 18 15 12 9 6" })
@@ -4493,7 +4493,7 @@ function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
             "aria-label": item.tag,
             onClick: () => handleSlideClick(item),
             onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleSlideClick(item); } },
-            className: `community-slide-card shrink-0 ${item.cardClass} rounded-2xl sm:rounded-3xl overflow-hidden border border-[#2c2128]/10 relative group bg-[#f5ebf0] transition-transform duration-300 hover:scale-[1.025] cursor-pointer`,
+            className: `community-slide-card shrink-0 ${item.cardClass} rounded-2xl sm:rounded-3xl overflow-hidden border border-[#2b0516]/10 relative group bg-[#f7e8ee] transition-transform duration-300 hover:scale-[1.025] cursor-pointer`,
             children: [
               v.jsx("img", {
                 src: item.src,
@@ -4503,9 +4503,9 @@ function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
                 loading: "lazy"
               }),
               v.jsx("div", {
-                className: "community-slide-caption absolute inset-0 bg-gradient-to-t from-[#2c2128]/65 via-transparent to-transparent flex items-end p-4 sm:p-5 pointer-events-none",
+                className: "community-slide-caption absolute inset-0 bg-gradient-to-t from-[#2b0516]/65 via-transparent to-transparent flex items-end p-4 sm:p-5 pointer-events-none",
                 children: v.jsx("span", {
-                  className: "text-xs font-bold text-[#2c2128] tracking-wide bg-[#fffafc]/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#2c2128]/10 shadow-sm",
+                  className: "text-xs font-bold text-[#2b0516] tracking-wide bg-[#fffafc]/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#2b0516]/10 shadow-sm",
                   children: item.tag
                 })
               })
@@ -5458,32 +5458,32 @@ function PlezzyGuaranteeSection({ className = "" }) {
         children: [
           v.jsx("path", {
             d: "M40 10L62 18V38C62 52 52 64 40 70C28 64 18 52 18 38V18L40 10Z",
-            fill: "#FEE871",
+            fill: "#E2ADC4",
             stroke: "#FFFFFF",
             strokeWidth: "2.4",
             strokeLinejoin: "round"
           }),
           v.jsx("path", {
             d: "M32 38L38 44L50 30",
-            stroke: "#0E0C12",
+            stroke: "#1a030d",
             strokeWidth: "3.2",
             strokeLinecap: "round",
             strokeLinejoin: "round"
           }),
           v.jsx("path", {
             d: "M65 16L66.5 12L68 16L72 17.5L68 19L66.5 23L65 19L61 17.5L65 16Z",
-            fill: "#F82793"
+            fill: "#ad1457"
           }),
           v.jsx("path", {
             d: "M14 26L15.5 23L17 26L20 27.5L17 29L15.5 32L14 29L11 27.5L14 26Z",
-            fill: "#FEE871"
+            fill: "#E2ADC4"
           }),
-          v.jsx("circle", { cx: "40", cy: "22", r: "2", fill: "#0E0C12" }),
-          v.jsx("circle", { cx: "28", cy: "28", r: "2", fill: "#0E0C12" }),
-          v.jsx("circle", { cx: "52", cy: "28", r: "2", fill: "#0E0C12" }),
-          v.jsx("circle", { cx: "28", cy: "48", r: "2", fill: "#0E0C12" }),
-          v.jsx("circle", { cx: "52", cy: "48", r: "2", fill: "#0E0C12" }),
-          v.jsx("circle", { cx: "40", cy: "56", r: "2", fill: "#0E0C12" })
+          v.jsx("circle", { cx: "40", cy: "22", r: "2", fill: "#1a030d" }),
+          v.jsx("circle", { cx: "28", cy: "28", r: "2", fill: "#1a030d" }),
+          v.jsx("circle", { cx: "52", cy: "28", r: "2", fill: "#1a030d" }),
+          v.jsx("circle", { cx: "28", cy: "48", r: "2", fill: "#1a030d" }),
+          v.jsx("circle", { cx: "52", cy: "48", r: "2", fill: "#1a030d" }),
+          v.jsx("circle", { cx: "40", cy: "56", r: "2", fill: "#1a030d" })
         ]
       })
     },
@@ -5500,7 +5500,7 @@ function PlezzyGuaranteeSection({ className = "" }) {
         children: [
           v.jsx("path", {
             d: "M40 12C40 12 24 32 24 46C24 55 31 62 40 62C49 62 56 55 56 46C56 32 40 12 40 12Z",
-            fill: "#FEE871",
+            fill: "#E2ADC4",
             stroke: "#FFFFFF",
             strokeWidth: "2.4",
             strokeLinejoin: "round"
@@ -5527,11 +5527,11 @@ function PlezzyGuaranteeSection({ className = "" }) {
           }),
           v.jsx("path", {
             d: "M64 20L65.5 16L67 20L71 21.5L67 23L65.5 27L64 23L60 21.5L64 20Z",
-            fill: "#F82793"
+            fill: "#ad1457"
           }),
           v.jsx("path", {
             d: "M16 38L17.5 35L19 38L22 39.5L19 41L17.5 44L16 41L13 39.5L16 38Z",
-            fill: "#FEE871"
+            fill: "#E2ADC4"
           })
         ]
       })
@@ -5570,7 +5570,7 @@ function PlezzyGuaranteeSection({ className = "" }) {
           }),
           v.jsx("path", {
             d: "M29 16.5L39 21.5L39 36.5L29 31.5L29 16.5Z",
-            fill: "#FEE871",
+            fill: "#E2ADC4",
             stroke: "#FFFFFF",
             strokeWidth: "2.2",
             strokeLinejoin: "round"
@@ -5609,7 +5609,7 @@ function PlezzyGuaranteeSection({ className = "" }) {
           }),
           v.jsx("path", {
             d: "M18 14L19.5 11L21 14L24 15.5L21 17L19.5 20L18 17L15 15.5L18 14Z",
-            fill: "#F82793"
+            fill: "#ad1457"
           })
         ]
       })
@@ -5637,7 +5637,7 @@ function PlezzyGuaranteeSection({ className = "" }) {
           }),
           v.jsx("path", {
             d: "M18 26C18 23.7909 19.7909 22 22 22H58C60.2091 22 62 23.7909 62 26V34H18V26Z",
-            fill: "#FEE871",
+            fill: "#E2ADC4",
             stroke: "#FFFFFF",
             strokeWidth: "2.4"
           }),
@@ -5660,14 +5660,14 @@ function PlezzyGuaranteeSection({ className = "" }) {
           }),
           v.jsx("path", {
             d: "M33 59L38 62L47 56",
-            stroke: "#F82793",
+            stroke: "#ad1457",
             strokeWidth: "2.6",
             strokeLinecap: "round",
             strokeLinejoin: "round"
           }),
           v.jsx("path", {
             d: "M66 26L67.5 22L69 26L73 27.5L69 29L67.5 33L66 29L62 27.5L66 26Z",
-            fill: "#F82793"
+            fill: "#ad1457"
           })
         ]
       })
@@ -5681,14 +5681,14 @@ function PlezzyGuaranteeSection({ className = "" }) {
       style: {
         borderRadius: "32px",
         overflow: "hidden",
-        border: "1px solid rgba(14, 12, 18, 0.08)",
-        background: "radial-gradient(circle at 50% 0%, rgba(248,39,147,0.08) 0%, #ffffff 72%)",
+        border: "1px solid rgba(26, 3, 13, 0.08)",
+        background: "radial-gradient(circle at 50% 0%, rgba(173,20,87,0.08) 0%, #ffffff 72%)",
         boxShadow: "none"
       },
       children: [
         // Decorative ambient top glow
         v.jsx("div", {
-          className: "absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-36 bg-[#f82793]/10 blur-3xl rounded-full pointer-events-none"
+          className: "absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-36 bg-[#ad1457]/10 blur-3xl rounded-full pointer-events-none"
         }),
 
         // Header
@@ -5696,11 +5696,11 @@ function PlezzyGuaranteeSection({ className = "" }) {
           className: "text-center mb-8 sm:mb-12 relative z-10",
           children: [
             v.jsx("span", {
-              className: "text-[11px] sm:text-xs font-mono font-bold tracking-[0.28em] text-[#f82793] uppercase mb-2 inline-block",
+              className: "text-[11px] sm:text-xs font-mono font-bold tracking-[0.28em] text-[#ad1457] uppercase mb-2 inline-block",
               children: "OUR PROMISE TO YOU"
             }),
             v.jsx("h2", {
-              className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0e0c12]",
+              className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#1a030d]",
               style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
               children: "Plezzy's Guarantee"
             })
@@ -5715,19 +5715,19 @@ function PlezzyGuaranteeSection({ className = "" }) {
             className: "plezzy-guarantee-inner-card flex flex-col items-center p-4 sm:p-6 rounded-2xl transition-all duration-300 group shadow-md",
             style: {
               borderRadius: "24px",
-              border: "1px solid rgba(14, 12, 18, 0.08)",
-              background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
+              border: "1px solid rgba(26, 3, 13, 0.08)",
+              background: "linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%)",
               boxShadow: "none",
               backdropFilter: "blur(20px)",
-              color: "#0e0c12"
+              color: "#1a030d"
             },
             children: [
               v.jsx("div", {
                 className: "plezzy-guarantee-icon-wrap w-18 h-18 sm:w-22 sm:h-22 md:w-24 md:h-24 rounded-full flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-105 transition-all duration-300",
                 style: {
                   borderRadius: "9999px",
-                  border: "1px solid rgba(248, 39, 147, 0.18)",
-                  background: "rgba(248, 39, 147, 0.07)",
+                  border: "1px solid rgba(173, 20, 87, 0.18)",
+                  background: "rgba(173, 20, 87, 0.07)",
                   boxShadow: "none"
                 },
                 children: item.icon
@@ -5735,14 +5735,14 @@ function PlezzyGuaranteeSection({ className = "" }) {
               v.jsx("h4", {
                 className: "plezzy-guarantee-title text-xs sm:text-sm md:text-base font-extrabold leading-snug tracking-tight max-w-[170px]",
                 style: {
-                  color: "#0e0c12"
+                  color: "#1a030d"
                 },
                 children: item.title
               }),
               v.jsx("span", {
                 className: "plezzy-guarantee-desc text-[10px] sm:text-[11px] md:text-xs tracking-wide mt-1.5 sm:mt-2",
                 style: {
-                  color: "#5a5662"
+                  color: "#5c3d4a"
                 },
                 children: item.desc
               })
@@ -5987,7 +5987,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
   };
 
   return v.jsxs("div", {
-    className: "plezzy-collections-page w-full min-h-screen text-[#0e0c12] pt-28 sm:pt-36 pb-24 px-4 sm:px-6 md:px-8 max-w-[1240px] mx-auto select-none",
+    className: "plezzy-collections-page w-full min-h-screen text-[#1a030d] pt-28 sm:pt-36 pb-24 px-4 sm:px-6 md:px-8 max-w-[1240px] mx-auto select-none",
     children: [
       // ── PROMOTIONAL CAMPAIGN BANNER SECTION (ABOVE COLLECTIONS) ───────────
       v.jsx("div", {
@@ -5998,7 +5998,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
           onSelectProduct(cardProd);
         },
         children: v.jsx("div", {
-          className: "relative w-full aspect-[1024/327] bg-[#f6f4f7] overflow-hidden",
+          className: "relative w-full aspect-[1024/327] bg-[#f7e8ee] overflow-hidden",
           children: v.jsx("img", {
             src: "/assets/kink-edition-banner.jpg?v=20261230_clean_v2",
             alt: "Hottest New Launch - Kink Edition 69 Cards",
@@ -6012,12 +6012,12 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
         className: "text-center pt-2 pb-6 sm:pb-8 max-w-2xl mx-auto space-y-2",
         children: [
           v.jsx("h1", {
-            className: "text-3xl sm:text-4xl md:text-5xl font-light tracking-[-0.02em] text-[#0e0c12] uppercase",
+            className: "text-3xl sm:text-4xl md:text-5xl font-light tracking-[-0.02em] text-[#1a030d] uppercase",
             style: { fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif" },
             children: "The Collection"
           }),
           v.jsx("p", {
-            className: "text-[#5a5662] text-xs sm:text-[13px] font-light leading-relaxed max-w-lg mx-auto",
+            className: "text-[#5c3d4a] text-xs sm:text-[13px] font-light leading-relaxed max-w-lg mx-auto",
             children: "Tactile sensory stones, dual-resonance wand sculptures, and botanical hydration formulations. Engineered with body-safe liquid silicone for quiet everyday pleasure."
           })
         ]
@@ -6054,8 +6054,8 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                 },
                 className: "px-3.5 sm:px-4 py-1.5 rounded-full text-[10.5px] sm:text-[11px] uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer " +
                   (isActive
-                    ? "bg-[#f82793] text-white shadow-md shadow-[#f82793]/35 scale-102 font-bold"
-                    : "bg-transparent text-[#4b4852] hover:text-[#0e0c12] hover:bg-black/5 font-medium"),
+                    ? "bg-[#ad1457] text-white shadow-md shadow-[#ad1457]/35 scale-102 font-bold"
+                    : "bg-transparent text-[#4e2f3b] hover:text-[#1a030d] hover:bg-black/5 font-medium"),
                 children: tab
               });
             })
@@ -6115,14 +6115,14 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                     className: "plezzy-bento-top-bar",
                     children: [
                       badgeText ? v.jsx("span", {
-                        className: prodStatus === "out_of_stock" ? "plezzy-bento-badge plezzy-status-pill-oos" : (prodStatus === "coming_soon" ? "plezzy-bento-badge plezzy-status-pill-soon" : "plezzy-bento-badge"),
+                        className: prodStatus === "out_of_stock" ? "plezzy-bento-badge plezzy-status-pill-oos" : (prodStatus === "coming_soon" ? "plezzy-bento-badge plezzy-status-pill-soon" : (/%/.test(badgeText) ? "plezzy-bento-badge plezzy-sale" : "plezzy-bento-badge")),
                         children: badgeText
                       }) : v.jsx("span", {}),
 
                       v.jsxs("div", {
                         className: "plezzy-bento-rating",
                         children: [
-                          v.jsx("span", { style: { color: "#f82793", fontSize: "12px" }, children: "★" }),
+                          v.jsx("span", { style: { color: "#ff6f02", fontSize: "12px" }, children: "★" }),
                           v.jsx("span", { children: (p.rating || 4.9).toFixed(1) }),
                           v.jsxs("span", { style: { opacity: 0.75, fontSize: "10px" }, children: ["(", revCount, ")"] })
                         ]
@@ -6171,7 +6171,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                         return qtyInCart > 0 ? (
                           v.jsxs("div", {
                             onClick: (e) => e.stopPropagation(),
-                            className: "plezzy-qty-pill rounded-full bg-[#f82793] text-white flex items-center justify-between px-3 py-1.5 gap-2.5 shadow-md shadow-[#f82793]/40 select-none",
+                            className: "plezzy-qty-pill rounded-full bg-[#ad1457] text-white flex items-center justify-between px-3 py-1.5 gap-2.5 shadow-md shadow-[#ad1457]/40 select-none",
                             children: [
                               v.jsx("button", {
                                 type: "button",
@@ -6271,7 +6271,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
 
           // Bottom sheet on mobile, centered modal on desktop
           v.jsxs("div", {
-            className: "relative w-full max-w-lg bg-white border-t sm:border border-black/10 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col max-h-[85vh] sm:max-h-[90vh] overflow-y-auto no-scrollbar text-[#0e0c12] z-10 animate-in slide-in-from-bottom duration-300",
+            className: "relative w-full max-w-lg bg-white border-t sm:border border-black/10 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col max-h-[85vh] sm:max-h-[90vh] overflow-y-auto no-scrollbar text-[#1a030d] z-10 animate-in slide-in-from-bottom duration-300",
             children: [
               // Mobile pull indicator bar
               v.jsx("div", {
@@ -6288,7 +6288,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                       v.jsx("svg", {
                         viewBox: "0 0 24 24",
                         fill: "none",
-                        stroke: "#f82793",
+                        stroke: "#ad1457",
                         strokeWidth: "2.2",
                         style: { width: "15px", height: "15px" },
                         children: v.jsx("path", {
@@ -6297,7 +6297,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                         })
                       }),
                       v.jsx("span", {
-                        className: "text-xs font-mono uppercase tracking-[0.2em] text-[#f82793] font-bold",
+                        className: "text-xs font-mono uppercase tracking-[0.2em] text-[#ad1457] font-bold",
                         children: "FILTERS & SORT"
                       })
                     ]
@@ -6313,7 +6313,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                           setOffersOnly(false);
                           setSortBy("featured");
                         },
-                        className: "text-[11px] text-[#67645e] hover:text-[#0e0c12] uppercase tracking-wider transition-colors cursor-pointer",
+                        className: "text-[11px] text-[#6b4a58] hover:text-[#1a030d] uppercase tracking-wider transition-colors cursor-pointer",
                         children: "Reset All"
                       }),
                       v.jsx("button", {
@@ -6322,7 +6322,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                           try { s(); } catch (err) { }
                           setIsFilterOpen(false);
                         },
-                        className: "w-7 h-7 rounded-full bg-black/5 hover:bg-black/10 text-[#0e0c12] flex items-center justify-center transition-colors cursor-pointer text-sm",
+                        className: "w-7 h-7 rounded-full bg-black/5 hover:bg-black/10 text-[#1a030d] flex items-center justify-center transition-colors cursor-pointer text-sm",
                         children: "✕"
                       })
                     ]
@@ -6339,7 +6339,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                     className: "space-y-2",
                     children: [
                       v.jsx("label", {
-                        className: "text-[10px] font-mono text-[#67645e] uppercase tracking-widest block",
+                        className: "text-[10px] font-mono text-[#6b4a58] uppercase tracking-widest block",
                         children: "SORT BY"
                       }),
                       v.jsx("div", {
@@ -6360,8 +6360,8 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                             },
                             className: "px-3 py-2.5 rounded-xl text-xs font-sans font-medium transition-all text-left " +
                               (isSel
-                                ? "bg-[#f82793] text-white font-bold shadow-lg shadow-[#f82793]/35 scale-101 border border-transparent"
-                                : "bg-[#faf8fb] border border-black/10 text-[#222222] hover:bg-black/5 hover:text-[#0e0c12]"),
+                                ? "bg-[#ad1457] text-white font-bold shadow-lg shadow-[#ad1457]/35 scale-101 border border-transparent"
+                                : "bg-[#fbf3f7] border border-black/10 text-[#222222] hover:bg-black/5 hover:text-[#1a030d]"),
                             children: opt.label
                           });
                         })
@@ -6374,7 +6374,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                     className: "space-y-2",
                     children: [
                       v.jsx("label", {
-                        className: "text-[10px] font-mono text-[#67645e] uppercase tracking-widest block",
+                        className: "text-[10px] font-mono text-[#6b4a58] uppercase tracking-widest block",
                         children: "PRICE RANGE"
                       }),
                       v.jsx("div", {
@@ -6395,8 +6395,8 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                             },
                             className: "px-3 py-2.5 rounded-xl text-xs font-sans font-medium transition-all text-left " +
                               (isSel
-                                ? "bg-[#f82793] text-white font-bold shadow-lg shadow-[#f82793]/35 scale-101 border border-transparent"
-                                : "bg-[#faf8fb] border border-black/10 text-[#222222] hover:bg-black/5 hover:text-[#0e0c12]"),
+                                ? "bg-[#ad1457] text-white font-bold shadow-lg shadow-[#ad1457]/35 scale-101 border border-transparent"
+                                : "bg-[#fbf3f7] border border-black/10 text-[#222222] hover:bg-black/5 hover:text-[#1a030d]"),
                             children: opt.label
                           });
                         })
@@ -6409,7 +6409,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                     className: "space-y-2",
                     children: [
                       v.jsx("label", {
-                        className: "text-[10px] font-mono text-[#67645e] uppercase tracking-widest block",
+                        className: "text-[10px] font-mono text-[#6b4a58] uppercase tracking-widest block",
                         children: "OFFERS & SPECIALS"
                       }),
                       v.jsxs("button", {
@@ -6419,18 +6419,18 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                           setOffersOnly(prev => !prev);
                         },
                         className: "w-full flex items-center justify-between p-3 rounded-xl transition-all cursor-pointer " +
-                          (offersOnly ? "bg-[#fff5fa] border border-[#f82793] shadow-md shadow-[#f82793]/15" : "bg-[#faf8fb] border border-black/10 hover:bg-black/5"),
+                          (offersOnly ? "bg-[#fff5fa] border border-[#ad1457] shadow-md shadow-[#ad1457]/15" : "bg-[#fbf3f7] border border-black/10 hover:bg-black/5"),
                         children: [
                           v.jsxs("div", {
                             className: "flex items-center gap-2.5",
                             children: [
-                              v.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-[#f82793]" }),
-                              v.jsx("span", { className: "text-xs font-medium text-[#0e0c12]", children: "On sale only" })
+                              v.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-[#ad1457]" }),
+                              v.jsx("span", { className: "text-xs font-medium text-[#1a030d]", children: "On sale only" })
                             ]
                           }),
                           v.jsx("span", {
                             className: "text-[10px] font-bold font-mono px-2 py-0.5 rounded-md " +
-                              (offersOnly ? "bg-[#f82793] text-white" : "bg-black/5 text-[#67645e]"),
+                              (offersOnly ? "bg-[#ad1457] text-white" : "bg-black/5 text-[#6b4a58]"),
                             children: offersOnly ? "ACTIVE" : "OFF"
                           })
                         ]
@@ -6449,7 +6449,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                     try { s(); } catch (err) { }
                     setIsFilterOpen(false);
                   },
-                  className: "w-full py-3.5 rounded-full bg-[#f82793] hover:bg-[#d41c7b] text-white font-extrabold text-xs uppercase tracking-widest shadow-lg shadow-[#f82793]/40 transition-all cursor-pointer text-center",
+                  className: "w-full py-3.5 rounded-full bg-[#ad1457] hover:bg-[#8a1046] text-white font-extrabold text-xs uppercase tracking-widest shadow-lg shadow-[#ad1457]/40 transition-all cursor-pointer text-center",
                   children: [
                     "Show ", displayedProducts.length, " Products"
                   ]
@@ -6469,16 +6469,16 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
             background: "rgba(255, 251, 253, 0.96)",
             backdropFilter: "blur(20px)",
             WebkitBackdropFilter: "blur(20px)",
-            borderColor: "rgba(173, 58, 104, 0.24)",
-            boxShadow: "0 18px 42px -18px rgba(84, 32, 54, 0.28)",
-            color: "#2c2128"
+            borderColor: "rgba(173, 20, 87, 0.24)",
+            boxShadow: "0 18px 42px -18px rgba(104, 12, 52, 0.28)",
+            color: "#2b0516"
           },
           children: [
             v.jsxs("div", {
               className: "flex items-center gap-3",
               children: [
                 v.jsx("div", {
-                  className: "w-9 h-9 rounded-full bg-[#ad3a68] text-white flex items-center justify-center font-bold text-xs shrink-0",
+                  className: "w-9 h-9 rounded-full bg-[#ad1457] text-white flex items-center justify-center font-bold text-xs shrink-0",
                   children: totalItemsCount
                 }),
                 v.jsxs("div", {
@@ -6489,7 +6489,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                       children: "In your bag"
                     }),
                     v.jsx("p", {
-                      className: "text-sm sm:text-base font-extrabold text-[#2c2128]",
+                      className: "text-sm sm:text-base font-extrabold text-[#2b0516]",
                       children: formatPrice(totalAmountINR)
                     })
                   ]
@@ -6503,7 +6503,7 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
                 try { s(); } catch (err) { }
                 window.location.href = "/cart";
               },
-              className: "px-5 py-2.5 rounded-full bg-[#ad3a68] hover:bg-[#942c56] text-white font-bold text-xs tracking-wide transition-all cursor-pointer whitespace-nowrap active:scale-95 flex items-center gap-1.5",
+              className: "px-5 py-2.5 rounded-full bg-[#ad1457] hover:bg-[#8a1046] text-white font-bold text-xs tracking-wide transition-all cursor-pointer whitespace-nowrap active:scale-95 flex items-center gap-1.5",
               children: [
                 "View Bag",
                 v.jsx("span", { children: "→" })
@@ -6909,7 +6909,7 @@ function PlezzyMusicPage({ onBackToHome }) {
   const ytOrigin = typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : "";
 
   return v.jsxs("div", {
-    className: "plezzy-music-page relative w-full min-h-screen text-[#0e0c12] pt-24 sm:pt-28 pb-24 select-none overflow-x-hidden",
+    className: "plezzy-music-page relative w-full min-h-screen text-[#1a030d] pt-24 sm:pt-28 pb-24 select-none overflow-x-hidden",
     style: { backgroundColor: "#ffffff" },
     children: [
       v.jsxs("div", {
@@ -6923,7 +6923,7 @@ function PlezzyMusicPage({ onBackToHome }) {
               transform: "translateX(-50%)",
               width: "960px",
               height: "540px",
-              background: "radial-gradient(circle at center, rgba(248, 39, 147, 0.08) 0%, rgba(248, 39, 147, 0.02) 48%, transparent 78%)",
+              background: "radial-gradient(circle at center, rgba(173, 20, 87, 0.08) 0%, rgba(173, 20, 87, 0.02) 48%, transparent 78%)",
               filter: "blur(95px)"
             }
           }),
@@ -6934,7 +6934,7 @@ function PlezzyMusicPage({ onBackToHome }) {
               right: "-60px",
               width: "460px",
               height: "460px",
-              background: "radial-gradient(circle at center, rgba(248, 39, 147, 0.06) 0%, transparent 70%)",
+              background: "radial-gradient(circle at center, rgba(173, 20, 87, 0.06) 0%, transparent 70%)",
               filter: "blur(110px)"
             }
           })
@@ -6947,16 +6947,16 @@ function PlezzyMusicPage({ onBackToHome }) {
 
           v.jsxs("div", {
             className: "plezzy-music-topbar flex flex-wrap items-center justify-between gap-2 sm:gap-3 pb-5 sm:pb-6 mb-6 sm:mb-10",
-            style: { borderBottom: "1px solid rgba(14, 12, 18, 0.1)" },
+            style: { borderBottom: "1px solid rgba(26, 3, 13, 0.1)" },
             children: [
               v.jsxs("button", {
                 type: "button",
                 onClick: onBackToHome,
                 className: "inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest transition-all cursor-pointer",
                 style: {
-                  backgroundColor: "#faf8fb",
-                  border: "1px solid rgba(14, 12, 18, 0.14)",
-                  color: "#0e0c12"
+                  backgroundColor: "#fbf3f7",
+                  border: "1px solid rgba(26, 3, 13, 0.14)",
+                  color: "#1a030d"
                 },
                 children: [
                   v.jsx("span", { children: "←" }),
@@ -6966,8 +6966,8 @@ function PlezzyMusicPage({ onBackToHome }) {
               v.jsxs("div", {
                 className: "flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full",
                 style: {
-                  backgroundColor: isPlaying ? "rgba(248, 39, 147, 0.09)" : "#faf8fb",
-                  border: isPlaying ? "1px solid rgba(248, 39, 147, 0.35)" : "1px solid rgba(14, 12, 18, 0.12)"
+                  backgroundColor: isPlaying ? "rgba(173, 20, 87, 0.09)" : "#fbf3f7",
+                  border: isPlaying ? "1px solid rgba(173, 20, 87, 0.35)" : "1px solid rgba(26, 3, 13, 0.12)"
                 },
                 children: [
                   v.jsx("span", {
@@ -6976,13 +6976,13 @@ function PlezzyMusicPage({ onBackToHome }) {
                       width: "8px",
                       height: "8px",
                       borderRadius: "9999px",
-                      backgroundColor: isPlaying ? "#f82793" : "rgba(14, 12, 18, 0.35)",
-                      boxShadow: isPlaying ? "0 0 12px #f82793" : "none"
+                      backgroundColor: isPlaying ? "#ad1457" : "rgba(26, 3, 13, 0.35)",
+                      boxShadow: isPlaying ? "0 0 12px #ad1457" : "none"
                     }
                   }),
                   v.jsx("span", {
                     className: "font-mono text-[9.5px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest",
-                    style: { color: isPlaying ? "#d6006f" : "#5a5662" },
+                    style: { color: isPlaying ? "#ad1457" : "#5c3d4a" },
                     children: isPlaying ? "YOUTUBE LIVE" : "PAUSED"
                   })
                 ]
@@ -6994,7 +6994,7 @@ function PlezzyMusicPage({ onBackToHome }) {
             className: "text-center max-w-3xl mx-auto mb-7 sm:mb-12 space-y-3",
             children: [
               v.jsx("h1", {
-                className: "font-extrabold tracking-tight text-[#0e0c12] leading-none",
+                className: "font-extrabold tracking-tight text-[#1a030d] leading-none",
                 style: {
                   fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
                   fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
@@ -7004,7 +7004,7 @@ function PlezzyMusicPage({ onBackToHome }) {
               }),
               v.jsx("p", {
                 className: "text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed",
-                style: { color: "#5a5662" },
+                style: { color: "#5c3d4a" },
                 children: "Twelve YouTube playlists and mixes selected for slow evenings — play straight here or queue by mood."
               })
             ]
@@ -7017,8 +7017,8 @@ function PlezzyMusicPage({ onBackToHome }) {
             children: v.jsxs("div", {
               className: "rounded-3xl p-3 sm:p-5 md:p-6 shadow-xl",
               style: {
-                background: "linear-gradient(160deg, #ffffff 0%, #faf8fb 100%)",
-                border: "1.5px solid rgba(248, 39, 147, 0.25)",
+                background: "linear-gradient(160deg, #ffffff 0%, #fbf3f7 100%)",
+                border: "1.5px solid rgba(173, 20, 87, 0.25)",
                 boxShadow: "none"
               },
               children: [
@@ -7034,12 +7034,12 @@ function PlezzyMusicPage({ onBackToHome }) {
                           style: {
                             width: "42px",
                             height: "42px",
-                            backgroundColor: "rgba(248, 39, 147, 0.1)",
-                            border: "1px solid rgba(248, 39, 147, 0.35)"
+                            backgroundColor: "rgba(173, 20, 87, 0.1)",
+                            border: "1px solid rgba(173, 20, 87, 0.35)"
                           },
                           children: v.jsx("span", {
                             className: isPlaying ? "animate-spin" : "",
-                            style: { fontSize: "17px", color: "#f82793", animationDuration: "6s" },
+                            style: { fontSize: "17px", color: "#ad1457", animationDuration: "6s" },
                             children: "💿"
                           })
                         }),
@@ -7048,17 +7048,17 @@ function PlezzyMusicPage({ onBackToHome }) {
                           children: [
                             v.jsx("span", {
                               className: "font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.25em] block",
-                              style: { color: "#d6006f" },
+                              style: { color: "#ad1457" },
                               children: "NOW PLAYING IN LOVE MUSIC"
                             }),
                             v.jsxs("h2", {
-                              className: "font-bold text-base sm:text-xl text-[#0e0c12] leading-tight",
+                              className: "font-bold text-base sm:text-xl text-[#1a030d] leading-tight",
                               children: [
                                 activeTrack.title,
                                 " ",
                                 v.jsxs("span", {
                                   className: "font-normal text-sm",
-                                  style: { color: "#5a5662" },
+                                  style: { color: "#5c3d4a" },
                                   children: ["— ", activeTrack.artist]
                                 })
                               ]
@@ -7077,9 +7077,9 @@ function PlezzyMusicPage({ onBackToHome }) {
                           rel: "noopener noreferrer",
                           className: "px-3.5 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-widest transition-all flex items-center gap-1.5 cursor-pointer",
                           style: {
-                            backgroundColor: "rgba(248, 39, 147, 0.08)",
-                            border: "1px solid rgba(248, 39, 147, 0.35)",
-                            color: "#d6006f"
+                            backgroundColor: "rgba(173, 20, 87, 0.08)",
+                            border: "1px solid rgba(173, 20, 87, 0.35)",
+                            color: "#ad1457"
                           },
                           children: [
                             v.jsx("span", { children: "OPEN YOUTUBE" }),
@@ -7089,18 +7089,18 @@ function PlezzyMusicPage({ onBackToHome }) {
                         v.jsx("span", {
                           className: "px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-widest hidden sm:inline-block",
                           style: {
-                            backgroundColor: "#f3f0f5",
-                            border: "1px solid rgba(14, 12, 18, 0.1)",
-                            color: "#0e0c12"
+                            backgroundColor: "#f7e8ee",
+                            border: "1px solid rgba(26, 3, 13, 0.1)",
+                            color: "#1a030d"
                           },
                           children: activeTrack.categoryLabel
                         }),
                         v.jsx("span", {
                           className: "px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest",
                           style: {
-                            backgroundColor: "#f3f0f5",
-                            border: "1px solid rgba(14, 12, 18, 0.1)",
-                            color: "#0e0c12"
+                            backgroundColor: "#f7e8ee",
+                            border: "1px solid rgba(26, 3, 13, 0.1)",
+                            color: "#1a030d"
                           },
                           children: activeTrack.duration
                         })
@@ -7111,7 +7111,7 @@ function PlezzyMusicPage({ onBackToHome }) {
 
                 v.jsx("div", {
                   className: "relative w-full aspect-video rounded-2xl overflow-hidden bg-black",
-                  style: { border: "1px solid rgba(14, 12, 18, 0.12)", pointerEvents: "auto" },
+                  style: { border: "1px solid rgba(26, 3, 13, 0.12)", pointerEvents: "auto" },
                   children: v.jsx("iframe", {
                     ref: iframeRef,
                     src: `https://www.youtube.com/embed/${activeTrack.youtubeId}?enablejsapi=1&autoplay=1&rel=0&playsinline=1&origin=${ytOrigin}`,
@@ -7128,8 +7128,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                 v.jsxs("div", {
                   className: "plezzy-music-transport mt-3 sm:mt-4 p-3 sm:p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4",
                   style: {
-                    backgroundColor: "#faf8fb",
-                    border: "1px solid rgba(14, 12, 18, 0.1)"
+                    backgroundColor: "#fbf3f7",
+                    border: "1px solid rgba(26, 3, 13, 0.1)"
                   },
                   children: [
                     v.jsxs("div", {
@@ -7139,12 +7139,12 @@ function PlezzyMusicPage({ onBackToHome }) {
                           type: "button",
                           onClick: playPrevTrack,
                           title: "Previous Track",
-                          className: "flex items-center justify-center rounded-full text-[#0e0c12] transition-all cursor-pointer shrink-0",
+                          className: "flex items-center justify-center rounded-full text-[#1a030d] transition-all cursor-pointer shrink-0",
                           style: {
                             width: "40px",
                             height: "40px",
                             backgroundColor: "#ffffff",
-                            border: "1px solid rgba(14, 12, 18, 0.14)"
+                            border: "1px solid rgba(26, 3, 13, 0.14)"
                           },
                           children: "⏮"
                         }),
@@ -7153,8 +7153,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                           onClick: togglePlayPause,
                           className: "flex-1 sm:flex-initial justify-center px-5 sm:px-7 py-2.5 rounded-full font-mono text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.18em] flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap",
                           style: isPlaying
-                            ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "none", border: "none", maxWidth: "220px" }
-                            : { backgroundColor: "#0e0c12", color: "#ffffff", border: "none", maxWidth: "220px" },
+                            ? { backgroundColor: "#ad1457", color: "#ffffff", boxShadow: "none", border: "none", maxWidth: "220px" }
+                            : { backgroundColor: "#1a030d", color: "#ffffff", border: "none", maxWidth: "220px" },
                           children: [
                             v.jsx("span", { children: isPlaying ? "⏸" : "▶" }),
                             v.jsx("span", { children: isPlaying ? "PAUSE TRACK" : "PLAY TRACK" })
@@ -7164,12 +7164,12 @@ function PlezzyMusicPage({ onBackToHome }) {
                           type: "button",
                           onClick: playNextTrack,
                           title: "Next Track",
-                          className: "flex items-center justify-center rounded-full text-[#0e0c12] transition-all cursor-pointer shrink-0",
+                          className: "flex items-center justify-center rounded-full text-[#1a030d] transition-all cursor-pointer shrink-0",
                           style: {
                             width: "40px",
                             height: "40px",
                             backgroundColor: "#ffffff",
-                            border: "1px solid rgba(14, 12, 18, 0.14)"
+                            border: "1px solid rgba(26, 3, 13, 0.14)"
                           },
                           children: "⏭"
                         })
@@ -7183,15 +7183,15 @@ function PlezzyMusicPage({ onBackToHome }) {
                           className: "flex items-end gap-1",
                           style: { height: "18px" },
                           children: [
-                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "16px" : "4px", borderRadius: "99px", backgroundColor: "#f82793", animationDelay: "0s" } }),
-                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "12px" : "4px", borderRadius: "99px", backgroundColor: "#ff7ac0", animationDelay: "0.2s" } }),
-                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "18px" : "4px", borderRadius: "99px", backgroundColor: "#f82793", animationDelay: "0.4s" } }),
-                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "10px" : "4px", borderRadius: "99px", backgroundColor: "#ff7ac0", animationDelay: "0.15s" } })
+                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "16px" : "4px", borderRadius: "99px", backgroundColor: "#ad1457", animationDelay: "0s" } }),
+                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "12px" : "4px", borderRadius: "99px", backgroundColor: "#da95b3", animationDelay: "0.2s" } }),
+                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "18px" : "4px", borderRadius: "99px", backgroundColor: "#ad1457", animationDelay: "0.4s" } }),
+                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "10px" : "4px", borderRadius: "99px", backgroundColor: "#da95b3", animationDelay: "0.15s" } })
                           ]
                         }),
                         v.jsx("span", {
                           className: "text-[10px] tracking-widest uppercase",
-                          style: { color: "#5a5662" },
+                          style: { color: "#5c3d4a" },
                           children: activeTrack.mood
                         })
                       ]
@@ -7205,8 +7205,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                           onClick: toggleMute,
                           className: "px-3.5 py-2 sm:py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all",
                           style: isMuted
-                            ? { backgroundColor: "rgba(248, 39, 147, 0.12)", border: "1px solid #f82793", color: "#d6006f" }
-                            : { backgroundColor: "#ffffff", border: "1px solid rgba(14, 12, 18, 0.14)", color: "#0e0c12" },
+                            ? { backgroundColor: "rgba(173, 20, 87, 0.12)", border: "1px solid #ad1457", color: "#ad1457" }
+                            : { backgroundColor: "#ffffff", border: "1px solid rgba(26, 3, 13, 0.14)", color: "#1a030d" },
                           children: [
                             v.jsx("span", { children: isMuted ? "🔇" : "🔊" }),
                             v.jsx("span", { children: isMuted ? "UNMUTE" : "MUTE" })
@@ -7219,8 +7219,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                           className: "px-3.5 py-2 sm:py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all",
                           style: {
                             backgroundColor: "#ffffff",
-                            border: "1px solid rgba(14, 12, 18, 0.14)",
-                            color: "#0e0c12"
+                            border: "1px solid rgba(26, 3, 13, 0.14)",
+                            color: "#1a030d"
                           },
                           children: [
                             v.jsx("span", { children: "↺" }),
@@ -7235,8 +7235,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                 v.jsxs("div", {
                   className: "mt-5 p-4 sm:p-6 rounded-2xl text-left space-y-3",
                   style: {
-                    backgroundColor: "#faf8fb",
-                    border: "1px solid rgba(14, 12, 18, 0.08)"
+                    backgroundColor: "#fbf3f7",
+                    border: "1px solid rgba(26, 3, 13, 0.08)"
                   },
                   children: [
                     v.jsxs("div", {
@@ -7247,36 +7247,36 @@ function PlezzyMusicPage({ onBackToHome }) {
                           children: [
                             v.jsx("span", {
                               className: "font-mono text-[10px] font-bold uppercase tracking-[0.2em]",
-                              style: { color: "#d6006f" },
+                              style: { color: "#ad1457" },
                               children: "MOOD & LYRIC NOTE"
                             }),
-                            v.jsx("span", { style: { color: "rgba(14, 12, 18, 0.25)" }, children: "•" }),
+                            v.jsx("span", { style: { color: "rgba(26, 3, 13, 0.25)" }, children: "•" }),
                             v.jsx("span", {
                               className: "font-mono text-[10px] uppercase tracking-wider",
-                              style: { color: "#5a5662" },
+                              style: { color: "#5c3d4a" },
                               children: activeTrack.mood
                             })
                           ]
                         }),
                         v.jsx("span", {
                           className: "font-mono text-[10px] uppercase tracking-widest",
-                          style: { color: "#7a7682" },
+                          style: { color: "#7d5d6a" },
                           children: activeTrack.categoryLabel
                         })
                       ]
                     }),
                     v.jsx("blockquote", {
-                      className: "font-serif italic text-base sm:text-xl text-[#0e0c12] leading-relaxed pl-4 py-2 my-1 rounded-r-xl",
+                      className: "font-serif italic text-base sm:text-xl text-[#1a030d] leading-relaxed pl-4 py-2 my-1 rounded-r-xl",
                       style: {
                         fontFamily: "'Cormorant Garamond', Georgia, serif",
-                        borderLeft: "2px solid #f82793",
+                        borderLeft: "2px solid #ad1457",
                         backgroundColor: "#ffffff"
                       },
                       children: activeTrack.lyricNote
                     }),
                     v.jsx("p", {
                       className: "text-xs sm:text-sm leading-relaxed",
-                      style: { color: "#4b4852" },
+                      style: { color: "#4e2f3b" },
                       children: activeTrack.description
                     })
                   ]
@@ -7291,18 +7291,18 @@ function PlezzyMusicPage({ onBackToHome }) {
             children: [
               v.jsxs("div", {
                 className: "flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 pb-6",
-                style: { borderBottom: "1px solid rgba(14, 12, 18, 0.1)" },
+                style: { borderBottom: "1px solid rgba(26, 3, 13, 0.1)" },
                 children: [
                   v.jsxs("div", {
                     className: "text-left",
                     children: [
                       v.jsx("span", {
                         className: "font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] block mb-1",
-                        style: { color: "#f82793" },
+                        style: { color: "#ad1457" },
                         children: "LOVE MUSIC JUKEBOX • SELECT A TRACK"
                       }),
                       v.jsx("h2", {
-                        className: "font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-[#0e0c12]",
+                        className: "font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-[#1a030d]",
                         style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" },
                         children: "LOVE MUSIC PLAYLIST"
                       })
@@ -7328,8 +7328,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                         },
                         className: "px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer",
                         style: isSel
-                          ? { backgroundColor: "#f82793", color: "#ffffff", boxShadow: "none", border: "1px solid transparent" }
-                          : { backgroundColor: "#faf8fb", color: "#4b4852", border: "1px solid rgba(14, 12, 18, 0.12)" },
+                          ? { backgroundColor: "#ad1457", color: "#ffffff", boxShadow: "none", border: "1px solid transparent" }
+                          : { backgroundColor: "#fbf3f7", color: "#4e2f3b", border: "1px solid rgba(26, 3, 13, 0.12)" },
                         children: f.label
                       });
                     })
@@ -7377,7 +7377,7 @@ function PlezzyMusicPage({ onBackToHome }) {
                                 children: isCurrent && isPlaying ? (
                                   v.jsxs("div", {
                                     className: "flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[9px] font-black uppercase tracking-wider shadow-lg",
-                                    style: { backgroundColor: "#f82793", color: "#ffffff" },
+                                    style: { backgroundColor: "#ad1457", color: "#ffffff" },
                                     children: [
                                       v.jsx("span", { className: "w-2 h-2 rounded-full bg-white animate-ping" }),
                                       v.jsx("span", { children: "PLAYING NOW" })
@@ -7396,8 +7396,8 @@ function PlezzyMusicPage({ onBackToHome }) {
                                       width: "34px",
                                       height: "34px",
                                       backgroundColor: "rgba(0,0,0,0.72)",
-                                      border: "1px solid rgba(248, 39, 147, 0.7)",
-                                      color: "#ff72bc"
+                                      border: "1px solid rgba(173, 20, 87, 0.7)",
+                                      color: "#d68aab"
                                     },
                                     children: "▶"
                                   })
@@ -7413,21 +7413,21 @@ function PlezzyMusicPage({ onBackToHome }) {
 
                           v.jsx("span", {
                             className: "font-mono text-[10px] uppercase tracking-widest block mb-1",
-                            style: { color: "#d6006f" },
+                            style: { color: "#ad1457" },
                             children: track.categoryLabel
                           }),
                           v.jsx("h3", {
-                            className: "font-extrabold text-lg sm:text-xl text-[#0e0c12] leading-tight",
+                            className: "font-extrabold text-lg sm:text-xl text-[#1a030d] leading-tight",
                             children: track.title
                           }),
                           v.jsx("p", {
                             className: "text-xs font-medium mt-0.5",
-                            style: { color: "#5a5662" },
+                            style: { color: "#5c3d4a" },
                             children: track.artist
                           }),
                           v.jsx("p", {
                             className: "text-xs mt-2.5 leading-relaxed line-clamp-2",
-                            style: { color: "#67645e" },
+                            style: { color: "#6b4a58" },
                             children: track.description
                           })
                         ]
@@ -7435,18 +7435,18 @@ function PlezzyMusicPage({ onBackToHome }) {
 
                       v.jsxs("div", {
                         className: "mt-4 pt-3 flex items-center justify-between gap-2",
-                        style: { borderTop: "1px solid rgba(14, 12, 18, 0.08)" },
+                        style: { borderTop: "1px solid rgba(26, 3, 13, 0.08)" },
                         children: [
                           v.jsx("span", {
                             className: "font-mono text-[10px] uppercase tracking-wider truncate",
-                            style: { color: "#67645e" },
+                            style: { color: "#6b4a58" },
                             children: track.mood
                           }),
                           v.jsx("span", {
                             className: "px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider shrink-0",
                             style: isCurrent
-                              ? { backgroundColor: "#f82793", color: "#ffffff" }
-                              : { backgroundColor: "#f3f0f5", color: "#0e0c12", border: "1px solid rgba(14, 12, 18, 0.12)" },
+                              ? { backgroundColor: "#ad1457", color: "#ffffff" }
+                              : { backgroundColor: "#f7e8ee", color: "#1a030d", border: "1px solid rgba(26, 3, 13, 0.12)" },
                             children: isCurrent ? "ACTIVE" : "PLAY ▶"
                           })
                         ]
@@ -7736,7 +7736,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
   })();
 
   return v.jsxs("div", {
-    className: "plezzy-cart-page w-full min-h-screen text-[#111111] pt-24 sm:pt-32 pb-28 px-4 sm:px-6 md:px-8 max-w-[1240px] mx-auto select-none",
+    className: "plezzy-cart-page w-full min-h-screen text-[#1a030d] pt-24 sm:pt-32 pb-28 px-4 sm:px-6 md:px-8 max-w-[1240px] mx-auto select-none",
     children: [
       // ── BREADCRUMB & HEADER ────────────────────────────────────────────────
       v.jsxs("div", {
@@ -7757,7 +7757,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                         window.location.href = "/";
                       }
                     },
-                    className: "hover:text-[#f82793] transition-colors cursor-pointer",
+                    className: "hover:text-[#ad1457] transition-colors cursor-pointer",
                     children: "Home"
                   }),
                   v.jsx("span", { children: "/" }),
@@ -7769,23 +7769,23 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                         onNavigateToCollections();
                       }
                     },
-                    className: "hover:text-[#f82793] transition-colors cursor-pointer",
+                    className: "hover:text-[#ad1457] transition-colors cursor-pointer",
                     children: "Collections"
                   }),
                   v.jsx("span", { children: "/" }),
                   v.jsxs("span", {
-                    className: "text-[#111111] font-semibold",
+                    className: "text-[#1a030d] font-semibold",
                     children: ["Shopping Bag (", totalItemsCount, ")"]
                   })
                 ]
               }),
               v.jsxs("h1", {
-                className: "text-2xl sm:text-3xl font-bold tracking-tight text-[#0e0c12] flex items-center gap-2.5",
+                className: "text-2xl sm:text-3xl font-bold tracking-tight text-[#1a030d] flex items-center gap-2.5",
                 style: { fontFamily: "'Swiss', 'Plus Jakarta Sans', sans-serif" },
                 children: [
                   "Shopping Bag",
                   v.jsxs("span", {
-                    className: "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f3f0f5] text-[#4b4852] border border-black/10",
+                    className: "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f7e8ee] text-[#4e2f3b] border border-black/10",
                     children: [totalItemsCount, " ", totalItemsCount === 1 ? "item" : "items"]
                   })
                 ]
@@ -7795,7 +7795,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
 
           // Stealth Delivery Assurance Badge
           v.jsxs("div", {
-            className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#faf8fb] border border-black/10 text-[11px] font-medium text-[#0e0c12] self-start sm:self-auto",
+            className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fbf3f7] border border-black/10 text-[11px] font-medium text-[#1a030d] self-start sm:self-auto",
             children: [
               v.jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-500 animate-pulse" }),
               "🔒 100% Plain Unbranded Box • Discreet Billing"
@@ -7817,7 +7817,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
               className: "space-y-2",
               children: [
                 v.jsx("h2", {
-                  className: "text-2xl font-bold text-[#111111] tracking-tight",
+                  className: "text-2xl font-bold text-[#1a030d] tracking-tight",
                   style: { fontFamily: "'Swiss', sans-serif" },
                   children: "Your Bag is Currently Empty"
                 }),
@@ -7836,11 +7836,11 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                 }
               },
               style: {
-                backgroundColor: "#f82793",
+                backgroundColor: "#ad1457",
                 color: "#ffffff",
                 boxShadow: "none"
               },
-              className: "plezzy-cart-empty-btn inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#f82793] hover:bg-[#d41c7b] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer select-none",
+              className: "plezzy-cart-empty-btn inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#ad1457] hover:bg-[#8a1046] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer select-none",
               children: "Explore The Collection →"
             })
           ]
@@ -7867,7 +7867,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                           className: "text-xs text-[#555555] truncate",
                           children: [
                             "Deliver to: ",
-                            v.jsx("span", { className: "font-bold text-[#111111] text-sm", children: deliveryAddress }),
+                            v.jsx("span", { className: "font-bold text-[#1a030d] text-sm", children: deliveryAddress }),
                             v.jsx("span", {
                               className: "ml-2.5 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 border border-emerald-200",
                               children: [
@@ -7886,13 +7886,13 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                         setIsEditingAddress(true);
                         setLocationFeedback(null);
                       },
-                      className: "px-4 py-1.5 text-xs font-bold text-[#111111] hover:text-[#f82793] hover:border-[#f82793] border border-black/15 rounded-lg transition-colors cursor-pointer self-end sm:self-auto shrink-0 shadow-xs",
+                      className: "px-4 py-1.5 text-xs font-bold text-[#1a030d] hover:text-[#ad1457] hover:border-[#ad1457] border border-black/15 rounded-lg transition-colors cursor-pointer self-end sm:self-auto shrink-0 shadow-xs",
                       children: "Change"
                     })
                   ]
                 }) : v.jsxs("div", {
                   style: {
-                    borderColor: "#f82793",
+                    borderColor: "#ad1457",
                     boxShadow: "none"
                   },
                   className: "p-4 sm:p-5 rounded-2xl bg-white border-2 space-y-3.5 select-none transition-all w-full",
@@ -7906,7 +7906,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                           children: [
                             v.jsx("span", { className: "text-base", children: "📍" }),
                             v.jsx("span", {
-                              className: "text-xs font-extrabold text-[#111111] uppercase tracking-wider",
+                              className: "text-xs font-extrabold text-[#1a030d] uppercase tracking-wider",
                               children: "Select Delivery Location"
                             })
                           ]
@@ -7917,7 +7917,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                             setIsEditingAddress(false);
                             setLocationFeedback(null);
                           },
-                          className: "text-xs font-semibold text-[#888888] hover:text-[#111111] px-2 py-1 rounded transition-colors cursor-pointer",
+                          className: "text-xs font-semibold text-[#888888] hover:text-[#1a030d] px-2 py-1 rounded transition-colors cursor-pointer",
                           children: "✕ Close"
                         })
                       ]
@@ -7929,13 +7929,13 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                       onClick: handleGetCurrentLocation,
                       disabled: isLocating,
                       style: {
-                        background: isLocating ? "#fce7f3" : "linear-gradient(135deg, #fff0f7 0%, #ffe4f0 100%)",
-                        borderColor: "#f82793"
+                        background: isLocating ? "#fce7f3" : "linear-gradient(135deg, #fbf3f7 0%, #f7e8ee 100%)",
+                        borderColor: "#ad1457"
                       },
-                      className: "w-full py-2.5 px-4 rounded-xl border border-[#f82793]/60 flex items-center justify-center gap-2 text-xs font-bold text-[#f82793] hover:bg-[#ffe4f0] transition-all shadow-xs cursor-pointer active:scale-[0.99] disabled:opacity-75 disabled:cursor-wait",
+                      className: "w-full py-2.5 px-4 rounded-xl border border-[#ad1457]/60 flex items-center justify-center gap-2 text-xs font-bold text-[#ad1457] hover:bg-[#f7e8ee] transition-all shadow-xs cursor-pointer active:scale-[0.99] disabled:opacity-75 disabled:cursor-wait",
                       children: isLocating ? [
                         v.jsx("svg", {
-                          className: "animate-spin h-3.5 w-3.5 text-[#f82793]",
+                          className: "animate-spin h-3.5 w-3.5 text-[#ad1457]",
                           xmlns: "http://www.w3.org/2000/svg",
                           fill: "none",
                           viewBox: "0 0 24 24",
@@ -7949,7 +7949,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                         v.jsx("span", { className: "text-base", children: "🎯" }),
                         "Use My Current Location",
                         v.jsx("span", {
-                          className: "ml-auto text-[10px] font-bold text-[#f82793] uppercase tracking-wider bg-white/90 px-2 py-0.5 rounded-md border border-[#f82793]/30",
+                          className: "ml-auto text-[10px] font-bold text-[#ad1457] uppercase tracking-wider bg-white/90 px-2 py-0.5 rounded-md border border-[#ad1457]/30",
                           children: "Auto Detect"
                         })
                       ]
@@ -7993,14 +7993,14 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                                 }
                               },
                               placeholder: "Enter PIN code or City (e.g. 302001)",
-                              style: { borderColor: "#f82793" },
-                              className: "w-full pl-3.5 pr-20 py-2.5 text-xs font-semibold text-[#111111] bg-white border-2 rounded-xl outline-none focus:ring-2 focus:ring-[#f82793]/20 shadow-xs"
+                              style: { borderColor: "#ad1457" },
+                              className: "w-full pl-3.5 pr-20 py-2.5 text-xs font-semibold text-[#1a030d] bg-white border-2 rounded-xl outline-none focus:ring-2 focus:ring-[#ad1457]/20 shadow-xs"
                             }),
                             v.jsx("button", {
                               type: "button",
                               onClick: () => handlePinLookup(),
                               disabled: pinChecking,
-                              className: "absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1.5 text-[11px] font-extrabold text-[#f82793] hover:text-[#d41c7b] bg-pink-50 hover:bg-pink-100 rounded-lg transition-colors cursor-pointer disabled:opacity-50",
+                              className: "absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1.5 text-[11px] font-extrabold text-[#ad1457] hover:text-[#8a1046] bg-pink-50 hover:bg-pink-100 rounded-lg transition-colors cursor-pointer disabled:opacity-50",
                               children: pinChecking ? "..." : "Check"
                             })
                           ]
@@ -8009,10 +8009,10 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                           type: "button",
                           onClick: handleSaveAddress,
                           style: {
-                            backgroundColor: "#f82793",
+                            backgroundColor: "#ad1457",
                             boxShadow: "none"
                           },
-                          className: "px-5 py-2.5 text-xs font-bold text-white hover:bg-[#d41c7b] rounded-xl transition-all cursor-pointer shrink-0 text-center active:scale-95",
+                          className: "px-5 py-2.5 text-xs font-bold text-white hover:bg-[#8a1046] rounded-xl transition-all cursor-pointer shrink-0 text-center active:scale-95",
                           children: "Save"
                         }),
                         v.jsx("button", {
@@ -8021,7 +8021,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                             setIsEditingAddress(false);
                             setLocationFeedback(null);
                           },
-                          className: "px-3 py-2.5 text-xs font-medium text-[#777777] hover:text-[#111111] transition-colors cursor-pointer text-center",
+                          className: "px-3 py-2.5 text-xs font-medium text-[#777777] hover:text-[#1a030d] transition-colors cursor-pointer text-center",
                           children: "Cancel"
                         })
                       ]
@@ -8048,7 +8048,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                               setAddressInput(hub.val);
                               handlePinLookup(hub.pin);
                             },
-                            className: "text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-[#ffe4f0] hover:text-[#f82793] text-[#444444] transition-colors cursor-pointer border border-black/5 active:scale-95",
+                            className: "text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-[#f7e8ee] hover:text-[#ad1457] text-[#444444] transition-colors cursor-pointer border border-black/5 active:scale-95",
                             children: hub.label
                           })
                         )
@@ -8090,7 +8090,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                       className: "flex items-center justify-between text-xs",
                       children: [
                         v.jsxs("span", {
-                          className: "font-bold flex items-center gap-1.5 " + (isFreeShip ? "text-[#15803d]" : "text-[#111111]"),
+                          className: "font-bold flex items-center gap-1.5 " + (isFreeShip ? "text-[#15803d]" : "text-[#1a030d]"),
                           children: [
                             v.jsx("span", { className: "text-sm", children: isFreeShip ? "🎉" : "🚚" }),
                             isFreeShip
@@ -8110,7 +8110,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                         className: "h-full rounded-full transition-all duration-500",
                         style: {
                           width: `${freeProgress}%`,
-                          background: isFreeShip ? "linear-gradient(90deg, #10b981 0%, #059669 100%)" : "linear-gradient(90deg, #f82793 0%, #10b981 100%)"
+                          background: isFreeShip ? "linear-gradient(90deg, #10b981 0%, #059669 100%)" : "linear-gradient(90deg, #ad1457 0%, #10b981 100%)"
                         }
                       })
                     })
@@ -8180,7 +8180,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                                 v.jsxs("div", {
                                   children: [
                                     v.jsx("h3", {
-                                      className: "font-bold text-sm sm:text-base text-[#111111] hover:text-[#f82793] transition-colors leading-snug cursor-pointer truncate",
+                                      className: "font-bold text-sm sm:text-base text-[#1a030d] hover:text-[#ad1457] transition-colors leading-snug cursor-pointer truncate",
                                       onClick: () => {
                                         if (onSelectProduct) onSelectProduct(item);
                                       },
@@ -8190,7 +8190,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                                       className: "text-[11.5px] text-[#666666] tracking-tight pt-0.5",
                                       children: [
                                         "Edition: ",
-                                        v.jsx("span", { className: "text-[#111111] font-semibold capitalize", children: item.selectedColor })
+                                        v.jsx("span", { className: "text-[#1a030d] font-semibold capitalize", children: item.selectedColor })
                                       ]
                                     })
                                   ]
@@ -8222,7 +8222,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                                   className: "flex flex-wrap items-baseline gap-2.5 pt-0.5",
                                   children: [
                                     discountPct > 0 && v.jsxs("span", {
-                                      className: "text-xs sm:text-[13px] font-extrabold text-emerald-600 flex items-center gap-0.5",
+                                      className: "plezzy-off text-xs sm:text-[13px] font-extrabold text-emerald-600 flex items-center gap-0.5",
                                       children: ["↓ ", discountPct, "% OFF"]
                                     }),
                                     discountPct > 0 && v.jsxs("span", {
@@ -8230,7 +8230,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                                       children: ["₹", itemOriginalPrice.toLocaleString("en-IN")]
                                     }),
                                     v.jsxs("span", {
-                                      className: "text-base sm:text-lg font-extrabold text-[#111111] font-mono",
+                                      className: "text-base sm:text-lg font-extrabold text-[#1a030d] font-mono",
                                       children: ["₹", itemPrice.toLocaleString("en-IN")]
                                     })
                                   ]
@@ -8254,12 +8254,12 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                                               removeFromCart(itemId);
                                             }
                                           },
-                                          className: "w-6 h-6 flex items-center justify-center rounded-full text-[#444444] hover:text-[#111111] hover:bg-black/10 transition-colors cursor-pointer text-sm font-bold active:scale-90",
+                                          className: "w-6 h-6 flex items-center justify-center rounded-full text-[#444444] hover:text-[#1a030d] hover:bg-black/10 transition-colors cursor-pointer text-sm font-bold active:scale-90",
                                           title: item.quantity > 1 ? "Decrease quantity" : "Remove item",
                                           children: "−"
                                         }),
                                         v.jsx("span", {
-                                          className: "font-mono font-bold text-xs text-[#111111] min-w-[18px] text-center",
+                                          className: "font-mono font-bold text-xs text-[#1a030d] min-w-[18px] text-center",
                                           children: item.quantity
                                         }),
                                         v.jsx("button", {
@@ -8268,7 +8268,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                                             try { s(); } catch (err) { }
                                             updateQuantity(itemId, item.quantity + 1);
                                           },
-                                          className: "w-6 h-6 flex items-center justify-center rounded-full text-[#444444] hover:text-[#111111] hover:bg-black/10 transition-colors cursor-pointer text-sm font-bold active:scale-90",
+                                          className: "w-6 h-6 flex items-center justify-center rounded-full text-[#444444] hover:text-[#1a030d] hover:bg-black/10 transition-colors cursor-pointer text-sm font-bold active:scale-90",
                                           title: "Increase quantity",
                                           children: "+"
                                         })
@@ -8281,7 +8281,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                                       children: [
                                         v.jsx("span", { className: "text-emerald-500", children: "⚡" }),
                                         "Delivery by ",
-                                        v.jsx("span", { className: "font-bold text-[#111111]", children: deliveryDateStr })
+                                        v.jsx("span", { className: "font-bold text-[#1a030d]", children: deliveryDateStr })
                                       ]
                                     })
                                   ]
@@ -8300,7 +8300,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                               type: "button",
                               onClick: () => handleSaveForLater(itemId),
                               style: {
-                                color: isSaved ? "#f82793" : "#444444"
+                                color: isSaved ? "#ad1457" : "#444444"
                               },
                               className: "py-3 px-3 hover:bg-pink-50/70 transition-colors cursor-pointer flex items-center justify-center gap-1.5 active:scale-[0.98]",
                               children: [
@@ -8330,7 +8330,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
 
                 // Guarantee Banner & Continue Shopping
                 v.jsxs("div", {
-                  className: "pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-black/10 text-xs text-[#5a5662]",
+                  className: "pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-black/10 text-xs text-[#5c3d4a]",
                   children: [
                     v.jsx("a", {
                       href: "/collections",
@@ -8340,7 +8340,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                           onNavigateToCollections();
                         }
                       },
-                      className: "hover:text-[#f82793] transition-colors font-medium flex items-center gap-1.5 cursor-pointer text-[#0e0c12]",
+                      className: "hover:text-[#ad1457] transition-colors font-medium flex items-center gap-1.5 cursor-pointer text-[#1a030d]",
                       children: "← Continue Browsing Collections"
                     }),
                     v.jsx("button", {
@@ -8349,7 +8349,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                         try { s(); } catch (err) { }
                         if (clearCart) clearCart();
                       },
-                      className: "text-[#67645e] hover:text-rose-600 transition-colors cursor-pointer",
+                      className: "text-[#6b4a58] hover:text-rose-600 transition-colors cursor-pointer",
                       children: "Clear Bag"
                     })
                   ]
@@ -8380,7 +8380,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                           className: "flex justify-between text-[#333333]",
                           children: [
                             v.jsx("span", { children: `Selling Price (${totalItemsCount} items)` }),
-                            v.jsxs("span", { className: "font-mono font-medium text-[#111111]", children: ["₹", totalOriginalMRP.toLocaleString("en-IN")] })
+                            v.jsxs("span", { className: "font-mono font-medium text-[#1a030d]", children: ["₹", totalOriginalMRP.toLocaleString("en-IN")] })
                           ]
                         }),
 
@@ -8452,11 +8452,11 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                               placeholder: "Enter Promo Code",
                               value: promoInput,
                               onChange: (e) => setPromoInput(e.target.value),
-                              className: "flex-1 bg-[#f8f8fa] border border-black/15 rounded-xl px-3 py-2 text-xs text-[#111111] placeholder:text-neutral-400 uppercase font-mono tracking-wider outline-none focus:border-[#f82793] transition-colors"
+                              className: "flex-1 bg-[#f8f8fa] border border-black/15 rounded-xl px-3 py-2 text-xs text-[#1a030d] placeholder:text-neutral-400 uppercase font-mono tracking-wider outline-none focus:border-[#ad1457] transition-colors"
                             }),
                             v.jsx("button", {
                               type: "submit",
-                              className: "px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#f82793] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shrink-0",
+                              className: "px-4 py-2 rounded-xl bg-[#1a030d] hover:bg-[#ad1457] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shrink-0",
                               children: "Apply"
                             })
                           ]
@@ -8470,9 +8470,9 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                               type: "button",
                               onClick: () => applyPromoCode("PLEZZY10"),
                               style: {
-                                backgroundColor: "#fff0f7",
-                                color: "#ad3a68",
-                                border: "1px dashed #f82793"
+                                backgroundColor: "#fbf3f7",
+                                color: "#ad1457",
+                                border: "1px dashed #ad1457"
                               },
                               className: "px-2.5 py-0.5 rounded-md font-mono font-bold text-xs hover:opacity-80 transition-opacity cursor-pointer active:scale-95",
                               children: "PLEZZY10"
@@ -8489,12 +8489,12 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                       children: [
                         v.jsxs("div", {
                           children: [
-                            v.jsx("span", { className: "text-sm sm:text-base font-extrabold text-[#111111] block", children: "Total Amount" }),
+                            v.jsx("span", { className: "text-sm sm:text-base font-extrabold text-[#1a030d] block", children: "Total Amount" }),
                             v.jsx("span", { className: "text-[10px] text-[#777777] block", children: "All taxes inclusive" })
                           ]
                         }),
                         v.jsx("span", {
-                          className: "text-2xl sm:text-[26px] font-extrabold font-mono text-[#111111]",
+                          className: "text-2xl sm:text-[26px] font-extrabold font-mono text-[#1a030d]",
                           children: formatPrice(totalAmountINR)
                         })
                       ]
@@ -8519,7 +8519,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                           type: "checkbox",
                           checked: stealthBox,
                           onChange: (e) => setStealthBox(e.target.checked),
-                          className: "accent-[#f82793] mt-0.5 rounded cursor-pointer"
+                          className: "accent-[#ad1457] mt-0.5 rounded cursor-pointer"
                         }),
                         v.jsx("span", {
                           className: "text-[10.5px] text-[#444444] leading-snug",
@@ -8533,7 +8533,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                       type: "button",
                       onClick: handleCheckout,
                       style: {
-                        backgroundColor: "#f82793",
+                        backgroundColor: "#ad1457",
                         color: "#ffffff",
                         boxShadow: "none"
                       },
@@ -8560,7 +8560,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
 
                 // Trust Badges Line
                 v.jsxs("div", {
-                  className: "flex items-center justify-center gap-3 text-[10.5px] text-[#67645e] font-medium tracking-wide text-center pt-1",
+                  className: "flex items-center justify-center gap-3 text-[10.5px] text-[#6b4a58] font-medium tracking-wide text-center pt-1",
                   children: [
                     v.jsx("span", { children: "🔒 256-Bit SSL" }),
                     v.jsx("span", { children: "•" }),
@@ -8589,7 +8589,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
                 children: ["₹", totalOriginalMRP.toLocaleString("en-IN")]
               }),
               v.jsxs("span", {
-                className: "text-lg font-mono font-extrabold text-[#111111]",
+                className: "text-lg font-mono font-extrabold text-[#1a030d]",
                 children: [formatPrice(totalAmountINR)]
               })
             ]
@@ -8598,7 +8598,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
             type: "button",
             onClick: handleCheckout,
             style: {
-              backgroundColor: "#f82793",
+              backgroundColor: "#ad1457",
               color: "#ffffff",
               boxShadow: "none"
             },
@@ -8868,7 +8868,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
   ];
 
   return v.jsxs("div", {
-    className: "plezzy-account-page w-full min-h-screen text-[#111111] pt-24 sm:pt-32 pb-28 px-4 sm:px-6 md:px-8 max-w-[1240px] mx-auto select-none",
+    className: "plezzy-account-page w-full min-h-screen text-[#1a030d] pt-24 sm:pt-32 pb-28 px-4 sm:px-6 md:px-8 max-w-[1240px] mx-auto select-none",
     children: [
 
       // ── BREADCRUMB & HEADER ────────────────────────────────────────────────
@@ -8890,28 +8890,28 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                         window.location.href = "/";
                       }
                     },
-                    className: "hover:text-[#f82793] transition-colors cursor-pointer",
+                    className: "hover:text-[#ad1457] transition-colors cursor-pointer",
                     children: "Home"
                   }),
                   v.jsx("span", { children: "/" }),
                   v.jsx("span", {
-                    className: "text-[#111111] font-semibold",
+                    className: "text-[#1a030d] font-semibold",
                     children: "My Account"
                   }),
                   v.jsx("span", { children: "/" }),
                   v.jsx("span", {
-                    className: "text-[#f82793] font-bold capitalize",
+                    className: "text-[#ad1457] font-bold capitalize",
                     children: activeTab === "addresses" ? "Saved Addresses" : activeTab
                   })
                 ]
               }),
               v.jsxs("h1", {
-                className: "text-2xl sm:text-3xl font-bold tracking-tight text-[#0e0c12] flex items-center gap-3",
+                className: "text-2xl sm:text-3xl font-bold tracking-tight text-[#1a030d] flex items-center gap-3",
                 style: { fontFamily: "'Swiss', 'Plus Jakarta Sans', sans-serif" },
                 children: [
                   "Your Account",
                   v.jsx("span", {
-                    className: "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f3f0f5] text-[#4b4852] border border-black/10",
+                    className: "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f7e8ee] text-[#4e2f3b] border border-black/10",
                     children: "VIP Discreet Member"
                   })
                 ]
@@ -8921,7 +8921,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
 
           // Privacy Guarantee Pill
           v.jsxs("div", {
-            className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#faf8fb] border border-black/10 text-[11px] font-medium text-[#0e0c12] self-start sm:self-auto",
+            className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fbf3f7] border border-black/10 text-[11px] font-medium text-[#1a030d] self-start sm:self-auto",
             children: [
               v.jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-500 animate-pulse" }),
               "🔒 100% Confidential Profile • Zero Ad Tracking"
@@ -8946,7 +8946,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
               }
             },
             style: {
-              backgroundColor: isActive ? "#f82793" : "#ffffff",
+              backgroundColor: isActive ? "#ad1457" : "#ffffff",
               color: isActive ? "#ffffff" : tab.isDestructive ? "#e11d48" : "#333333"
             },
             className: "shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold shadow-sm border border-black/10 transition-all cursor-pointer whitespace-nowrap active:scale-95",
@@ -8998,7 +8998,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       minWidth: "52px",
                       minHeight: "52px",
                       borderRadius: "50%",
-                      background: "linear-gradient(135deg, #111111 0%, #333333 50%, #f82793 100%)",
+                      background: "linear-gradient(135deg, #1a030d 0%, #333333 50%, #ad1457 100%)",
                       boxShadow: "none",
                       display: "flex",
                       alignItems: "center",
@@ -9013,7 +9013,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                     children: [
                       v.jsx("p", { className: "text-[10px] font-bold text-[#888888] uppercase tracking-wider", children: "Hello," }),
                       v.jsxs("h2", {
-                        className: "font-bold text-sm text-[#111111] truncate",
+                        className: "font-bold text-sm text-[#1a030d] truncate",
                         children: [`${profile.firstName} ${profile.lastName}`]
                       }),
                       v.jsx("p", {
@@ -9043,10 +9043,10 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       }
                     },
                     style: {
-                      backgroundColor: isActive ? "#fff0f7" : "transparent",
-                      color: isActive ? "#f82793" : isLogout ? "#e11d48" : "#222222"
+                      backgroundColor: isActive ? "#fbf3f7" : "transparent",
+                      color: isActive ? "#ad1457" : isLogout ? "#e11d48" : "#222222"
                     },
-                    className: `w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-left ${isActive ? "border border-[#f82793]/30 shadow-xs" : "hover:bg-black/[0.03]"}`,
+                    className: `w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-left ${isActive ? "border border-[#ad1457]/30 shadow-xs" : "hover:bg-black/[0.03]"}`,
                     children: [
                       v.jsxs("div", {
                         className: "flex items-center gap-3",
@@ -9064,7 +9064,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                         ]
                       }),
                       tab.badge && v.jsx("span", {
-                        className: `text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${isActive ? "bg-[#f82793] text-white" : "bg-black/5 text-[#555555]"}`,
+                        className: `text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${isActive ? "bg-[#ad1457] text-white" : "bg-black/5 text-[#555555]"}`,
                         children: tab.badge
                       })
                     ]
@@ -9077,7 +9077,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                 className: "p-4 rounded-2xl bg-white border border-black/10 shadow-sm space-y-2 text-xs text-[#555555]",
                 children: [
                   v.jsxs("div", {
-                    className: "flex items-center gap-2 font-bold text-[#111111]",
+                    className: "flex items-center gap-2 font-bold text-[#1a030d]",
                     children: [
                       v.jsx("span", { children: "🔒" }),
                       v.jsx("span", { children: "Stealth Shopping Guarantee" })
@@ -9121,7 +9121,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           v.jsxs("div", {
                             children: [
                               v.jsx("h2", {
-                                className: "font-extrabold text-base sm:text-lg text-[#111111]",
+                                className: "font-extrabold text-base sm:text-lg text-[#1a030d]",
                                 children: "Personal Information"
                               }),
                               v.jsx("p", {
@@ -9139,7 +9139,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                               }
                               setIsEditingProfile(!isEditingProfile);
                             },
-                            className: "px-4 py-1.5 text-xs font-bold text-[#f82793] hover:text-[#d41c7b] border border-[#f82793]/40 hover:border-[#f82793] rounded-lg transition-colors cursor-pointer",
+                            className: "px-4 py-1.5 text-xs font-bold text-[#ad1457] hover:text-[#8a1046] border border-[#ad1457]/40 hover:border-[#ad1457] rounded-lg transition-colors cursor-pointer",
                             children: isEditingProfile ? "Cancel" : "Edit Details"
                           })
                         ]
@@ -9163,7 +9163,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                     disabled: !isEditingProfile,
                                     value: profileForm.firstName,
                                     onChange: (e) => setProfileForm({ ...profileForm, firstName: e.target.value }),
-                                    className: `w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border transition-colors outline-none ${isEditingProfile ? "bg-white border-[#f82793] focus:ring-2 focus:ring-[#f82793]/20" : "bg-black/[0.02] border-black/10 text-[#444444]"}`
+                                    className: `w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border transition-colors outline-none ${isEditingProfile ? "bg-white border-[#ad1457] focus:ring-2 focus:ring-[#ad1457]/20" : "bg-black/[0.02] border-black/10 text-[#444444]"}`
                                   })
                                 ]
                               }),
@@ -9176,7 +9176,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                     disabled: !isEditingProfile,
                                     value: profileForm.lastName,
                                     onChange: (e) => setProfileForm({ ...profileForm, lastName: e.target.value }),
-                                    className: `w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border transition-colors outline-none ${isEditingProfile ? "bg-white border-[#f82793] focus:ring-2 focus:ring-[#f82793]/20" : "bg-black/[0.02] border-black/10 text-[#444444]"}`
+                                    className: `w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border transition-colors outline-none ${isEditingProfile ? "bg-white border-[#ad1457] focus:ring-2 focus:ring-[#ad1457]/20" : "bg-black/[0.02] border-black/10 text-[#444444]"}`
                                   })
                                 ]
                               })
@@ -9202,7 +9202,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                     disabled: !isEditingProfile,
                                     value: profileForm.email,
                                     onChange: (e) => setProfileForm({ ...profileForm, email: e.target.value }),
-                                    className: `w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border transition-colors outline-none ${isEditingProfile ? "bg-white border-[#f82793] focus:ring-2 focus:ring-[#f82793]/20" : "bg-black/[0.02] border-black/10 text-[#444444]"}`
+                                    className: `w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border transition-colors outline-none ${isEditingProfile ? "bg-white border-[#ad1457] focus:ring-2 focus:ring-[#ad1457]/20" : "bg-black/[0.02] border-black/10 text-[#444444]"}`
                                   })
                                 ]
                               }),
@@ -9220,7 +9220,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                     disabled: !isEditingProfile,
                                     value: profileForm.phone,
                                     onChange: (e) => setProfileForm({ ...profileForm, phone: e.target.value }),
-                                    className: `w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border transition-colors outline-none ${isEditingProfile ? "bg-white border-[#f82793] focus:ring-2 focus:ring-[#f82793]/20" : "bg-black/[0.02] border-black/10 text-[#444444]"}`
+                                    className: `w-full px-3.5 py-2.5 text-xs font-semibold rounded-xl border transition-colors outline-none ${isEditingProfile ? "bg-white border-[#ad1457] focus:ring-2 focus:ring-[#ad1457]/20" : "bg-black/[0.02] border-black/10 text-[#444444]"}`
                                   })
                                 ]
                               })
@@ -9241,9 +9241,9 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                     disabled: !isEditingProfile,
                                     onClick: () => setProfileForm({ ...profileForm, gender: g }),
                                     style: {
-                                      borderColor: profileForm.gender === g ? "#f82793" : "rgba(0,0,0,0.15)",
-                                      backgroundColor: profileForm.gender === g ? "#fff0f7" : "transparent",
-                                      color: profileForm.gender === g ? "#f82793" : "#444444"
+                                      borderColor: profileForm.gender === g ? "#ad1457" : "rgba(0,0,0,0.15)",
+                                      backgroundColor: profileForm.gender === g ? "#fbf3f7" : "transparent",
+                                      color: profileForm.gender === g ? "#ad1457" : "#444444"
                                     },
                                     className: `px-3.5 py-1.5 text-xs font-bold rounded-lg border transition-all ${isEditingProfile ? "cursor-pointer" : "opacity-90"}`,
                                     children: g
@@ -9259,10 +9259,10 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                             children: v.jsx("button", {
                               type: "submit",
                               style: {
-                                backgroundColor: "#f82793",
+                                backgroundColor: "#ad1457",
                                 boxShadow: "none"
                               },
-                              className: "px-6 py-2.5 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#d41c7b] active:scale-95",
+                              className: "px-6 py-2.5 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#8a1046] active:scale-95",
                               children: "Save Changes"
                             })
                           })
@@ -9288,7 +9288,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       v.jsxs("div", {
                         children: [
                           v.jsxs("h2", {
-                            className: "font-extrabold text-base sm:text-lg text-[#111111] flex items-center gap-2",
+                            className: "font-extrabold text-base sm:text-lg text-[#1a030d] flex items-center gap-2",
                             children: [
                               "My Orders",
                               v.jsx("span", { className: "text-xs font-mono text-[#777777] font-normal", children: `(${allOrders.length})` })
@@ -9315,7 +9315,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                 setOrderFilter(f.id);
                               },
                               style: {
-                                backgroundColor: orderFilter === f.id ? "#111111" : "#f5f5f7",
+                                backgroundColor: orderFilter === f.id ? "#1a030d" : "#f5f5f7",
                                 color: orderFilter === f.id ? "#ffffff" : "#444444"
                               },
                               className: "px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer active:scale-95",
@@ -9333,7 +9333,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       className: "p-12 rounded-2xl bg-white border border-black/10 text-center space-y-3",
                       children: [
                         v.jsx("span", { className: "text-4xl", children: "📦" }),
-                        v.jsx("h3", { className: "font-bold text-base text-[#111111]", children: "No orders found" }),
+                        v.jsx("h3", { className: "font-bold text-base text-[#1a030d]", children: "No orders found" }),
                         v.jsx("p", { className: "text-xs text-[#777777]", children: allOrders.length ? "No orders match your selected filter." : "Your orders will appear here." })
                       ]
                     })
@@ -9347,12 +9347,12 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                         children: [
                           // Order Meta Top Bar
                           v.jsxs("div", {
-                            className: "p-4 sm:px-6 bg-[#fafafc] flex flex-wrap items-center justify-between gap-3 text-xs",
+                            className: "p-4 sm:px-6 bg-[#fbf3f7] flex flex-wrap items-center justify-between gap-3 text-xs",
                             children: [
                               v.jsxs("div", {
                                 className: "flex items-center gap-3",
                                 children: [
-                                  v.jsxs("span", { className: "font-bold text-[#111111]", children: ["Order #", ord.id] }),
+                                  v.jsxs("span", { className: "font-bold text-[#1a030d]", children: ["Order #", ord.id] }),
                                   v.jsx("span", { className: "text-[#888888]", children: "•" }),
                                   v.jsx("span", { className: "text-[#666666]", children: ord.date })
                                 ]
@@ -9367,7 +9367,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                       ord.status
                                     ]
                                   }),
-                                  v.jsx("span", { className: "font-mono font-bold text-sm text-[#111111]", children: formatPrice(ord.totalINR) })
+                                  v.jsx("span", { className: "font-mono font-bold text-sm text-[#1a030d]", children: formatPrice(ord.totalINR) })
                                 ]
                               })
                             ]
@@ -9395,13 +9395,13 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                   v.jsxs("div", {
                                     className: "flex-1 min-w-0 space-y-1",
                                     children: [
-                                      v.jsx("h4", { className: "font-bold text-sm text-[#111111] truncate", children: item.name }),
+                                      v.jsx("h4", { className: "font-bold text-sm text-[#1a030d] truncate", children: item.name }),
                                       item.selectedColor && v.jsxs("p", {
                                         className: "text-[11px] text-[#666666] capitalize",
                                         children: ["Edition: ", item.selectedColor]
                                       }),
                                       v.jsxs("p", {
-                                        className: "text-xs font-mono font-semibold text-[#111111]",
+                                        className: "text-xs font-mono font-semibold text-[#1a030d]",
                                         children: [`Qty: ${item.quantity}`, " • ", formatPrice(item.priceINR)]
                                       })
                                     ]
@@ -9413,13 +9413,13 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
 
                           // Order Tracking Stepper Timeline
                           v.jsxs("div", {
-                            className: "p-4 sm:px-6 bg-[#fafafc] space-y-3",
+                            className: "p-4 sm:px-6 bg-[#fbf3f7] space-y-3",
                             children: [
                               v.jsxs("div", {
                                 className: "flex items-center justify-between text-xs text-[#555555]",
                                 children: [
                                   v.jsxs("span", {
-                                    className: "font-bold text-[#111111]",
+                                    className: "font-bold text-[#1a030d]",
                                     children: ["Delivery: ", v.jsx("span", { className: "text-emerald-700", children: ord.deliveryDate })]
                                   }),
                                   v.jsx("span", {
@@ -9489,7 +9489,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                       try { s(); } catch (e) { }
                                       setTrackingOrder(ord);
                                     },
-                                    className: "px-4 py-1.5 rounded-lg bg-[#111111] hover:bg-[#f82793] text-white font-bold text-xs transition-colors cursor-pointer",
+                                    className: "px-4 py-1.5 rounded-lg bg-[#1a030d] hover:bg-[#ad1457] text-white font-bold text-xs transition-colors cursor-pointer",
                                     children: "Track Package"
                                   })
                                 ]
@@ -9518,7 +9518,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                     children: [
                       v.jsxs("div", {
                         children: [
-                          v.jsx("h2", { className: "font-extrabold text-base sm:text-lg text-[#111111]", children: "Saved Delivery Addresses" }),
+                          v.jsx("h2", { className: "font-extrabold text-base sm:text-lg text-[#1a030d]", children: "Saved Delivery Addresses" }),
                           v.jsx("p", { className: "text-xs text-[#777777]", children: "Manage and verify your home & work delivery locations" })
                         ]
                       }),
@@ -9526,10 +9526,10 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                         type: "button",
                         onClick: handleOpenAddAddress,
                         style: {
-                          backgroundColor: "#f82793",
+                          backgroundColor: "#ad1457",
                           boxShadow: "none"
                         },
-                        className: "px-4 py-2 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#d41c7b] active:scale-95 shrink-0",
+                        className: "px-4 py-2 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#8a1046] active:scale-95 shrink-0",
                         children: "+ Add New Address"
                       })
                     ]
@@ -9542,9 +9542,9 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       v.jsxs("div", {
                         key: addr.id,
                         style: {
-                          borderColor: addr.isDefault ? "#f82793" : "rgba(0,0,0,0.1)"
+                          borderColor: addr.isDefault ? "#ad1457" : "rgba(0,0,0,0.1)"
                         },
-                        className: `p-5 rounded-2xl bg-white border-2 shadow-sm space-y-3.5 relative transition-all ${addr.isDefault ? "ring-2 ring-[#f82793]/15" : ""}`,
+                        className: `p-5 rounded-2xl bg-white border-2 shadow-sm space-y-3.5 relative transition-all ${addr.isDefault ? "ring-2 ring-[#ad1457]/15" : ""}`,
                         children: [
                           // Header: Type + Default Badge
                           v.jsxs("div", {
@@ -9570,7 +9570,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                   v.jsx("button", {
                                     type: "button",
                                     onClick: () => handleOpenEditAddress(addr),
-                                    className: "text-xs font-bold text-[#666666] hover:text-[#f82793] cursor-pointer",
+                                    className: "text-xs font-bold text-[#666666] hover:text-[#ad1457] cursor-pointer",
                                     children: "Edit"
                                   }),
                                   v.jsx("span", { className: "text-[#cccccc]", children: "•" }),
@@ -9588,7 +9588,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           // Recipient Name & Phone
                           v.jsxs("div", {
                             children: [
-                              v.jsx("h3", { className: "font-bold text-sm text-[#111111]", children: addr.name }),
+                              v.jsx("h3", { className: "font-bold text-sm text-[#1a030d]", children: addr.name }),
                               v.jsxs("p", { className: "text-xs text-[#555555] font-mono", children: ["+91 ", addr.phone] })
                             ]
                           }),
@@ -9601,7 +9601,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                               ", ",
                               addr.city,
                               " - ",
-                              v.jsx("span", { className: "font-bold text-[#111111]", children: addr.pincode }),
+                              v.jsx("span", { className: "font-bold text-[#1a030d]", children: addr.pincode }),
                               ", ",
                               addr.state
                             ]
@@ -9611,7 +9611,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           !addr.isDefault && v.jsx("button", {
                             type: "button",
                             onClick: () => handleSetDefaultAddress(addr.id),
-                            className: "w-full py-1.5 rounded-lg border border-black/15 hover:border-[#f82793] hover:text-[#f82793] text-xs font-bold text-[#555555] transition-colors cursor-pointer",
+                            className: "w-full py-1.5 rounded-lg border border-black/15 hover:border-[#ad1457] hover:text-[#ad1457] text-xs font-bold text-[#555555] transition-colors cursor-pointer",
                             children: "Set as Default Delivery Address"
                           })
                         ]
@@ -9636,7 +9636,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       v.jsxs("div", {
                         children: [
                           v.jsxs("h2", {
-                            className: "font-extrabold text-base sm:text-lg text-[#111111] flex items-center gap-2",
+                            className: "font-extrabold text-base sm:text-lg text-[#1a030d] flex items-center gap-2",
                             children: [
                               "My Wishlist",
                               v.jsx("span", { className: "text-xs font-mono text-[#777777] font-normal", children: `(${wishlist.length} items)` })
@@ -9665,7 +9665,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           try { localStorage.setItem("plezzy_user_wishlist", "[]"); } catch (e) { }
                           showToast("✓ All wishlist items moved to Shopping Bag!");
                         },
-                        className: "px-4 py-2 rounded-xl bg-[#111111] hover:bg-[#f82793] text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0",
+                        className: "px-4 py-2 rounded-xl bg-[#1a030d] hover:bg-[#ad1457] text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0",
                         children: "Move All to Bag"
                       })
                     ]
@@ -9677,7 +9677,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       className: "p-12 rounded-2xl bg-white border border-black/10 text-center space-y-4",
                       children: [
                         v.jsx("span", { className: "text-5xl", children: "♡" }),
-                        v.jsx("h3", { className: "font-bold text-lg text-[#111111]", children: "Your Wishlist is Empty" }),
+                        v.jsx("h3", { className: "font-bold text-lg text-[#1a030d]", children: "Your Wishlist is Empty" }),
                         v.jsx("p", { className: "text-xs text-[#777777] max-w-sm mx-auto", children: "Explore our collection and tap the heart icon to save your favorite luxury essentials here." }),
                         v.jsx("a", {
                           href: "/collections",
@@ -9687,8 +9687,8 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                               onNavigateToCollections();
                             }
                           },
-                          style: { backgroundColor: "#f82793" },
-                          className: "inline-flex items-center px-6 py-2.5 rounded-full text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:bg-[#d41c7b] transition-all cursor-pointer",
+                          style: { backgroundColor: "#ad1457" },
+                          className: "inline-flex items-center px-6 py-2.5 rounded-full text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:bg-[#8a1046] transition-all cursor-pointer",
                           children: "Explore Collections →"
                         })
                       ]
@@ -9722,7 +9722,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                 }),
                                 // Discount Pill (Top Left)
                                 discountPct > 0 && v.jsxs("span", {
-                                  className: "absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10.5px] font-extrabold bg-emerald-500 text-white shadow-xs",
+                                  className: "plezzy-off absolute top-2.5 left-2.5 text-[10.5px] font-extrabold",
                                   children: [discountPct, "% OFF"]
                                 })
                               ]
@@ -9736,7 +9736,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                   className: "space-y-1",
                                   children: [
                                     v.jsx("h3", {
-                                      className: "font-bold text-sm text-[#111111] truncate",
+                                      className: "font-bold text-sm text-[#1a030d] truncate",
                                       children: item.name
                                     }),
                                     item.color && v.jsxs("p", {
@@ -9748,7 +9748,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                       className: "flex items-baseline gap-2 pt-1",
                                       children: [
                                         v.jsx("span", {
-                                          className: "font-mono font-bold text-base text-[#111111]",
+                                          className: "font-mono font-bold text-base text-[#1a030d]",
                                           children: formatPrice(item.priceINR)
                                         }),
                                         discountPct > 0 && v.jsxs("span", {
@@ -9765,10 +9765,10 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                   type: "button",
                                   onClick: () => handleMoveToBag(item),
                                   style: {
-                                    backgroundColor: "#f82793",
+                                    backgroundColor: "#ad1457",
                                     boxShadow: "none"
                                   },
-                                  className: "w-full py-2.5 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#d41c7b] active:scale-95 text-center mt-2",
+                                  className: "w-full py-2.5 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#8a1046] active:scale-95 text-center mt-2",
                                   children: "Move To Bag →"
                                 })
                               ]
@@ -9797,11 +9797,11 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       v.jsxs("div", {
                         children: [
                           v.jsxs("h2", {
-                            className: "font-extrabold text-base sm:text-lg text-[#111111] flex items-center gap-2",
+                            className: "font-extrabold text-base sm:text-lg text-[#1a030d] flex items-center gap-2",
                             children: [
                               "Notifications",
                               unreadCount > 0 && v.jsxs("span", {
-                                className: "text-xs px-2 py-0.5 rounded-full bg-[#f82793] text-white font-bold",
+                                className: "text-xs px-2 py-0.5 rounded-full bg-[#ad1457] text-white font-bold",
                                 children: [unreadCount, " new"]
                               })
                             ]
@@ -9812,7 +9812,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       unreadCount > 0 && v.jsx("button", {
                         type: "button",
                         onClick: handleMarkAllNotificationsRead,
-                        className: "text-xs font-bold text-[#f82793] hover:text-[#d41c7b] cursor-pointer",
+                        className: "text-xs font-bold text-[#ad1457] hover:text-[#8a1046] cursor-pointer",
                         children: "Mark all as read ✓"
                       })
                     ]
@@ -9826,13 +9826,13 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                         key: notif.id,
                         style: {
                           backgroundColor: notif.read ? "#ffffff" : "#fff8fb",
-                          borderColor: notif.read ? "rgba(0,0,0,0.08)" : "rgba(248,39,147,0.3)"
+                          borderColor: notif.read ? "rgba(0,0,0,0.08)" : "rgba(173,20,87,0.3)"
                         },
                         className: "p-4 sm:p-5 rounded-2xl border shadow-sm flex items-start gap-4 transition-all select-none",
                         children: [
                           // Icon
                           v.jsx("div", {
-                            className: `w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0 ${notif.read ? "bg-black/5" : "bg-[#f82793]/15 text-[#f82793]"}`,
+                            className: `w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0 ${notif.read ? "bg-black/5" : "bg-[#ad1457]/15 text-[#ad1457]"}`,
                             children: notif.type === "order" ? "📦" : notif.type === "shipping" ? "🚚" : notif.type === "exclusive" ? "⚡" : "🔒"
                           }),
 
@@ -9844,7 +9844,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                 className: "flex items-center justify-between gap-2",
                                 children: [
                                   v.jsx("h4", {
-                                    className: `text-sm font-bold ${notif.read ? "text-[#333333]" : "text-[#111111]"}`,
+                                    className: `text-sm font-bold ${notif.read ? "text-[#333333]" : "text-[#1a030d]"}`,
                                     children: notif.title
                                   }),
                                   v.jsx("span", {
@@ -9862,7 +9862,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
 
                           // Unread Blue/Pink Dot
                           !notif.read && v.jsx("span", {
-                            className: "w-2.5 h-2.5 rounded-full bg-[#f82793] shrink-0 mt-1.5 shadow-sm shadow-[#f82793]/50"
+                            className: "w-2.5 h-2.5 rounded-full bg-[#ad1457] shrink-0 mt-1.5 shadow-sm shadow-[#ad1457]/50"
                           })
                         ]
                       })
@@ -9889,13 +9889,13 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
               className: "flex items-center justify-between pb-3 border-b border-black/10",
               children: [
                 v.jsx("h3", {
-                  className: "font-extrabold text-lg text-[#111111]",
+                  className: "font-extrabold text-lg text-[#1a030d]",
                   children: editingAddressId ? "Edit Delivery Address" : "Add New Delivery Address"
                 }),
                 v.jsx("button", {
                   type: "button",
                   onClick: () => setIsAddressModalOpen(false),
-                  className: "text-sm font-bold text-[#888888] hover:text-[#111111] p-1 cursor-pointer",
+                  className: "text-sm font-bold text-[#888888] hover:text-[#1a030d] p-1 cursor-pointer",
                   children: "✕"
                 })
               ]
@@ -9920,7 +9920,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           value: addressForm.name,
                           onChange: (e) => setAddressForm({ ...addressForm, name: e.target.value }),
                           placeholder: "Your full name",
-                          className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#f82793]"
+                          className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#ad1457]"
                         })
                       ]
                     }),
@@ -9934,7 +9934,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           value: addressForm.phone,
                           onChange: (e) => setAddressForm({ ...addressForm, phone: e.target.value }),
                           placeholder: "9876543210",
-                          className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#f82793]"
+                          className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#ad1457]"
                         })
                       ]
                     })
@@ -9955,7 +9955,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           value: addressForm.pincode,
                           onChange: (e) => setAddressForm({ ...addressForm, pincode: e.target.value.replace(/\D/g, "").slice(0, 6) }),
                           placeholder: "e.g. 302001",
-                          className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#f82793]"
+                          className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#ad1457]"
                         })
                       ]
                     }),
@@ -9969,7 +9969,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           value: addressForm.city,
                           onChange: (e) => setAddressForm({ ...addressForm, city: e.target.value }),
                           placeholder: "e.g. Jaipur",
-                          className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#f82793]"
+                          className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#ad1457]"
                         })
                       ]
                     })
@@ -9987,7 +9987,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       value: addressForm.addressLine,
                       onChange: (e) => setAddressForm({ ...addressForm, addressLine: e.target.value }),
                       placeholder: "Flat, building, street and area",
-                      className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#f82793]"
+                      className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#ad1457]"
                     })
                   ]
                 }),
@@ -10006,7 +10006,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           value: addressForm.state,
                           onChange: (e) => setAddressForm({ ...addressForm, state: e.target.value }),
                           placeholder: "e.g. Rajasthan",
-                          className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#f82793]"
+                          className: "w-full px-3 py-2 text-xs border rounded-xl outline-none focus:border-[#ad1457]"
                         })
                       ]
                     }),
@@ -10022,9 +10022,9 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                               type: "button",
                               onClick: () => setAddressForm({ ...addressForm, type: t }),
                               style: {
-                                borderColor: addressForm.type === t ? "#f82793" : "rgba(0,0,0,0.15)",
-                                backgroundColor: addressForm.type === t ? "#fff0f7" : "transparent",
-                                color: addressForm.type === t ? "#f82793" : "#444444"
+                                borderColor: addressForm.type === t ? "#ad1457" : "rgba(0,0,0,0.15)",
+                                backgroundColor: addressForm.type === t ? "#fbf3f7" : "transparent",
+                                color: addressForm.type === t ? "#ad1457" : "#444444"
                               },
                               className: "flex-1 py-1.5 rounded-lg border text-xs font-bold transition-all cursor-pointer",
                               children: t
@@ -10044,7 +10044,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       type: "checkbox",
                       checked: addressForm.isDefault,
                       onChange: (e) => setAddressForm({ ...addressForm, isDefault: e.target.checked }),
-                      className: "accent-[#f82793] rounded"
+                      className: "accent-[#ad1457] rounded"
                     }),
                     v.jsx("span", { className: "text-xs font-semibold text-[#444444]", children: "Set as default delivery address" })
                   ]
@@ -10057,16 +10057,16 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                     v.jsx("button", {
                       type: "button",
                       onClick: () => setIsAddressModalOpen(false),
-                      className: "px-4 py-2 text-xs font-bold text-[#777777] hover:text-[#111111] cursor-pointer",
+                      className: "px-4 py-2 text-xs font-bold text-[#777777] hover:text-[#1a030d] cursor-pointer",
                       children: "Cancel"
                     }),
                     v.jsx("button", {
                       type: "submit",
                       style: {
-                        backgroundColor: "#f82793",
+                        backgroundColor: "#ad1457",
                         boxShadow: "none"
                       },
-                      className: "px-6 py-2 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#d41c7b]",
+                      className: "px-6 py-2 rounded-xl text-white font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer hover:bg-[#8a1046]",
                       children: "Save Address"
                     })
                   ]
@@ -10090,7 +10090,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
             v.jsxs("div", {
               className: "space-y-1",
               children: [
-                v.jsx("h3", { className: "font-extrabold text-lg text-[#111111]", children: "Log Out of PLEZZY?" }),
+                v.jsx("h3", { className: "font-extrabold text-lg text-[#1a030d]", children: "Log Out of PLEZZY?" }),
                 v.jsx("p", { className: "text-xs text-[#666666] leading-relaxed", children: "Are you sure you want to log out? Your cart and saved delivery addresses will remain securely saved on this device." })
               ]
             }),
@@ -10126,14 +10126,14 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
               children: [
                 v.jsxs("div", {
                   children: [
-                    v.jsxs("h3", { className: "font-extrabold text-base text-[#111111]", children: ["Track Package: #", trackingOrder.id] }),
+                    v.jsxs("h3", { className: "font-extrabold text-base text-[#1a030d]", children: ["Track Package: #", trackingOrder.id] }),
                     v.jsxs("p", { className: "text-xs text-[#777777]", children: ["Carrier: ", trackingOrder.carrier, " • ", trackingOrder.trackingNumber] })
                   ]
                 }),
                 v.jsx("button", {
                   type: "button",
                   onClick: () => setTrackingOrder(null),
-                  className: "text-sm font-bold text-[#888888] hover:text-[#111111] p-1 cursor-pointer",
+                  className: "text-sm font-bold text-[#888888] hover:text-[#1a030d] p-1 cursor-pointer",
                   children: "✕"
                 })
               ]
@@ -10174,7 +10174,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                         v.jsxs("div", {
                           className: "flex items-center justify-between gap-2",
                           children: [
-                            v.jsx("p", { className: "text-xs font-bold " + (isCurrent ? "text-[#f82793]" : isDone ? "text-[#111111]" : "text-[#888888]"), children: st.title }),
+                            v.jsx("p", { className: "text-xs font-bold " + (isCurrent ? "text-[#ad1457]" : isDone ? "text-[#1a030d]" : "text-[#888888]"), children: st.title }),
                             v.jsx("span", { className: "text-[10px] font-mono text-[#888888]", children: st.time })
                           ]
                         }),
@@ -10188,7 +10188,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
             v.jsx("button", {
               type: "button",
               onClick: () => setTrackingOrder(null),
-              style: { backgroundColor: "#111111" },
+              style: { backgroundColor: "#1a030d" },
               className: "w-full py-2.5 rounded-xl text-white font-bold text-xs uppercase tracking-wider hover:bg-[#333333] transition-colors cursor-pointer",
               children: "Close Tracking"
             })
@@ -10199,7 +10199,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
       // ── TOAST NOTIFICATION ───────────────────────────────────────────────
       toastMessage && v.jsx("div", {
         style: {
-          backgroundColor: "#111111",
+          backgroundColor: "#1a030d",
           color: "#ffffff",
           boxShadow: "none"
         },
@@ -11243,7 +11243,7 @@ function _F() {
   const activeMediaObj = (cur.images && cur.images[activeThumb]) || { src: cur.image, label: cur.name };
   const isActiveVideo = activeMediaObj.type === "video" || /\.(mp4|mov|webm)(\?|$)/i.test(activeMediaObj.src || "");
   const activeImgUrl = isActiveVideo ? (activeMediaObj.poster || cur.image) : (activeMediaObj.src || cur.image);
-  const currentShadeObj = (cur.shades && cur.shades.find(sh => sh.name === selectedColor)) || (cur.shades && cur.shades[0]) || { name: "monet", desc: "shimmery apricot", color: "#b9745d" };
+  const currentShadeObj = (cur.shades && cur.shades.find(sh => sh.name === selectedColor)) || (cur.shades && cur.shades[0]) || { name: "monet", desc: "shimmery apricot", color: "#bf5302" };
   const activeColProd = prods[activeCollectionIndex] || prods[0];
 
   G.useEffect(() => {
@@ -11447,7 +11447,7 @@ function _F() {
   const filteredReviews = activeReviewFilter === "All" ? reviews : reviews.filter(r => r.text.toLowerCase().includes(activeReviewFilter.toLowerCase()) || r.title.toLowerCase().includes(activeReviewFilter.toLowerCase()));
 
   return v.jsxs("div", {
-    className: "plezzy-app-container w-full min-h-screen bg-white text-[#0e0c12] font-sans antialiased selection:bg-[#f82793] selection:text-white transition-colors duration-300 pb-28", style: { fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif', backgroundColor: "#ffffff" }, children: [
+    className: "plezzy-app-container w-full min-h-screen bg-white text-[#1a030d] font-sans antialiased selection:bg-[#ad1457] selection:text-white transition-colors duration-300 pb-28", style: { fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif', backgroundColor: "#ffffff" }, children: [
 
       // 1. COMBINED FIXED HEADER (Frosted White Editorial Glass Style)
       v.jsxs("header", {
@@ -11456,9 +11456,9 @@ function _F() {
           backgroundColor: "rgba(255, 255, 255, 0.88)",
           backdropFilter: "blur(20px) saturate(180%)",
           WebkitBackdropFilter: "blur(20px) saturate(180%)",
-          borderBottom: "1px solid rgba(14, 12, 18, 0.08)",
+          borderBottom: "1px solid rgba(26, 3, 13, 0.08)",
           boxShadow: "none",
-          color: "#0e0c12",
+          color: "#1a030d",
           textShadow: "none"
         },
         children: [
@@ -11474,7 +11474,7 @@ function _F() {
                 className: "flex items-center gap-2 sm:gap-3.5 z-10" + (isSearchOpen ? " plz-search-slot-open" : ""), children: [
                   v.jsxs("button", {
                     onClick: handleOpenNav,
-                    className: "plezzy-hamburger-btn text-[#0e0c12] flex flex-col justify-center items-start gap-[5px] cursor-pointer bg-transparent border-0 outline-none focus:outline-none",
+                    className: "plezzy-hamburger-btn text-[#1a030d] flex flex-col justify-center items-start gap-[5px] cursor-pointer bg-transparent border-0 outline-none focus:outline-none",
                     "aria-label": "Open Navigation Menu",
                     title: "Open Menu",
                     children: [
@@ -11496,7 +11496,7 @@ function _F() {
                     "aria-label": "plezzy homepage",
                     children: v.jsx("img", {
                       className: "plezzy-header-logo",
-                      src: "/assets/plezzy-wordmark.svg?v=1",
+                      src: "/assets/plezzy-wordmark.svg?v=2",
                       alt: "PLEZZY",
                       width: 924,
                       height: 185,
@@ -11507,7 +11507,7 @@ function _F() {
 
               // Right Links: SEARCH (desktop only), SIGN IN, Modern Frosted Cart Capsule (INR removed per user request)
               v.jsxs("div", {
-                className: "flex items-center gap-2 sm:gap-3.5 z-10 text-xs font-bold uppercase tracking-wider text-[#0e0c12]", children: [
+                className: "flex items-center gap-2 sm:gap-3.5 z-10 text-xs font-bold uppercase tracking-wider text-[#1a030d]", children: [
 
                   // Account: Floating Dropdown Menu (Matches Reference Image Exactly)
                   v.jsxs("div", {
@@ -11521,7 +11521,7 @@ function _F() {
                           try { s(); } catch (err) { }
                           setIsAccountDropdownOpen(prev => !prev);
                         },
-                        className: "plezzy-header-account-btn flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer border border-black/15 hover:border-black/30 hover:bg-black/5 focus:outline-none text-[#0e0c12]",
+                        className: "plezzy-header-account-btn flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer border border-black/15 hover:border-black/30 hover:bg-black/5 focus:outline-none text-[#1a030d]",
                         "aria-label": "Account",
                         title: "Account",
                         children: [
@@ -11554,8 +11554,8 @@ function _F() {
                       isAccountDropdownOpen && v.jsxs("div", {
                         style: {
                           backgroundColor: "#ffffff",
-                          color: "#111111",
-                          border: "1px solid rgba(14, 12, 18, 0.14)",
+                          color: "#1a030d",
+                          border: "1px solid rgba(26, 3, 13, 0.14)",
                           boxShadow: "none",
                           borderRadius: "20px",
                           minWidth: "240px",
@@ -11582,7 +11582,7 @@ function _F() {
                                 window.location.href = "/login";
                               },
                               style: {
-                                background: "linear-gradient(135deg, #fba18c 0%, #ff5297 45%, #e60067 100%)",
+                                background: "linear-gradient(135deg, #ffa967 0%, #d27ea3 45%, #ad1457 100%)",
                                 color: "#ffffff"
                               },
                               className: "w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold shadow-md hover:opacity-95 transition-transform active:scale-95 cursor-pointer",
@@ -11603,7 +11603,7 @@ function _F() {
                               setIsAccountDropdownOpen(false);
                               window.location.href = "/login?redirect=/account#orders";
                             },
-                            className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fff0f7] hover:text-[#f82793] transition-colors cursor-pointer text-left",
+                            className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fbf3f7] hover:text-[#ad1457] transition-colors cursor-pointer text-left",
                             children: [
                               v.jsx("span", { className: "text-base", children: "📦" }),
                               v.jsx("span", { children: "Orders & Tracking" })
@@ -11617,7 +11617,7 @@ function _F() {
                               setIsAccountDropdownOpen(false);
                               window.location.href = "/login?redirect=/account#wishlist";
                             },
-                            className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fff0f7] hover:text-[#f82793] transition-colors cursor-pointer text-left",
+                            className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fbf3f7] hover:text-[#ad1457] transition-colors cursor-pointer text-left",
                             children: [
                               v.jsx("span", { className: "text-base", children: "♡" }),
                               v.jsx("span", { children: "Saved Wishlist" })
@@ -11640,7 +11640,7 @@ function _F() {
                               v.jsxs("div", {
                                 children: [
                                   v.jsx("p", { className: "text-[10.5px] font-extrabold uppercase tracking-wider text-[#777777]", children: "Your Account" }),
-                                  v.jsx("p", { className: "text-xs font-bold text-[#111111] truncate max-w-[160px]", children: (typeof localStorage !== "undefined" && (localStorage.getItem("plezzy_user_name") || localStorage.getItem("plezzy_user_email"))) || "VIP Member" })
+                                  v.jsx("p", { className: "text-xs font-bold text-[#1a030d] truncate max-w-[160px]", children: (typeof localStorage !== "undefined" && (localStorage.getItem("plezzy_user_name") || localStorage.getItem("plezzy_user_email"))) || "VIP Member" })
                                 ]
                               }),
                               v.jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-500", title: "Active Session" })
@@ -11651,7 +11651,7 @@ function _F() {
                           v.jsxs("button", {
                             type: "button",
                             onClick: () => navigateToAccount("profile"),
-                            className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fff0f7] hover:text-[#f82793] transition-colors cursor-pointer text-left",
+                            className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fbf3f7] hover:text-[#ad1457] transition-colors cursor-pointer text-left",
                             children: [
                               v.jsx("span", { className: "text-base", children: "👤" }),
                               v.jsx("span", { children: "My Profile" })
@@ -11662,7 +11662,7 @@ function _F() {
                           v.jsxs("button", {
                             type: "button",
                             onClick: () => navigateToAccount("orders"),
-                            className: "w-full flex items-center justify-between px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fff0f7] hover:text-[#f82793] transition-colors cursor-pointer text-left",
+                            className: "w-full flex items-center justify-between px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fbf3f7] hover:text-[#ad1457] transition-colors cursor-pointer text-left",
                             children: [
                               v.jsxs("div", {
                                 className: "flex items-center gap-3",
@@ -11678,7 +11678,7 @@ function _F() {
                           v.jsxs("button", {
                             type: "button",
                             onClick: () => navigateToAccount("addresses"),
-                            className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fff0f7] hover:text-[#f82793] transition-colors cursor-pointer text-left",
+                            className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fbf3f7] hover:text-[#ad1457] transition-colors cursor-pointer text-left",
                             children: [
                               v.jsx("span", { className: "text-base", children: "📍" }),
                               v.jsx("span", { children: "Saved Addresses" })
@@ -11689,7 +11689,7 @@ function _F() {
                           v.jsxs("button", {
                             type: "button",
                             onClick: () => navigateToAccount("wishlist"),
-                            className: "w-full flex items-center justify-between px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fff0f7] hover:text-[#f82793] transition-colors cursor-pointer text-left",
+                            className: "w-full flex items-center justify-between px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fbf3f7] hover:text-[#ad1457] transition-colors cursor-pointer text-left",
                             children: [
                               v.jsxs("div", {
                                 className: "flex items-center gap-3",
@@ -11705,7 +11705,7 @@ function _F() {
                           v.jsxs("button", {
                             type: "button",
                             onClick: () => navigateToAccount("notifications"),
-                            className: "w-full flex items-center justify-between px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fff0f7] hover:text-[#f82793] transition-colors cursor-pointer text-left",
+                            className: "w-full flex items-center justify-between px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fbf3f7] hover:text-[#ad1457] transition-colors cursor-pointer text-left",
                             children: [
                               v.jsxs("div", {
                                 className: "flex items-center gap-3",
@@ -11714,7 +11714,7 @@ function _F() {
                                   v.jsx("span", { children: "Notifications" })
                                 ]
                               }),
-                              v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#f82793]" })
+                              v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#ad1457]" })
                             ]
                           }),
 
@@ -11761,7 +11761,7 @@ function _F() {
                         ]
                       }),
                       totCount > 0 && v.jsx("span", {
-                        className: "font-mono text-[10px] font-black text-white bg-[#f82793] rounded-full px-1.5 py-0.5 leading-none shadow-sm shadow-[#f82793]/40",
+                        className: "font-mono text-[10px] font-black plezzy-count text-white bg-[#ad1457] rounded-full px-1.5 py-0.5 leading-none shadow-sm shadow-[#ad1457]/40",
                         children: totCount
                       }),
                       totCount > 0 && v.jsxs("span", {
@@ -11807,16 +11807,16 @@ function _F() {
                       }
                     },
                     className: "flex items-center cursor-pointer group",
-                    children: v.jsx("img", { className: "plezzy-header-logo", src: "/assets/plezzy-wordmark.svg?v=1", alt: "PLEZZY homepage", width: 924, height: 185, draggable: false })
+                    children: v.jsx("img", { className: "plezzy-header-logo", src: "/assets/plezzy-wordmark.svg?v=2", alt: "PLEZZY homepage", width: 924, height: 185, draggable: false })
                   }),
 
                   // Right: Close ✕ Button (Clean Circular - Translucent White Theme)
                   v.jsx("button", {
                     onClick: () => handleCloseNav(),
                     "aria-label": "Close Menu",
-                    className: "plezzy-menu-close-btn flex items-center justify-center group p-2 text-neutral-800 hover:text-[#f82793] transition-colors cursor-pointer",
+                    className: "plezzy-menu-close-btn flex items-center justify-center group p-2 text-neutral-800 hover:text-[#ad1457] transition-colors cursor-pointer",
                     children: v.jsx("div", {
-                      className: "plezzy-close-circle w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-black/20 flex items-center justify-center font-bold text-sm bg-black/5 text-neutral-800 group-hover:text-[#f82793] group-hover:border-[#f82793] transition-colors",
+                      className: "plezzy-close-circle w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-black/20 flex items-center justify-center font-bold text-sm bg-black/5 text-neutral-800 group-hover:text-[#ad1457] group-hover:border-[#ad1457] transition-colors",
                       children: "✕"
                     })
                   })
@@ -11966,7 +11966,7 @@ function _F() {
                                 children: item.num
                               }),
                               v.jsx("span", {
-                                className: "plezzy-menu-nav-label font-serif font-bold text-2xl sm:text-3xl md:text-5xl text-neutral-900 group-hover:text-[#f82793] transition-all leading-tight whitespace-nowrap",
+                                className: "plezzy-menu-nav-label font-serif font-bold text-2xl sm:text-3xl md:text-5xl text-neutral-900 group-hover:text-[#ad1457] transition-all leading-tight whitespace-nowrap",
                                 style: {
                                   fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
                                   fontWeight: 700
@@ -11976,7 +11976,7 @@ function _F() {
                             ]
                           }),
                           v.jsx("span", {
-                            className: "plezzy-menu-nav-arrow text-neutral-400 group-hover:text-[#f82793] group-hover:translate-x-1 transition-all text-sm sm:text-base font-mono pl-3 shrink-0",
+                            className: "plezzy-menu-nav-arrow text-neutral-400 group-hover:text-[#ad1457] group-hover:translate-x-1 transition-all text-sm sm:text-base font-mono pl-3 shrink-0",
                             children: "→"
                           })
                         ]
@@ -12042,17 +12042,17 @@ function _F() {
         // CRISP PEARL WHITE EDITORIAL PRODUCT DETAIL PAGE
         // ═══════════════════════════════════════════════════════════════════════
         v.jsxs("div", {
-          className: "w-full min-h-screen bg-white text-[#0e0c12] animate-in fade-in duration-300 pt-24 sm:pt-32 pb-24 relative overflow-x-hidden select-none",
+          className: "w-full min-h-screen bg-white text-[#1a030d] animate-in fade-in duration-300 pt-24 sm:pt-32 pb-24 relative overflow-x-hidden select-none",
           children: [
             // Ambient subtle luxury lighting
             v.jsx("div", {
-              className: "absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[450px] bg-gradient-to-b from-[#f82793]/7 via-transparent to-transparent blur-3xl pointer-events-none rounded-full"
+              className: "absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[450px] bg-gradient-to-b from-[#ad1457]/7 via-transparent to-transparent blur-3xl pointer-events-none rounded-full"
             }),
             v.jsx("div", {
-              className: "absolute top-1/3 -left-48 w-96 h-96 bg-[#f82793]/6 blur-[130px] rounded-full pointer-events-none"
+              className: "absolute top-1/3 -left-48 w-96 h-96 bg-[#ad1457]/6 blur-[130px] rounded-full pointer-events-none"
             }),
             v.jsx("div", {
-              className: "absolute top-2/3 -right-48 w-96 h-96 bg-[#f82793]/5 blur-[130px] rounded-full pointer-events-none"
+              className: "absolute top-2/3 -right-48 w-96 h-96 bg-[#ad1457]/5 blur-[130px] rounded-full pointer-events-none"
             }),
 
             // ── TOP LUXURY NAVIGATION & PRODUCT SWITCHER BAR ─────────────────────
@@ -12061,10 +12061,10 @@ function _F() {
               children: v.jsxs("div", {
                 className: "flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 sm:px-5 sm:py-3 rounded-2xl w-full",
                 style: {
-                  background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
+                  background: "linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%)",
                   backdropFilter: "blur(20px)",
                   WebkitBackdropFilter: "blur(20px)",
-                  border: "1px solid rgba(14, 12, 18, 0.1)",
+                  border: "1px solid rgba(26, 3, 13, 0.1)",
                   boxShadow: "none"
                 },
                 children: [
@@ -12084,7 +12084,7 @@ function _F() {
                             handleBackToHome(e);
                           }
                         },
-                        className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/5 hover:bg-[#f82793] text-[#0e0c12] hover:text-white text-xs font-extrabold uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xs cursor-pointer",
+                        className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/5 hover:bg-[#ad1457] text-[#1a030d] hover:text-white text-xs font-extrabold uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xs cursor-pointer",
                         style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                         children: [
                           v.jsx("span", { className: "text-sm", children: "←" }),
@@ -12093,17 +12093,17 @@ function _F() {
                       }),
                       v.jsx("div", { className: "h-4 w-px bg-black/15 hidden sm:block" }),
                       v.jsxs("div", {
-                        className: "hidden sm:flex items-center gap-2 text-xs font-bold text-[#67645e] tracking-wider uppercase",
+                        className: "hidden sm:flex items-center gap-2 text-xs font-bold text-[#6b4a58] tracking-wider uppercase",
                         children: [
                           v.jsx("span", {
-                            className: "hover:text-[#0e0c12] cursor-pointer transition-colors",
+                            className: "hover:text-[#1a030d] cursor-pointer transition-colors",
                             onClick: navigateToCollections,
                             children: "THE COLLECTION"
                           }),
                           v.jsx("span", { className: "text-black/25", children: "/" }),
-                          v.jsx("span", { className: "text-[#5a5662]", children: cur.category }),
+                          v.jsx("span", { className: "text-[#5c3d4a]", children: cur.category }),
                           v.jsx("span", { className: "text-black/25", children: "/" }),
-                          v.jsx("span", { className: "font-extrabold text-[#0e0c12]", children: cur.name })
+                          v.jsx("span", { className: "font-extrabold text-[#1a030d]", children: cur.name })
                         ]
                       })
                     ]
@@ -12114,7 +12114,7 @@ function _F() {
                     className: "flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5",
                     children: [
                       v.jsx("span", {
-                        className: "hidden lg:inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#7a7682] pr-1",
+                        className: "hidden lg:inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#7d5d6a] pr-1",
                         children: "SELECT:"
                       }),
                       prods.map(p => v.jsx("button", {
@@ -12122,8 +12122,8 @@ function _F() {
                         onClick: () => handleSelectProduct(p),
                         className: "px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer " +
                           (p.id === cur.id
-                            ? "bg-[#f82793] text-white shadow-md shadow-[#f82793]/35 scale-105"
-                            : "bg-black/[0.04] text-[#4b4852] hover:bg-black/10 hover:text-[#0e0c12] border border-black/10"),
+                            ? "bg-[#ad1457] text-white shadow-md shadow-[#ad1457]/35 scale-105"
+                            : "bg-black/[0.04] text-[#4e2f3b] hover:bg-black/10 hover:text-[#1a030d] border border-black/10"),
                         style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                         children: p.name
                       }))
@@ -12171,6 +12171,7 @@ function _F() {
                               pointerEvents: "none"
                             },
                             children: v.jsx("span", {
+                              className: /%/.test(plzBadge(cur)) ? "plezzy-sale" : "",
                               style: {
                                 display: "inline-block",
                                 padding: "6px 14px",
@@ -12179,7 +12180,7 @@ function _F() {
                                 fontWeight: 800,
                                 textTransform: "uppercase",
                                 letterSpacing: "0.18em",
-                                backgroundColor: "#f82793",
+                                backgroundColor: "#ad1457",
                                 color: "#ffffff",
                                 boxShadow: "none"
                               },
@@ -12207,16 +12208,16 @@ function _F() {
                                   padding: "6px 12px",
                                   borderRadius: "9999px",
                                   backgroundColor: "#ffffff",
-                                  border: "1px solid rgba(14, 12, 18, 0.16)",
+                                  border: "1px solid rgba(26, 3, 13, 0.16)",
                                   boxShadow: "none",
-                                  color: "#0e0c12",
+                                  color: "#1a030d",
                                   pointerEvents: "none",
                                   userSelect: "none"
                                 },
                                 children: [
-                                  v.jsx("span", { style: { color: "#d97706", fontSize: "13px", lineHeight: 1 }, children: "★" }),
-                                  v.jsx("span", { style: { color: "#0e0c12", fontWeight: 800, fontSize: "12px", lineHeight: 1 }, children: (cur.rating || 4.9).toFixed(1) }),
-                                  v.jsx("span", { style: { color: "rgba(14, 12, 18, 0.55)", fontWeight: 500, fontSize: "11px", lineHeight: 1 }, children: "(" + (cur.reviewsCount || 348) + ")" })
+                                  v.jsx("span", { style: { color: "#d95e02", fontSize: "13px", lineHeight: 1 }, children: "★" }),
+                                  v.jsx("span", { style: { color: "#1a030d", fontWeight: 800, fontSize: "12px", lineHeight: 1 }, children: (cur.rating || 4.9).toFixed(1) }),
+                                  v.jsx("span", { style: { color: "rgba(26, 3, 13, 0.55)", fontWeight: 500, fontSize: "11px", lineHeight: 1 }, children: "(" + (cur.reviewsCount || 348) + ")" })
                                 ]
                               }),
                               v.jsx("button", {
@@ -12236,9 +12237,9 @@ function _F() {
                                   alignItems: "center",
                                   justifyContent: "center",
                                   backgroundColor: "#ffffff",
-                                  border: "1.5px solid rgba(14, 12, 18, 0.18)",
+                                  border: "1.5px solid rgba(26, 3, 13, 0.18)",
                                   boxShadow: "none",
-                                  color: "#0e0c12",
+                                  color: "#1a030d",
                                   padding: 0,
                                   cursor: "pointer"
                                 },
@@ -12248,7 +12249,7 @@ function _F() {
                                   height: "16",
                                   viewBox: "0 0 24 24",
                                   fill: "none",
-                                  stroke: "#0e0c12",
+                                  stroke: "#1a030d",
                                   strokeWidth: "2.4",
                                   strokeLinecap: "round",
                                   strokeLinejoin: "round",
@@ -12296,11 +12297,11 @@ function _F() {
                               height: "40px",
                               borderRadius: "9999px",
                               backgroundColor: "#ffffff",
-                              color: "#0e0c12",
+                              color: "#1a030d",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              border: "1.5px solid rgba(14, 12, 18, 0.18)",
+                              border: "1.5px solid rgba(26, 3, 13, 0.18)",
                               padding: 0,
                               boxShadow: "none",
                               cursor: activeThumb === 0 ? "default" : "pointer",
@@ -12328,11 +12329,11 @@ function _F() {
                               height: "40px",
                               borderRadius: "9999px",
                               backgroundColor: "#ffffff",
-                              color: "#0e0c12",
+                              color: "#1a030d",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              border: "1.5px solid rgba(14, 12, 18, 0.18)",
+                              border: "1.5px solid rgba(26, 3, 13, 0.18)",
                               padding: 0,
                               boxShadow: "none",
                               cursor: activeThumb === cur.images.length - 1 ? "default" : "pointer",
@@ -12365,10 +12366,10 @@ function _F() {
                                 width: activeThumb === idx ? "28px" : "8px",
                                 height: "8px",
                                 borderRadius: "9999px",
-                                border: activeThumb === idx ? "none" : "1px solid rgba(14, 12, 18, 0.2)",
+                                border: activeThumb === idx ? "none" : "1px solid rgba(26, 3, 13, 0.2)",
                                 padding: 0,
                                 cursor: "pointer",
-                                backgroundColor: activeThumb === idx ? "#f82793" : "rgba(255, 255, 255, 0.85)",
+                                backgroundColor: activeThumb === idx ? "#ad1457" : "rgba(255, 255, 255, 0.85)",
                                 boxShadow: "none",
                                 transition: "all 0.2s ease"
                               },
@@ -12403,7 +12404,7 @@ function _F() {
                               overflow: "hidden",
                               cursor: "pointer",
                               flexShrink: 0,
-                              border: activeThumb === idx ? "2px solid #f82793" : "1px solid rgba(14, 12, 18, 0.12)",
+                              border: activeThumb === idx ? "2px solid #ad1457" : "1px solid rgba(26, 3, 13, 0.12)",
                               padding: 0,
                               background: "transparent",
                               opacity: activeThumb === idx ? 1 : 0.72,
@@ -12434,8 +12435,8 @@ function _F() {
                                     height: "26px",
                                     borderRadius: "9999px",
                                     backgroundColor: "rgba(255, 255, 255, 0.94)",
-                                    border: "1px solid rgba(14, 12, 18, 0.18)",
-                                    color: "#0e0c12",
+                                    border: "1px solid rgba(26, 3, 13, 0.18)",
+                                    color: "#1a030d",
                                     display: "inline-flex",
                                     alignItems: "center",
                                     justifyContent: "center",
@@ -12453,7 +12454,7 @@ function _F() {
 
                       // Photo Caption
                       v.jsxs("p", {
-                        className: "text-center text-[11px] font-mono tracking-[0.2em] uppercase text-[#67645e] pt-0.5",
+                        className: "text-center text-[11px] font-mono tracking-[0.2em] uppercase text-[#6b4a58] pt-0.5",
                         children: [
                           "ANGLE ", activeThumb + 1, " OF ", (cur.images ? cur.images.length : 1), " • ", ((cur.images && cur.images[activeThumb]) ? cur.images[activeThumb].label : cur.name)
                         ]
@@ -12470,8 +12471,8 @@ function _F() {
                         style: {
                           borderRadius: "32px",
                           overflow: "hidden",
-                          background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
-                          border: "1px solid rgba(14, 12, 18, 0.1)",
+                          background: "linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%)",
+                          border: "1px solid rgba(26, 3, 13, 0.1)",
                           boxShadow: "none",
                           backdropFilter: "blur(28px)",
                           WebkitBackdropFilter: "blur(28px)"
@@ -12483,7 +12484,7 @@ function _F() {
                             className: "flex items-center justify-between",
                             children: [
                               v.jsx("span", {
-                                className: "text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#f82793]",
+                                className: "text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#ad1457]",
                                 children: cur.category
                               }),
                               v.jsxs("span", {
@@ -12498,14 +12499,14 @@ function _F() {
 
                           // Title: Heavy Luxury Typography
                           v.jsx("h1", {
-                            className: "text-3xl sm:text-4xl lg:text-[42px] text-[#0e0c12] tracking-tight leading-none",
+                            className: "text-3xl sm:text-4xl lg:text-[42px] text-[#1a030d] tracking-tight leading-none",
                             style: { fontFamily: "'Rektorat Heavy', Swiss, -apple-system, sans-serif", fontWeight: 800 },
                             children: cur.name
                           }),
 
                           // Subtitle
                           v.jsx("p", {
-                            className: "text-xs sm:text-[12.5px] font-bold tracking-[0.14em] text-[#5a5662] uppercase leading-snug pt-0.5",
+                            className: "text-xs sm:text-[12.5px] font-bold tracking-[0.14em] text-[#5c3d4a] uppercase leading-snug pt-0.5",
                             style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                             children: cur.subtitle
                           }),
@@ -12515,11 +12516,11 @@ function _F() {
                             className: "flex items-center gap-2 pt-0.5",
                             children: [
                               v.jsx("div", {
-                                className: "flex text-[#d97706] text-xs",
+                                className: "flex text-[#d95e02] text-xs",
                                 children: "★★★★★"
                               }),
                               v.jsxs("span", {
-                                className: "text-xs text-[#5a5662] font-medium",
+                                className: "text-xs text-[#5c3d4a] font-medium",
                                 children: [
                                   (cur.rating || 4.9).toFixed(1),
                                   " • 348+ Verified Rituals"
@@ -12533,7 +12534,7 @@ function _F() {
                             className: "flex flex-wrap items-baseline gap-2.5 sm:gap-3 pt-1",
                             children: [
                               v.jsxs("span", {
-                                className: "text-3xl sm:text-4xl font-extrabold text-[#0e0c12] tracking-tight",
+                                className: "text-3xl sm:text-4xl font-extrabold text-[#1a030d] tracking-tight",
                                 style: { fontFamily: "'Rektorat Heavy', Swiss, sans-serif" },
                                 children: [
                                   "₹",
@@ -12541,11 +12542,11 @@ function _F() {
                                 ]
                               }),
                               plzWas(cur) > 0 && v.jsxs("span", {
-                                className: "text-base sm:text-lg font-medium text-[#7a7682]",
+                                className: "text-base sm:text-lg font-medium text-[#7d5d6a]",
                                 style: {
                                   textDecoration: "line-through",
                                   textDecorationThickness: "2px",
-                                  textDecorationColor: "rgba(14, 12, 18, 0.45)"
+                                  textDecorationColor: "rgba(26, 3, 13, 0.45)"
                                 },
                                 children: [
                                   "₹",
@@ -12553,9 +12554,9 @@ function _F() {
                                 ]
                               }),
                               plzWas(cur) > 0 && v.jsx("span", {
-                                className: "text-sm sm:text-base font-extrabold text-[#f82793] tracking-wide",
+                                className: "plezzy-off text-sm sm:text-base font-extrabold text-[#ad1457] tracking-wide",
                                 style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                                children: `(${plzPct(cur)}% OFF)`
+                                children: `${plzPct(cur)}% OFF`
                               }),
                               v.jsx("span", {
                                 className: "w-full text-xs font-semibold text-[#16a34a] flex items-center gap-1 mt-0.5",
@@ -12570,7 +12571,7 @@ function _F() {
                             style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                             children: [
                               v.jsx("p", { children: cur.desc1 }),
-                              cur.desc2 && v.jsx("p", { className: "text-xs text-[#5a5662]", children: cur.desc2 })
+                              cur.desc2 && v.jsx("p", { className: "text-xs text-[#5c3d4a]", children: cur.desc2 })
                             ]
                           }),
 
@@ -12580,7 +12581,7 @@ function _F() {
                             children: (cur.id === "plz-pebble" ? [
                               {
                                 icon: "🎀",
-                                color: "#ad3a68",
+                                color: "#ad1457",
                                 title: "Wearable Heart Harness"
                               },
                               {
@@ -12590,7 +12591,7 @@ function _F() {
                               },
                               {
                                 icon: "🤫",
-                                color: "#d97706",
+                                color: "#d95e02",
                                 title: "Hands-Free Secret Fit"
                               },
                               {
@@ -12601,7 +12602,7 @@ function _F() {
                             ] : [
                               {
                                 icon: "🔇",
-                                color: "#d97706",
+                                color: "#d95e02",
                                 title: "<28dB Whisper Core"
                               },
                               {
@@ -12611,7 +12612,7 @@ function _F() {
                               },
                               {
                                 icon: "✨",
-                                color: "#ad3a68",
+                                color: "#ad1457",
                                 title: "Medical Liquid Silicone"
                               },
                               {
@@ -12621,13 +12622,13 @@ function _F() {
                               }
                             ]).map((pill, pIdx) => v.jsxs("div", {
                               key: pIdx,
-                              className: "flex items-center gap-2.5 transition-all hover:border-[#f82793]/40 group cursor-default select-none shadow-xs",
+                              className: "flex items-center gap-2.5 transition-all hover:border-[#ad1457]/40 group cursor-default select-none shadow-xs",
                               style: {
                                 borderRadius: "12px",
                                 padding: "12px 14px",
                                 minHeight: "48px",
                                 background: "#ffffff",
-                                border: "1px solid rgba(14, 12, 18, 0.1)",
+                                border: "1px solid rgba(26, 3, 13, 0.1)",
                                 boxShadow: "none"
                               },
                               children: [
@@ -12637,7 +12638,7 @@ function _F() {
                                   children: pill.icon
                                 }),
                                 v.jsx("span", {
-                                  className: "text-xs sm:text-[12.5px] font-semibold text-[#0e0c12] truncate tracking-wide",
+                                  className: "text-xs sm:text-[12.5px] font-semibold text-[#1a030d] truncate tracking-wide",
                                   style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                   children: pill.title
                                 })
@@ -12653,21 +12654,21 @@ function _F() {
                             className: "space-y-2",
                             children: [
                               v.jsxs("div", {
-                                className: "flex items-center justify-between text-xs sm:text-sm text-[#0e0c12]",
+                                className: "flex items-center justify-between text-xs sm:text-sm text-[#1a030d]",
                                 style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                 children: [
                                   v.jsxs("div", {
                                     className: "flex items-center gap-1.5",
                                     children: [
-                                      v.jsx("span", { className: "text-[#5a5662]", children: "Finish / Shade:" }),
+                                      v.jsx("span", { className: "text-[#5c3d4a]", children: "Finish / Shade:" }),
                                       v.jsx("span", {
-                                        className: "font-bold text-[#0e0c12] border-b border-[#f82793] pb-0.5",
+                                        className: "font-bold text-[#1a030d] border-b border-[#ad1457] pb-0.5",
                                         children: currentShadeObj.name + (currentShadeObj.desc ? " — " + currentShadeObj.desc : "")
                                       })
                                     ]
                                   }),
                                   currentShadeObj.badge && v.jsx("span", {
-                                    className: "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/5 text-[#0e0c12] border border-black/10",
+                                    className: "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/5 text-[#1a030d] border border-black/10",
                                     children: currentShadeObj.badge
                                   })
                                 ]
@@ -12681,7 +12682,7 @@ function _F() {
                                   onClick: () => { try { s(); } catch (e) { } setSelectedColor(sh.name); },
                                   className: "rounded-full transition-all cursor-pointer relative overflow-hidden flex items-center justify-center " +
                                     (selectedColor === sh.name
-                                      ? "ring-2 ring-offset-2 ring-offset-white ring-[#0e0c12] scale-110 shadow-md"
+                                      ? "ring-2 ring-offset-2 ring-offset-white ring-[#1a030d] scale-110 shadow-md"
                                       : "border border-black/25 hover:scale-105 opacity-85 hover:opacity-100"),
                                   style: { width: "32px", height: "32px", minWidth: "32px", minHeight: "32px", backgroundColor: sh.color },
                                   title: sh.name + " - " + sh.desc,
@@ -12709,7 +12710,7 @@ function _F() {
                                       height: "46px",
                                       padding: "0 10px",
                                       background: "#ffffff",
-                                      border: "1px solid rgba(14, 12, 18, 0.14)",
+                                      border: "1px solid rgba(26, 3, 13, 0.14)",
                                       borderRadius: "9999px"
                                     },
                                     children: [
@@ -12717,7 +12718,7 @@ function _F() {
                                         type: "button",
                                         onClick: () => { try { s(); } catch (e) { } setQty(Math.max(0, qty - 1)); },
                                         disabled: qty === 0,
-                                        className: "flex items-center justify-center rounded-full text-[#4b4852] hover:text-[#0e0c12] hover:bg-black/5 cursor-pointer transition-all active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent",
+                                        className: "flex items-center justify-center rounded-full text-[#4e2f3b] hover:text-[#1a030d] hover:bg-black/5 cursor-pointer transition-all active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent",
                                         style: {
                                           width: "32px",
                                           height: "32px",
@@ -12731,7 +12732,7 @@ function _F() {
                                         children: "−"
                                       }),
                                       v.jsx("span", {
-                                        className: "font-mono font-bold text-[#0e0c12] text-center select-none",
+                                        className: "font-mono font-bold text-[#1a030d] text-center select-none",
                                         style: {
                                           fontSize: "15px",
                                           minWidth: "24px",
@@ -12742,7 +12743,7 @@ function _F() {
                                       v.jsx("button", {
                                         type: "button",
                                         onClick: () => { try { s(); } catch (e) { } setQty(qty + 1); },
-                                        className: "flex items-center justify-center rounded-full text-[#4b4852] hover:text-[#0e0c12] hover:bg-black/5 cursor-pointer transition-all active:scale-90",
+                                        className: "flex items-center justify-center rounded-full text-[#4e2f3b] hover:text-[#1a030d] hover:bg-black/5 cursor-pointer transition-all active:scale-90",
                                         style: {
                                           width: "32px",
                                           height: "32px",
@@ -12778,8 +12779,8 @@ function _F() {
                                       disabled: pdpLocked || qty === 0,
                                       className: "flex-1 py-3 px-6 rounded-full font-extrabold text-xs sm:text-sm tracking-wider uppercase transition-all shadow-lg flex items-center justify-center gap-2 " +
                                         (pdpLocked || qty === 0
-                                          ? "bg-[#f2edf0] text-[#7a6872] border border-[#e3d3dc] shadow-none cursor-not-allowed"
-                                          : "bg-[#ad3a68] hover:bg-[#87244b] text-white shadow-[#ad3a68]/30 cursor-pointer hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"),
+                                          ? "bg-[#f7e8ee] text-[#7a6872] border border-[#efd0dd] shadow-none cursor-not-allowed"
+                                          : "bg-[#ad1457] hover:bg-[#790e3d] text-white shadow-[#ad1457]/30 cursor-pointer hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"),
                                       style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                       children: pdpLabel
                                     });
@@ -12803,7 +12804,7 @@ function _F() {
                                   className: "w-full py-3 px-6 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 " +
                                     (pdpLocked || qty === 0
                                       ? "bg-black/5 text-black/35 border border-black/10 cursor-not-allowed"
-                                      : "bg-[#2c2128] hover:bg-[#1a1317] text-white cursor-pointer shadow-md hover:scale-[1.01] active:scale-[0.99]"),
+                                      : "bg-[#2b0516] hover:bg-[#1a030d] text-white cursor-pointer shadow-md hover:scale-[1.01] active:scale-[0.99]"),
                                   style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                   children: pdpStatus === "coming_soon"
                                     ? "LAUNCHING SOON"
@@ -12822,9 +12823,9 @@ function _F() {
                                 className: "w-full py-3 px-6 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98]",
                                 style: {
                                   fontFamily: "Swiss, -apple-system, sans-serif",
-                                  backgroundColor: wishlisted ? "rgba(248, 39, 147, 0.08)" : "#ffffff",
-                                  border: wishlisted ? "1px solid rgba(248, 39, 147, 0.45)" : "1px solid rgba(14, 12, 18, 0.16)",
-                                  color: wishlisted ? "#f82793" : "#4b4852"
+                                  backgroundColor: wishlisted ? "rgba(173, 20, 87, 0.08)" : "#ffffff",
+                                  border: wishlisted ? "1px solid rgba(173, 20, 87, 0.45)" : "1px solid rgba(26, 3, 13, 0.16)",
+                                  color: wishlisted ? "#ad1457" : "#4e2f3b"
                                 },
                                 children: [
                                   v.jsx("span", {
@@ -12844,7 +12845,7 @@ function _F() {
                               v.jsx("div", {
                                 className: "p-3 rounded-2xl bg-[#f7f5f8] border border-black/10 text-center",
                                 children: v.jsx("p", {
-                                  className: "text-[11px] text-[#4b4852] font-medium leading-relaxed",
+                                  className: "text-[11px] text-[#4e2f3b] font-medium leading-relaxed",
                                   children: "🔒 100% Plain Unbranded Box • Zero External Markers • 30-Day Guarantee • Free Replacement"
                                 })
                               })
@@ -12865,18 +12866,18 @@ function _F() {
                               children: [
                                 v.jsxs("button", {
                                   onClick: () => setOpenAccordion(openAccordion === idx ? null : idx),
-                                  className: "w-full flex items-center justify-between text-xs sm:text-[13px] font-bold text-[#0e0c12] hover:text-[#f82793] transition-colors py-1 cursor-pointer",
+                                  className: "w-full flex items-center justify-between text-xs sm:text-[13px] font-bold text-[#1a030d] hover:text-[#ad1457] transition-colors py-1 cursor-pointer",
                                   style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                   children: [
                                     v.jsx("span", { children: acc.title }),
                                     v.jsx("span", {
-                                      className: "text-base font-normal text-[#67645e]",
+                                      className: "text-base font-normal text-[#6b4a58]",
                                       children: openAccordion === idx ? "−" : "+"
                                     })
                                   ]
                                 }),
                                 openAccordion === idx && v.jsx("p", {
-                                  className: "text-xs text-[#5a5662] leading-relaxed pt-1.5 pb-2 animate-in fade-in duration-150",
+                                  className: "text-xs text-[#5c3d4a] leading-relaxed pt-1.5 pb-2 animate-in fade-in duration-150",
                                   style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                                   children: acc.content
                                 })
@@ -12902,7 +12903,7 @@ function _F() {
                   borderRadius: "32px",
                   overflow: "hidden",
                   boxShadow: "none",
-                  background: "#faf8fb"
+                  background: "#fbf3f7"
                 },
                 children: v.jsx("img", {
                   src: cur.bannerImage,
@@ -12929,7 +12930,7 @@ function _F() {
                     style: { marginBottom: "2.5rem" },
                     children: [
                       v.jsx("h3", {
-                        className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0e0c12]",
+                        className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#1a030d]",
                         style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
                         children: "Thoughtful by design."
                       })
@@ -12983,8 +12984,8 @@ function _F() {
                       key: idx,
                       className: "p-6 rounded-3xl space-y-2.5 transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between",
                       style: {
-                        background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
-                        border: "1px solid rgba(14, 12, 18, 0.09)",
+                        background: "linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%)",
+                        border: "1px solid rgba(26, 3, 13, 0.09)",
                         boxShadow: "none"
                       },
                       children: [
@@ -12992,10 +12993,10 @@ function _F() {
                           className: "space-y-2",
                           children: [
                             v.jsx("span", { className: "text-3xl inline-block group-hover:scale-110 transition-transform", children: feat.icon }),
-                            v.jsx("h4", { className: "text-sm font-extrabold uppercase tracking-wider text-[#0e0c12] pt-1", children: feat.title })
+                            v.jsx("h4", { className: "text-sm font-extrabold uppercase tracking-wider text-[#1a030d] pt-1", children: feat.title })
                           ]
                         }),
-                        v.jsx("p", { className: "text-xs text-[#5a5662] leading-relaxed pt-1", children: feat.desc })
+                        v.jsx("p", { className: "text-xs text-[#5c3d4a] leading-relaxed pt-1", children: feat.desc })
                       ]
                     }))
                   })
@@ -13014,7 +13015,7 @@ function _F() {
                     style: { marginBottom: "2.5rem" },
                     children: [
                       v.jsx("h3", {
-                        className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0e0c12]",
+                        className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#1a030d]",
                         style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
                         children: "What buyers say."
                       })
@@ -13026,8 +13027,8 @@ function _F() {
                       key: rev.id,
                       className: "p-6 rounded-3xl space-y-3 flex flex-col justify-between",
                       style: {
-                        background: "linear-gradient(145deg, #ffffff 0%, #faf8fb 100%)",
-                        border: "1px solid rgba(14, 12, 18, 0.09)",
+                        background: "linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%)",
+                        border: "1px solid rgba(26, 3, 13, 0.09)",
                         boxShadow: "none"
                       },
                       children: [
@@ -13037,22 +13038,22 @@ function _F() {
                             v.jsxs("div", {
                               className: "flex items-center justify-between",
                               children: [
-                                v.jsx("div", { className: "text-[#d97706] text-xs", children: "★★★★★" }),
-                                v.jsx("span", { className: "text-[11px] font-mono text-[#7a7682]", children: rev.date })
+                                v.jsx("div", { className: "text-[#d95e02] text-xs", children: "★★★★★" }),
+                                v.jsx("span", { className: "text-[11px] font-mono text-[#7d5d6a]", children: rev.date })
                               ]
                             }),
                             v.jsx("h5", {
-                              className: "text-sm font-bold text-[#0e0c12] leading-snug",
+                              className: "text-sm font-bold text-[#1a030d] leading-snug",
                               children: `"${rev.title}"`
                             }),
                             v.jsx("p", {
-                              className: "text-xs text-[#5a5662] leading-relaxed",
+                              className: "text-xs text-[#5c3d4a] leading-relaxed",
                               children: rev.text
                             })
                           ]
                         }),
                         v.jsxs("div", {
-                          className: "flex items-center gap-1.5 pt-2 text-[11px] font-semibold text-[#5a5662] border-t border-black/10",
+                          className: "flex items-center gap-1.5 pt-2 text-[11px] font-semibold text-[#5c3d4a] border-t border-black/10",
                           children: [
                             v.jsx("span", { className: "text-[#16a34a]", children: "✓" }),
                             rev.author,
@@ -13085,7 +13086,7 @@ function _F() {
                 background: "rgba(255, 255, 255, 0.94)",
                 backdropFilter: "blur(24px)",
                 WebkitBackdropFilter: "blur(24px)",
-                borderTop: "1px solid rgba(14, 12, 18, 0.1)"
+                borderTop: "1px solid rgba(26, 3, 13, 0.1)"
               },
               children: v.jsxs("div", {
                 className: "max-w-7xl mx-auto flex items-center justify-between gap-4",
@@ -13102,8 +13103,8 @@ function _F() {
                           borderRadius: "12px",
                           overflow: "hidden",
                           flexShrink: 0,
-                          backgroundColor: "#f6f4f7",
-                          border: "1px solid rgba(14, 12, 18, 0.1)"
+                          backgroundColor: "#f7e8ee",
+                          border: "1px solid rgba(26, 3, 13, 0.1)"
                         },
                         children: v.jsx("img", {
                           src: activeImgUrl,
@@ -13115,12 +13116,12 @@ function _F() {
                         className: "text-left min-w-0",
                         children: [
                           v.jsx("p", {
-                            className: "text-xs font-extrabold text-[#0e0c12] truncate",
+                            className: "text-xs font-extrabold text-[#1a030d] truncate",
                             style: { fontFamily: "'Rektorat Heavy', Swiss, sans-serif" },
                             children: cur.name
                           }),
                           v.jsx("p", {
-                            className: "text-[10px] text-[#5a5662] truncate mt-0.5",
+                            className: "text-[10px] text-[#5c3d4a] truncate mt-0.5",
                             children: currentShadeObj.name + " • ₹" + (cur.priceINR ? cur.priceINR.toLocaleString('en-IN') : "2,499")
                           })
                         ]
@@ -13135,8 +13136,8 @@ function _F() {
                       onClick: () => !stLocked && handleAdd(cur, selectedColor, 1),
                       className: "px-6 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all shrink-0 " +
                         (stLocked
-                          ? "bg-[#f2edf0] text-[#7a6872] border border-[#e3d3dc] shadow-none cursor-not-allowed"
-                          : "bg-[#ad3a68] hover:bg-[#87244b] text-white shadow-[#ad3a68]/35 cursor-pointer hover:scale-105 active:scale-95"),
+                          ? "bg-[#f7e8ee] text-[#7a6872] border border-[#efd0dd] shadow-none cursor-not-allowed"
+                          : "bg-[#ad1457] hover:bg-[#790e3d] text-white shadow-[#ad1457]/35 cursor-pointer hover:scale-105 active:scale-95"),
                       style: { fontFamily: "Swiss, -apple-system, sans-serif" },
                       children: stStatus === "out_of_stock"
                         ? "OUT OF STOCK"
@@ -13269,7 +13270,7 @@ function _F() {
                     children: [
                       v.jsx("h2", {
                         className: "plezzy-editorial-title",
-                        style: { color: "#87244b", textShadow: "none" },
+                        style: { color: "#790e3d", textShadow: "none" },
                         children: "Temptations"
                       })
                     ]
@@ -13345,14 +13346,14 @@ function _F() {
                                       ? "plezzy-bento-badge plezzy-status-pill-oos"
                                       : (bentoStatus === "coming_soon"
                                         ? "plezzy-bento-badge plezzy-status-pill-soon"
-                                        : (isDiscountBadge ? "plezzy-bento-badge" : "plezzy-bento-badge plezzy-bento-badge-neutral")),
+                                        : (isDiscountBadge ? "plezzy-bento-badge plezzy-sale" : "plezzy-bento-badge plezzy-bento-badge-neutral")),
                                     children: badgeLabel
                                   }) : v.jsx("span", {}),
 
                                   v.jsxs("div", {
                                     className: "plezzy-bento-rating",
                                     children: [
-                                      v.jsx("span", { style: { color: "#ad3a68", fontSize: "12px" }, children: "★" }),
+                                      v.jsx("span", { style: { color: "#ff6f02", fontSize: "12px" }, children: "★" }),
                                       v.jsx("span", { children: Number(p.rating || 4.9).toFixed(1) }),
                                       revCount > 0 && v.jsxs("span", { style: { opacity: 0.7, fontSize: "10px" }, children: ["(", revCount, ")"] })
                                     ]
@@ -13407,7 +13408,7 @@ function _F() {
                                     return bentoQty > 0 ? (
                                       v.jsxs("div", {
                                         onClick: (e) => e.stopPropagation(),
-                                        className: "plezzy-qty-pill rounded-full bg-[#ad3a68] text-white flex items-center justify-between px-3 py-1.5 gap-2.5 select-none",
+                                        className: "plezzy-qty-pill rounded-full bg-[#ad1457] text-white flex items-center justify-between px-3 py-1.5 gap-2.5 select-none",
                                         children: [
                                           v.jsx("button", {
                                             type: "button",
@@ -13537,7 +13538,7 @@ function _F() {
                         className: "split-overlay absolute inset-0",
                         style: {
                           zIndex: 1,
-                          background: "linear-gradient(to top, rgba(44, 24, 34, 0.84) 0%, rgba(56, 28, 40, 0.48) 38%, rgba(36, 18, 28, 0.14) 68%, rgba(0, 0, 0, 0.08) 100%)",
+                          background: "linear-gradient(to top, rgba(61, 7, 30, 0.84) 0%, rgba(78, 9, 39, 0.48) 38%, rgba(52, 6, 26, 0.14) 68%, rgba(0, 0, 0, 0.08) 100%)",
                           pointerEvents: "none"
                         }
                       }),
@@ -13613,7 +13614,7 @@ function _F() {
                         className: "split-overlay absolute inset-0",
                         style: {
                           zIndex: 1,
-                          background: "linear-gradient(to top, rgba(36, 24, 30, 0.82) 0%, rgba(44, 30, 36, 0.46) 38%, rgba(32, 22, 28, 0.14) 68%, rgba(0, 0, 0, 0.06) 100%)",
+                          background: "linear-gradient(to top, rgba(61, 7, 30, 0.82) 0%, rgba(69, 8, 35, 0.46) 38%, rgba(52, 6, 26, 0.14) 68%, rgba(0, 0, 0, 0.06) 100%)",
                           pointerEvents: "none"
                         }
                       }),
@@ -13679,9 +13680,9 @@ function _F() {
               id: "love-music-home",
               className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 select-none",
               children: v.jsxs("div", {
-                className: "rounded-[32px] p-5 sm:p-8 lg:p-10 bg-[#f8eff3]",
+                className: "rounded-[32px] p-5 sm:p-8 lg:p-10 bg-[#fbf3f7]",
                 style: {
-                  border: "1px solid rgba(120, 74, 96, 0.1)",
+                  border: "1px solid rgba(173, 20, 87, 0.1)",
                   boxShadow: "none"
                 },
                 children: [
@@ -13692,7 +13693,7 @@ function _F() {
                         className: "space-y-1.5 max-w-2xl",
                         children: [
                           v.jsx("h2", {
-                            className: "font-extrabold tracking-tight text-[#0e0c12] leading-none",
+                            className: "font-extrabold tracking-tight text-[#1a030d] leading-none",
                             style: {
                               fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
                               fontSize: "clamp(1.85rem, 4vw, 2.85rem)",
@@ -13701,7 +13702,7 @@ function _F() {
                             children: "Love Music"
                           }),
                           v.jsx("p", {
-                            className: "text-xs sm:text-sm text-[#5a5662] leading-relaxed",
+                            className: "text-xs sm:text-sm text-[#5c3d4a] leading-relaxed",
                             children: `${PLEZZY_INTIMATE_TRACKS.length} curated YouTube tracks of slow R&B, candlelight ambience, and late-night mixes.`
                           })
                         ]
@@ -13710,8 +13711,8 @@ function _F() {
                       v.jsxs("a", {
                         href: "/music",
                         onClick: (e) => navigateToMusic(e),
-                        className: "plezzy-love-music-cta inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#ad3a68] hover:bg-[#942c56] text-white font-bold text-xs tracking-wide transition-all shrink-0 cursor-pointer self-start md:self-end",
-                        style: { backgroundColor: "#ad3a68", color: "#ffffff", boxShadow: "none" },
+                        className: "plezzy-love-music-cta inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#ad1457] hover:bg-[#8a1046] text-white font-bold text-xs tracking-wide transition-all shrink-0 cursor-pointer self-start md:self-end",
+                        style: { backgroundColor: "#ad1457", color: "#ffffff", boxShadow: "none" },
                         children: [
                           v.jsx("span", { children: "Open Love Music" }),
                           v.jsx("span", { children: "→" })
@@ -13729,7 +13730,7 @@ function _F() {
                         onClick: (e) => navigateToMusic(e, track.id),
                         className: "plezzy-love-music-preview-card group rounded-2xl p-3.5 bg-white border border-black/12 transition-all flex flex-col justify-between text-left cursor-pointer",
                         style: {
-                          border: "1px solid rgba(120, 74, 96, 0.11)",
+                          border: "1px solid rgba(173, 20, 87, 0.11)",
                           boxShadow: "none",
                           textDecoration: "none"
                         },
@@ -13751,26 +13752,26 @@ function _F() {
                                       width: "30px",
                                       height: "30px",
                                       backgroundColor: "#ffffff",
-                                      border: "1px solid rgba(120, 74, 96, 0.16)",
-                                      color: "#ad3a68",
+                                      border: "1px solid rgba(173, 20, 87, 0.16)",
+                                      color: "#ad1457",
                                       boxShadow: "none"
                                     },
                                     children: "▶"
                                   }),
                                   v.jsx("span", {
                                     className: "absolute bottom-2 right-2 font-mono text-[10px] px-2 py-0.5 rounded text-white",
-                                    style: { backgroundColor: "rgba(44, 33, 40, 0.85)" },
+                                    style: { backgroundColor: "rgba(43, 5, 22, 0.85)" },
                                     children: track.duration
                                   })
                                 ]
                               }),
                               v.jsx("span", {
                                 className: "text-[11px] font-semibold block mb-1",
-                                style: { color: "#87244b" },
+                                style: { color: "#790e3d" },
                                 children: track.categoryLabel
                               }),
                               v.jsx("h3", {
-                                className: "font-extrabold text-base text-[#2c2128] transition-colors leading-tight truncate",
+                                className: "font-extrabold text-base text-[#2b0516] transition-colors leading-tight truncate",
                                 children: track.title
                               }),
                               v.jsx("p", {
@@ -13781,7 +13782,7 @@ function _F() {
                           }),
                           v.jsxs("div", {
                             className: "mt-3 pt-2.5 flex items-center justify-between gap-2",
-                            style: { borderTop: "1px solid rgba(120, 74, 96, 0.08)" },
+                            style: { borderTop: "1px solid rgba(173, 20, 87, 0.08)" },
                             children: [
                               v.jsx("span", {
                                 className: "text-[11px] font-medium text-[#65545f] truncate",
@@ -13790,9 +13791,9 @@ function _F() {
                               v.jsx("span", {
                                 className: "px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0",
                                 style: {
-                                  backgroundColor: "#fbf0f5",
-                                  color: "#87244b",
-                                  border: "1px solid rgba(173, 58, 104, 0.18)"
+                                  backgroundColor: "#fbf3f7",
+                                  color: "#790e3d",
+                                  border: "1px solid rgba(173, 20, 87, 0.18)"
                                 },
                                 children: "Play"
                               })
@@ -13828,7 +13829,7 @@ function _F() {
                         href: "https://instagram.com",
                         target: "_blank",
                         rel: "noopener noreferrer",
-                        className: "plezzy-follow-cta inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#2c2128] text-white border border-transparent text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm cursor-pointer",
+                        className: "plezzy-follow-cta inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#2b0516] text-white border border-transparent text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm cursor-pointer",
                         children: "FOLLOW @PLEZZY"
                       })
                   })
@@ -13844,11 +13845,11 @@ function _F() {
               id: "newsletter",
               className: "max-w-3xl mx-auto px-4 sm:px-8 py-14 text-center select-none",
               children: v.jsxs("div", {
-                className: "p-8 sm:p-14 rounded-[32px] bg-[#f8eff3] space-y-4",
-                style: { border: "1px solid rgba(120, 74, 96, 0.1)", boxShadow: "none" },
+                className: "p-8 sm:p-14 rounded-[32px] bg-[#fbf3f7] space-y-4",
+                style: { border: "1px solid rgba(173, 20, 87, 0.1)", boxShadow: "none" },
                 children: [
                   v.jsx("h3", {
-                    className: "text-2xl sm:text-3xl font-extrabold text-[#2c2128] tracking-tight",
+                    className: "text-2xl sm:text-3xl font-extrabold text-[#2b0516] tracking-tight",
                     style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" },
                     children: "Stay in the loop"
                   }),
@@ -13858,9 +13859,9 @@ function _F() {
                   }),
                   newsletterSubmitted ? (
                     v.jsxs("div", {
-                      className: "p-5 rounded-2xl bg-[#fffafc] border border-[#ad3a68]/30 text-[#2c2128] text-xs animate-in zoom-in-95 duration-300 space-y-1.5 max-w-md mx-auto text-center",
+                      className: "p-5 rounded-2xl bg-[#fffafc] border border-[#ad1457]/30 text-[#2b0516] text-xs animate-in zoom-in-95 duration-300 space-y-1.5 max-w-md mx-auto text-center",
                       children: [
-                        v.jsx("p", { className: "font-extrabold text-sm text-[#87244b]", children: "✓ YOU'RE ON THE VIP LIST" }),
+                        v.jsx("p", { className: "font-extrabold text-sm text-[#790e3d]", children: "✓ YOU'RE ON THE VIP LIST" }),
                         v.jsx("p", { className: "text-[#65545f] text-xs", children: newsletterMessage || "Welcome to the PLEZZY ritual. Check your inbox for your 10% VIP gift code (PLEZZY10)." })
                       ]
                     })
@@ -13904,20 +13905,20 @@ function _F() {
                           value: newsletterEmail,
                           onChange: (e) => setNewsletterEmail(e.target.value),
                           placeholder: "Email address",
-                          className: "w-full sm:flex-1 bg-white border border-black/15 rounded-full px-5 py-3 text-xs text-[#0e0c12] placeholder:text-black/45 focus:outline-none focus:border-[#cc0e71]"
+                          className: "w-full sm:flex-1 bg-white border border-black/15 rounded-full px-5 py-3 text-xs text-[#1a030d] placeholder:text-black/45 focus:outline-none focus:border-[#8a1046]"
                         }),
                         v.jsx("button", {
                           type: "submit",
                           disabled: isSubmittingNewsletter,
-                          className: "w-full sm:w-auto px-7 py-3 rounded-full bg-[#ad3a68] text-white hover:bg-[#942c56] font-bold text-xs tracking-wide transition-colors duration-200 shrink-0 cursor-pointer disabled:opacity-60",
-                          style: { backgroundColor: "#ad3a68", color: "#ffffff", boxShadow: "none" },
+                          className: "w-full sm:w-auto px-7 py-3 rounded-full bg-[#ad1457] text-white hover:bg-[#8a1046] font-bold text-xs tracking-wide transition-colors duration-200 shrink-0 cursor-pointer disabled:opacity-60",
+                          style: { backgroundColor: "#ad1457", color: "#ffffff", boxShadow: "none" },
                           children: isSubmittingNewsletter ? "Subscribing..." : "Subscribe"
                         })
                       ]
                     })
                   ),
                   v.jsx("p", {
-                    className: "text-[11px] text-[#5a5662] pt-1",
+                    className: "text-[11px] text-[#5c3d4a] pt-1",
                     children: "Discreet updates only — we send your 10% welcome code immediately. Unsubscribe anytime."
                   })
                 ]
@@ -13939,8 +13940,8 @@ function _F() {
               style: {
                 borderRadius: "36px",
                 overflow: "hidden",
-                background: "radial-gradient(circle at 50% 50%, rgba(218, 138, 170, 0.18) 0%, #f8eff3 78%)",
-                border: "1px solid rgba(120, 74, 96, 0.1)",
+                background: "radial-gradient(circle at 50% 50%, rgba(214, 138, 171, 0.18) 0%, #fbf3f7 78%)",
+                border: "1px solid rgba(173, 20, 87, 0.1)",
                 boxShadow: "none"
               },
               className: "mx-3 sm:mx-8 my-12 rounded-[36px] py-20 sm:py-28 px-6 text-center overflow-hidden relative select-none",
@@ -13951,16 +13952,16 @@ function _F() {
                       className: "text-base sm:text-xl font-normal tracking-tight text-[#65545f] pb-2",
                       children: [
                         "No awkward scripts. ",
-                        v.jsx("span", { className: "font-semibold text-[#87244b]", children: "Just better nights." })
+                        v.jsx("span", { className: "font-semibold text-[#790e3d]", children: "Just better nights." })
                       ]
                     }),
                     v.jsx("h2", {
                       className: "plezzy-wordmark-xl",
-                      children: v.jsx("img", { src: "/assets/plezzy-wordmark.svg?v=1", alt: "PLEZZY", width: 924, height: 185, loading: "lazy", draggable: false })
+                      children: v.jsx("img", { src: "/assets/plezzy-wordmark.svg?v=2", alt: "PLEZZY", width: 924, height: 185, loading: "lazy", draggable: false })
                     }),
                     v.jsx("p", {
                       className: "text-sm sm:text-base md:text-lg tracking-[0.04em] font-semibold",
-                      style: { color: "#87244b", textShadow: "none" },
+                      style: { color: "#790e3d", textShadow: "none" },
                       children: "Everyday essentials, done well."
                     })
                   ]
@@ -13975,7 +13976,7 @@ function _F() {
       // TOPICALS STRUCTURED 5-COLUMN FOOTER
       // ══════════════════════════════════════════════════════════════
       v.jsx("footer", {
-        className: "w-full bg-[#faf9fb] backdrop-blur-3xl border-t border-black/10 pt-14 pb-10 px-4 sm:px-8 mt-14 relative z-10 select-none text-[#0e0c12]", children:
+        className: "w-full bg-[#fbf3f7] backdrop-blur-3xl border-t border-black/10 pt-14 pb-10 px-4 sm:px-8 mt-14 relative z-10 select-none text-[#1a030d]", children:
           v.jsxs("div", {
             className: "max-w-7xl mx-auto space-y-12", children: [
 
@@ -13991,11 +13992,11 @@ function _F() {
                         v.jsxs("div", {
                           className: "flex items-center gap-2.5",
                           children: [
-                            v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#cc0e71]" }),
-                            v.jsx("span", { className: "text-sm font-bold text-[#0e0c12]", children: "Discretion Standards" })
+                            v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#8a1046]" }),
+                            v.jsx("span", { className: "text-sm font-bold text-[#1a030d]", children: "Discretion Standards" })
                           ]
                         }),
-                        v.jsx("span", { className: "hidden sm:inline-block text-[11.5px] text-[#67645e] tracking-wider font-medium", children: "Standard on Every Order • 100% Confidential" })
+                        v.jsx("span", { className: "hidden sm:inline-block text-[11.5px] text-[#6b4a58] tracking-wider font-medium", children: "Standard on Every Order • 100% Confidential" })
                       ]
                     }),
                     v.jsxs("div", {
@@ -14127,19 +14128,19 @@ function _F() {
                   v.jsxs("div", {
                     className: "space-y-3.5", children: [
                       v.jsxs("h5", {
-                        className: "font-bold text-xs text-[#0e0c12] tracking-[0.16em] uppercase flex items-center gap-2",
+                        className: "font-bold text-xs text-[#1a030d] tracking-[0.16em] uppercase flex items-center gap-2",
                         children: [
-                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#f82793]" }),
+                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#ad1457]" }),
                           "The Editions"
                         ]
                       }),
                       v.jsx("ul", {
-                        className: "space-y-2 text-[#5a5662]",
+                        className: "space-y-2 text-[#5c3d4a]",
                         children: prods.slice(0, 5).map(p => v.jsx("li", {
                           key: p.id,
                           children: v.jsx("button", {
                             onClick: () => handleSelectProduct(p),
-                            className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer text-left normal-case text-xs text-[#4b4852] leading-relaxed block",
+                            className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer text-left normal-case text-xs text-[#4e2f3b] leading-relaxed block",
                             children: p.name
                           })
                         }))
@@ -14151,20 +14152,20 @@ function _F() {
                   v.jsxs("div", {
                     className: "space-y-3.5", children: [
                       v.jsxs("h5", {
-                        className: "font-bold text-xs text-[#0e0c12] tracking-[0.16em] uppercase flex items-center gap-2",
+                        className: "font-bold text-xs text-[#1a030d] tracking-[0.16em] uppercase flex items-center gap-2",
                         children: [
-                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#f82793]" }),
+                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#ad1457]" }),
                           "Sets & Rituals"
                         ]
                       }),
                       v.jsxs("ul", {
-                        className: "space-y-2 text-[#5a5662]",
+                        className: "space-y-2 text-[#5c3d4a]",
                         children: [
                           prods.slice(5).map(p => v.jsx("li", {
                             key: p.id,
                             children: v.jsx("button", {
                               onClick: () => handleSelectProduct(p),
-                              className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer text-left normal-case text-xs text-[#4b4852] leading-relaxed block",
+                              className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer text-left normal-case text-xs text-[#4e2f3b] leading-relaxed block",
                               children: p.name
                             })
                           })),
@@ -14172,7 +14173,7 @@ function _F() {
                             className: "pt-1",
                             children: v.jsx("button", {
                               onClick: handleShopClick,
-                              className: "text-[#f82793] hover:text-[#d41c7b] font-bold transition-colors cursor-pointer text-xs flex items-center gap-1",
+                              className: "text-[#ad1457] hover:text-[#8a1046] font-bold transition-colors cursor-pointer text-xs flex items-center gap-1",
                               children: "All Editions & Bundles →"
                             })
                           })
@@ -14185,20 +14186,20 @@ function _F() {
                   v.jsxs("div", {
                     className: "space-y-3.5", children: [
                       v.jsxs("h5", {
-                        className: "font-bold text-xs text-[#0e0c12] tracking-[0.16em] uppercase flex items-center gap-2",
+                        className: "font-bold text-xs text-[#1a030d] tracking-[0.16em] uppercase flex items-center gap-2",
                         children: [
                           v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-black/25" }),
                           "Concierge & Help"
                         ]
                       }),
                       v.jsxs("ul", {
-                        className: "space-y-2 text-[#5a5662]",
+                        className: "space-y-2 text-[#5c3d4a]",
                         children: [
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("contact"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Contact Concierge" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "FAQs & Ritual Guides" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Discreet Stealth Shipping" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Returns & Exchanges" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("tracking"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Track Your Order" }) })
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("contact"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Contact Concierge" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "FAQs & Ritual Guides" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Discreet Stealth Shipping" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Returns & Exchanges" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("tracking"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Track Your Order" }) })
                         ]
                       })
                     ]
@@ -14208,20 +14209,20 @@ function _F() {
                   v.jsxs("div", {
                     className: "space-y-3.5", children: [
                       v.jsxs("h5", {
-                        className: "font-bold text-xs text-[#0e0c12] tracking-[0.16em] uppercase flex items-center gap-2",
+                        className: "font-bold text-xs text-[#1a030d] tracking-[0.16em] uppercase flex items-center gap-2",
                         children: [
                           v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-black/25" }),
                           "About Plezzy"
                         ]
                       }),
                       v.jsxs("ul", {
-                        className: "space-y-2 text-[#5a5662]",
+                        className: "space-y-2 text-[#5c3d4a]",
                         children: [
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Our Story & Ethos" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("community"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "The Pleasure Journal" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: navigateToMusic, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Love Music" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Body-Safe Standards" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Careers & Press" }) })
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Our Story & Ethos" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("community"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "The Pleasure Journal" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: navigateToMusic, className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Love Music" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Body-Safe Standards" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Careers & Press" }) })
                         ]
                       })
                     ]
@@ -14231,21 +14232,21 @@ function _F() {
                   v.jsxs("div", {
                     className: "space-y-3.5", children: [
                       v.jsxs("h5", {
-                        className: "font-bold text-xs text-[#0e0c12] tracking-[0.16em] uppercase flex items-center gap-2",
+                        className: "font-bold text-xs text-[#1a030d] tracking-[0.16em] uppercase flex items-center gap-2",
                         children: [
                           v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-black/25" }),
                           "Connect & Legal"
                         ]
                       }),
                       v.jsxs("ul", {
-                        className: "space-y-2 text-[#5a5662]",
+                        className: "space-y-2 text-[#5c3d4a]",
                         children: [
-                          v.jsx("li", { children: v.jsx("a", { href: "https://instagram.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4b4852] flex items-center gap-1.5", children: ["Instagram", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
-                          v.jsx("li", { children: v.jsx("a", { href: "https://tiktok.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4b4852] flex items-center gap-1.5", children: ["TikTok", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
-                          v.jsx("li", { children: v.jsx("a", { href: "https://youtube.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4b4852] flex items-center gap-1.5", children: ["YouTube", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Privacy Policy" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Terms of Service" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#f82793] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4b4852] block", children: "Shipping & Refunds" }) })
+                          v.jsx("li", { children: v.jsx("a", { href: "https://instagram.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4e2f3b] flex items-center gap-1.5", children: ["Instagram", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
+                          v.jsx("li", { children: v.jsx("a", { href: "https://tiktok.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4e2f3b] flex items-center gap-1.5", children: ["TikTok", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
+                          v.jsx("li", { children: v.jsx("a", { href: "https://youtube.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4e2f3b] flex items-center gap-1.5", children: ["YouTube", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Privacy Policy" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Terms of Service" }) }),
+                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Shipping & Refunds" }) })
                         ]
                       })
                     ]
@@ -14256,16 +14257,16 @@ function _F() {
 
               // 3. Bottom Bar: Currency + Discreet Guarantee + Copyright
               v.jsxs("div", {
-                className: "pt-8 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#67645e]",
+                className: "pt-8 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#6b4a58]",
                 children: [
                   v.jsxs("div", {
                     className: "flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center",
                     children: [
-                      v.jsx("span", { className: "font-bold text-[#0e0c12]", children: "India (INR ₹)" }),
+                      v.jsx("span", { className: "font-bold text-[#1a030d]", children: "India (INR ₹)" }),
                       v.jsx("span", { className: "text-black/25", children: "•" }),
                       v.jsx("span", { children: "All taxes included" }),
                       v.jsx("span", { className: "text-black/25", children: "•" }),
-                      v.jsx("span", { className: "text-[#f82793] font-semibold", children: "100% discreet packaging guaranteed" })
+                      v.jsx("span", { className: "text-[#ad1457] font-semibold", children: "100% discreet packaging guaranteed" })
                     ]
                   }),
                   v.jsxs("div", {
@@ -14376,8 +14377,8 @@ function wF() {
             background: "rgba(255, 255, 255, 0.98)",
             backdropFilter: "blur(32px)",
             WebkitBackdropFilter: "blur(32px)",
-            borderLeft: "1px solid rgba(14, 12, 18, 0.1)",
-            color: "#0e0c12",
+            borderLeft: "1px solid rgba(26, 3, 13, 0.1)",
+            color: "#1a030d",
             boxShadow: "none",
             height: "100%",
             maxHeight: "100dvh"
@@ -14397,12 +14398,12 @@ function wF() {
                       className: "flex items-center gap-2.5",
                       children: [
                         v.jsx("h3", {
-                          className: "text-lg sm:text-xl font-bold tracking-tight text-[#0e0c12]",
+                          className: "text-lg sm:text-xl font-bold tracking-tight text-[#1a030d]",
                           style: { fontFamily: "'Playfair Display', Georgia, serif" },
                           children: "Your Bag"
                         }),
                         v.jsxs("span", {
-                          className: "px-2.5 py-0.5 rounded-full text-xs font-black bg-[#f6f4f7] text-[#0e0c12] border border-black/10",
+                          className: "px-2.5 py-0.5 rounded-full text-xs font-black bg-[#f7e8ee] text-[#1a030d] border border-black/10",
                           children: [totalItemCount, " item", totalItemCount === 1 ? "" : "s"]
                         })
                       ]
@@ -14413,12 +14414,12 @@ function wF() {
                       children: [
                         n.length > 0 && v.jsx("button", {
                           onClick: handleClearBag,
-                          className: "text-[11px] font-bold uppercase tracking-wider text-[#67645e] hover:text-[#0e0c12] transition-colors cursor-pointer underline",
+                          className: "text-[11px] font-bold uppercase tracking-wider text-[#6b4a58] hover:text-[#1a030d] transition-colors cursor-pointer underline",
                           children: "Clear All"
                         }),
                         v.jsx("button", {
                           onClick: () => { w(); t(false); },
-                          className: "w-8 h-8 rounded-full border border-black/15 bg-black/5 flex items-center justify-center text-[#0e0c12] hover:bg-[#0e0c12] hover:text-white transition-all cursor-pointer",
+                          className: "w-8 h-8 rounded-full border border-black/15 bg-black/5 flex items-center justify-center text-[#1a030d] hover:bg-[#1a030d] hover:text-white transition-all cursor-pointer",
                           "aria-label": "Close cart drawer",
                           children: v.jsx("span", { className: "text-base font-bold leading-none", children: "✕" })
                         })
@@ -14429,17 +14430,17 @@ function wF() {
 
                 // 2. Free Stealth Shipping Progress Card
                 v.jsxs("div", {
-                  className: "rounded-2xl border border-black/10 bg-[#faf8fb] p-3.5 sm:p-4 space-y-2.5 text-xs text-[#0e0c12]",
+                  className: "rounded-2xl border border-black/10 bg-[#fbf3f7] p-3.5 sm:p-4 space-y-2.5 text-xs text-[#1a030d]",
                   children: [
                     v.jsxs("div", {
                       className: "flex justify-between items-center font-bold tracking-wide",
                       children: [
                         v.jsx("span", {
-                          className: h ? "text-emerald-600 font-extrabold flex items-center gap-1.5" : "text-[#0e0c12]",
+                          className: h ? "text-emerald-600 font-extrabold flex items-center gap-1.5" : "text-[#1a030d]",
                           children: h ? "✓ Free discreet express shipping unlocked!" : `Add ${p(L)} more for free stealth delivery`
                         }),
                         v.jsxs("span", {
-                          className: "font-mono font-bold text-[#5a5662] text-[11px]",
+                          className: "font-mono font-bold text-[#5c3d4a] text-[11px]",
                           children: [N, "%"]
                         })
                       ]
@@ -14451,12 +14452,12 @@ function wF() {
                         className: "h-full rounded-full transition-all duration-500",
                         style: {
                           width: `${N}%`,
-                          background: h ? "linear-gradient(90deg, #10b981 0%, #059669 100%)" : "linear-gradient(90deg, #f82793 0%, #10b981 100%)"
+                          background: h ? "linear-gradient(90deg, #10b981 0%, #059669 100%)" : "linear-gradient(90deg, #ad1457 0%, #10b981 100%)"
                         }
                       })
                     }),
                     v.jsx("p", {
-                      className: "text-[10.5px] text-[#67645e]",
+                      className: "text-[10.5px] text-[#6b4a58]",
                       children: "📦 Plain unbranded packaging • Dispatched within 24 hours"
                     })
                   ]
@@ -14470,16 +14471,16 @@ function wF() {
                       className: "py-16 sm:py-20 text-center space-y-4",
                       children: [
                         v.jsx("div", {
-                          className: "w-16 h-16 rounded-full bg-[#faf8fb] border border-black/10 flex items-center justify-center mx-auto text-2xl",
+                          className: "w-16 h-16 rounded-full bg-[#fbf3f7] border border-black/10 flex items-center justify-center mx-auto text-2xl",
                           children: "🛍️"
                         }),
                         v.jsx("p", {
-                          className: "text-sm text-[#5a5662] font-medium",
+                          className: "text-sm text-[#5c3d4a] font-medium",
                           children: "Your shopping bag is currently empty."
                         }),
                         v.jsx("button", {
                           onClick: () => t(false),
-                          className: "px-6 py-2.5 rounded-full bg-[#0e0c12] text-white font-extrabold text-xs uppercase tracking-wider hover:bg-[#f82793] transition-all cursor-pointer shadow-lg",
+                          className: "px-6 py-2.5 rounded-full bg-[#1a030d] text-white font-extrabold text-xs uppercase tracking-wider hover:bg-[#ad1457] transition-all cursor-pointer shadow-lg",
                           children: "Explore The Collection"
                         })
                       ]
@@ -14491,7 +14492,7 @@ function wF() {
                       const itemColor = item.selectedColor || item.color || "signature";
                       return v.jsxs("div", {
                         key: itemId,
-                        className: "p-3.5 sm:p-4 rounded-2xl bg-[#faf8fb] border border-black/10 hover:border-[#f82793]/40 transition-all flex gap-3.5 sm:gap-4 items-center group",
+                        className: "p-3.5 sm:p-4 rounded-2xl bg-[#fbf3f7] border border-black/10 hover:border-[#ad1457]/40 transition-all flex gap-3.5 sm:gap-4 items-center group",
                         children: [
                           // Thumbnail
                           v.jsx("div", {
@@ -14513,13 +14514,13 @@ function wF() {
                                 children: [
                                   v.jsx("h4", {
                                     onClick: () => handleNavigateToProduct(item),
-                                    className: "font-bold text-xs sm:text-sm text-[#0e0c12] hover:text-[#f82793] cursor-pointer truncate",
+                                    className: "font-bold text-xs sm:text-sm text-[#1a030d] hover:text-[#ad1457] cursor-pointer truncate",
                                     children: item.name
                                   }),
                                   // Remove Item Button
                                   v.jsx("button", {
                                     onClick: () => { w(); i(itemId, itemColor); },
-                                    className: "w-6 h-6 rounded-full flex items-center justify-center text-[#67645e] hover:text-rose-600 hover:bg-rose-50 transition-all cursor-pointer",
+                                    className: "w-6 h-6 rounded-full flex items-center justify-center text-[#6b4a58] hover:text-rose-600 hover:bg-rose-50 transition-all cursor-pointer",
                                     title: "Remove item",
                                     children: v.jsx("span", { className: "text-xs font-bold", children: "✕" })
                                   })
@@ -14528,10 +14529,10 @@ function wF() {
 
                               // Shade Pill
                               v.jsxs("div", {
-                                className: "inline-flex items-center gap-1.5 text-[11px] text-[#5a5662] bg-white px-2 py-0.5 rounded-full border border-black/10",
+                                className: "inline-flex items-center gap-1.5 text-[11px] text-[#5c3d4a] bg-white px-2 py-0.5 rounded-full border border-black/10",
                                 children: [
-                                  v.jsx("span", { className: "text-[#7a7682]", children: "shade:" }),
-                                  v.jsx("span", { className: "font-semibold text-[#0e0c12]", children: itemColor })
+                                  v.jsx("span", { className: "text-[#7d5d6a]", children: "shade:" }),
+                                  v.jsx("span", { className: "font-semibold text-[#1a030d]", children: itemColor })
                                 ]
                               }),
 
@@ -14544,17 +14545,17 @@ function wF() {
                                     children: [
                                       v.jsx("button", {
                                         onClick: () => { w(); r(itemId, item.quantity - 1); },
-                                        className: "text-[#4b4852] hover:text-[#0e0c12] px-1.5 py-0.5 text-xs font-bold cursor-pointer",
+                                        className: "text-[#4e2f3b] hover:text-[#1a030d] px-1.5 py-0.5 text-xs font-bold cursor-pointer",
                                         title: "Decrease quantity",
                                         children: "−"
                                       }),
                                       v.jsx("span", {
-                                        className: "px-2 font-mono font-bold text-xs text-[#0e0c12]",
+                                        className: "px-2 font-mono font-bold text-xs text-[#1a030d]",
                                         children: item.quantity
                                       }),
                                       v.jsx("button", {
                                         onClick: () => { w(); r(itemId, item.quantity + 1); },
-                                        className: "text-[#4b4852] hover:text-[#0e0c12] px-1.5 py-0.5 text-xs font-bold cursor-pointer",
+                                        className: "text-[#4e2f3b] hover:text-[#1a030d] px-1.5 py-0.5 text-xs font-bold cursor-pointer",
                                         title: "Increase quantity",
                                         children: "+"
                                       })
@@ -14562,7 +14563,7 @@ function wF() {
                                   }),
 
                                   v.jsx("span", {
-                                    className: "font-bold text-xs sm:text-sm text-[#0e0c12] font-mono",
+                                    className: "font-bold text-xs sm:text-sm text-[#1a030d] font-mono",
                                     children: p(itemPrice * item.quantity)
                                   })
                                 ]
@@ -14580,7 +14581,7 @@ function wF() {
 
             // BOTTOM FIXED CHECKOUT & PROMO FOOTER
             n.length > 0 && v.jsxs("div", {
-              className: "border-t border-black/10 bg-[#faf8fb]/95 px-5 sm:px-7 py-4 sm:py-5 space-y-3.5 backdrop-blur-xl",
+              className: "border-t border-black/10 bg-[#fbf3f7]/95 px-5 sm:px-7 py-4 sm:py-5 space-y-3.5 backdrop-blur-xl",
               children: [
 
                 // Stealth Packaging Toggle Pill
@@ -14594,7 +14595,7 @@ function wF() {
                       className: "accent-emerald-600 rounded cursor-pointer"
                     }),
                     v.jsx("span", {
-                      className: "text-[11px] text-[#4b4852] font-medium leading-tight",
+                      className: "text-[11px] text-[#4e2f3b] font-medium leading-tight",
                       children: "🔒 Plain Eco-Protective Box (Zero exterior brand markings)"
                     })
                   ]
@@ -14610,11 +14611,11 @@ function wF() {
                       placeholder: "Promo code (e.g. PLEZZY10)",
                       value: M,
                       onChange: (P) => T(P.target.value),
-                      className: "flex-1 rounded-full border border-black/15 bg-white px-4 py-2 text-xs text-[#0e0c12] placeholder:text-[#7a7682] outline-none uppercase font-bold tracking-wider focus:border-[#f82793] transition-colors"
+                      className: "flex-1 rounded-full border border-black/15 bg-white px-4 py-2 text-xs text-[#1a030d] placeholder:text-[#7d5d6a] outline-none uppercase font-bold tracking-wider focus:border-[#ad1457] transition-colors"
                     }),
                     v.jsx("button", {
                       type: "submit",
-                      className: "px-4 py-2 rounded-full bg-[#0e0c12] hover:bg-[#f82793] text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer",
+                      className: "px-4 py-2 rounded-full bg-[#1a030d] hover:bg-[#ad1457] text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer",
                       children: "Apply"
                     })
                   ]
@@ -14622,17 +14623,17 @@ function wF() {
 
                 // Quick Promo Suggestions
                 !x && v.jsxs("div", {
-                  className: "flex items-center gap-2 text-[10.5px] text-[#67645e]",
+                  className: "flex items-center gap-2 text-[10.5px] text-[#6b4a58]",
                   children: [
                     v.jsx("span", { children: "Tap to apply:" }),
                     v.jsx("button", {
                       onClick: () => handleQuickPromo("PLEZZY10"),
-                      className: "px-2 py-0.5 rounded-full bg-white hover:bg-[#fff0f7] text-[#0e0c12] font-mono font-bold border border-black/15 cursor-pointer",
+                      className: "px-2 py-0.5 rounded-full bg-white hover:bg-[#fbf3f7] text-[#1a030d] font-mono font-bold border border-black/15 cursor-pointer",
                       children: "PLEZZY10 (-10%)"
                     }),
                     v.jsx("button", {
                       onClick: () => handleQuickPromo("SECRET20"),
-                      className: "px-2 py-0.5 rounded-full bg-white hover:bg-[#fff0f7] text-[#0e0c12] font-mono font-bold border border-black/15 cursor-pointer",
+                      className: "px-2 py-0.5 rounded-full bg-white hover:bg-[#fbf3f7] text-[#1a030d] font-mono font-bold border border-black/15 cursor-pointer",
                       children: "SECRET20 (-20%)"
                     })
                   ]
@@ -14651,7 +14652,7 @@ function wF() {
                     }),
                     v.jsx("button", {
                       onClick: S,
-                      className: "text-[#67645e] hover:text-[#0e0c12] underline text-[11px] cursor-pointer",
+                      className: "text-[#6b4a58] hover:text-[#1a030d] underline text-[11px] cursor-pointer",
                       children: "Remove"
                     })
                   ]
@@ -14659,13 +14660,13 @@ function wF() {
 
                 // Cost Summary Rows
                 v.jsxs("div", {
-                  className: "space-y-1.5 text-xs text-[#4b4852] border-t border-black/10 pt-3",
+                  className: "space-y-1.5 text-xs text-[#4e2f3b] border-t border-black/10 pt-3",
                   children: [
                     v.jsxs("div", {
                       className: "flex justify-between items-center",
                       children: [
-                        v.jsx("span", { className: "text-[#67645e]", children: "Subtotal" }),
-                        v.jsx("span", { className: "text-[#0e0c12] font-mono font-bold", children: p(s || o) })
+                        v.jsx("span", { className: "text-[#6b4a58]", children: "Subtotal" }),
+                        v.jsx("span", { className: "text-[#1a030d] font-mono font-bold", children: p(s || o) })
                       ]
                     }),
                     a > 0 && v.jsxs("div", {
@@ -14678,20 +14679,20 @@ function wF() {
                     v.jsxs("div", {
                       className: "flex justify-between items-center",
                       children: [
-                        v.jsx("span", { className: "text-[#67645e]", children: "Discreet Express Shipping" }),
-                        v.jsx("span", { className: "text-[#0e0c12] font-mono font-bold", children: h ? "FREE" : p(u) })
+                        v.jsx("span", { className: "text-[#6b4a58]", children: "Discreet Express Shipping" }),
+                        v.jsx("span", { className: "text-[#1a030d] font-mono font-bold", children: h ? "FREE" : p(u) })
                       ]
                     }),
                     v.jsxs("div", {
-                      className: "flex justify-between items-baseline text-base font-extrabold text-[#0e0c12] pt-2 border-t border-black/10",
+                      className: "flex justify-between items-baseline text-base font-extrabold text-[#1a030d] pt-2 border-t border-black/10",
                       children: [
                         v.jsxs("div", {
                           children: [
                             v.jsx("span", { children: "Total" }),
-                            v.jsx("span", { className: "text-[10px] text-[#67645e] font-normal ml-1.5", children: "(taxes included)" })
+                            v.jsx("span", { className: "text-[10px] text-[#6b4a58] font-normal ml-1.5", children: "(taxes included)" })
                           ]
                         }),
-                        v.jsx("span", { className: "text-lg sm:text-xl font-bold font-mono text-[#0e0c12]", children: p(d) })
+                        v.jsx("span", { className: "text-lg sm:text-xl font-bold font-mono text-[#1a030d]", children: p(d) })
                       ]
                     })
                   ]
@@ -14700,7 +14701,7 @@ function wF() {
                 // Checkout Button
                 v.jsxs("button", {
                   onClick: handleCheckout,
-                  className: "w-full py-3.5 px-6 rounded-full bg-[#f82793] text-white hover:bg-[#d41c7b] shadow-xl shadow-[#f82793]/35 active:scale-98 transition-all font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer",
+                  className: "w-full py-3.5 px-6 rounded-full bg-[#ad1457] text-white hover:bg-[#8a1046] shadow-xl shadow-[#ad1457]/35 active:scale-98 transition-all font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer",
                   children: [
                     "Proceed To Checkout",
                     v.jsx("span", { className: "font-bold font-mono", children: `• ${p(d)}` }),
@@ -14710,7 +14711,7 @@ function wF() {
 
                 // Trust & Discreet Notice
                 v.jsxs("div", {
-                  className: "text-center text-[10.5px] text-[#67645e] flex items-center justify-center gap-3 pt-0.5",
+                  className: "text-center text-[10.5px] text-[#6b4a58] flex items-center justify-center gap-3 pt-0.5",
                   children: [
                     v.jsx("span", { children: "🔒 256-Bit SSL" }),
                     v.jsx("span", { children: "•" }),
@@ -14730,7 +14731,7 @@ function wF() {
     ]
   });
 }
-function SF() { const n = document.createElement("canvas"); n.style.position = "fixed", n.style.top = "0", n.style.left = "0", n.style.width = "100vw", n.style.height = "100vh", n.style.pointerEvents = "none", n.style.zIndex = "99999", document.body.appendChild(n); const e = n.getContext("2d"); let t = n.width = window.innerWidth, i = n.height = window.innerHeight; const r = [], s = ["#f472b6", "#ec4899", "#c084fc", "#d946ef", "#fb7185", "#fbbf24", "#ffffff"]; for (let u = 0; u < 120; u++)r.push({ x: t / 2 + (Math.random() - .5) * 200, y: i * .4 + (Math.random() - .5) * 100, vx: (Math.random() - .5) * 16, vy: (Math.random() - 1.2) * 16 - 4, size: Math.random() * 8 + 4, color: s[Math.floor(Math.random() * s.length)], rotation: Math.random() * 360, rotationSpeed: (Math.random() - .5) * 10, opacity: 1, gravity: .35 }); let a; function o() { e.clearRect(0, 0, t, i); let u = 0; r.forEach(d => { d.x += d.vx, d.y += d.vy, d.vy += d.gravity, d.rotation += d.rotationSpeed, d.opacity -= .008, d.opacity > 0 && (u++, e.save(), e.translate(d.x, d.y), e.rotate(d.rotation * Math.PI / 180), e.globalAlpha = Math.max(0, d.opacity), e.fillStyle = d.color, e.fillRect(-d.size / 2, -d.size / 2, d.size, d.size * .6), e.restore()) }), u > 0 ? a = requestAnimationFrame(o) : (cancelAnimationFrame(a), n.parentNode && n.parentNode.removeChild(n)) } o() } function MF() {
+function SF() { const n = document.createElement("canvas"); n.style.position = "fixed", n.style.top = "0", n.style.left = "0", n.style.width = "100vw", n.style.height = "100vh", n.style.pointerEvents = "none", n.style.zIndex = "99999", document.body.appendChild(n); const e = n.getContext("2d"); let t = n.width = window.innerWidth, i = n.height = window.innerHeight; const r = [], s = ["#d68aab", "#ec4899", "#c084fc", "#d946ef", "#fb7185", "#fbbf24", "#ffffff"]; for (let u = 0; u < 120; u++)r.push({ x: t / 2 + (Math.random() - .5) * 200, y: i * .4 + (Math.random() - .5) * 100, vx: (Math.random() - .5) * 16, vy: (Math.random() - 1.2) * 16 - 4, size: Math.random() * 8 + 4, color: s[Math.floor(Math.random() * s.length)], rotation: Math.random() * 360, rotationSpeed: (Math.random() - .5) * 10, opacity: 1, gravity: .35 }); let a; function o() { e.clearRect(0, 0, t, i); let u = 0; r.forEach(d => { d.x += d.vx, d.y += d.vy, d.vy += d.gravity, d.rotation += d.rotationSpeed, d.opacity -= .008, d.opacity > 0 && (u++, e.save(), e.translate(d.x, d.y), e.rotate(d.rotation * Math.PI / 180), e.globalAlpha = Math.max(0, d.opacity), e.fillStyle = d.color, e.fillRect(-d.size / 2, -d.size / 2, d.size, d.size * .6), e.restore()) }), u > 0 ? a = requestAnimationFrame(o) : (cancelAnimationFrame(a), n.parentNode && n.parentNode.removeChild(n)) } o() } function MF() {
   const {
     activeModal: n,
     setActiveModal: e,
@@ -14843,7 +14844,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
     children: v.jsxs("div", {
       style: {
         backgroundColor: "#ffffff",
-        color: "#1a1a1a",
+        color: "#1a030d",
         boxShadow: "none",
         opacity: 1
       },
@@ -14855,10 +14856,10 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
           onClick: handleClose,
           style: {
             backgroundColor: "#ffffff",
-            color: "#1a1a1a",
+            color: "#1a030d",
             borderColor: "#dddedc"
           },
-          className: "absolute top-5 right-5 w-8 h-8 rounded-full border border-[#dddedc] bg-white text-[#1a1a1a] flex items-center justify-center hover:bg-[#f1f0ed] transition-colors cursor-pointer shadow-sm",
+          className: "absolute top-5 right-5 w-8 h-8 rounded-full border border-[#dddedc] bg-white text-[#1a030d] flex items-center justify-center hover:bg-[#f1f0ed] transition-colors cursor-pointer shadow-sm",
           children: v.jsx(Ts, { className: "size-4" })
         }),
 
@@ -14869,17 +14870,17 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
             v.jsxs("div", {
               children: [
                 v.jsxs("span", {
-                  className: "inline-flex items-center px-3 py-0.5 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#67645e] dark:text-[#a39f9a] text-[11px] font-medium tracking-tight border border-[#dddedc]/60 mb-1",
+                  className: "inline-flex items-center px-3 py-0.5 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium tracking-tight border border-[#dddedc]/60 mb-1",
                   children: ["Checkout • Step ", u, " of 2"]
                 }),
                 v.jsx("h3", {
-                  className: "font-sans font-medium text-xl tracking-[-0.03em] text-[#1a1a1a] dark:text-white",
+                  className: "font-sans font-medium text-xl tracking-[-0.03em] text-[#1a030d] dark:text-white",
                   children: u === 1 ? "Shipping & Recipient Details" : "Payment & Order Review"
                 })
               ]
             }),
             v.jsxs("div", {
-              className: "flex items-center gap-1.5 text-xs text-[#67645e] dark:text-[#a39f9a] tracking-tight",
+              className: "flex items-center gap-1.5 text-xs text-[#6b4a58] dark:text-[#a39f9a] tracking-tight",
               children: [
                 v.jsx(RO, { className: "size-3.5 text-emerald-600" }),
                 v.jsx("span", { children: "256-Bit Encrypted Checkout" })
@@ -14908,7 +14909,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                 v.jsxs("div", {
                   children: [
                     v.jsx("label", {
-                      className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight",
+                      className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight",
                       children: "Full Recipient Name *"
                     }),
                     v.jsx("input", {
@@ -14918,14 +14919,14 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                       placeholder: "Full name",
                       value: p.fullName,
                       onChange: (w) => x({ ...p, fullName: w.target.value }),
-                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a1a1a] dark:text-white outline-none focus:border-[#f82793]"
+                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a030d] dark:text-white outline-none focus:border-[#ad1457]"
                     })
                   ]
                 }),
                 v.jsxs("div", {
                   children: [
                     v.jsx("label", {
-                      className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight",
+                      className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight",
                       children: "Phone Number (for discreet courier updates) *"
                     }),
                     v.jsx("input", {
@@ -14935,7 +14936,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                       placeholder: "10-digit mobile number",
                       value: p.phone,
                       onChange: (w) => x({ ...p, phone: w.target.value }),
-                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a1a1a] dark:text-white outline-none focus:border-[#f82793]"
+                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a030d] dark:text-white outline-none focus:border-[#ad1457]"
                     })
                   ]
                 })
@@ -14945,7 +14946,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
             v.jsxs("div", {
               children: [
                 v.jsx("label", {
-                  className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight",
+                  className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight",
                   children: "Email Address (for tracking receipt) *"
                 }),
                 v.jsx("input", {
@@ -14955,7 +14956,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                   placeholder: "e.g. your.email@example.com",
                   value: p.email,
                   onChange: (w) => x({ ...p, email: w.target.value }),
-                  className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a1a1a] dark:text-white outline-none focus:border-[#f82793]"
+                  className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a030d] dark:text-white outline-none focus:border-[#ad1457]"
                 })
               ]
             }),
@@ -14966,7 +14967,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                 v.jsxs("div", {
                   children: [
                     v.jsx("label", {
-                      className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight",
+                      className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight",
                       children: "Street Address *"
                     }),
                     v.jsx("input", {
@@ -14976,14 +14977,14 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                       placeholder: "Flat, building, street and area",
                       value: p.address,
                       onChange: (w) => x({ ...p, address: w.target.value }),
-                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a1a1a] dark:text-white outline-none focus:border-[#f82793]"
+                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a030d] dark:text-white outline-none focus:border-[#ad1457]"
                     })
                   ]
                 }),
                 v.jsxs("div", {
                   children: [
                     v.jsx("label", {
-                      className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight",
+                      className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight",
                       children: "Apartment / Suite / Landmark (Optional)"
                     }),
                     v.jsx("input", {
@@ -14991,7 +14992,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                       placeholder: "e.g. Tower B, Near Starbucks",
                       value: p.apartment || "",
                       onChange: (w) => x({ ...p, apartment: w.target.value }),
-                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a1a1a] dark:text-white outline-none focus:border-[#f82793]"
+                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a030d] dark:text-white outline-none focus:border-[#ad1457]"
                     })
                   ]
                 })
@@ -15004,7 +15005,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                 v.jsxs("div", {
                   children: [
                     v.jsx("label", {
-                      className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight",
+                      className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight",
                       children: "City *"
                     }),
                     v.jsx("input", {
@@ -15013,14 +15014,14 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                       placeholder: "e.g. Mumbai",
                       value: p.city,
                       onChange: (w) => x({ ...p, city: w.target.value }),
-                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a1a1a] dark:text-white outline-none focus:border-[#f82793]"
+                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a030d] dark:text-white outline-none focus:border-[#ad1457]"
                     })
                   ]
                 }),
                 v.jsxs("div", {
                   children: [
                     v.jsx("label", {
-                      className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight",
+                      className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight",
                       children: "State *"
                     }),
                     v.jsx("input", {
@@ -15029,14 +15030,14 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                       placeholder: "e.g. Maharashtra",
                       value: p.state || "",
                       onChange: (w) => x({ ...p, state: w.target.value }),
-                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a1a1a] dark:text-white outline-none focus:border-[#f82793]"
+                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a030d] dark:text-white outline-none focus:border-[#ad1457]"
                     })
                   ]
                 }),
                 v.jsxs("div", {
                   children: [
                     v.jsx("label", {
-                      className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight",
+                      className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight",
                       children: "PIN / ZIP Code *"
                     }),
                     v.jsx("input", {
@@ -15047,7 +15048,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                       placeholder: "6-digit PIN code",
                       value: p.pincode,
                       onChange: (w) => x({ ...p, pincode: w.target.value }),
-                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a1a1a] dark:text-white outline-none focus:border-[#f82793]"
+                      className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a030d] dark:text-white outline-none focus:border-[#ad1457]"
                     })
                   ]
                 })
@@ -15057,7 +15058,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
             v.jsxs("div", {
               children: [
                 v.jsx("label", {
-                  className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight",
+                  className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight",
                   children: "Stealth Delivery Notes (Discretion instructions)"
                 }),
                 v.jsx("input", {
@@ -15065,15 +15066,15 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                   placeholder: "e.g. Leave with security / do not ring bell / plain box only",
                   value: p.stealthInstructions,
                   onChange: (w) => x({ ...p, stealthInstructions: w.target.value }),
-                  className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a1a1a] dark:text-white outline-none focus:border-[#f82793]"
+                  className: "mt-1 w-full rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] px-4 py-2.5 text-xs text-[#1a030d] dark:text-white outline-none focus:border-[#ad1457]"
                 })
               ]
             }),
 
             v.jsxs("div", {
-              className: "flex items-center gap-2.5 p-3 rounded-2xl bg-[#f1f0ed] dark:bg-[#1c1b19] border border-[#dddedc] dark:border-[#2d2c29] text-xs text-[#67645e] dark:text-[#a39f9a] tracking-tight",
+              className: "flex items-center gap-2.5 p-3 rounded-2xl bg-[#f1f0ed] dark:bg-[#1c1b19] border border-[#dddedc] dark:border-[#2d2c29] text-xs text-[#6b4a58] dark:text-[#a39f9a] tracking-tight",
               children: [
-                v.jsx(lC, { className: "size-4 shrink-0 text-[#1a1a1a] dark:text-white" }),
+                v.jsx(lC, { className: "size-4 shrink-0 text-[#1a030d] dark:text-white" }),
                 v.jsx("span", {
                   children: "100% plain unmarked carton packaging guaranteed. No brand or product labels."
                 })
@@ -15102,7 +15103,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
               className: "space-y-3",
               children: [
                 v.jsx("label", {
-                  className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight",
+                  className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight",
                   children: "Choose Payment Method"
                 }),
 
@@ -15110,24 +15111,24 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                 v.jsxs("div", {
                   onClick: () => b("upi"),
                   className: "cursor-pointer rounded-2xl border p-4 flex items-center justify-between transition-all " +
-                    (y === "upi" ? "border-[#1a1a1a] dark:border-white bg-white dark:bg-[#252422] shadow-sm" : "border-[#dddedc] dark:border-[#2d2c29] bg-[#fbfaf8] dark:bg-[#1c1b19]"),
+                    (y === "upi" ? "border-[#1a030d] dark:border-white bg-white dark:bg-[#252422] shadow-sm" : "border-[#dddedc] dark:border-[#2d2c29] bg-[#fbfaf8] dark:bg-[#1c1b19]"),
                   children: [
                     v.jsxs("div", {
                       className: "flex items-center gap-3",
                       children: [
                         v.jsx("div", {
-                          className: "size-9 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-center text-[#1a1a1a] dark:text-white",
+                          className: "size-9 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-center text-[#1a030d] dark:text-white",
                           children: v.jsx(zO, { className: "size-4" })
                         }),
                         v.jsxs("div", {
                           children: [
-                            v.jsx("h4", { className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight", children: "Instant UPI / Google Pay / PhonePe / Paytm" }),
-                            v.jsx("p", { className: "text-[11px] text-[#67645e] dark:text-[#a39f9a] tracking-tight", children: 'Billed discreetly as "PLZ-WLNS CO"' })
+                            v.jsx("h4", { className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight", children: "Instant UPI / Google Pay / PhonePe / Paytm" }),
+                            v.jsx("p", { className: "text-[11px] text-[#6b4a58] dark:text-[#a39f9a] tracking-tight", children: 'Billed discreetly as "PLZ-WLNS CO"' })
                           ]
                         })
                       ]
                     }),
-                    v.jsx("input", { type: "radio", checked: y === "upi", readOnly: true, className: "accent-[#1a1a1a]" })
+                    v.jsx("input", { type: "radio", checked: y === "upi", readOnly: true, className: "accent-[#1a030d]" })
                   ]
                 }),
 
@@ -15135,24 +15136,24 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                 v.jsxs("div", {
                   onClick: () => b("card"),
                   className: "cursor-pointer rounded-2xl border p-4 flex items-center justify-between transition-all " +
-                    (y === "card" ? "border-[#1a1a1a] dark:border-white bg-white dark:bg-[#252422] shadow-sm" : "border-[#dddedc] dark:border-[#2d2c29] bg-[#fbfaf8] dark:bg-[#1c1b19]"),
+                    (y === "card" ? "border-[#1a030d] dark:border-white bg-white dark:bg-[#252422] shadow-sm" : "border-[#dddedc] dark:border-[#2d2c29] bg-[#fbfaf8] dark:bg-[#1c1b19]"),
                   children: [
                     v.jsxs("div", {
                       className: "flex items-center gap-3",
                       children: [
                         v.jsx("div", {
-                          className: "size-9 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-center text-[#1a1a1a] dark:text-white",
+                          className: "size-9 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-center text-[#1a030d] dark:text-white",
                           children: v.jsx(EO, { className: "size-4" })
                         }),
                         v.jsxs("div", {
                           children: [
-                            v.jsx("h4", { className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight", children: "Credit / Debit Card (All major banks)" }),
-                            v.jsx("p", { className: "text-[11px] text-[#67645e] dark:text-[#a39f9a] tracking-tight", children: "Visa, Mastercard, Amex (stealth descriptor on bank statement)" })
+                            v.jsx("h4", { className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight", children: "Credit / Debit Card (All major banks)" }),
+                            v.jsx("p", { className: "text-[11px] text-[#6b4a58] dark:text-[#a39f9a] tracking-tight", children: "Visa, Mastercard, Amex (stealth descriptor on bank statement)" })
                           ]
                         })
                       ]
                     }),
-                    v.jsx("input", { type: "radio", checked: y === "card", readOnly: true, className: "accent-[#1a1a1a]" })
+                    v.jsx("input", { type: "radio", checked: y === "card", readOnly: true, className: "accent-[#1a030d]" })
                   ]
                 }),
 
@@ -15160,24 +15161,24 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                 v.jsxs("div", {
                   onClick: () => b("cod"),
                   className: "cursor-pointer rounded-2xl border p-4 flex items-center justify-between transition-all " +
-                    (y === "cod" ? "border-[#1a1a1a] dark:border-white bg-white dark:bg-[#252422] shadow-sm" : "border-[#dddedc] dark:border-[#2d2c29] bg-[#fbfaf8] dark:bg-[#1c1b19]"),
+                    (y === "cod" ? "border-[#1a030d] dark:border-white bg-white dark:bg-[#252422] shadow-sm" : "border-[#dddedc] dark:border-[#2d2c29] bg-[#fbfaf8] dark:bg-[#1c1b19]"),
                   children: [
                     v.jsxs("div", {
                       className: "flex items-center gap-3",
                       children: [
                         v.jsx("div", {
-                          className: "size-9 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-center text-[#1a1a1a] dark:text-white",
+                          className: "size-9 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-center text-[#1a030d] dark:text-white",
                           children: "💵"
                         }),
                         v.jsxs("div", {
                           children: [
-                            v.jsx("h4", { className: "text-xs font-medium text-[#1a1a1a] dark:text-white tracking-tight", children: "Cash on Delivery (COD)" }),
-                            v.jsx("p", { className: "text-[11px] text-[#67645e] dark:text-[#a39f9a] tracking-tight", children: "Pay safely in cash upon discreet doorstep delivery" })
+                            v.jsx("h4", { className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight", children: "Cash on Delivery (COD)" }),
+                            v.jsx("p", { className: "text-[11px] text-[#6b4a58] dark:text-[#a39f9a] tracking-tight", children: "Pay safely in cash upon discreet doorstep delivery" })
                           ]
                         })
                       ]
                     }),
-                    v.jsx("input", { type: "radio", checked: y === "cod", readOnly: true, className: "accent-[#1a1a1a]" })
+                    v.jsx("input", { type: "radio", checked: y === "cod", readOnly: true, className: "accent-[#1a030d]" })
                   ]
                 })
               ]
@@ -15187,15 +15188,15 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
             v.jsxs("div", {
               className: "rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] p-4 space-y-3 text-xs tracking-tight",
               children: [
-                v.jsx("h4", { className: "font-semibold text-[#1a1a1a] dark:text-white pb-2 border-b border-[#dddedc] dark:border-[#2d2c29]", children: "Order Summary" }),
+                v.jsx("h4", { className: "font-semibold text-[#1a030d] dark:text-white pb-2 border-b border-[#dddedc] dark:border-[#2d2c29]", children: "Order Summary" }),
                 v.jsx("div", {
                   className: "space-y-1.5 max-h-36 overflow-y-auto pr-1",
                   children: t.map((item, idx) => v.jsxs("div", {
                     key: idx,
-                    className: "flex justify-between items-center text-[#67645e] dark:text-[#a39f9a]",
+                    className: "flex justify-between items-center text-[#6b4a58] dark:text-[#a39f9a]",
                     children: [
                       v.jsxs("span", { children: [item.name, " x", item.quantity, " (", item.color, ")"] }),
-                      v.jsx("span", { className: "font-mono font-medium text-[#1a1a1a] dark:text-white", children: r(item.price * item.quantity) })
+                      v.jsx("span", { className: "font-mono font-medium text-[#1a030d] dark:text-white", children: r(item.price * item.quantity) })
                     ]
                   }))
                 }),
@@ -15203,17 +15204,17 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                   className: "pt-2 border-t border-[#dddedc] dark:border-[#2d2c29] space-y-1",
                   children: [
                     v.jsxs("div", {
-                      className: "flex justify-between text-[#67645e] dark:text-[#a39f9a]",
+                      className: "flex justify-between text-[#6b4a58] dark:text-[#a39f9a]",
                       children: [
                         v.jsx("span", { children: "Discreet Shipping:" }),
                         v.jsx("span", { className: "text-emerald-600 font-semibold", children: "Free Plain Delivery" })
                       ]
                     }),
                     v.jsxs("div", {
-                      className: "flex justify-between text-base font-bold text-[#1a1a1a] dark:text-white pt-1",
+                      className: "flex justify-between text-base font-bold text-[#1a030d] dark:text-white pt-1",
                       children: [
                         v.jsx("span", { children: "Total Payable:" }),
-                        v.jsx("span", { className: "text-[#f82793] font-mono", children: r(i) })
+                        v.jsx("span", { className: "text-[#ad1457] font-mono", children: r(i) })
                       ]
                     })
                   ]
@@ -15264,14 +15265,14 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                   children: "Order Confirmed & Encrypted"
                 }),
                 v.jsx("h3", {
-                  className: "font-sans font-medium text-2xl sm:text-3xl text-[#1a1a1a] dark:text-white lowercase tracking-tight mt-1",
+                  className: "font-sans font-medium text-2xl sm:text-3xl text-[#1a030d] dark:text-white lowercase tracking-tight mt-1",
                   children: "thank you for your order."
                 }),
                 v.jsxs("p", {
-                  className: "text-xs sm:text-sm text-[#67645e] dark:text-[#a39f9a] max-w-md mx-auto leading-relaxed",
+                  className: "text-xs sm:text-sm text-[#6b4a58] dark:text-[#a39f9a] max-w-md mx-auto leading-relaxed",
                   children: [
                     "Order ",
-                    v.jsx("strong", { className: "font-mono font-bold text-[#1a1a1a] dark:text-white", children: h.id }),
+                    v.jsx("strong", { className: "font-mono font-bold text-[#1a030d] dark:text-white", children: h.id }),
                     " has been registered into our fulfillment database. Your package is scheduled for 100% plain, unbranded packaging and private dispatch."
                   ]
                 })
@@ -15301,13 +15302,13 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
   });
 }
 
-function bF() { var f; const { activeModal: n, setActiveModal: e, userOrders: t, formatPrice: i } = xi(), { playClickFeedback: r } = Pn(), [s, a] = G.useState(""), [o, u] = G.useState(t.length > 0 ? t[0].id : null); if (n !== "tracking") return null; const d = t.find(p => p.id === o) || t[0], h = [{ title: "Order Verified & Encrypted", desc: "Secure payment confirmed", status: "completed", icon: g1 }, { title: "Stealth Packaging Applied", desc: "Plain unmarked box with tamper seal", status: "completed", icon: oC }, { title: "In Transit with Express Logistics", desc: "Discreet sorting hub clearance", status: "active", icon: HO }, { title: "Out for Private Delivery", desc: "Direct to your designated location", status: "pending", icon: NO }]; return v.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-md animate-in fade-in duration-200", children: v.jsxs("div", { className: "relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-border bg-card shadow-2xl p-6 sm:p-8", onClick: p => p.stopPropagation(), children: [v.jsx("button", { onClick: () => { r(), e(null) }, className: "absolute top-5 right-5 size-9 rounded-full bg-muted text-foreground flex items-center justify-center hover:bg-muted/80 transition-colors", children: v.jsx(Ts, { className: "size-4" }) }), v.jsxs("div", { className: "mb-6 space-y-1", children: [v.jsxs("div", { className: "flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider", children: [v.jsx(LO, { className: "size-4" }), v.jsx("span", { children: "Discreet Order Tracking" })] }), v.jsx("h3", { className: "font-heading text-2xl font-bold text-foreground", children: "Live Package Tracker" })] }), v.jsxs("div", { className: "relative mb-6", children: [v.jsx(BO, { className: "absolute left-3.5 top-3 size-4 text-muted-foreground" }), v.jsx("input", { type: "text", placeholder: "Search by Order ID (e.g. PLZ-89241)...", value: s, onChange: p => a(p.target.value), className: "w-full rounded-full border border-border bg-background pl-10 pr-4 py-2.5 text-xs text-foreground outline-none focus:border-primary" })] }), d ? v.jsxs("div", { className: "space-y-6", children: [v.jsxs("div", { className: "rounded-2xl border border-border bg-muted/40 p-4 flex flex-wrap items-center justify-between gap-3 text-xs", children: [v.jsxs("div", { children: [v.jsx("span", { className: "text-muted-foreground", children: "Order Reference: " }), v.jsx("strong", { className: "font-mono text-primary font-bold text-sm", children: d.id })] }), v.jsxs("div", { children: [v.jsx("span", { className: "text-muted-foreground", children: "Carrier: " }), v.jsx("strong", { className: "text-foreground", children: d.carrier || "BlueDart Stealth" })] }), v.jsxs("div", { className: "flex items-center gap-1.5 text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full font-semibold", children: [v.jsx(bO, { className: "size-3.5" }), v.jsx("span", { children: d.estimatedDelivery || "Estimated: 2 Business Days" })] })] }), v.jsx("div", { className: "relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-border", children: h.map((p, x) => { p.icon; const y = p.status === "completed", b = p.status === "active"; return v.jsxs("div", { className: "relative flex items-start gap-4", children: [v.jsx("div", { className: `absolute -left-6 top-0 size-5 rounded-full flex items-center justify-center text-[10px] ${y ? "bg-emerald-500 text-white" : b ? "bg-primary text-primary-foreground animate-ping" : "bg-muted border border-border text-muted-foreground"}`, children: "•" }), v.jsxs("div", { children: [v.jsx("h4", { className: `text-xs font-bold ${b ? "text-primary" : "text-foreground"}`, children: p.title }), v.jsx("p", { className: "text-[11px] text-muted-foreground mt-0.5", children: p.desc })] })] }, x) }) }), v.jsxs("div", { className: "rounded-2xl border border-border bg-background p-4 space-y-3", children: [v.jsx("h4", { className: "text-xs font-bold text-foreground", children: "Items in Package" }), v.jsx("div", { className: "space-y-2", children: (f = d.items) == null ? void 0 : f.map((p, x) => v.jsxs("div", { className: "flex items-center justify-between text-xs py-1 border-b border-border/40 last:border-0", children: [v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("img", { src: p.image, alt: p.name, className: "size-8 rounded-md object-cover" }), v.jsxs("div", { children: [v.jsx("p", { className: "font-semibold text-foreground capitalize", children: p.name }), v.jsxs("p", { className: "text-[10px] text-muted-foreground", children: ["Qty: ", p.quantity, " • ", p.color || p.selectedColor] })] })] }), v.jsx("span", { className: "font-bold text-foreground", children: i(p.priceINR * p.quantity) })] }, x)) })] }), v.jsxs("div", { className: "flex items-center justify-center gap-2 text-xs text-muted-foreground", children: [v.jsx(y1, { className: "size-4 text-emerald-500" }), v.jsxs("span", { children: ["Billed discreetly as ", v.jsx("strong", { children: d.discreetBilling })] })] })] }) : v.jsx("div", { className: "text-center py-10 space-y-2", children: v.jsx("p", { className: "text-sm text-muted-foreground", children: "No active orders found." }) })] }) }) } function EF() { const { activeModal: n, setActiveModal: e } = xi(), { playClickFeedback: t } = Pn(), [i, r] = G.useState(!1), [s, a] = G.useState(""), [o, u] = G.useState(""), [d, h] = G.useState(!1); if (n !== "auth") return null; const f = p => { p.preventDefault(), t(), h(!0), setTimeout(() => { e(null) }, 1200) }; return v.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-md animate-in fade-in duration-200", children: v.jsxs("div", { className: "relative w-full max-w-md rounded-3xl border border-border bg-card shadow-2xl p-6 sm:p-8", onClick: p => p.stopPropagation(), children: [v.jsx("button", { onClick: () => { t(), e(null) }, className: "absolute top-5 right-5 size-9 rounded-full bg-muted text-foreground flex items-center justify-center hover:bg-muted/80 transition-colors", children: v.jsx(Ts, { className: "size-4" }) }), d ? v.jsxs("div", { className: "text-center py-8 space-y-4 animate-in zoom-in-95", children: [v.jsx("div", { className: "size-16 rounded-full bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center mx-auto", children: v.jsx(jO, { className: "size-8" }) }), v.jsx("h3", { className: "font-heading text-xl font-bold text-foreground", children: "Welcome to Plezzy VIP" }), v.jsx("p", { className: "text-xs text-muted-foreground", children: "You are now signed into your private member portal." })] }) : v.jsxs("div", { className: "space-y-6", children: [v.jsxs("div", { className: "space-y-1", children: [v.jsx("span", { className: "text-[11px] font-bold uppercase tracking-wider text-primary", children: "Private Access" }), v.jsx("h3", { className: "font-heading text-2xl font-bold text-foreground", children: i ? "Create Your Account" : "Sign in to Plezzy" }), v.jsx("p", { className: "text-xs text-muted-foreground", children: "Access your orders, wishlist, and private member perks." })] }), v.jsxs("form", { onSubmit: f, className: "space-y-4", children: [v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Email Address" }), v.jsxs("div", { className: "relative mt-1", children: [v.jsx(PO, { className: "absolute left-3.5 top-2.5 size-4 text-muted-foreground" }), v.jsx("input", { type: "email", required: !0, placeholder: "name@example.com", value: s, onChange: p => a(p.target.value), className: "w-full rounded-xl border border-border bg-background pl-10 pr-4 py-2 text-xs text-foreground outline-none focus:border-primary" })] })] }), v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Password" }), v.jsxs("div", { className: "relative mt-1", children: [v.jsx(CO, { className: "absolute left-3.5 top-2.5 size-4 text-muted-foreground" }), v.jsx("input", { type: "password", required: !0, placeholder: "••••••••", value: o, onChange: p => u(p.target.value), className: "w-full rounded-xl border border-border bg-background pl-10 pr-4 py-2 text-xs text-foreground outline-none focus:border-primary" })] })] }), v.jsx("button", { type: "submit", className: "w-full rounded-full bg-primary py-3 text-xs font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-all", children: i ? "Register Confidentially" : "Sign In" })] }), v.jsx("div", { className: "pt-2 text-center", children: v.jsx("button", { onClick: () => r(!i), className: "text-xs text-primary hover:underline font-medium", children: i ? "Already have an account? Sign In" : "Don't have an account? Create one" }) }), v.jsxs("div", { className: "flex items-center justify-center gap-2 text-[10px] text-muted-foreground border-t border-border/50 pt-4", children: [v.jsx(y1, { className: "size-3 text-emerald-500" }), v.jsx("span", { children: "Zero promotional emails with intimate terminology. 100% Confidential." })] })] })] }) }) } const Nf = [{ id: 1, title: "What is your primary wellness goal?", subtitle: "Select the sensation or experience you desire most", options: [{ id: "gentle", label: "Gentle, soothing everyday release", icon: "Feather", targetSlug: "angel-skin-puff" }, { id: "deep", label: "Deep ergonomic targeted pulse", icon: "Sparkles", targetSlug: "vibrator" }, { id: "playful", label: "Floral aesthetics & sensory delight", icon: "Flower2", targetSlug: "pink-vibrator" }, { id: "luxury", label: "Avant-garde luxury & thermal warming", icon: "Flame", targetSlug: "unique-vibrator" }] }, { id: 2, title: "How discreet does your piece need to be?", subtitle: "Disguise level for vanity table, bag, or nightstand", options: [{ id: "makeup", label: "Makeup puff disguise (100% stealth)", icon: "Smile", targetSlug: "angel-skin-puff" }, { id: "compact", label: "Compact palm-size pocket buddy", icon: "Package", targetSlug: "vibrator" }, { id: "decor", label: "Decorative flower or art ornament", icon: "Heart", targetSlug: "pink-vibrator" }, { id: "sculpture", label: "Museum sculptural design piece", icon: "Crown", targetSlug: "unique-vibrator" }] }, { id: 3, title: "Preferred sensation style & water resistance?", subtitle: "Where and how do you like to unwind?", options: [{ id: "soft_rhythm", label: "Soft rhythmic touch with wireless remote", icon: "Radio", targetSlug: "angel-skin-puff" }, { id: "suction_pulse", label: "Air-pulse suction with high intensity", icon: "Zap", targetSlug: "vibrator" }, { id: "bath_submersible", label: "100% Waterproof bath & shower session", icon: "Droplets", targetSlug: "pink-vibrator" }, { id: "thermal_warm", label: "Sensual body-temperature thermal warmth (38°C)", icon: "Sun", targetSlug: "unique-vibrator" }] }]; function TF() { const { activeModal: n, setActiveModal: e, openProductDetail: t, addToCart: i, formatPrice: r } = xi(), { playClickFeedback: s } = Pn(), [a, o] = G.useState(0), [u, d] = G.useState({}), [h, f] = G.useState(null); if (n !== "quiz") return null; const p = Nf[a], x = b => { s(); const S = { ...u, [p.id]: b.targetSlug }; if (d(S), a < Nf.length - 1) o(a + 1); else { const g = {}; Object.values(S).forEach(k => { g[k] = (g[k] || 0) + 1 }); let w = sr[0].slug, M = -1; for (const [k, R] of Object.entries(g)) R > M && (M = R, w = k); const T = sr.find(k => k.slug === w) || sr[0]; f(T) } }, y = () => { s(), o(0), d({}), f(null) }; return v.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200", children: v.jsxs("div", { className: "relative w-full max-w-xl rounded-3xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#faf9f7] dark:bg-[#161514] shadow-2xl p-6 sm:p-8", onClick: b => b.stopPropagation(), children: [v.jsx("button", { onClick: () => { s(), e(null), y() }, className: "absolute top-5 right-5 w-8 h-8 rounded-full border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] text-[#1a1a1a] dark:text-white flex items-center justify-center hover:bg-[#f1f0ed] transition-colors", children: v.jsx(Ts, { className: "size-4" }) }), h ? v.jsxs("div", { className: "text-center py-4 space-y-6 animate-in zoom-in-95 duration-300", children: [v.jsxs("div", { className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc]/60 text-[11px] font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: [v.jsx(Sd, { className: "size-3 text-emerald-600" }), v.jsx("span", { children: "your personalized ritual match" })] }), v.jsxs("div", { className: "space-y-1", children: [v.jsx("span", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: "we recommend" }), v.jsx("h3", { className: "font-sans font-medium text-2xl sm:text-3xl text-[#1a1a1a] dark:text-white lowercase tracking-[-0.035em]", children: h.name })] }), v.jsxs("div", { className: "rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] p-4 max-w-sm mx-auto flex items-center gap-4 text-left", children: [v.jsx("img", { src: h.image, alt: h.name, className: "size-20 rounded-xl object-cover border border-[#dddedc] dark:border-[#2d2c29]" }), v.jsxs("div", { className: "space-y-1 flex-1", children: [v.jsx("p", { className: "text-xs font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight", children: h.name }), v.jsx("p", { className: "text-[11px] text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight line-clamp-2", children: h.tagline }), v.jsx("p", { className: "text-xs font-medium text-[#1a1a1a] dark:text-white", children: r(h.priceINR) })] })] }), v.jsxs("div", { className: "flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2", children: [v.jsx("button", { onClick: () => { s(), i(h), e(null) }, className: "w-full sm:w-auto btn-rhode btn-rhode-dark text-xs py-2.5 px-6 justify-center shadow-sm", children: v.jsx("span", { children: "add match to bag" }) }), v.jsx("button", { onClick: () => { s(), t(h) }, className: "w-full sm:w-auto btn-rhode btn-rhode-outline text-xs py-2.5 px-5 justify-center", children: v.jsx("span", { children: "inspect in 3d" }) })] }), v.jsxs("button", { onClick: y, className: "text-xs text-[#a39f9a] hover:text-[#1a1a1a] dark:hover:text-white flex items-center gap-1.5 mx-auto pt-2 lowercase tracking-tight", children: [v.jsx(FO, { className: "size-3" }), v.jsx("span", { children: "retake quiz" })] })] }) : v.jsxs("div", { className: "space-y-6", children: [v.jsxs("div", { className: "space-y-2", children: [v.jsxs("div", { className: "flex justify-between items-center text-xs font-medium text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("span", { className: "inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc]/60", children: "find your match" }), v.jsxs("span", { children: ["question ", a + 1, " of ", Nf.length] })] }), v.jsx("div", { className: "h-1.5 w-full bg-[#ebe9e6] dark:bg-[#2d2c29] rounded-full overflow-hidden", children: v.jsx("div", { className: "h-full bg-[#1a1a1a] dark:bg-white rounded-full transition-all duration-300", style: { width: `${(a + 1) / Nf.length * 100}%` } }) })] }), v.jsxs("div", { className: "space-y-1", children: [v.jsx("h3", { className: "font-sans font-medium text-xl sm:text-2xl text-[#1a1a1a] dark:text-white lowercase tracking-[-0.03em]", children: p.title.toLowerCase() }), v.jsx("p", { className: "text-xs text-[#67645e] dark:text-[#a39f9a] lowercase tracking-tight", children: p.subtitle.toLowerCase() })] }), v.jsx("div", { className: "space-y-2.5", children: p.options.map(b => v.jsxs("button", { onClick: () => x(b), className: "w-full flex items-center justify-between p-4 rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] hover:border-[#1a1a1a] dark:hover:border-white text-left text-xs font-medium text-[#1a1a1a] dark:text-white lowercase tracking-tight transition-all group", children: [v.jsx("span", { children: b.label.toLowerCase() }), v.jsx(_O, { className: "size-3.5 text-[#a39f9a] group-hover:text-[#1a1a1a] dark:group-hover:text-white group-hover:translate-x-1 transition-all" })] }, b.id)) })] })] }) }) } function AF() { const { activeModal: n, setActiveModal: e } = xi(), { playClickFeedback: t } = Pn(), [i, r] = G.useState(""), [s, a] = G.useState(sr[0].name), [o, u] = G.useState(5), [d, h] = G.useState(""), [f, p] = G.useState(""), [x, y] = G.useState(!1); if (n !== "review") return null; const b = S => { S.preventDefault(), t(), y(!0), setTimeout(() => { e(null), y(!1) }, 1500) }; return v.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-md animate-in fade-in duration-200", children: v.jsxs("div", { className: "relative w-full max-w-lg rounded-3xl border border-border bg-card shadow-2xl p-6 sm:p-8", onClick: S => S.stopPropagation(), children: [v.jsx("button", { onClick: () => { t(), e(null) }, className: "absolute top-5 right-5 size-9 rounded-full bg-muted text-foreground flex items-center justify-center hover:bg-muted/80 transition-colors", children: v.jsx(Ts, { className: "size-4" }) }), x ? v.jsxs("div", { className: "text-center py-10 space-y-4 animate-in zoom-in-95", children: [v.jsx("div", { className: "size-16 rounded-full bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center mx-auto", children: v.jsx(g1, { className: "size-8" }) }), v.jsx("h3", { className: "font-heading text-xl font-bold text-foreground", children: "Review Submitted!" }), v.jsx("p", { className: "text-xs text-muted-foreground", children: "Thank you for sharing your thoughtful feedback with the community." })] }) : v.jsxs("div", { className: "space-y-6", children: [v.jsxs("div", { className: "space-y-1", children: [v.jsx("span", { className: "text-[11px] font-bold uppercase tracking-wider text-primary", children: "Verified Community" }), v.jsx("h3", { className: "font-heading text-2xl font-bold text-foreground", children: "Write a Verified Review" }), v.jsx("p", { className: "text-xs text-muted-foreground", children: "Help others discover discreet everyday pleasure essentials." })] }), v.jsxs("form", { onSubmit: b, className: "space-y-4", children: [v.jsxs("div", { className: "grid grid-cols-2 gap-3", children: [v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Your Name (or Initial)" }), v.jsx("input", { type: "text", required: !0, placeholder: "e.g. Maya R.", value: i, onChange: S => r(S.target.value), className: "mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-primary" })] }), v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Product" }), v.jsx("select", { value: s, onChange: S => a(S.target.value), className: "mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-primary capitalize", children: sr.map(S => v.jsx("option", { value: S.name, children: S.name }, S.id)) })] })] }), v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground block mb-1", children: "Your Rating" }), v.jsx("div", { className: "flex gap-1.5 text-amber-400", children: [1, 2, 3, 4, 5].map(S => v.jsx("button", { type: "button", onClick: () => u(S), className: "p-1 hover:scale-125 transition-transform", children: v.jsx(Pp, { className: `size-6 ${S <= o ? "fill-amber-400 text-amber-400" : "text-muted-foreground/40"}` }) }, S)) })] }), v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Headline Title" }), v.jsx("input", { type: "text", required: !0, placeholder: "e.g. Exceeded all expectations", value: d, onChange: S => h(S.target.value), className: "mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-primary" })] }), v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Detailed Feedback" }), v.jsx("textarea", { rows: 3, required: !0, placeholder: "Share details on texture, whisper noise, battery, and discretion...", value: f, onChange: S => p(S.target.value), className: "mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-primary" })] }), v.jsx("button", { type: "submit", className: "w-full rounded-full bg-primary py-3 text-xs font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-all", children: "Publish Review" })] }), v.jsxs("div", { className: "flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground border-t border-border/50 pt-3", children: [v.jsx(y1, { className: "size-3 text-emerald-500" }), v.jsx("span", { children: "Identity is kept strictly confidential. Verified buyer badge displayed." })] })] })] }) }) } function PlezzyAgeGate() {
+function bF() { var f; const { activeModal: n, setActiveModal: e, userOrders: t, formatPrice: i } = xi(), { playClickFeedback: r } = Pn(), [s, a] = G.useState(""), [o, u] = G.useState(t.length > 0 ? t[0].id : null); if (n !== "tracking") return null; const d = t.find(p => p.id === o) || t[0], h = [{ title: "Order Verified & Encrypted", desc: "Secure payment confirmed", status: "completed", icon: g1 }, { title: "Stealth Packaging Applied", desc: "Plain unmarked box with tamper seal", status: "completed", icon: oC }, { title: "In Transit with Express Logistics", desc: "Discreet sorting hub clearance", status: "active", icon: HO }, { title: "Out for Private Delivery", desc: "Direct to your designated location", status: "pending", icon: NO }]; return v.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-md animate-in fade-in duration-200", children: v.jsxs("div", { className: "relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-border bg-card shadow-2xl p-6 sm:p-8", onClick: p => p.stopPropagation(), children: [v.jsx("button", { onClick: () => { r(), e(null) }, className: "absolute top-5 right-5 size-9 rounded-full bg-muted text-foreground flex items-center justify-center hover:bg-muted/80 transition-colors", children: v.jsx(Ts, { className: "size-4" }) }), v.jsxs("div", { className: "mb-6 space-y-1", children: [v.jsxs("div", { className: "flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider", children: [v.jsx(LO, { className: "size-4" }), v.jsx("span", { children: "Discreet Order Tracking" })] }), v.jsx("h3", { className: "font-heading text-2xl font-bold text-foreground", children: "Live Package Tracker" })] }), v.jsxs("div", { className: "relative mb-6", children: [v.jsx(BO, { className: "absolute left-3.5 top-3 size-4 text-muted-foreground" }), v.jsx("input", { type: "text", placeholder: "Search by Order ID (e.g. PLZ-89241)...", value: s, onChange: p => a(p.target.value), className: "w-full rounded-full border border-border bg-background pl-10 pr-4 py-2.5 text-xs text-foreground outline-none focus:border-primary" })] }), d ? v.jsxs("div", { className: "space-y-6", children: [v.jsxs("div", { className: "rounded-2xl border border-border bg-muted/40 p-4 flex flex-wrap items-center justify-between gap-3 text-xs", children: [v.jsxs("div", { children: [v.jsx("span", { className: "text-muted-foreground", children: "Order Reference: " }), v.jsx("strong", { className: "font-mono text-primary font-bold text-sm", children: d.id })] }), v.jsxs("div", { children: [v.jsx("span", { className: "text-muted-foreground", children: "Carrier: " }), v.jsx("strong", { className: "text-foreground", children: d.carrier || "BlueDart Stealth" })] }), v.jsxs("div", { className: "flex items-center gap-1.5 text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 rounded-full font-semibold", children: [v.jsx(bO, { className: "size-3.5" }), v.jsx("span", { children: d.estimatedDelivery || "Estimated: 2 Business Days" })] })] }), v.jsx("div", { className: "relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-border", children: h.map((p, x) => { p.icon; const y = p.status === "completed", b = p.status === "active"; return v.jsxs("div", { className: "relative flex items-start gap-4", children: [v.jsx("div", { className: `absolute -left-6 top-0 size-5 rounded-full flex items-center justify-center text-[10px] ${y ? "bg-emerald-500 text-white" : b ? "bg-primary text-primary-foreground animate-ping" : "bg-muted border border-border text-muted-foreground"}`, children: "•" }), v.jsxs("div", { children: [v.jsx("h4", { className: `text-xs font-bold ${b ? "text-primary" : "text-foreground"}`, children: p.title }), v.jsx("p", { className: "text-[11px] text-muted-foreground mt-0.5", children: p.desc })] })] }, x) }) }), v.jsxs("div", { className: "rounded-2xl border border-border bg-background p-4 space-y-3", children: [v.jsx("h4", { className: "text-xs font-bold text-foreground", children: "Items in Package" }), v.jsx("div", { className: "space-y-2", children: (f = d.items) == null ? void 0 : f.map((p, x) => v.jsxs("div", { className: "flex items-center justify-between text-xs py-1 border-b border-border/40 last:border-0", children: [v.jsxs("div", { className: "flex items-center gap-2", children: [v.jsx("img", { src: p.image, alt: p.name, className: "size-8 rounded-md object-cover" }), v.jsxs("div", { children: [v.jsx("p", { className: "font-semibold text-foreground capitalize", children: p.name }), v.jsxs("p", { className: "text-[10px] text-muted-foreground", children: ["Qty: ", p.quantity, " • ", p.color || p.selectedColor] })] })] }), v.jsx("span", { className: "font-bold text-foreground", children: i(p.priceINR * p.quantity) })] }, x)) })] }), v.jsxs("div", { className: "flex items-center justify-center gap-2 text-xs text-muted-foreground", children: [v.jsx(y1, { className: "size-4 text-emerald-500" }), v.jsxs("span", { children: ["Billed discreetly as ", v.jsx("strong", { children: d.discreetBilling })] })] })] }) : v.jsx("div", { className: "text-center py-10 space-y-2", children: v.jsx("p", { className: "text-sm text-muted-foreground", children: "No active orders found." }) })] }) }) } function EF() { const { activeModal: n, setActiveModal: e } = xi(), { playClickFeedback: t } = Pn(), [i, r] = G.useState(!1), [s, a] = G.useState(""), [o, u] = G.useState(""), [d, h] = G.useState(!1); if (n !== "auth") return null; const f = p => { p.preventDefault(), t(), h(!0), setTimeout(() => { e(null) }, 1200) }; return v.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-md animate-in fade-in duration-200", children: v.jsxs("div", { className: "relative w-full max-w-md rounded-3xl border border-border bg-card shadow-2xl p-6 sm:p-8", onClick: p => p.stopPropagation(), children: [v.jsx("button", { onClick: () => { t(), e(null) }, className: "absolute top-5 right-5 size-9 rounded-full bg-muted text-foreground flex items-center justify-center hover:bg-muted/80 transition-colors", children: v.jsx(Ts, { className: "size-4" }) }), d ? v.jsxs("div", { className: "text-center py-8 space-y-4 animate-in zoom-in-95", children: [v.jsx("div", { className: "size-16 rounded-full bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center mx-auto", children: v.jsx(jO, { className: "size-8" }) }), v.jsx("h3", { className: "font-heading text-xl font-bold text-foreground", children: "Welcome to Plezzy VIP" }), v.jsx("p", { className: "text-xs text-muted-foreground", children: "You are now signed into your private member portal." })] }) : v.jsxs("div", { className: "space-y-6", children: [v.jsxs("div", { className: "space-y-1", children: [v.jsx("span", { className: "text-[11px] font-bold uppercase tracking-wider text-primary", children: "Private Access" }), v.jsx("h3", { className: "font-heading text-2xl font-bold text-foreground", children: i ? "Create Your Account" : "Sign in to Plezzy" }), v.jsx("p", { className: "text-xs text-muted-foreground", children: "Access your orders, wishlist, and private member perks." })] }), v.jsxs("form", { onSubmit: f, className: "space-y-4", children: [v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Email Address" }), v.jsxs("div", { className: "relative mt-1", children: [v.jsx(PO, { className: "absolute left-3.5 top-2.5 size-4 text-muted-foreground" }), v.jsx("input", { type: "email", required: !0, placeholder: "name@example.com", value: s, onChange: p => a(p.target.value), className: "w-full rounded-xl border border-border bg-background pl-10 pr-4 py-2 text-xs text-foreground outline-none focus:border-primary" })] })] }), v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Password" }), v.jsxs("div", { className: "relative mt-1", children: [v.jsx(CO, { className: "absolute left-3.5 top-2.5 size-4 text-muted-foreground" }), v.jsx("input", { type: "password", required: !0, placeholder: "••••••••", value: o, onChange: p => u(p.target.value), className: "w-full rounded-xl border border-border bg-background pl-10 pr-4 py-2 text-xs text-foreground outline-none focus:border-primary" })] })] }), v.jsx("button", { type: "submit", className: "w-full rounded-full bg-primary py-3 text-xs font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-all", children: i ? "Register Confidentially" : "Sign In" })] }), v.jsx("div", { className: "pt-2 text-center", children: v.jsx("button", { onClick: () => r(!i), className: "text-xs text-primary hover:underline font-medium", children: i ? "Already have an account? Sign In" : "Don't have an account? Create one" }) }), v.jsxs("div", { className: "flex items-center justify-center gap-2 text-[10px] text-muted-foreground border-t border-border/50 pt-4", children: [v.jsx(y1, { className: "size-3 text-emerald-500" }), v.jsx("span", { children: "Zero promotional emails with intimate terminology. 100% Confidential." })] })] })] }) }) } const Nf = [{ id: 1, title: "What is your primary wellness goal?", subtitle: "Select the sensation or experience you desire most", options: [{ id: "gentle", label: "Gentle, soothing everyday release", icon: "Feather", targetSlug: "angel-skin-puff" }, { id: "deep", label: "Deep ergonomic targeted pulse", icon: "Sparkles", targetSlug: "vibrator" }, { id: "playful", label: "Floral aesthetics & sensory delight", icon: "Flower2", targetSlug: "pink-vibrator" }, { id: "luxury", label: "Avant-garde luxury & thermal warming", icon: "Flame", targetSlug: "unique-vibrator" }] }, { id: 2, title: "How discreet does your piece need to be?", subtitle: "Disguise level for vanity table, bag, or nightstand", options: [{ id: "makeup", label: "Makeup puff disguise (100% stealth)", icon: "Smile", targetSlug: "angel-skin-puff" }, { id: "compact", label: "Compact palm-size pocket buddy", icon: "Package", targetSlug: "vibrator" }, { id: "decor", label: "Decorative flower or art ornament", icon: "Heart", targetSlug: "pink-vibrator" }, { id: "sculpture", label: "Museum sculptural design piece", icon: "Crown", targetSlug: "unique-vibrator" }] }, { id: 3, title: "Preferred sensation style & water resistance?", subtitle: "Where and how do you like to unwind?", options: [{ id: "soft_rhythm", label: "Soft rhythmic touch with wireless remote", icon: "Radio", targetSlug: "angel-skin-puff" }, { id: "suction_pulse", label: "Air-pulse suction with high intensity", icon: "Zap", targetSlug: "vibrator" }, { id: "bath_submersible", label: "100% Waterproof bath & shower session", icon: "Droplets", targetSlug: "pink-vibrator" }, { id: "thermal_warm", label: "Sensual body-temperature thermal warmth (38°C)", icon: "Sun", targetSlug: "unique-vibrator" }] }]; function TF() { const { activeModal: n, setActiveModal: e, openProductDetail: t, addToCart: i, formatPrice: r } = xi(), { playClickFeedback: s } = Pn(), [a, o] = G.useState(0), [u, d] = G.useState({}), [h, f] = G.useState(null); if (n !== "quiz") return null; const p = Nf[a], x = b => { s(); const S = { ...u, [p.id]: b.targetSlug }; if (d(S), a < Nf.length - 1) o(a + 1); else { const g = {}; Object.values(S).forEach(k => { g[k] = (g[k] || 0) + 1 }); let w = sr[0].slug, M = -1; for (const [k, R] of Object.entries(g)) R > M && (M = R, w = k); const T = sr.find(k => k.slug === w) || sr[0]; f(T) } }, y = () => { s(), o(0), d({}), f(null) }; return v.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200", children: v.jsxs("div", { className: "relative w-full max-w-xl rounded-3xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#faf9f7] dark:bg-[#161514] shadow-2xl p-6 sm:p-8", onClick: b => b.stopPropagation(), children: [v.jsx("button", { onClick: () => { s(), e(null), y() }, className: "absolute top-5 right-5 w-8 h-8 rounded-full border border-[#dddedc] dark:border-[#2d2c29] bg-white dark:bg-[#1f1e1c] text-[#1a030d] dark:text-white flex items-center justify-center hover:bg-[#f1f0ed] transition-colors", children: v.jsx(Ts, { className: "size-4" }) }), h ? v.jsxs("div", { className: "text-center py-4 space-y-6 animate-in zoom-in-95 duration-300", children: [v.jsxs("div", { className: "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc]/60 text-[11px] font-medium text-[#1a030d] dark:text-white lowercase tracking-tight", children: [v.jsx(Sd, { className: "size-3 text-emerald-600" }), v.jsx("span", { children: "your personalized ritual match" })] }), v.jsxs("div", { className: "space-y-1", children: [v.jsx("span", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: "we recommend" }), v.jsx("h3", { className: "font-sans font-medium text-2xl sm:text-3xl text-[#1a030d] dark:text-white lowercase tracking-[-0.035em]", children: h.name })] }), v.jsxs("div", { className: "rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] p-4 max-w-sm mx-auto flex items-center gap-4 text-left", children: [v.jsx("img", { src: h.image, alt: h.name, className: "size-20 rounded-xl object-cover border border-[#dddedc] dark:border-[#2d2c29]" }), v.jsxs("div", { className: "space-y-1 flex-1", children: [v.jsx("p", { className: "text-xs font-medium text-[#1a030d] dark:text-white lowercase tracking-tight", children: h.name }), v.jsx("p", { className: "text-[11px] text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight line-clamp-2", children: h.tagline }), v.jsx("p", { className: "text-xs font-medium text-[#1a030d] dark:text-white", children: r(h.priceINR) })] })] }), v.jsxs("div", { className: "flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2", children: [v.jsx("button", { onClick: () => { s(), i(h), e(null) }, className: "w-full sm:w-auto btn-rhode btn-rhode-dark text-xs py-2.5 px-6 justify-center shadow-sm", children: v.jsx("span", { children: "add match to bag" }) }), v.jsx("button", { onClick: () => { s(), t(h) }, className: "w-full sm:w-auto btn-rhode btn-rhode-outline text-xs py-2.5 px-5 justify-center", children: v.jsx("span", { children: "inspect in 3d" }) })] }), v.jsxs("button", { onClick: y, className: "text-xs text-[#a39f9a] hover:text-[#1a030d] dark:hover:text-white flex items-center gap-1.5 mx-auto pt-2 lowercase tracking-tight", children: [v.jsx(FO, { className: "size-3" }), v.jsx("span", { children: "retake quiz" })] })] }) : v.jsxs("div", { className: "space-y-6", children: [v.jsxs("div", { className: "space-y-2", children: [v.jsxs("div", { className: "flex justify-between items-center text-xs font-medium text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: [v.jsx("span", { className: "inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc]/60", children: "find your match" }), v.jsxs("span", { children: ["question ", a + 1, " of ", Nf.length] })] }), v.jsx("div", { className: "h-1.5 w-full bg-[#ebe9e6] dark:bg-[#2d2c29] rounded-full overflow-hidden", children: v.jsx("div", { className: "h-full bg-[#1a030d] dark:bg-white rounded-full transition-all duration-300", style: { width: `${(a + 1) / Nf.length * 100}%` } }) })] }), v.jsxs("div", { className: "space-y-1", children: [v.jsx("h3", { className: "font-sans font-medium text-xl sm:text-2xl text-[#1a030d] dark:text-white lowercase tracking-[-0.03em]", children: p.title.toLowerCase() }), v.jsx("p", { className: "text-xs text-[#6b4a58] dark:text-[#a39f9a] lowercase tracking-tight", children: p.subtitle.toLowerCase() })] }), v.jsx("div", { className: "space-y-2.5", children: p.options.map(b => v.jsxs("button", { onClick: () => x(b), className: "w-full flex items-center justify-between p-4 rounded-2xl border border-[#dddedc] dark:border-[#2d2c29] bg-[#f1f0ed] dark:bg-[#1a1918] hover:border-[#1a030d] dark:hover:border-white text-left text-xs font-medium text-[#1a030d] dark:text-white lowercase tracking-tight transition-all group", children: [v.jsx("span", { children: b.label.toLowerCase() }), v.jsx(_O, { className: "size-3.5 text-[#a39f9a] group-hover:text-[#1a030d] dark:group-hover:text-white group-hover:translate-x-1 transition-all" })] }, b.id)) })] })] }) }) } function AF() { const { activeModal: n, setActiveModal: e } = xi(), { playClickFeedback: t } = Pn(), [i, r] = G.useState(""), [s, a] = G.useState(sr[0].name), [o, u] = G.useState(5), [d, h] = G.useState(""), [f, p] = G.useState(""), [x, y] = G.useState(!1); if (n !== "review") return null; const b = S => { S.preventDefault(), t(), y(!0), setTimeout(() => { e(null), y(!1) }, 1500) }; return v.jsx("div", { className: "fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-md animate-in fade-in duration-200", children: v.jsxs("div", { className: "relative w-full max-w-lg rounded-3xl border border-border bg-card shadow-2xl p-6 sm:p-8", onClick: S => S.stopPropagation(), children: [v.jsx("button", { onClick: () => { t(), e(null) }, className: "absolute top-5 right-5 size-9 rounded-full bg-muted text-foreground flex items-center justify-center hover:bg-muted/80 transition-colors", children: v.jsx(Ts, { className: "size-4" }) }), x ? v.jsxs("div", { className: "text-center py-10 space-y-4 animate-in zoom-in-95", children: [v.jsx("div", { className: "size-16 rounded-full bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 flex items-center justify-center mx-auto", children: v.jsx(g1, { className: "size-8" }) }), v.jsx("h3", { className: "font-heading text-xl font-bold text-foreground", children: "Review Submitted!" }), v.jsx("p", { className: "text-xs text-muted-foreground", children: "Thank you for sharing your thoughtful feedback with the community." })] }) : v.jsxs("div", { className: "space-y-6", children: [v.jsxs("div", { className: "space-y-1", children: [v.jsx("span", { className: "text-[11px] font-bold uppercase tracking-wider text-primary", children: "Verified Community" }), v.jsx("h3", { className: "font-heading text-2xl font-bold text-foreground", children: "Write a Verified Review" }), v.jsx("p", { className: "text-xs text-muted-foreground", children: "Help others discover discreet everyday pleasure essentials." })] }), v.jsxs("form", { onSubmit: b, className: "space-y-4", children: [v.jsxs("div", { className: "grid grid-cols-2 gap-3", children: [v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Your Name (or Initial)" }), v.jsx("input", { type: "text", required: !0, placeholder: "e.g. Maya R.", value: i, onChange: S => r(S.target.value), className: "mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-primary" })] }), v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Product" }), v.jsx("select", { value: s, onChange: S => a(S.target.value), className: "mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-primary capitalize", children: sr.map(S => v.jsx("option", { value: S.name, children: S.name }, S.id)) })] })] }), v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground block mb-1", children: "Your Rating" }), v.jsx("div", { className: "flex gap-1.5 text-amber-400", children: [1, 2, 3, 4, 5].map(S => v.jsx("button", { type: "button", onClick: () => u(S), className: "p-1 hover:scale-125 transition-transform", children: v.jsx(Pp, { className: `size-6 ${S <= o ? "fill-amber-400 text-amber-400" : "text-muted-foreground/40"}` }) }, S)) })] }), v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Headline Title" }), v.jsx("input", { type: "text", required: !0, placeholder: "e.g. Exceeded all expectations", value: d, onChange: S => h(S.target.value), className: "mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-primary" })] }), v.jsxs("div", { children: [v.jsx("label", { className: "text-xs font-semibold text-foreground", children: "Detailed Feedback" }), v.jsx("textarea", { rows: 3, required: !0, placeholder: "Share details on texture, whisper noise, battery, and discretion...", value: f, onChange: S => p(S.target.value), className: "mt-1 w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground outline-none focus:border-primary" })] }), v.jsx("button", { type: "submit", className: "w-full rounded-full bg-primary py-3 text-xs font-bold text-primary-foreground shadow-lg hover:bg-primary/90 transition-all", children: "Publish Review" })] }), v.jsxs("div", { className: "flex items-center justify-center gap-1.5 text-[10px] text-muted-foreground border-t border-border/50 pt-3", children: [v.jsx(y1, { className: "size-3 text-emerald-500" }), v.jsx("span", { children: "Identity is kept strictly confidential. Verified buyer badge displayed." })] })] })] }) }) } function PlezzyAgeGate() {
   return null;
 }
 
 function CF() {
   return v.jsxs("div", {
-    className: "min-h-screen bg-transparent text-[#1a1a1a] selection:bg-[#67645e] selection:text-white font-sans antialiased", children: [
+    className: "min-h-screen bg-transparent text-[#1a030d] selection:bg-[#6b4a58] selection:text-white font-sans antialiased", children: [
       v.jsx(_F, {}),
       v.jsx(wF, {}),
       v.jsx(MF, {}),

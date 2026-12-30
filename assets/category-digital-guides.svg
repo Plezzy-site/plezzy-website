@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
   <defs>
     <linearGradient id="pinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ff44a5"/>
-      <stop offset="50%" stop-color="#f82793"/>
-      <stop offset="100%" stop-color="#d6006f"/>
+      <stop offset="0%" stop-color="#ad1457"/>
+      <stop offset="50%" stop-color="#ad1457"/>
+      <stop offset="100%" stop-color="#ad1457"/>
     </linearGradient>
   </defs>
   <rect width="200" height="200" fill="url(#pinkGrad)"/>
