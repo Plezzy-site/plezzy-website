@@ -416,3 +416,12 @@ html body .plezzy-wordmark-xl { margin: 0; line-height: 0; }
 html body .plezzy-wordmark-xl img { display: block; width: clamp(230px, 46vw, 540px); height: auto; margin: 14px auto 22px; user-select: none; }
 html body .brand-logo { line-height: 0; }
 html body .brand-logo img { display: block; width: 168px; height: auto; }
+
+/* ── Space between sections ───────────────────────────────────
+   These wrappers ask for my-10, py-12, py-14 and similar, which the prebuilt
+   stylesheet does not contain, so their cards used to touch. */
+:root { --section-gap: clamp(32px, 5vw, 64px); }
+html body #newsletter { padding-top: 0 !important; padding-bottom: 0 !important; margin-bottom: 0 !important; }
+html body #root div:has(> .plezzy-guarantee-card) { margin-top: var(--section-gap) !important; margin-bottom: var(--section-gap) !important; }
+html body #root #campaign-statement { margin-top: var(--section-gap) !important; margin-bottom: var(--section-gap) !important; }
+html body #root div.min-h-screen > .max-w-6xl.mx-auto { margin-top: var(--section-gap) !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
