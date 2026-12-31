@@ -34,7 +34,7 @@ class PlezzyMailer {
             ];
         }
 
-        $fromEmail = defined('SMTP_FROM_EMAIL') && !empty(SMTP_FROM_EMAIL) ? SMTP_FROM_EMAIL : 'support@plezzy.in';
+        $fromEmail = defined('SMTP_FROM_EMAIL') && !empty(SMTP_FROM_EMAIL) ? SMTP_FROM_EMAIL : SUPPORT_EMAIL;
         $fromName  = defined('SMTP_FROM_NAME') && !empty(SMTP_FROM_NAME)   ? SMTP_FROM_NAME  : 'PLEZZY VIP';
 
         if (empty($plainAlt)) {
@@ -300,7 +300,7 @@ class PlezzyMailer {
     /**
      * Native PHP mail() with multipart/alternative HTML+Text and envelope sender (-f)
      */
-    public static function sendNativeMail($to, $subject, $htmlBody, $plainAlt = '', $fromEmail = 'support@plezzy.in', $fromName = 'PLEZZY VIP') {
+    public static function sendNativeMail($to, $subject, $htmlBody, $plainAlt = '', $fromEmail = SUPPORT_EMAIL, $fromName = 'PLEZZY VIP') {
         $domain = substr(strrchr($fromEmail, "@"), 1) ?: 'plezzy.in';
         $msgId = '<' . time() . '.' . bin2hex(random_bytes(8)) . '@' . $domain . '>';
         $boundary = '==Multipart_Boundary_' . bin2hex(random_bytes(10));
@@ -349,7 +349,7 @@ class PlezzyMailer {
      * Pure PHP Socket SMTP Client (Hostinger, Microsoft 365, Gmail, Brevo SMTP, etc.)
      * Supports SSL (465) and STARTTLS (587) with RFC 5321 dot-stuffing & multipart MIME
      */
-    public static function sendSmtp($to, $subject, $htmlBody, $plainAlt = '', $fromEmail = 'support@plezzy.in', $fromName = 'PLEZZY VIP', $cfg = null) {
+    public static function sendSmtp($to, $subject, $htmlBody, $plainAlt = '', $fromEmail = SUPPORT_EMAIL, $fromName = 'PLEZZY VIP', $cfg = null) {
         $host   = $cfg['host'] ?? SMTP_HOST;
         $port   = isset($cfg['port']) ? intval($cfg['port']) : (defined('SMTP_PORT') ? intval(SMTP_PORT) : 465);
         $user   = $cfg['user'] ?? SMTP_USER;
