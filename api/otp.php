@@ -10,10 +10,12 @@
  *   POST ?action=passkey_reg_verify    -> Store verified SPKI public key credential
  *   POST ?action=passkey_auth_options  -> Issue WebAuthn login challenge
  *   POST ?action=passkey_auth_verify   -> Cryptographically verify Passkey signature via OpenSSL (no email needed)
+ *   POST ?action=delete_account        -> Erase the signed-in shopper's account (needs a sign-in from the last 15 minutes)
  */
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
+require_once __DIR__ . '/privacy_tools.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate');
@@ -272,6 +274,13 @@ if ($action === 'send') {
 
     if (empty($mailResult['success'])) {
         // Roll back unused OTP so we never leave user trapped expecting an unsent email
+        if ($pdo) {
+            try {
+                $pdo->prepare("DELETE FROM otp_verifications WHERE email = ? AND magic_token_hash = ?")->execute([$email, $magicHash]);
+            } catch (Exception $e) {
+                error_log('[OTP] MySQL rollback warning: ' . $e->getMessage());
+            }
+        }
         unset($store[$email]);
         otpWriteJson($otpStoreFile, $store);
         unset($_SESSION['plezzy_otp_' . $email]);
@@ -326,6 +335,13 @@ if ($action === 'verify' || $action === 'verify_magic') {
     $isExpired = false;
     $userName = '';
 
+    // Eight wrong codes locks this email until a new code is sent, wherever the code is checked
+    if ($validEntry && intval($validEntry['attempts'] ?? 0) >= 8) {
+        http_response_code(429);
+        echo json_encode(['success' => false, 'error' => 'Too many incorrect attempts. Please request a new code.']);
+        exit();
+    }
+
     // 2a. Check MySQL first
     $pdo = PlezzyDB::getConnection();
     if ($pdo) {
@@ -346,7 +362,7 @@ if ($action === 'verify' || $action === 'verify_magic') {
                 } else {
                     $isMatch = true;
                     $userName = $row['name'] ?: $userName;
-                    $pdo->prepare("UPDATE otp_verifications SET is_verified = 1 WHERE id = ?")->execute([$row['id']]);
+                    $pdo->prepare("UPDATE otp_verifications SET is_verified = 1 WHERE email = ?")->execute([$email]);
                 }
             }
         } catch (Exception $e) {
@@ -360,13 +376,6 @@ if ($action === 'verify' || $action === 'verify_magic') {
             $isExpired = true;
         } else {
             $attempts = intval($validEntry['attempts'] ?? 0);
-            if ($attempts >= 8) {
-                unset($store[$email]);
-                otpWriteJson($otpStoreFile, $store);
-                http_response_code(429);
-                echo json_encode(['success' => false, 'error' => 'Too many incorrect attempts. Please request a new code.']);
-                exit();
-            }
 
             if (!empty($magic) && !empty($validEntry['magic_hash'])) {
                 if (hash_equals($validEntry['magic_hash'], hash('sha256', $magic))) {
@@ -677,6 +686,41 @@ if ($action === 'passkey_auth_verify') {
         'message' => 'Signed in instantly with Passkey!',
         'user' => $user
     ]);
+    exit();
+}
+
+// ==============================================================================
+// 4. ACTION: DELETE ACCOUNT
+// ==============================================================================
+if ($action === 'delete_account') {
+    // JSON only: other websites cannot send that here with the shopper's session
+    $isJson = stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') === 0;
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !$isJson) {
+        http_response_code(405);
+        echo json_encode(['success' => false, 'error' => 'Method not allowed']);
+        exit();
+    }
+
+    $email = strtolower(trim((string)($input['email'] ?? '')));
+    $sessUser = $_SESSION['plezzy_verified_user'] ?? null;
+    if ($email === '' || !$sessUser || ($sessUser['email'] ?? '') !== $email || time() - intval($sessUser['at'] ?? 0) > 900) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'error' => 'Please confirm it is you with a new code first.']);
+        exit();
+    }
+
+    try {
+        PlezzyPrivacy::eraseAccount($email);
+    } catch (Throwable $e) {
+        error_log('[Privacy] Account deletion failed: ' . $e->getMessage());
+        http_response_code(503);
+        echo json_encode(['success' => false, 'error' => 'Your account was not fully deleted because of a problem on our side. Please try again, or email support@plezzy.in.']);
+        exit();
+    }
+
+    $_SESSION = [];
+    session_destroy();
+    echo json_encode(['success' => true]);
     exit();
 }
 

@@ -4586,7 +4586,7 @@ function PlezzyFooter({ prods, onSelect, onInfo, onMusic, goToSection, click }) 
         col("Help", [["Contact us", () => onInfo("contact")], ["FAQs and guides", () => onInfo("faq")], ["Discreet shipping", () => onInfo("shipping")], ["Returns and exchanges", () => onInfo("shipping")], ["Track your order", () => onInfo("tracking")]]),
         col("About", [["Our story", to("campaign-statement")], ["The Pleasure Journal", to("community")], ["Love Music", onMusic], ["Body-safe standards", to("campaign-statement")], ["Careers and press", to("campaign-statement")]]),
         col("Follow", [["Instagram", "https://instagram.com"], ["TikTok", "https://tiktok.com"], ["YouTube", "https://youtube.com"]]),
-        col("Legal", [["Privacy policy", () => onInfo("faq")], ["Terms of service", () => onInfo("faq")], ["Shipping and refunds", () => onInfo("shipping")]])),
+        col("Legal", [["Privacy policy", "/privacy"], ["Terms of service", () => onInfo("faq")], ["Shipping and refunds", () => onInfo("shipping")]])),
       pzEl("div", { className: "pz-footer-end" }, pzEl("p", null, "India (INR ₹). All taxes included. 100% discreet packaging guaranteed."), pzEl("p", null, "Plezzy © 2026"))));
 }
 
@@ -6228,6 +6228,71 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
 // PLEZZY ACCOUNT SECTION (Orders, Saved Addresses, Wishlist, Notifications, Profile, Logout)
 // Modeled after leading luxury e-commerce platforms (Flipkart, Myntra, Nykaa)
 // ═══════════════════════════════════════════════════════════════════════════════
+// Delete my account: always confirmed with a fresh code sent to the account's email
+function PlezzyDeleteAccount({ email }) {
+  const [step, setStep] = G.useState(null); // null | "ask" | "code" | "done"
+  const [code, setCode] = G.useState("");
+  const [busy, setBusy] = G.useState(false);
+  const [error, setError] = G.useState("");
+
+  const checked = G.useRef(false);
+
+  const post = async (action, body) => {
+    const res = await fetch("/api/otp.php?action=" + action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, ...body }) });
+    const data = await res.json();
+    if (!res.ok || !data.success) throw new Error(data.error || "");
+  };
+  const attempt = async (work) => {
+    setBusy(true);
+    setError("");
+    try { await work(); }
+    catch (e) { setError((e.name === "Error" && e.message) || "We couldn't reach Plezzy. Please try again, or email support@plezzy.in."); }
+    finally { setBusy(false); }
+  };
+  const sendCode = () => attempt(async () => { await post("send"); checked.current = false; setCode(""); setStep("code"); });
+  const erase = (e) => {
+    e.preventDefault();
+    attempt(async () => {
+      // A code works once, so a retry after a failed deletion must not check it again
+      if (!checked.current) await post("verify", { otp: code });
+      checked.current = true;
+      await post("delete_account");
+      try {
+        Object.keys(localStorage).filter((k) => /^plezzy_(user_|cart$|orders$|delivery_)/.test(k)).forEach((k) => localStorage.removeItem(k));
+      } catch (err) { }
+      setStep("done");
+    });
+  };
+  const close = () => { if (!busy) { setStep(null); setError(""); } };
+  const cancel = pzEl("button", { type: "button", className: "pz-btn pz-btn-line", disabled: busy, onClick: close }, "Keep my account");
+  const problem = error && pzEl("p", { className: "pz-error", role: "alert" }, error);
+
+  return pzEl("section", { className: "pz-erase" },
+    pzEl("h2", null, "Delete your account"),
+    pzEl("p", null, "This removes your sign-in, passkeys and mailing list entry. ", pzEl("a", { href: "/privacy#keep" }, "What we keep")),
+    pzEl("button", { type: "button", className: "pz-btn pz-btn-line", onClick: () => setStep("ask") }, "Delete my account"),
+    step && pzEl("div", { className: "pz-erase-pop", role: "dialog", "aria-modal": "true", "aria-label": "Delete your account", onKeyDown: (e) => { if (e.key === "Escape" && step !== "done") close(); } },
+      step === "done"
+        ? pzEl("div", { key: "done" },
+          pzEl("h3", null, "Your account is deleted"),
+          pzEl("p", null, "Your bag, addresses and wishlist are gone from this device too."),
+          pzEl("a", { className: "pz-btn pz-btn-fill", href: "/", autoFocus: true }, "Back to the shop"))
+        : step === "ask"
+          ? pzEl("div", { key: "ask" },
+            pzEl("h3", null, "Delete your account?"),
+            pzEl("p", null, "This can't be undone. It also clears your bag, addresses, wishlist and past orders from this device. We keep order records the law requires, and orders on their way will still arrive."),
+            pzEl("p", null, "To check it's you, we'll email a code to ", pzEl("b", null, email), "."),
+            problem,
+            pzEl("div", { className: "pz-erase-row" }, pzEl("button", { type: "button", className: "pz-btn pz-btn-fill", disabled: busy, autoFocus: true, onClick: sendCode }, busy ? "Sending" : "Email me a code"), cancel))
+          : pzEl("form", { key: "code", onSubmit: erase },
+            pzEl("h3", null, "Enter your code"),
+            pzEl("p", null, "We sent 6 digits to ", pzEl("b", null, email), ". Your account is deleted as soon as you confirm."),
+            pzEl("input", { type: "text", inputMode: "numeric", autoComplete: "one-time-code", "aria-label": "6-digit code", placeholder: "6-digit code", required: true, pattern: "[0-9]{6}", maxLength: 6, autoFocus: true, value: code, onChange: (e) => setCode(e.target.value.replace(/\D/g, "")) }),
+            problem,
+            pzEl("div", { className: "pz-erase-row" }, pzEl("button", { type: "submit", className: "pz-btn pz-btn-fill", disabled: busy || code.length !== 6 }, busy ? "Deleting" : "Delete my account"), cancel),
+            pzEl("button", { type: "button", className: "pz-link", disabled: busy, onClick: sendCode }, "Send a new code"))));
+}
+
 function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProduct, prods = [], initialTab = "profile" }) {
   const { cart, addToCart, formatPrice, userOrders } = xi();
   const { playClickFeedback: s } = Pn();
@@ -6873,7 +6938,9 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                         ]
                       })
                     ]
-                  })
+                  }),
+
+                  profile.email && pzEl(PlezzyDeleteAccount, { key: "erase", email: String(profile.email).trim().toLowerCase() })
 
                 ]
               }),
@@ -9519,7 +9586,7 @@ function _F() {
                       pzEl("div", null,
                         pzEl("input", { type: "email", required: true, "aria-label": "Email address", autoComplete: "email", disabled: isSubmittingNewsletter, value: newsletterEmail, onChange: (e) => setNewsletterEmail(e.target.value), placeholder: "Email address" }),
                         pzEl("button", { type: "submit", className: "pz-btn pz-btn-paper", disabled: isSubmittingNewsletter }, isSubmittingNewsletter ? "Subscribing" : "Subscribe")),
-                      pzEl("p", { className: "pz-small" }, "Discreet updates only. We send your 10% welcome code straight away. Unsubscribe anytime.")))),
+                      pzEl("p", { className: "pz-small" }, "Discreet updates only. We send your 10% welcome code straight away. Unsubscribe anytime. ", pzEl("a", { href: "/privacy" }, "Privacy policy"))))),
 
               pzEl(PlezzyGuaranteeSection, { key: "promise" }),
 
@@ -10007,7 +10074,8 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
               children: v.jsxs("span", {
                 children: ["Continue to payment, ", r(i)]
               })
-            })
+            }),
+            pzEl("p", { key: "privacy", className: "pz-small" }, "We use these details to deliver your order. ", pzEl("a", { href: "/privacy", target: "_blank", rel: "noopener", style: { textDecoration: "underline" } }, "Privacy policy"))
           ]
         }),
 

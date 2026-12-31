@@ -7,6 +7,10 @@
  */
 
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/privacy_tools.php';
+
+// Shop visits keep old sign-in records cleared
+PlezzyPrivacy::scheduleCleanup();
 
 function normalizeAvailability($status) {
     $s = strtolower(trim((string)$status));

@@ -493,3 +493,19 @@ html body #root#root #newsletter form button { margin: 5px 0; border-radius: var
 .pz-drawer { border-radius: var(--r-l) 0 0 var(--r-l); overflow: hidden; }
 html body #root#root .fixed.inset-0 > .relative { border-radius: var(--r-l) !important; }
 @media (max-width: 480px) { .pz-drawer { border-radius: 0; } }
+#root #newsletter .pz-small a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Delete my account ─────────────────────────────────────── */
+html body #root#root .pz-erase { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--ink); }
+html body #root#root .pz-erase :is(h2, h3) { font: 400 28px/1.15 var(--display) !important; color: var(--ink); }
+html body #root#root .pz-erase p { margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); max-width: 36em; }
+.pz-erase p a { text-decoration: underline; text-underline-offset: 3px; }
+.pz-erase > .pz-btn { margin-top: 18px; }
+.pz-erase-pop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(43, 5, 22, 0.55); overflow-y: auto; }
+.pz-erase-pop > * { width: 100%; max-width: 460px; padding: clamp(22px, 5vw, 32px); background: var(--paper); border-radius: var(--r-l); }
+html body #root#root .pz-erase-pop input { width: 100%; height: 52px; margin-top: 18px; padding: 0 16px; font-size: 18px !important; letter-spacing: 0.08em; }
+html body #root#root .pz-erase-pop .pz-error { color: #a4001f; }
+.pz-erase-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.pz-erase-row .pz-btn { flex: 1 1 170px; }
+.pz-erase-pop > div > a.pz-btn { margin-top: 22px; }
+.pz-erase-pop form > .pz-link { margin-top: 10px; }

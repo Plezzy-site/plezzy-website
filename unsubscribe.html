@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="origin" />
+    <meta name="theme-color" content="#fbf3f7" />
+    <title>Unsubscribe | Plezzy</title>
+    <link rel="icon" type="image/png" href="/assets/plezzy-favicon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { min-height: 100vh; padding: clamp(28px, 9vh, 96px) 20px 48px; font: 400 17px/1.55 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; background: #fbf3f7; color: #2b0516; }
+      main { max-width: 400px; margin: 0 auto; }
+      img { display: block; width: 148px; height: auto; margin-bottom: clamp(36px, 7vh, 64px); }
+      h1 { font: 400 clamp(38px, 9vw, 48px)/1.05 'Gloock', Georgia, serif; letter-spacing: -0.015em; margin-bottom: 12px; }
+      p { color: #5a3a48; }
+      button { width: 100%; min-height: 52px; margin: 26px 0 0; border: 0; border-radius: 14px; background: #ad1457; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+      button:hover:not(:disabled) { background: #8a1046; }
+      button:disabled { opacity: 0.6; cursor: default; }
+      a { color: #2b0516; text-underline-offset: 4px; }
+      .back { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; }
+      :is(button, a):focus-visible { outline: 2px solid #ad1457; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a href="/"><img src="/assets/plezzy-wordmark.svg?v=2" alt="Plezzy" /></a>
+      <div aria-live="polite">
+        <h1 id="title">Stop our emails?</h1>
+        <p id="text">You won&rsquo;t get offers or news from Plezzy. We&rsquo;ll still email sign-in codes when you ask for them.</p>
+      </div>
+      <button type="button" id="go">Unsubscribe</button>
+      <a class="back" href="/">Back to the shop</a>
+    </main>
+    <script>
+      var token = new URLSearchParams(location.search).get("t") || "";
+      var go = document.getElementById("go");
+      function say(title, text, retry) {
+        document.getElementById("title").textContent = title;
+        document.getElementById("text").textContent = text;
+        go.hidden = !retry;
+        go.disabled = false;
+      }
+      var byHand = "Email support@plezzy.in with \u201cUnsubscribe\u201d in the subject and we\u2019ll do it for you.";
+      if (!/^[a-f0-9]{48}$/.test(token)) say("This link isn\u2019t complete", byHand, false);
+      go.addEventListener("click", async function () {
+        go.disabled = true;
+        try {
+          var res = await fetch("/api/newsletter.php?action=unsubscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: token }) });
+          if (res.ok && (await res.json()).success) return say("You\u2019re unsubscribed", "We won\u2019t send you any more offers or news.", false);
+          if (res.status === 404) return say("This link is no longer in use", byHand, false);
+        } catch (e) {}
+        say("That didn\u2019t work", "Please try again in a few minutes. Or: " + byHand, true);
+      });
+    </script>
+  </body>
+</html>

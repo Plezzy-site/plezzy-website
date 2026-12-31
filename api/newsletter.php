@@ -3,6 +3,7 @@
  * PLEZZY Newsletter & VIP Subscription API (Hostinger MySQL & Fallback)
  * Endpoints:
  *   POST /api/newsletter (Subscribe email, store in DB, send VIP welcome email)
+ *   POST /api/newsletter?action=unsubscribe {token} (token comes from the link in the email)
  */
 
 require_once __DIR__ . '/db.php';
@@ -22,15 +23,56 @@ if ($pdo) {
             `discount_code` VARCHAR(64) DEFAULT 'PLEZZY10',
             `ip_address` VARCHAR(64) DEFAULT NULL,
             `user_agent` TEXT DEFAULT NULL,
+            `unsub_token` CHAR(48) DEFAULT NULL,
             `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
             PRIMARY KEY (`id`),
             UNIQUE KEY `idx_subscriber_email` (`email`),
             KEY `idx_subscriber_status` (`status`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;");
+        if (!$pdo->query("SHOW COLUMNS FROM `newsletter_subscribers` LIKE 'unsub_token'")->fetch()) {
+            $pdo->exec("ALTER TABLE `newsletter_subscribers` ADD COLUMN `unsub_token` CHAR(48) DEFAULT NULL");
+        }
     } catch (Exception $e) {
         error_log('[Newsletter] Auto-table error: ' . $e->getMessage());
     }
+}
+
+// ── POST /api/newsletter?action=unsubscribe ───────────────────────────────────
+if ($method === 'POST' && ($_GET['action'] ?? '') === 'unsubscribe') {
+    $token = PlezzyDB::getJsonInput()['token'] ?? '';
+    if (!is_string($token) || !preg_match('/^[a-f0-9]{48}$/', $token)) {
+        PlezzyDB::json(['success' => false, 'error' => 'This link is not complete.'], 404);
+    }
+    if (!$pdo) {
+        PlezzyDB::json(['success' => false, 'error' => 'Something went wrong on our side. Please try again in a few minutes.'], 503);
+    }
+
+    $found = false;
+    try {
+        $stmt = $pdo->prepare("SELECT id FROM newsletter_subscribers WHERE unsub_token = ? LIMIT 1");
+        $stmt->execute([$token]);
+        if ($row = $stmt->fetch()) {
+            $found = true;
+            $pdo->prepare("UPDATE newsletter_subscribers SET status = 'unsubscribed', ip_address = NULL, user_agent = NULL WHERE id = ?")->execute([$row['id']]);
+        }
+    } catch (Exception $e) {
+        error_log('[Newsletter] Unsubscribe error: ' . $e->getMessage());
+        PlezzyDB::json(['success' => false, 'error' => 'Something went wrong on our side. Please try again in a few minutes.'], 503);
+    }
+
+    $subscribers = PlezzyDB::readJson($subscribersFile, []);
+    foreach ($subscribers as $i => $sub) {
+        if (hash_equals((string)($sub['unsubToken'] ?? ''), $token)) {
+            $found = true;
+            $subscribers[$i]['status'] = 'unsubscribed';
+            unset($subscribers[$i]['ip']);
+            PlezzyDB::writeJson($subscribersFile, $subscribers);
+        }
+    }
+
+    if (!$found) PlezzyDB::json(['success' => false, 'error' => 'This link is no longer in use.'], 404);
+    PlezzyDB::json(['success' => true]);
 }
 
 // ── 1. POST /api/newsletter (Subscribe) ───────────────────────────────────────
@@ -46,20 +88,22 @@ if ($method === 'POST') {
     $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
     $discountCode = 'PLEZZY10';
     $isNew = true;
+    $unsubToken = bin2hex(random_bytes(24));
 
     // 1. Insert into MySQL
     if ($pdo) {
         try {
-            $stmt = $pdo->prepare("SELECT id FROM newsletter_subscribers WHERE email = ? LIMIT 1");
+            $stmt = $pdo->prepare("SELECT id, unsub_token FROM newsletter_subscribers WHERE email = ? LIMIT 1");
             $stmt->execute([$email]);
             $exists = $stmt->fetch();
 
             if ($exists) {
                 $isNew = false;
-                $pdo->prepare("UPDATE newsletter_subscribers SET status = 'active', updated_at = NOW() WHERE email = ?")->execute([$email]);
+                $unsubToken = $exists['unsub_token'] ?: $unsubToken; // links in earlier emails keep working
+                $pdo->prepare("UPDATE newsletter_subscribers SET status = 'active', unsub_token = ?, updated_at = NOW() WHERE email = ?")->execute([$unsubToken, $email]);
             } else {
-                $ins = $pdo->prepare("INSERT INTO newsletter_subscribers (email, status, discount_code, ip_address, user_agent) VALUES (?, 'active', ?, ?, ?)");
-                $ins->execute([$email, $discountCode, $ip, $userAgent]);
+                $ins = $pdo->prepare("INSERT INTO newsletter_subscribers (email, status, discount_code, ip_address, user_agent, unsub_token) VALUES (?, 'active', ?, ?, ?, ?)");
+                $ins->execute([$email, $discountCode, $ip, $userAgent, $unsubToken]);
             }
         } catch (Exception $e) {
             error_log('[Newsletter] MySQL error: ' . $e->getMessage());
@@ -72,6 +116,7 @@ if ($method === 'POST') {
     foreach ($subscribers as &$sub) {
         if (($sub['email'] ?? '') === $email) {
             $sub['status'] = 'active';
+            $sub['unsubToken'] = $unsubToken;
             $sub['updatedAt'] = date('c');
             $found = true;
             break;
@@ -83,6 +128,7 @@ if ($method === 'POST') {
             'status' => 'active',
             'discountCode' => $discountCode,
             'ip' => $ip,
+            'unsubToken' => $unsubToken,
             'createdAt' => date('c')
         ];
     }
@@ -90,6 +136,7 @@ if ($method === 'POST') {
 
     // 3. Send Luxury Branded VIP Welcome Email via PlezzyMailer
     $siteUrl = 'https://plezzy.in';
+    $unsubUrl = $siteUrl . '/unsubscribe?t=' . $unsubToken;
     $subject = "Welcome to PLEZZY • Here is your 10% VIP gift";
 
     $htmlBody = '<!DOCTYPE html>
@@ -167,13 +214,21 @@ if ($method === 'POST') {
       <a href="' . $siteUrl . '/collections.html" target="_blank">Collections</a> &bull;
       <a href="' . $siteUrl . '/account.html" target="_blank">Account</a>
     </div>
+    <div class="footer-links">
+      You get this because you signed up at plezzy.in. <a href="' . $unsubUrl . '" target="_blank" style="color:#e6b9cd;text-decoration:underline;margin:0;">Unsubscribe</a>
+    </div>
   </div>
 </div>
 </body>
 </html>';
 
+    $plainBody = "You're on the Plezzy list.\n\n"
+        . "Your code for 10% off: {$discountCode}\n"
+        . "Shop: {$siteUrl}\n\n"
+        . "You get this because you signed up at plezzy.in.\nUnsubscribe: {$unsubUrl}";
+
     // Send VIP Welcome Email
-    $mailResult = PlezzyMailer::send($email, $subject, $htmlBody);
+    $mailResult = PlezzyMailer::send($email, $subject, $htmlBody, $plainBody);
 
     PlezzyDB::json([
         'success' => true,
