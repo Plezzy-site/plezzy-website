@@ -4584,7 +4584,7 @@ function PlezzyFooter({ prods, onSelect, onInfo, onMusic, goToSection, click }) 
       pzEl("div", { className: "pz-footer-nav", id: "footer-nav-grid" },
         col("Shop", [...prods.slice(0, 6).map((p) => [p.name, () => onSelect(p)]), ["All products", "/collections"]]),
         col("Help", [["Contact us", "/terms#contact"], ["FAQs and guides", () => onInfo("faq")], ["Discreet shipping", "/terms#delivery"], ["Returns and exchanges", "/terms#returns"], ["Track your order", () => onInfo("tracking")]]),
-        col("About", [["Our story", to("campaign-statement")], ["The Pleasure Journal", to("community")], ["Love Music", onMusic], ["Body-safe standards", to("campaign-statement")], ["Careers and press", to("campaign-statement")]]),
+        col("About", [["Our story", "/story"], ["The Pleasure Journal", to("community")], ["Love Music", onMusic], ["Body-safe standards", to("campaign-statement")], ["Careers and press", to("campaign-statement")]]),
         col("Follow", [["Instagram", "https://instagram.com"], ["TikTok", "https://tiktok.com"], ["YouTube", "https://youtube.com"]]),
         col("Legal", [["Privacy policy", "/privacy"], ["Terms of use", "/terms"], ["Shipping and refunds", "/terms#delivery"]])),
       pzEl("div", { className: "pz-footer-end" }, pzEl("p", null, "India (INR ₹). All taxes included. 100% discreet packaging guaranteed."), pzEl("p", null, "Plezzy © 2026"))));
@@ -9373,21 +9373,11 @@ function _F() {
                       num: "05",
                       label: "Our Story",
                       tag: "Modern Intimacy",
-                      href: "/#campaign-statement",
+                      href: "/story",
                       action: (e) => {
                         if (e) try { e.preventDefault(); } catch (err) { }
                         try { s(); } catch (err) { }
-                        setIsMobileNavOpen(false);
-                        setIsNavClosing(false);
-                        if (window.location.pathname !== "/" && window.location.pathname !== "/") {
-                          window.location.href = "/#campaign-statement";
-                        } else {
-                          if (isPdp) handleBackToHome();
-                          setTimeout(() => {
-                            const el = document.getElementById("campaign-statement");
-                            if (el) el.scrollIntoView({ behavior: "smooth" });
-                          }, 50);
-                        }
+                        window.location.href = "/story";
                       }
                     },
                     {
