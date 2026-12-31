@@ -39,6 +39,13 @@
     <priority>0.3</priority>
   </url>
 
+  <url>
+    <loc>https://plezzy.in/terms</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
   <!-- Secondary Production Domain (plezzy.tech) -->
   <url>
     <loc>https://plezzy.tech/</loc>

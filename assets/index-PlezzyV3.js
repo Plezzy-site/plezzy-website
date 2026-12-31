@@ -4583,10 +4583,10 @@ function PlezzyFooter({ prods, onSelect, onInfo, onMusic, goToSection, click }) 
       ].map(([t, d]) => pzEl("div", { key: t }, pzEl("dt", null, t), pzEl("dd", null, d)))),
       pzEl("div", { className: "pz-footer-nav", id: "footer-nav-grid" },
         col("Shop", [...prods.slice(0, 6).map((p) => [p.name, () => onSelect(p)]), ["All products", "/collections"]]),
-        col("Help", [["Contact us", () => onInfo("contact")], ["FAQs and guides", () => onInfo("faq")], ["Discreet shipping", () => onInfo("shipping")], ["Returns and exchanges", () => onInfo("shipping")], ["Track your order", () => onInfo("tracking")]]),
+        col("Help", [["Contact us", "/terms#contact"], ["FAQs and guides", () => onInfo("faq")], ["Discreet shipping", "/terms#delivery"], ["Returns and exchanges", "/terms#returns"], ["Track your order", () => onInfo("tracking")]]),
         col("About", [["Our story", to("campaign-statement")], ["The Pleasure Journal", to("community")], ["Love Music", onMusic], ["Body-safe standards", to("campaign-statement")], ["Careers and press", to("campaign-statement")]]),
         col("Follow", [["Instagram", "https://instagram.com"], ["TikTok", "https://tiktok.com"], ["YouTube", "https://youtube.com"]]),
-        col("Legal", [["Privacy policy", "/privacy"], ["Terms of service", () => onInfo("faq")], ["Shipping and refunds", () => onInfo("shipping")]])),
+        col("Legal", [["Privacy policy", "/privacy"], ["Terms of use", "/terms"], ["Shipping and refunds", "/terms#delivery"]])),
       pzEl("div", { className: "pz-footer-end" }, pzEl("p", null, "India (INR ₹). All taxes included. 100% discreet packaging guaranteed."), pzEl("p", null, "Plezzy © 2026"))));
 }
 
@@ -10208,7 +10208,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
 
             // Buttons
             v.jsxs("div", {
-              className: "flex gap-3",
+              className: "pz-pay-row",
               children: [
                 v.jsx("button", {
                   type: "button",
@@ -10226,7 +10226,8 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                   ]
                 })
               ]
-            })
+            }),
+            pzEl("p", { key: "terms", className: "pz-small" }, "By placing this order you agree to our ", pzEl("a", { href: "/terms", target: "_blank", rel: "noopener", style: { textDecoration: "underline" } }, "terms of use"), ".")
           ]
         }),
 

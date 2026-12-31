@@ -509,3 +509,8 @@ html body #root#root .pz-erase-pop .pz-error { color: #a4001f; }
 .pz-erase-row .pz-btn { flex: 1 1 170px; }
 .pz-erase-pop > div > a.pz-btn { margin-top: 22px; }
 .pz-erase-pop form > .pz-link { margin-top: 10px; }
+
+/* ── Checkout: last step buttons ───────────────────────────── */
+.pz-pay-row { display: flex; flex-wrap: wrap; gap: 10px; }
+html body #root#root .pz-pay-row > button { flex: 1 1 auto; min-width: 0; padding-inline: 16px !important; }
+html body #root#root .pz-pay-row > button[type="submit"] { flex: 3 1 190px; }
