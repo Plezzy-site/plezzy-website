@@ -15,15 +15,11 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  background-color: #f3dce6;
-  background-image: linear-gradient(180deg, #d27ea3 0%, #da95b3 18%, #e2adc4 34%, #ebc4d5 50%, #f3dce6 66%, #f7e8ee 82%, #fbf3f7 100%);
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
+  background: #ad1457;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   transform-origin: center center;
 }
 
@@ -32,47 +28,6 @@
   will-change: opacity, transform;
 }
 
-@media (max-aspect-ratio: 1/1), (max-width: 768px) {
-  #plezzy-jelly-landing {
-    background-position: center bottom;
-  }
-}
-
-/* Soft atmospheric floating jelly bokeh accents (very gentle, peripheral only) */
-.jelly-ambient-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-}
-.jelly-bokeh-drop {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 32%, rgba(255, 255, 255, 0.72) 0%, rgba(239, 208, 221, 0.36) 42%, rgba(198, 214, 255, 0.16) 72%, transparent 100%);
-  animation: jellyBokehDrift 14s ease-in-out infinite;
-}
-.jelly-bokeh-1 { width: 96px; height: 96px; left: 6%; top: 14%; animation-duration: 15s; opacity: 0.55; }
-.jelly-bokeh-2 { width: 64px; height: 64px; right: 9%; top: 22%; animation-duration: 18s; animation-delay: -4s; opacity: 0.48; }
-.jelly-bokeh-3 { width: 48px; height: 48px; left: 16%; bottom: 22%; animation-duration: 13s; animation-delay: -7s; opacity: 0.44; }
-.jelly-bokeh-4 { width: 82px; height: 82px; right: 14%; bottom: 18%; animation-duration: 16s; animation-delay: -2s; opacity: 0.5; }
-
-@keyframes jellyBokehDrift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(10px, -18px, 0) scale(1.06); }
-}
-
-/* Subtle Soft Luminous Glow Behind Final Reveal */
-.plezzy-reveal-glow {
-  position: absolute;
-  z-index: 4;
-  width: min(92vw, 720px);
-  height: min(92vw, 720px);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(218, 149, 179, 0.5) 0%, rgba(222, 161, 188, 0.28) 34%, rgba(226, 173, 196, 0.1) 54%, transparent 68%);
-  transform: scale(1.06);
-  pointer-events: none;
-}
 
 /* Brand (Bunny + PLEZZY + COMING SOON) */
 .plezzy-reveal {
@@ -107,76 +62,43 @@
   flex-shrink: 0;
   object-fit: contain;
   margin-top: clamp(10px, 1.8vh, 20px);
-  filter: drop-shadow(0 8px 24px rgba(194, 79, 129, 0.26));
 }
 .plezzy-reveal-soon {
-  margin: clamp(16px, 2.4vh, 26px) 0 0 0;
-  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, sans-serif;
-  font-size: clamp(12px, 1.15vw, 15px);
-  font-weight: 600;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: #b93770;
-  text-indent: 0.34em;
+  margin: clamp(16px, 2.4vh, 26px) 0 0;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.1;
+  color: #fff;
 }
 
-/* ── Frosted Luxury SHOP NOW Pill Button ────────────────────── */
+/* ── Shop now button ────────────────────── */
 .plezzy-shop-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 48px;
-  padding: 13px 32px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(243, 220, 230, 0.28) 55%, rgba(218, 208, 255, 0.26) 100%);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  color: #ffffff;
-  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, sans-serif;
-  font-size: clamp(12px, 1.05vw, 13.5px);
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 12px rgba(164, 19, 83, 0.42);
-  box-shadow:
-    0 12px 32px rgba(181, 44, 104, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78),
-    inset 0 -1px 0 rgba(235, 196, 213, 0.35);
+  min-height: 52px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 0;
+  background: #fbf3f7;
+  color: #2b0516;
+  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, box-shadow 0.28s ease, opacity 0.45s ease;
+  transition: background-color 0.18s, color 0.18s, opacity 0.45s ease;
 }
 .plezzy-shop-btn:hover {
-  transform: translateY(-2px) scale(1.03);
-  background: linear-gradient(135deg, rgba(173, 20, 87, 0.94) 0%, rgba(138, 16, 70, 0.94) 100%);
-  border-color: rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 16px 38px rgba(185, 55, 112, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
-}
-.plezzy-shop-btn:active {
-  transform: translateY(0) scale(0.97);
+  background: #2b0516;
+  color: #fff;
 }
 .plezzy-shop-btn:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 4px;
 }
-.plezzy-shop-arrow {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.plezzy-shop-btn:hover .plezzy-shop-arrow {
-  transform: translateX(3px);
-}
-
-
 .plezzy-reveal-shop-btn {
-  margin-top: clamp(22px, 3.2vh, 34px);
-  background: linear-gradient(135deg, #ad1457 0%, #8a1046 100%);
+  margin-top: clamp(28px, 4vh, 44px);
 }
 
 /* ── 21+ Age Verification Modal & Restricted Exit Screen ────── */
@@ -189,9 +111,7 @@
   align-items: center;
   justify-content: center;
   padding: max(20px, env(safe-area-inset-top, 16px)) max(18px, env(safe-area-inset-right, 16px)) max(20px, env(safe-area-inset-bottom, 16px)) max(18px, env(safe-area-inset-left, 16px));
-  background: rgba(69, 8, 35, 0.44);
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  background: rgba(43, 5, 22, 0.6);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -206,7 +126,7 @@
 }
 .plezzy-age-denied {
   z-index: 1000050;
-  background: rgba(52, 6, 26, 0.72);
+  background: #2b0516;
 }
 
 .plezzy-age-card {
@@ -214,19 +134,15 @@
   max-width: min(92vw, 424px);
   max-height: 92dvh;
   overflow-y: auto;
-  border-radius: 30px;
+  border-radius: 0;
   padding: clamp(26px, 5vw, 38px) clamp(22px, 5vw, 34px);
-  text-align: center;
-  background: linear-gradient(155deg, rgba(255, 250, 253, 0.94) 0%, rgba(251, 243, 247, 0.92) 55%, rgba(242, 236, 255, 0.92) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 28px 68px rgba(78, 9, 39, 0.30),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  transform: translateY(18px) scale(0.95);
+  text-align: left;
+  background: #fbf3f7;
+  transform: translateY(12px);
   transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 0;
 }
 .plezzy-age-modal.is-open .plezzy-age-card,
@@ -234,61 +150,22 @@
   transform: translateY(0) scale(1);
 }
 
-.plezzy-age-logo-badge {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(145deg, #bd4379 0%, #ad1457 60%, #8a1046 100%);
-  box-shadow: 0 10px 26px rgba(189, 67, 121, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.55);
-  margin-bottom: 16px;
-  flex-shrink: 0;
-}
-.plezzy-age-logo-badge img {
-  width: 42px;
-  height: auto;
-  display: block;
-  pointer-events: none;
-}
-
-.plezzy-age-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: rgba(194, 79, 129, 0.10);
-  border: 1px solid rgba(194, 79, 129, 0.22);
-  color: #b1205f;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-.plezzy-age-pill-denied {
-  background: rgba(164, 19, 83, 0.14);
-  border-color: rgba(164, 19, 83, 0.28);
-  color: #8a1046;
-}
-
 .plezzy-age-title {
   margin: 0;
-  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, sans-serif;
-  font-size: clamp(23px, 5.2vw, 28px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  color: #34061a;
+  font-family: 'Gloock', Georgia, serif;
+  font-size: clamp(32px, 7vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: #2b0516;
 }
 
 .plezzy-age-desc {
-  margin: 12px 0 24px 0;
-  font-size: clamp(13.5px, 3.4vw, 15px);
+  margin: 14px 0 26px;
+  font-size: 16px;
   line-height: 1.55;
-  color: #8a1046;
-  max-width: 34ch;
+  color: #5a3a48;
+  max-width: 40ch;
 }
 
 .plezzy-age-actions {
@@ -298,38 +175,32 @@
   gap: 10px;
 }
 .plezzy-age-btn {
-  min-height: 48px;
-  border-radius: 999px;
-  padding: 12px 18px;
-  font-family: 'Plus Jakarta Sans', 'DM Sans', 'Swiss', -apple-system, sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  cursor: pointer !important;
+  min-height: 50px;
+  border-radius: 0;
+  padding: 0 18px;
+  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
   touch-action: manipulation;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
-}
-.plezzy-age-btn:active {
-  transform: scale(0.97);
+  transition: background-color 0.18s, color 0.18s;
 }
 .plezzy-age-btn-confirm {
-  border: none;
-  background: linear-gradient(135deg, #ad1457 0%, #8a1046 100%);
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(189, 67, 121, 0.32);
+  border: 1px solid #ad1457;
+  background: #ad1457;
+  color: #fff;
 }
 .plezzy-age-btn-confirm:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(189, 67, 121, 0.42);
+  background: #8a1046;
 }
 .plezzy-age-btn-cancel {
-  border: 1.5px solid rgba(138, 16, 70, 0.22);
-  background: rgba(255, 255, 255, 0.72);
-  color: #680c34;
+  border: 1px solid #2b0516;
+  background: none;
+  color: #2b0516;
 }
 .plezzy-age-btn-cancel:hover {
-  background: rgba(255, 255, 255, 0.96);
-  border-color: rgba(138, 16, 70, 0.4);
+  background: #2b0516;
+  color: #fff;
 }
 
 /* ── Multi-Device Responsive Tuning for Landing Page ────────── */
@@ -367,7 +238,7 @@
   }
   .plezzy-reveal-soon {
     margin-top: 10px;
-    font-size: 11px;
+    font-size: 20px;
   }
   .plezzy-reveal-shop-btn {
     margin-top: 14px;
@@ -377,22 +248,8 @@
   .plezzy-age-card {
     padding: 20px 24px;
   }
-  .plezzy-age-logo-badge {
-    width: 52px;
-    height: 52px;
-    margin-bottom: 10px;
-  }
-  .plezzy-age-logo-badge img {
-    width: 32px;
-  }
   .plezzy-age-desc {
     margin: 8px 0 16px 0;
-    font-size: 13px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .jelly-bokeh-drop {
-    animation: none !important;
-  }
-}

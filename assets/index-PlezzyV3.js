@@ -4344,179 +4344,252 @@ function getProductStatusMeta(prodOrStatus) {
   return PLEZZY_AVAILABILITY_OPTIONS.find(o => o.value === key) || PLEZZY_AVAILABILITY_OPTIONS[0];
 }
 
-function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
-  const [isPaused, setIsPaused] = G.useState(false);
-  const [isReversed, setIsReversed] = G.useState(false);
+/* ══ Shared pieces of the shop ═════════════════════════════════ */
+const pzEl = (tag, props, ...kids) => G.createElement(tag, props, ...kids);
+const pzRupee = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+const pzSentence = (t) => { const x = String(t || ""); return x === x.toUpperCase() && !/%/.test(x) ? x.charAt(0) + x.slice(1).toLowerCase() : x.replace(/\bOFF\b/, "off"); };
+const pzStatusWord = { out_of_stock: "Out of stock", coming_soon: "Coming soon", unavailable: "Unavailable" };
 
-  // High-resolution product editorial showcase (every frame links directly to its product PDP)
-  const slides = [
-    {
-      productId: "plz-cloud-nine",
-      src: "/assets/products/cloud-nine-main.jpg?v=20261226_cloud_nine_v119",
-      alt: "Cloud Nine sculpted pearl-white curved wand",
-      tag: "Shop Cloud Nine →",
-      cardClass: "community-card-tall"
-    },
-    {
-      productId: "plz-dual-wand",
-      src: "/assets/products/daydream-main.jpg?v=20261226_daydream_v118",
-      alt: "Daydream heart-infused dual wand",
-      tag: "Shop Daydream →",
-      cardClass: "community-card-tall"
-    },
-    {
-      productId: "plz-elixir",
-      src: "/assets/products/bellarina-water.jpg",
-      alt: "Bellarina waterproof sculpted tulip stimulator",
-      tag: "Shop Bellarina →",
-      cardClass: "community-card-square"
-    },
-    {
-      productId: "plz-pompom",
-      src: "/assets/products/pompom-main.jpg?v=20261226_pompom_v120",
-      alt: "PomPom plush bunny tail vibrating plug",
-      tag: "Shop PomPom →",
-      cardClass: "community-card-medium"
-    },
-    {
-      productId: "plz-pebble",
-      src: "/assets/products/panty-vibrator-wearable.jpg?v=20261221_panty_vibrator_v115",
-      alt: "Panty Vibrator wearable remote stimulator",
-      tag: "Shop Panty Vibrator →",
-      cardClass: "community-card-tall"
-    },
-    {
-      productId: "plz-ritual-set",
-      src: "/assets/products/booty-call-main.jpg",
-      alt: "Booty Call sculpted matte crimson trio",
-      tag: "Shop Booty Call →",
-      cardClass: "community-card-medium"
-    }
-  ];
-
-  // Filter out products marked Unavailable in Admin
-  const visibleSlides = slides.filter(item => {
-    const match = (products || []).find(p => p.id === item.productId);
-    if (!match) return true;
-    return getProductStatus(match) !== "unavailable";
-  });
-  const effectiveSlides = visibleSlides.length > 0 ? visibleSlides : slides;
-  // Infinite duplicate set for seamless 100% loop
-  const marqueeSlides = [...effectiveSlides, ...effectiveSlides];
-
-  const handleSlideClick = (item) => {
-    try {
-      if (typeof onSelectProduct === "function") {
-        const match = (products || []).find(p => p.id === item.productId);
-        onSelectProduct(match || item.productId);
-        return;
-      }
-      window.location.href = `/collections?product=${encodeURIComponent(item.productId)}`;
-    } catch (e) { }
-  };
-
-  return v.jsxs("div", {
-    className: "w-full space-y-6 sm:space-y-8 select-none",
-    children: [
-      // Section Header: Title & Subtitle on left, Live Animated Controls on right
-      v.jsxs("div", {
-        className: "max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-left",
-        children: [
-          v.jsxs("div", {
-            className: "space-y-2",
-            children: [
-              v.jsx("h2", {
-                className: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#2b0516] leading-tight",
-                style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif", letterSpacing: "-0.03em" },
-                children: "Shot on set"
-              }),
-              v.jsx("p", {
-                className: "text-xs sm:text-sm text-[#65545f] font-medium tracking-wide",
-                children: "Explore every edition up close. Tap any frame to shop."
-              })
-            ]
-          }),
-
-          // Interactive Marquee Controls: Play/Pause + Direction Buttons
-          v.jsxs("div", {
-            className: "flex items-center gap-2.5 shrink-0 self-start sm:self-end pb-1",
-            children: [
-              // Play/Pause pill
-              v.jsxs("button", {
-                type: "button",
-                onClick: () => setIsPaused(p => !p),
-                className: "plezzy-marquee-ctrl-pill px-4 py-2 rounded-full bg-white/90 hover:bg-[#fbf3f7] text-[#2b0516] border border-[#2b0516]/12 backdrop-blur-md shadow-xs flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-95",
-                "aria-label": isPaused ? "Resume animation" : "Pause animation",
-                children: [
-                  v.jsx("span", {
-                    className: `size-2 rounded-full ${isPaused ? "bg-amber-400" : "bg-[#ad1457] animate-pulse"}`
-                  }),
-                  isPaused ? "RESUME" : "PAUSE"
-                ]
-              }),
-              // Reverse / Forward direction buttons
-              v.jsx("button", {
-                type: "button",
-                onClick: () => { setIsReversed(true); setIsPaused(false); },
-                "aria-label": "Scroll backwards",
-                title: "Scroll backwards",
-                className: `w-9 h-9 rounded-full ${isReversed ? "bg-[#ad1457] text-white border-[#ad1457]" : "bg-white/90 text-[#2b0516] border-[#2b0516]/12 hover:bg-[#ad1457] hover:text-white hover:border-[#ad1457]"} border shadow-xs flex items-center justify-center transition-all cursor-pointer active:scale-90`,
-                children: v.jsx("svg", {
-                  width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round",
-                  children: v.jsx("polyline", { points: "15 18 9 12 15 6" })
-                })
-              }),
-              v.jsx("button", {
-                type: "button",
-                onClick: () => { setIsReversed(false); setIsPaused(false); },
-                "aria-label": "Scroll forward",
-                title: "Scroll forward",
-                className: `w-9 h-9 rounded-full ${!isReversed ? "bg-[#ad1457] text-white border-[#ad1457]" : "bg-white/90 text-[#2b0516] border-[#2b0516]/12 hover:bg-[#ad1457] hover:text-white hover:border-[#ad1457]"} border shadow-xs flex items-center justify-center transition-all cursor-pointer active:scale-90`,
-                children: v.jsx("svg", {
-                  width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2.5", strokeLinecap: "round", strokeLinejoin: "round",
-                  children: v.jsx("polyline", { points: "9 18 15 12 9 6" })
-                })
-              })
-            ]
-          })
-        ]
-      }),
-
-      // Continuous Animated Marquee Track with Masked Gradient Edges
-      v.jsx("div", {
-        className: "plezzy-marquee-wrapper w-full",
-        children: v.jsx("div", {
-          className: `plezzy-marquee-track ${isPaused ? "is-paused" : ""} ${isReversed ? "is-reversed" : ""}`,
-          children: marqueeSlides.map((item, idx) => v.jsxs("div", {
-            key: idx,
-            role: "button",
-            tabIndex: 0,
-            "aria-label": item.tag,
-            onClick: () => handleSlideClick(item),
-            onKeyDown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleSlideClick(item); } },
-            className: `community-slide-card shrink-0 ${item.cardClass} rounded-2xl sm:rounded-3xl overflow-hidden border border-[#2b0516]/10 relative group bg-[#f7e8ee] transition-transform duration-300 hover:scale-[1.025] cursor-pointer`,
-            children: [
-              v.jsx("img", {
-                src: item.src,
-                alt: item.alt,
-                draggable: false,
-                className: "w-full h-full object-cover group-hover:scale-105 transition-all duration-700 ease-out select-none pointer-events-none",
-                loading: "lazy"
-              }),
-              v.jsx("div", {
-                className: "community-slide-caption absolute inset-0 bg-gradient-to-t from-[#2b0516]/65 via-transparent to-transparent flex items-end p-4 sm:p-5 pointer-events-none",
-                children: v.jsx("span", {
-                  className: "text-xs font-bold text-[#2b0516] tracking-wide bg-[#fffafc]/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#2b0516]/10 shadow-sm",
-                  children: item.tag
-                })
-              })
-            ]
-          }))
-        })
-      })
-    ]
-  });
+/* One product card, used on Home and in the Collection */
+function PlezzyProductCard({ p, cartItem, eager, onOpen, onAdd, onSetQty }) {
+  const status = getProductStatus(p);
+  const closed = pzStatusWord[status];
+  const qty = cartItem ? (cartItem.quantity || 1) : 0;
+  const pct = plzPct(p);
+  const tag = closed || (pct >= 5 ? `${pct}% off` : pzSentence(plzBadge(p)));
+  const open = (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); onOpen(p); };
+  return pzEl("article", { className: "pz-card" },
+    pzEl("a", { className: "pz-card-link", href: `/collections?product=${p.slug || p.id}`, onClick: open },
+      pzEl("span", { className: "pz-arch" },
+        pzEl("img", { src: (p.images && p.images[0]?.src) || p.image, alt: "", loading: eager ? "eager" : "lazy", "data-product": p.id })),
+      tag && pzEl("span", { className: "pz-tag" + (pct >= 5 && !closed ? " pz-tag-sale" : "") }, tag),
+      pzEl("h3", { className: "pz-card-name" }, p.name),
+      pzEl("span", { className: "pz-card-price" }, pzRupee(p.priceINR || p.price))),
+    closed
+      ? pzEl("button", { type: "button", className: "pz-btn pz-btn-line pz-card-add", disabled: true }, closed)
+      : qty > 0
+        ? pzEl("div", { className: "pz-step pz-card-add" },
+          pzEl("button", { type: "button", "aria-label": `One fewer ${p.name}`, onClick: () => onSetQty(cartItem, qty - 1) }, "−"),
+          pzEl("span", { "aria-live": "polite" }, qty, pzEl("small", null, " in bag")),
+          pzEl("button", { type: "button", "aria-label": `One more ${p.name}`, onClick: () => onSetQty(cartItem, qty + 1) }, "+"))
+        : pzEl("button", { type: "button", className: "pz-btn pz-btn-line pz-card-add", "aria-label": `Add ${p.name} to bag`, onClick: () => onAdd(p) }, "Add to bag"));
 }
+
+/* A strip of whole photos that the visitor moves; it never moves by itself */
+function pzStep(ref, dir) {
+  const el = ref.current;
+  if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: "smooth" });
+}
+
+function PlezzyCommunitySlideshow({ products = [], onSelectProduct = null }) {
+  const strip = G.useRef(null);
+  const frames = [
+    ["plz-cloud-nine", "/assets/products/cloud-nine-main.jpg?v=20261226_cloud_nine_v119", "Cloud Nine", 1200, 1800],
+    ["plz-elixir", "/assets/products/bellarina-water.jpg", "Bellarina", 1556, 1600],
+    ["plz-dual-wand", "/assets/products/daydream-main.jpg?v=20261226_daydream_v118", "Daydream", 1200, 1800],
+    ["plz-ritual-set", "/assets/products/booty-call-main.jpg", "Booty Call", 1280, 1600],
+    ["plz-pompom", "/assets/products/pompom-main.jpg?v=20261226_pompom_v120", "PomPom", 1200, 1800],
+    ["plz-pebble", "/assets/products/panty-vibrator-buckle.jpg?v=20261221_panty_vibrator_v115", "Panty Vibrator", 1280, 1600]
+  ].filter(([id]) => { const m = products.find((p) => p.id === id); return !m || getProductStatus(m) !== "unavailable"; });
+  const open = (e, id) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !onSelectProduct) return;
+    e.preventDefault();
+    onSelectProduct(products.find((p) => p.id === id) || id);
+  };
+  return pzEl(G.Fragment, null,
+    pzEl("div", { className: "pz-head" },
+      pzEl("div", null, pzEl("h2", null, "Shot on set"), pzEl("p", null, "Explore every edition up close. Tap any frame to shop.")),
+      pzEl("div", { className: "pz-arrows" },
+        pzEl("button", { type: "button", "aria-label": "Earlier photos", onClick: () => pzStep(strip, -1) }, "←"),
+        pzEl("button", { type: "button", "aria-label": "More photos", onClick: () => pzStep(strip, 1) }, "→"))),
+    pzEl("div", { className: "pz-strip", ref: strip },
+      frames.map(([id, src, name, w, h]) => pzEl("a", { key: id, href: `/collections?product=${id}`, onClick: (e) => open(e, id) },
+        pzEl("img", { src, alt: name, width: w, height: h, loading: "lazy", draggable: false }),
+        pzEl("span", null, name)))));
+}
+
+function PlezzyGuaranteeSection() {
+  const rows = [
+    ["European standard quality", "CE and RoHS certified"],
+    ["India’s softest silicone", "Velvet-touch liquid silicone"],
+    ["Discreet delivery and packaging", "100% plain, unbranded box"],
+    ["30-day warranty", "Zero-hassle replacement"]
+  ];
+  return pzEl("section", { className: "pz-wrap pz-promise" },
+    pzEl("h2", null, "Plezzy’s guarantee"),
+    pzEl("dl", null, rows.map(([t, d]) => pzEl("div", { key: t }, pzEl("dt", null, t), pzEl("dd", null, d)))));
+}
+
+/* Home: four tracks as a listing, not cards */
+function PlezzyMusicTeaser({ onOpen }) {
+  return pzEl("section", { id: "love-music-home", className: "pz-music" },
+    pzEl("div", { className: "pz-wrap pz-split" },
+      pzEl("div", { className: "pz-intro" },
+        pzEl("h2", null, "Love Music"),
+        pzEl("p", null, `${PLEZZY_INTIMATE_TRACKS.length} tracks of slow R&B, candlelight ambience and late-night mixes.`),
+        pzEl("a", { className: "pz-btn pz-btn-paper", href: "/music", onClick: (e) => onOpen(e) }, "Open Love Music")),
+      pzEl("ol", { className: "pz-tracks" }, PLEZZY_INTIMATE_TRACKS.slice(0, 4).map((t) => pzEl("li", { key: t.id },
+        pzEl("a", { href: `/music?track=${t.id}`, onClick: (e) => onOpen(e, t.id) }, pzTrackFace(t)))))));
+}
+const pzTrackFace = (t) => [
+  pzEl("img", { key: "i", src: `https://img.youtube.com/vi/${t.youtubeId}/mqdefault.jpg`, alt: "", width: 320, height: 180, loading: "lazy" }),
+  pzEl("span", { key: "n", className: "pz-track-name" }, pzEl("b", null, t.title), pzEl("span", null, t.artist)),
+  pzEl("span", { key: "m", className: "pz-track-mood" }, t.categoryLabel),
+  pzEl("span", { key: "d", className: "pz-track-time" }, t.duration)
+];
+
+/* Every photo at one height and in its own shape: nothing cropped, nothing boxed in */
+function PlezzyGallery({ product, active, setActive }) {
+  const strip = G.useRef(null);
+  const heading = G.useRef(null); // the photo a button asked for, until the visitor scrolls by hand
+  const shots = (product.images && product.images.length) ? product.images : [{ src: product.image, label: product.name }];
+  const isVideo = (m) => m.type === "video" || /\.(mp4|mov|webm)(\?|$)/i.test(m.src || "");
+  const goTo = (i) => {
+    const el = strip.current, to = Math.max(0, Math.min(shots.length - 1, i));
+    setActive(to);
+    heading.current = to;
+    if (el && el.children[to]) el.scrollTo({ left: el.children[to].offsetLeft, behavior: "smooth" });
+  };
+  G.useEffect(() => { if (strip.current) strip.current.scrollTo({ left: 0, behavior: "instant" }); }, [product.id]);
+  G.useEffect(() => {
+    const el = strip.current;
+    if (!el) return;
+    let t = 0;
+    const settle = () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        if (heading.current !== null) return;
+        const kids = [...el.children], end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+        let best = 0;
+        kids.forEach((k, i) => { if (Math.abs(k.offsetLeft - el.scrollLeft) < Math.abs(kids[best].offsetLeft - el.scrollLeft)) best = i; });
+        setActive((was) => end && was > best ? was : best);
+      }, 90);
+    };
+    const byHand = () => { heading.current = null; };
+    el.addEventListener("scroll", settle, { passive: true });
+    for (const k of ["wheel", "touchstart", "pointerdown"]) el.addEventListener(k, byHand, { passive: true });
+    return () => {
+      clearTimeout(t);
+      el.removeEventListener("scroll", settle);
+      for (const k of ["wheel", "touchstart", "pointerdown"]) el.removeEventListener(k, byHand);
+    };
+  }, [product.id]);
+  const now = shots[active] || shots[0];
+  return pzEl("div", { className: "pz-gallery" },
+    pzEl("div", { className: "pz-gallery-strip", ref: strip }, shots.map((m, i) => pzEl("figure", { key: m.src },
+      isVideo(m)
+        ? pzEl("video", { src: m.src, poster: m.poster || undefined, controls: true, muted: true, loop: true, playsInline: true, preload: "none" })
+        : pzEl("img", { src: m.src, alt: m.label || product.name, loading: i < 2 ? "eager" : "lazy", draggable: false })))),
+    pzEl("div", { className: "pz-gallery-bar" },
+      pzEl("p", null, pzEl("b", null, `${active + 1}/${shots.length}`), " ", now.label || product.name),
+      pzEl("a", { href: now.src, target: "_blank", rel: "noopener", className: "pz-link" }, "Full size"),
+      shots.length > 1 && pzEl("div", { className: "pz-arrows" },
+        pzEl("button", { type: "button", "aria-label": "Previous photo", disabled: active === 0, onClick: () => goTo(active - 1) }, "←"),
+        pzEl("button", { type: "button", "aria-label": "Next photo", disabled: active === shots.length - 1, onClick: () => goTo(active + 1) }, "→"))),
+    shots.length > 1 && pzEl("div", { className: "pz-thumbs" }, shots.map((m, i) => pzEl("button", { key: m.src, type: "button", "aria-label": m.label || `Photo ${i + 1}`, "aria-current": i === active ? "true" : undefined, onClick: () => goTo(i) },
+      pzEl("img", { src: isVideo(m) ? (m.poster || product.image) : m.src, alt: "", loading: "lazy" })))));
+}
+
+const PZ_FEATURES = {
+  worn: [
+    ["Heart-buckle harness", "Breathable elastic waist and bikini straps adjust to hold the silicone pad in place."],
+    ["Wireless pebble remote", "Cycle modes with one hand, or pass control to a partner across the room."],
+    ["Frosted liquid silicone", "Dual-contour, body-safe silicone over a pink core that stays gentle against skin."],
+    ["Magnetic USB charging", "A snap-on 2-pin charger and one recessed power button. Simple, and easy to travel with."]
+  ],
+  held: [
+    ["Under 28 dB", "A whisper-quiet motor, built for personal discretion."],
+    ["IPX7 waterproof", "Fully sealed and submersible to 1 metre, for the bath and for rinsing clean."],
+    ["Medical-grade silicone", "Non-porous, hypoallergenic liquid silicone with a matte finish that warms quickly to skin."],
+    ["Magnetic USB charging", "A sealed 2-pin dock gives 90+ minutes of run time per full charge."]
+  ]
+};
+const PZ_ACCORDIONS = [
+  { title: "Vibration modes", content: "Whisper-quiet resonance (<28dB) across 10 rhythmic speeds." },
+  { title: "Medical liquid silicone", content: "100% hypoallergenic, phthalate-free, medical-grade liquid silicone that quickly warms to body temperature." },
+  { title: "Charging and battery life", content: "A sealed, gold-plated magnetic dock gives 90+ minutes of use on a 60-minute charge. Works with any USB port." },
+  { title: "Discreet delivery and 30-day guarantee", content: "Shipped in plain, unbranded cardboard with no product keywords on the label. Covered by Plezzy's 30-day warranty." }
+];
+
+function PlezzyProductPage({ cur, prods, reviews, shade, setShade, shadeObj, qty, setQty, added, active, setActive, wished, onWish, openAcc, setOpenAcc, onAdd, onBuyNow, onSelect, onBack, bar, barImg, click }) {
+  const status = getProductStatus(cur);
+  const closed = pzStatusWord[status];
+  const price = Number(cur.priceINR || cur.price || 2499);
+  const was = plzWas(cur);
+  const features = PZ_FEATURES[cur.id === "plz-pebble" ? "worn" : "held"];
+  const accordions = cur.accordions || PZ_ACCORDIONS;
+  return pzEl("main", { className: "pz-product" },
+    pzEl("nav", { className: "pz-wrap pz-product-nav", "aria-label": "Products" },
+      pzEl("button", { type: "button", className: "pz-link", onClick: onBack }, "← All products"),
+      pzEl("div", { className: "pz-product-switch" }, prods.map((p) => pzEl("button", { key: p.id, type: "button", "aria-current": p.id === cur.id ? "page" : undefined, onClick: () => onSelect(p) }, p.name)))),
+    pzEl("section", { className: "pz-wrap pz-buy" },
+      pzEl(PlezzyGallery, { product: cur, active, setActive }),
+      pzEl("div", { className: "pz-buy-info" },
+        pzEl("h1", null, cur.name),
+        pzEl("p", { className: "pz-lede" }, cur.subtitle),
+        pzEl("p", { className: "pz-rating" }, pzEl("span", { "aria-hidden": true }, "★"), ` ${Number(cur.rating || 4.9).toFixed(1)}`, cur.reviewsCount ? ` from ${cur.reviewsCount} reviews` : ""),
+        pzEl("div", { className: "pz-price" },
+          pzEl("strong", null, pzRupee(price)),
+          was > 0 && pzEl("s", null, pzRupee(was)),
+          was > 0 && pzEl("span", { className: "pz-tag pz-tag-sale" }, `${plzPct(cur)}% off`)),
+        pzEl("p", { className: "pz-small" }, price >= 2500 ? "Taxes included. Free discreet delivery." : "Taxes included. Free discreet delivery over ₹2,500."),
+        cur.shades && cur.shades.length > 0 && pzEl("fieldset", { className: "pz-shades" },
+          pzEl("legend", null, "Shade ", pzEl("b", null, shadeObj.name), shadeObj.desc ? `, ${shadeObj.desc}` : ""),
+          cur.shades.map((sh) => pzEl("button", { key: sh.name, type: "button", title: `${sh.name}, ${sh.desc}`, "aria-label": sh.name, "aria-pressed": shadeObj.name === sh.name, style: { "--shade": sh.color }, onClick: () => { click(); setShade(sh.name); } }))),
+        pzEl("div", { className: "pz-buy-row" },
+          pzEl("div", { className: "pz-step pz-step-line" },
+            pzEl("button", { type: "button", "aria-label": "Decrease quantity", disabled: qty <= 1, onClick: () => { click(); setQty(Math.max(1, qty - 1)); } }, "−"),
+            pzEl("span", { "aria-live": "polite" }, qty),
+            pzEl("button", { type: "button", "aria-label": "Increase quantity", onClick: () => { click(); setQty(qty + 1); } }, "+")),
+          pzEl("button", { type: "button", className: "pz-btn pz-btn-fill", disabled: !!closed, onClick: () => onAdd(qty) }, closed || (added ? "Added to bag" : `Add to bag, ${pzRupee(price * qty)}`))),
+        !closed && pzEl("button", { type: "button", className: "pz-btn pz-btn-line", onClick: onBuyNow }, "Buy now"),
+        pzEl("button", { type: "button", className: "pz-link pz-wish", "aria-pressed": wished, onClick: onWish }, wished ? "♥ Saved to wishlist" : "♡ Save to wishlist"),
+        pzEl("div", { className: "pz-copy" }, pzEl("p", null, cur.desc1), cur.desc2 && pzEl("p", null, cur.desc2)),
+        pzEl("div", { className: "pz-accordions" }, accordions.map((acc, i) => pzEl("div", { key: acc.title },
+          pzEl("button", { type: "button", "aria-expanded": openAcc === i, onClick: () => setOpenAcc(openAcc === i ? null : i) }, pzEl("span", null, acc.title), pzEl("span", { "aria-hidden": true }, openAcc === i ? "−" : "+")),
+          openAcc === i && pzEl("p", null, acc.content)))),
+        pzEl("p", { className: "pz-small" }, "Plain unbranded box with nothing on the outside. 30-day guarantee, free replacement."))),
+    cur.bannerImage && pzEl("img", { className: "pz-banner", src: cur.bannerImage, alt: "", loading: "lazy" }),
+    pzEl("section", { className: "pz-design" },
+      pzEl("div", { className: "pz-wrap" },
+        pzEl("h2", null, "Thoughtful by design"),
+        pzEl("dl", null, features.map(([t, d]) => pzEl("div", { key: t }, pzEl("dt", null, t), pzEl("dd", null, d)))))),
+    pzEl("section", { className: "pz-wrap pz-reviews" },
+      pzEl("h2", null, "What buyers say"),
+      pzEl("div", null, reviews.map((r) => pzEl("figure", { key: r.id },
+        pzEl("blockquote", null, r.title.replace(/\.$/, "")),
+        pzEl("p", null, r.text),
+        pzEl("figcaption", null, `${r.author}, verified buyer. ${r.date}`))))),
+    pzEl(PlezzyGuaranteeSection),
+    bar && pzEl("div", { className: "sticky-atb-bar pz-buybar" },
+      pzEl("img", { src: barImg, alt: "" }),
+      pzEl("p", null, pzEl("b", null, cur.name), pzRupee(price)),
+      pzEl("button", { type: "button", className: "pz-btn pz-btn-fill", disabled: !!closed, onClick: () => onAdd(1) }, closed || (added ? "Added" : "Add to bag"))));
+}
+
+function PlezzyFooter({ prods, onSelect, onInfo, onMusic, goToSection, click }) {
+  const col = (title, items) => pzEl("div", { key: title }, pzEl("h3", null, title), pzEl("ul", null, items.map(([label, act]) => pzEl("li", { key: label },
+    typeof act === "string"
+      ? pzEl("a", act.startsWith("http") ? { href: act, target: "_blank", rel: "noopener noreferrer" } : { href: act }, label)
+      : pzEl("button", { type: "button", onClick: act }, label)))));
+  const to = (id) => () => { click(); goToSection(id); };
+  return pzEl("footer", { className: "pz-footer" },
+    pzEl("div", { className: "pz-wrap" },
+      pzEl("dl", { className: "pz-discreet" }, [
+        ["Plain packaging", "Unmarked carton with zero brand or product labels."],
+        ["Discreet billing", "Neutral billing descriptor on your payment statement."],
+        ["Express dispatch", "Priority 2–3 day shipping across India."],
+        ["Factory sealed", "100% body-safe medical silicone and 1-\u2060year guarantee."]
+      ].map(([t, d]) => pzEl("div", { key: t }, pzEl("dt", null, t), pzEl("dd", null, d)))),
+      pzEl("div", { className: "pz-footer-nav", id: "footer-nav-grid" },
+        col("Shop", [...prods.slice(0, 6).map((p) => [p.name, () => onSelect(p)]), ["All products", "/collections"]]),
+        col("Help", [["Contact us", () => onInfo("contact")], ["FAQs and guides", () => onInfo("faq")], ["Discreet shipping", () => onInfo("shipping")], ["Returns and exchanges", () => onInfo("shipping")], ["Track your order", () => onInfo("tracking")]]),
+        col("About", [["Our story", to("campaign-statement")], ["The Pleasure Journal", to("community")], ["Love Music", onMusic], ["Body-safe standards", to("campaign-statement")], ["Careers and press", to("campaign-statement")]]),
+        col("Follow", [["Instagram", "https://instagram.com"], ["TikTok", "https://tiktok.com"], ["YouTube", "https://youtube.com"]]),
+        col("Legal", [["Privacy policy", () => onInfo("faq")], ["Terms of service", () => onInfo("faq")], ["Shipping and refunds", () => onInfo("shipping")]])),
+      pzEl("div", { className: "pz-footer-end" }, pzEl("p", null, "India (INR ₹). All taxes included. 100% discreet packaging guaranteed."), pzEl("p", null, "Plezzy © 2026"))));
+}
+
 
 
 // One source for "was" prices and discounts: the catalogue. No made-up numbers when a product has none.
@@ -5065,316 +5138,6 @@ const allCatalogProducts = [
 // ═══════════════════════════════════════════════════════════════════════
 // PLEZZY'S GUARANTEE SECTION (DARK OBSIDIAN LUXURY WEBSITE THEME)
 // ═══════════════════════════════════════════════════════════════════════
-function PlezzyGuaranteeSection({ className = "" }) {
-  const items = [
-    {
-      id: "quality",
-      title: "European standard quality",
-      desc: "CE & RoHS certified",
-      icon: v.jsxs("svg", {
-        width: "64",
-        height: "64",
-        viewBox: "0 0 80 80",
-        fill: "none",
-        className: "w-13 h-13 sm:w-16 sm:h-16 select-none",
-        children: [
-          v.jsx("path", {
-            d: "M40 10L62 18V38C62 52 52 64 40 70C28 64 18 52 18 38V18L40 10Z",
-            fill: "#E2ADC4",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.4",
-            strokeLinejoin: "round"
-          }),
-          v.jsx("path", {
-            d: "M32 38L38 44L50 30",
-            stroke: "#1a030d",
-            strokeWidth: "3.2",
-            strokeLinecap: "round",
-            strokeLinejoin: "round"
-          }),
-          v.jsx("path", {
-            d: "M65 16L66.5 12L68 16L72 17.5L68 19L66.5 23L65 19L61 17.5L65 16Z",
-            fill: "#ad1457"
-          }),
-          v.jsx("path", {
-            d: "M14 26L15.5 23L17 26L20 27.5L17 29L15.5 32L14 29L11 27.5L14 26Z",
-            fill: "#E2ADC4"
-          }),
-          v.jsx("circle", { cx: "40", cy: "22", r: "2", fill: "#1a030d" }),
-          v.jsx("circle", { cx: "28", cy: "28", r: "2", fill: "#1a030d" }),
-          v.jsx("circle", { cx: "52", cy: "28", r: "2", fill: "#1a030d" }),
-          v.jsx("circle", { cx: "28", cy: "48", r: "2", fill: "#1a030d" }),
-          v.jsx("circle", { cx: "52", cy: "48", r: "2", fill: "#1a030d" }),
-          v.jsx("circle", { cx: "40", cy: "56", r: "2", fill: "#1a030d" })
-        ]
-      })
-    },
-    {
-      id: "silicon",
-      title: "India’s Softest Silicone",
-      desc: "Velvet-touch liquid silicone",
-      icon: v.jsxs("svg", {
-        width: "64",
-        height: "64",
-        viewBox: "0 0 80 80",
-        fill: "none",
-        className: "w-13 h-13 sm:w-16 sm:h-16 select-none",
-        children: [
-          v.jsx("path", {
-            d: "M40 12C40 12 24 32 24 46C24 55 31 62 40 62C49 62 56 55 56 46C56 32 40 12 40 12Z",
-            fill: "#E2ADC4",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.4",
-            strokeLinejoin: "round"
-          }),
-          v.jsx("path", {
-            d: "M32 42C32 36 36 28 40 22",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.5",
-            strokeLinecap: "round"
-          }),
-          v.jsx("path", {
-            d: "M16 56C22 52 28 50 36 50C44 50 50 54 58 52C62 50 66 46 68 44",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.4",
-            strokeLinecap: "round"
-          }),
-          v.jsx("path", {
-            d: "M26 68C32 71 38 72 42 72C48 72 54 70 58 67",
-            stroke: "#FFFFFF",
-            strokeOpacity: "0.6",
-            strokeWidth: "2",
-            strokeLinecap: "round",
-            strokeDasharray: "2 3"
-          }),
-          v.jsx("path", {
-            d: "M64 20L65.5 16L67 20L71 21.5L67 23L65.5 27L64 23L60 21.5L64 20Z",
-            fill: "#ad1457"
-          }),
-          v.jsx("path", {
-            d: "M16 38L17.5 35L19 38L22 39.5L19 41L17.5 44L16 41L13 39.5L16 38Z",
-            fill: "#E2ADC4"
-          })
-        ]
-      })
-    },
-    {
-      id: "discreet",
-      title: "Discreet delivery and packaging",
-      desc: "100% plain unbranded box",
-      icon: v.jsxs("svg", {
-        width: "64",
-        height: "64",
-        viewBox: "0 0 80 80",
-        fill: "none",
-        className: "w-13 h-13 sm:w-16 sm:h-16 select-none",
-        children: [
-          v.jsx("path", {
-            d: "M34 14L54 24L34 34L14 24L34 14Z",
-            fill: "#2A2433",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.4",
-            strokeLinejoin: "round"
-          }),
-          v.jsx("path", {
-            d: "M14 24V46L34 56V34L14 24Z",
-            fill: "#1F1A26",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.4",
-            strokeLinejoin: "round"
-          }),
-          v.jsx("path", {
-            d: "M34 34V56L54 46V24L34 34Z",
-            fill: "#16131C",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.4",
-            strokeLinejoin: "round"
-          }),
-          v.jsx("path", {
-            d: "M29 16.5L39 21.5L39 36.5L29 31.5L29 16.5Z",
-            fill: "#E2ADC4",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.2",
-            strokeLinejoin: "round"
-          }),
-          v.jsx("circle", {
-            cx: "52",
-            cy: "50",
-            r: "14",
-            fill: "#16131C",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.4"
-          }),
-          v.jsx("path", {
-            d: "M62 60L72 70",
-            stroke: "#FFFFFF",
-            strokeWidth: "3",
-            strokeLinecap: "round"
-          }),
-          v.jsx("line", {
-            x1: "45",
-            y1: "47",
-            x2: "55",
-            y2: "47",
-            stroke: "#94A3B8",
-            strokeWidth: "2",
-            strokeLinecap: "round"
-          }),
-          v.jsx("line", {
-            x1: "47",
-            y1: "52",
-            x2: "57",
-            y2: "52",
-            stroke: "#94A3B8",
-            strokeWidth: "2",
-            strokeLinecap: "round"
-          }),
-          v.jsx("path", {
-            d: "M18 14L19.5 11L21 14L24 15.5L21 17L19.5 20L18 17L15 15.5L18 14Z",
-            fill: "#ad1457"
-          })
-        ]
-      })
-    },
-    {
-      id: "warranty",
-      title: "30 days Warranty",
-      desc: "Zero-hassle replacement",
-      icon: v.jsxs("svg", {
-        width: "64",
-        height: "64",
-        viewBox: "0 0 80 80",
-        fill: "none",
-        className: "w-13 h-13 sm:w-16 sm:h-16 select-none",
-        children: [
-          v.jsx("rect", {
-            x: "18",
-            y: "22",
-            width: "44",
-            height: "44",
-            rx: "5",
-            fill: "#1F1A26",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.4"
-          }),
-          v.jsx("path", {
-            d: "M18 26C18 23.7909 19.7909 22 22 22H58C60.2091 22 62 23.7909 62 26V34H18V26Z",
-            fill: "#E2ADC4",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.4"
-          }),
-          v.jsx("path", {
-            d: "M26 16V24M36 16V24M46 16V24M54 16V24",
-            stroke: "#FFFFFF",
-            strokeWidth: "2.4",
-            strokeLinecap: "round"
-          }),
-          v.jsx("text", {
-            x: "40",
-            y: "54",
-            textAnchor: "middle",
-            fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif",
-            fontWeight: "800",
-            fontSize: "20",
-            fill: "#FFFFFF",
-            letterSpacing: "-0.05em",
-            children: "30"
-          }),
-          v.jsx("path", {
-            d: "M33 59L38 62L47 56",
-            stroke: "#ad1457",
-            strokeWidth: "2.6",
-            strokeLinecap: "round",
-            strokeLinejoin: "round"
-          }),
-          v.jsx("path", {
-            d: "M66 26L67.5 22L69 26L73 27.5L69 29L67.5 33L66 29L62 27.5L66 26Z",
-            fill: "#ad1457"
-          })
-        ]
-      })
-    }
-  ];
-
-  return v.jsx("div", {
-    className: "w-full " + (className || ""),
-    children: v.jsxs("div", {
-      className: "plezzy-guarantee-card w-full max-w-6xl mx-auto rounded-3xl bg-white border border-black/10 backdrop-blur-2xl p-6 sm:p-10 md:p-12 shadow-xl relative overflow-hidden select-none",
-      style: {
-        borderRadius: "32px",
-        overflow: "hidden",
-        border: "1px solid rgba(26, 3, 13, 0.08)",
-        background: "radial-gradient(circle at 50% 0%, rgba(173,20,87,0.08) 0%, #ffffff 72%)",
-        boxShadow: "none"
-      },
-      children: [
-        // Decorative ambient top glow
-        v.jsx("div", {
-          className: "absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-36 bg-[#ad1457]/10 blur-3xl rounded-full pointer-events-none"
-        }),
-
-        // Header
-        v.jsxs("div", {
-          className: "text-center mb-8 sm:mb-12 relative z-10",
-          children: [
-            v.jsx("span", {
-              className: "text-[11px] sm:text-xs font-mono font-bold tracking-[0.28em] text-[#ad1457] uppercase mb-2 inline-block",
-              children: "OUR PROMISE TO YOU"
-            }),
-            v.jsx("h2", {
-              className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#1a030d]",
-              style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
-              children: "Plezzy's Guarantee"
-            })
-          ]
-        }),
-
-        // 4 Bento Trust Cards (2 cols mobile, 4 cols desktop)
-        v.jsx("div", {
-          className: "plezzy-guarantee-grid text-center relative z-10",
-          children: items.map(item => v.jsxs("div", {
-            key: item.id,
-            className: "plezzy-guarantee-inner-card flex flex-col items-center p-4 sm:p-6 rounded-2xl transition-all duration-300 group shadow-md",
-            style: {
-              borderRadius: "24px",
-              border: "1px solid rgba(26, 3, 13, 0.08)",
-              background: "linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%)",
-              boxShadow: "none",
-              backdropFilter: "blur(20px)",
-              color: "#1a030d"
-            },
-            children: [
-              v.jsx("div", {
-                className: "plezzy-guarantee-icon-wrap w-18 h-18 sm:w-22 sm:h-22 md:w-24 md:h-24 rounded-full flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-105 transition-all duration-300",
-                style: {
-                  borderRadius: "9999px",
-                  border: "1px solid rgba(173, 20, 87, 0.18)",
-                  background: "rgba(173, 20, 87, 0.07)",
-                  boxShadow: "none"
-                },
-                children: item.icon
-              }),
-              v.jsx("h4", {
-                className: "plezzy-guarantee-title text-xs sm:text-sm md:text-base font-extrabold leading-snug tracking-tight max-w-[170px]",
-                style: {
-                  color: "#1a030d"
-                },
-                children: item.title
-              }),
-              v.jsx("span", {
-                className: "plezzy-guarantee-desc text-[10px] sm:text-[11px] md:text-xs tracking-wide mt-1.5 sm:mt-2",
-                style: {
-                  color: "#5c3d4a"
-                },
-                children: item.desc
-              })
-            ]
-          }))
-        })
-      ]
-    })
-  });
-}
 
 
 /* Floating bar: Home, Luxe, Standard */
@@ -5496,83 +5259,6 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
     return () => window.removeEventListener("popstate", readCategory);
   }, []);
 
-  const [addedItems, setAddedItems] = G.useState({});
-  const [sortBy, setSortBy] = G.useState("featured");
-  const [isFilterOpen, setIsFilterOpen] = G.useState(false);
-  const [priceFilter, setPriceFilter] = G.useState("all");
-  const [offersOnly, setOffersOnly] = G.useState(false);
-  const filterRef = G.useRef(null);
-
-  // Dynamic show/hide category pill bar on scroll:
-  // Hide when scrolling down into products (finger swipe up) to expand view,
-  // Show again when scrolling back up (finger swipe down).
-  const [isCategoryBarVisible, setIsCategoryBarVisible] = G.useState(true);
-  const lastScrollYRef = G.useRef(0);
-  const categorySectionRef = G.useRef(null);
-
-  G.useEffect(() => {
-    let ticking = false;
-    const threshold = 10;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          const diff = currentScrollY - lastScrollYRef.current;
-
-          const sectionEl = categorySectionRef.current;
-          let isOnSection = false;
-          if (sectionEl) {
-            const rect = sectionEl.getBoundingClientRect();
-            const navHeight = window.innerWidth < 640 ? 64 : 80;
-            // If section is in its natural position or has not scrolled past the sticky header threshold
-            if (rect.top >= navHeight - 15) {
-              isOnSection = true;
-            }
-          }
-
-          if (isOnSection || currentScrollY < 300) {
-            // When on this exact section or near top: NEVER hide categories
-            setIsCategoryBarVisible(true);
-          } else if (Math.abs(diff) > threshold) {
-            if (diff > 0) {
-              // Scrolling downward deep into products -> hide
-              setIsCategoryBarVisible(false);
-            } else {
-              // Scrolling back upward -> show again
-              setIsCategoryBarVisible(true);
-            }
-          }
-
-          lastScrollYRef.current = currentScrollY;
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  G.useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (filterRef.current && !filterRef.current.contains(e.target)) {
-        setIsFilterOpen(false);
-      }
-    };
-    if (isFilterOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-      document.addEventListener("touchstart", handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("touchstart", handleClickOutside);
-    };
-  }, [isFilterOpen]);
-
-  const activeFilterCount = (priceFilter !== "all" ? 1 : 0) + (offersOnly ? 1 : 0) + (sortBy !== "featured" ? 1 : 0);
-
   // Merge dynamic prods with full catalog
   const catalogList = G.useMemo(() => {
     const list = [...allCatalogProducts];
@@ -5639,301 +5325,39 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
     return pCats.includes(c) || pCat === c;
   };
 
-  // Filtered by active tab, price filter, offers toggle, and sort order
-  const displayedProducts = G.useMemo(() => {
-    let list = catalogList.filter(p => {
-      if (getProductStatus(p) === "unavailable") return false;
-      if (!matchesCategory(p, activeCategory)) return false;
-      const price = p.priceINR || p.price || 0;
-      if (priceFilter === "under-2000" && price >= 2000) return false;
-      if (priceFilter === "2000-4000" && (price < 2000 || price > 4000)) return false;
-      if (priceFilter === "over-4000" && price <= 4000) return false;
-      if (offersOnly && !plzPct(p)) return false;
-      return true;
-    });
-
-    if (sortBy === "price-low") {
-      list.sort((a, b) => (a.priceINR || a.price || 0) - (b.priceINR || b.price || 0));
-    } else if (sortBy === "price-high") {
-      list.sort((a, b) => (b.priceINR || b.price || 0) - (a.priceINR || a.price || 0));
-    } else if (sortBy === "rating") {
-      list.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-    }
-    return list;
-  }, [catalogList, activeCategory, priceFilter, offersOnly, sortBy]);
-
-  const handleAddToCart = (product, e) => {
-    if (e) e.stopPropagation();
-    try { s(); } catch (err) { }
-    const shade = (product.shades && product.shades[0]?.name) || "default";
-    onAddToCart(product, shade);
-    setAddedItems(prev => ({ ...prev, [product.id]: true }));
-    setTimeout(() => {
-      setAddedItems(prev => ({ ...prev, [product.id]: false }));
-    }, 2000);
-  };
-
-  const handleBuyNow = (product, e) => {
-    if (e) e.stopPropagation();
-    try { s(); } catch (err) { }
-    const shade = (product.shades && product.shades[0]?.name) || "default";
-    if (onBuyNow) {
-      onBuyNow(product, shade);
-    } else {
-      onAddToCart(product, shade);
-    }
-  };
+  const displayedProducts = G.useMemo(
+    () => catalogList.filter((p) => getProductStatus(p) !== "unavailable" && matchesCategory(p, activeCategory)),
+    [catalogList, activeCategory]);
 
   return v.jsxs("div", {
     className: "plezzy-collections-page w-full min-h-screen text-[#1a030d] pt-28 sm:pt-36 pb-24 px-4 sm:px-6 md:px-8 max-w-[1240px] mx-auto select-none",
     children: [
-      // ── EDITORIAL HEADER SECTION (CLEAN INTRO - EMPTY BAR REMOVED) ───────
-      v.jsxs("div", {
-        className: "text-center pt-2 pb-6 sm:pb-8 max-w-2xl mx-auto space-y-2",
-        children: [
-          v.jsx("h1", {
-            className: "text-3xl sm:text-4xl md:text-5xl font-light tracking-[-0.02em] text-[#1a030d] uppercase",
-            style: { fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif" },
-            children: "The Collection"
-          }),
-          v.jsx("p", {
-            className: "text-[#5c3d4a] text-xs sm:text-[13px] font-light leading-relaxed max-w-lg mx-auto",
-            children: "Tactile sensory stones and dual-resonance wand sculptures. Engineered with body-safe liquid silicone for quiet everyday pleasure."
-          })
-        ]
-      }),
-
-      // ── COMPACT FROSTED CAPSULE CATEGORY BAR (DYNAMIC HIDE/SHOW ON SCROLL) ───────────
-      v.jsx("div", {
-        ref: categorySectionRef,
-        className: "w-full",
-        children: v.jsx("div", {
-          className: "sticky top-16 sm:top-20 z-30 mb-6 sm:mb-8 py-2 w-full transition-all duration-300 " +
-            (isCategoryBarVisible
-              ? "translate-y-0 opacity-100 pointer-events-auto"
-              : "-translate-y-12 sm:-translate-y-16 opacity-0 pointer-events-none"),
-          style: {
-            transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease"
-          },
-          children: v.jsx("div", {
-          className: "overflow-x-auto no-scrollbar py-1 w-full flex justify-center",
-          children: v.jsx("div", {
-            className: "flex items-center gap-1.5 sm:gap-2 p-1.5 bg-white/90 backdrop-blur-xl border border-black/10 rounded-full shadow-lg w-max mx-auto",
-            children: filterTabs.map(tab => {
-              const isActive = activeCategory === tab;
-              return v.jsx("button", {
-                key: tab,
-                type: "button",
-                onClick: () => {
-                  try { s(); } catch (e) { }
-                  setActiveCategory(tab);
-                  try {
-                    const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + (tab === "ALL" ? "" : "?collection=" + tab.toLowerCase());
-                    window.history.replaceState({ collection: tab.toLowerCase() }, '', newUrl);
-                    window.dispatchEvent(new Event("plezzy:category"));
-                  } catch (e) { }
-                },
-                className: "px-3.5 sm:px-4 py-1.5 rounded-full text-[10.5px] sm:text-[11px] uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer " +
-                  (isActive
-                    ? "bg-[#ad1457] text-white shadow-md shadow-[#ad1457]/35 scale-102 font-bold"
-                    : "bg-transparent text-[#4e2f3b] hover:text-[#1a030d] hover:bg-black/5 font-medium"),
-                children: tab
-              });
-            })
-          })
-        })
-      })
-      }),
-
-      // ── PLEZZY BENTO-STYLE PRODUCT GRID (MATCHING HOMEPAGE REFERENCE) ───────────
-      v.jsx("div", {
-        className: "plezzy-collections-grid",
-        children: displayedProducts.map((p, idx) => {
-          const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115";
-          const cartItem = (cart || []).find(it => it.id === p.id || it.productId === p.id || it.slug === p.slug || it.slug === p.id);
-          const qtyInCart = cartItem ? (cartItem.quantity || 1) : 0;
-          const prodStatus = getProductStatus(p);
-          const isBuyable = prodStatus === "in_stock" || prodStatus === "limited";
-          const priceNum = Number(p.priceINR || p.price || 0);
-          const origNum = plzWas(p);
-          const hasRealDiscount = origNum > priceNum && priceNum > 0;
-          const discountPct = hasRealDiscount ? Math.round(((origNum - priceNum) / origNum) * 100) : 0;
-          const priceStr = "₹" + priceNum.toLocaleString("en-IN");
-          const compStr = hasRealDiscount ? ("₹" + origNum.toLocaleString("en-IN")) : "";
-          const revCount = p.reviewsCount || 0;
-          const statusBadge = prodStatus === "out_of_stock" ? "OUT OF STOCK" : (prodStatus === "coming_soon" ? "COMING SOON" : (prodStatus === "limited" ? "LIMITED" : ""));
-          const badgeText = (prodStatus === "out_of_stock" || prodStatus === "coming_soon") ? statusBadge : (plzBadge(p) || statusBadge);
-
-          return v.jsxs("div", {
-            key: p.id,
-            onClick: () => {
-              try { s(); } catch (e) { }
-              onSelectProduct(p);
-            },
-            className: "plezzy-bento-card group",
-            role: "button",
-            tabIndex: 0,
-            onKeyDown: (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onSelectProduct(p);
-              }
-            },
-            children: [
-              // 1. Upper Image Section (Unobstructed photo with top badges)
-              v.jsxs("div", {
-                className: "plezzy-bento-image-wrap",
-                children: [
-                  v.jsx("img", {
-                    src: mainImg,
-                    alt: p.name,
-                    loading: "lazy",
-                    className: "plezzy-bento-bg-img"
-                  }),
-
-                  // Top Row: Badges & Ratings (Overlaid only at top)
-                  v.jsxs("div", {
-                    className: "plezzy-bento-top-bar",
-                    children: [
-                      badgeText ? v.jsx("span", {
-                        className: prodStatus === "out_of_stock" ? "plezzy-bento-badge plezzy-status-pill-oos" : (prodStatus === "coming_soon" ? "plezzy-bento-badge plezzy-status-pill-soon" : (/%/.test(badgeText) ? "plezzy-bento-badge plezzy-sale" : "plezzy-bento-badge")),
-                        children: badgeText
-                      }) : v.jsx("span", {}),
-
-                      v.jsxs("div", {
-                        className: "plezzy-bento-rating",
-                        children: [
-                          v.jsx("span", { style: { color: "#ff6f02", fontSize: "12px" }, children: "★" }),
-                          v.jsx("span", { children: (p.rating || 4.9).toFixed(1) }),
-                          v.jsxs("span", { style: { opacity: 0.75, fontSize: "10px" }, children: ["(", revCount, ")"] })
-                        ]
-                      })
-                    ]
-                  })
-                ]
-              }),
-
-              // 2. Small Separate Section Below the Image (No overlay on the image!)
-              v.jsxs("div", {
-                className: "plezzy-bento-bottom-panel",
-                children: [
-                  v.jsx("h3", {
-                    className: "plezzy-bento-product-name",
-                    children: p.name
-                  }),
-
-                  v.jsxs("div", {
-                    className: "plezzy-bento-footer-row",
-                    children: [
-                      v.jsxs("div", {
-                        className: "plezzy-bento-pricing",
-                        children: [
-                          v.jsx("span", {
-                            className: "plezzy-bento-price",
-                            children: priceStr
-                          }),
-                          compStr && v.jsx("span", {
-                            className: "plezzy-bento-compare",
-                            children: compStr
-                          })
-                        ]
-                      }),
-
-                      (() => {
-                        if (!isBuyable) {
-                          return v.jsx("button", {
-                            type: "button",
-                            disabled: true,
-                            onClick: (e) => e.stopPropagation(),
-                            className: "plezzy-bento-add-btn plezzy-bento-add-btn-disabled",
-                            children: prodStatus === "coming_soon" ? "COMING SOON" : "OUT OF STOCK"
-                          });
-                        }
-                        return qtyInCart > 0 ? (
-                          v.jsxs("div", {
-                            onClick: (e) => e.stopPropagation(),
-                            className: "plezzy-qty-pill rounded-full bg-[#ad1457] text-white flex items-center justify-between px-3 py-1.5 gap-2.5 shadow-md shadow-[#ad1457]/40 select-none",
-                            children: [
-                              v.jsx("button", {
-                                type: "button",
-                                onClick: (e) => {
-                                  e.stopPropagation();
-                                  try { s(); } catch (err) { }
-                                  if (qtyInCart > 1) {
-                                    updateQuantity(cartItem.cartItemId || cartItem.id, qtyInCart - 1);
-                                  } else {
-                                    removeFromCart(cartItem.cartItemId || cartItem.id);
-                                  }
-                                },
-                                className: "w-5 h-5 flex items-center justify-center rounded hover:bg-black/20 text-white font-extrabold text-sm cursor-pointer",
-                                "aria-label": "Decrease",
-                                children: "−"
-                              }),
-                              v.jsx("span", {
-                                className: "font-mono font-black text-xs text-white px-1",
-                                children: qtyInCart
-                              }),
-                              v.jsx("button", {
-                                type: "button",
-                                onClick: (e) => {
-                                  e.stopPropagation();
-                                  try { s(); } catch (err) { }
-                                  updateQuantity(cartItem.cartItemId || cartItem.id, qtyInCart + 1);
-                                },
-                                className: "w-5 h-5 flex items-center justify-center rounded hover:bg-black/20 text-white font-extrabold text-sm cursor-pointer",
-                                "aria-label": "Increase",
-                                children: "+"
-                              })
-                            ]
-                          })
-                        ) : (
-                          v.jsxs("button", {
-                            type: "button",
-                            onClick: (e) => {
-                              e.stopPropagation();
-                              try { s(); } catch (err) { }
-                              const shade = (p.shades && p.shades[0]?.name) || "signature";
-                              onAddToCart({
-                                id: p.id,
-                                slug: p.slug || p.id,
-                                name: p.name,
-                                price: p.priceINR || 2499,
-                                priceINR: p.priceINR || 2499,
-                                priceUSD: "$30.00",
-                                image: mainImg,
-                                colorways: p.shades || []
-                              }, shade, 1);
-                              setAddedItems(prev => ({ ...prev, [p.id]: true }));
-                              setTimeout(() => {
-                                setAddedItems(prev => ({ ...prev, [p.id]: false }));
-                              }, 2000);
-                            },
-                            className: "plezzy-bento-add-btn",
-                            "aria-label": `Add ${p.name} to Cart`,
-                            children: [
-                              v.jsx("svg", {
-                                viewBox: "0 0 24 24",
-                                fill: "none",
-                                stroke: "currentColor",
-                                strokeWidth: "2.2",
-                                style: { width: "13px", height: "13px" },
-                                children: v.jsx("path", {
-                                  d: "M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-                                })
-                              }),
-                              "ADD TO CART"
-                            ]
-                          })
-                        );
-                      })()
-                    ]
-                  })
-                ]
-              })
-            ]
-          });
-        })
-      }),
+      pzEl("div", { key: "head", className: "pz-head pz-coll-head" },
+        pzEl("h1", null, "The Collection"),
+        pzEl("p", null, "Body-safe silicone, made for quiet everyday pleasure.")),
+      pzEl("div", { key: "tabs", className: "pz-tabs", role: "group", "aria-label": "Filter products" }, filterTabs.map((tab) => pzEl("button", {
+        key: tab, type: "button", "aria-pressed": activeCategory === tab,
+        onClick: () => {
+          try { s(); } catch (e) { }
+          setActiveCategory(tab);
+          try {
+            const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + (tab === "ALL" ? "" : "?collection=" + tab.toLowerCase());
+            window.history.replaceState({ collection: tab.toLowerCase() }, "", newUrl);
+            window.dispatchEvent(new Event("plezzy:category"));
+          } catch (e) { }
+        }
+      }, pzSentence(tab)))),
+      pzEl("div", { key: "grid", className: "pz-grid pz-grid-wide" }, displayedProducts.map((p, i) => pzEl(PlezzyProductCard, {
+        key: p.id, p, eager: i < 3,
+        cartItem: (cart || []).find((it) => it.id === p.id || it.productId === p.id || it.slug === p.slug || it.slug === p.id),
+        onOpen: (x) => { try { s(); } catch (err) { } onSelectProduct(x); },
+        onAdd: (x) => {
+          try { s(); } catch (err) { }
+          const price = x.priceINR || 2499;
+          onAddToCart({ id: x.id, slug: x.slug || x.id, name: x.name, price, priceINR: price, priceUSD: "$30.00", image: (x.images && x.images[0]?.src) || x.image, colorways: x.shades || [] }, (x.shades && x.shades[0]?.name) || "signature", 1);
+        },
+        onSetQty: (it, n) => { try { s(); } catch (err) { } n > 0 ? updateQuantity(it.cartItemId || it.id, n) : removeFromCart(it.cartItemId || it.id); }
+      }))),
 
       // ── TRUST & ASSURANCE GUARANTEE SECTION ("Plezzy's Guarantee") ──────
       v.jsx(PlezzyGuaranteeSection, {
@@ -5941,205 +5365,6 @@ function PlezzyCollectionsPage({ prods, onSelectProduct, onBackToHome, onAddToCa
       }),
 
       // ── GLITCH-FREE LUXURY FILTER & SORT MODAL / BOTTOM SHEET ─────────────
-      isFilterOpen && v.jsxs("div", {
-        className: "fixed inset-0 z-[99999] flex flex-col justify-end sm:items-center sm:justify-center p-0 sm:p-4 select-none",
-        children: [
-          // Frosted light luxury backdrop
-          v.jsx("div", {
-            className: "fixed inset-0 bg-black/45 backdrop-blur-sm cursor-pointer transition-opacity animate-in fade-in duration-200",
-            onClick: () => setIsFilterOpen(false)
-          }),
-
-          // Bottom sheet on mobile, centered modal on desktop
-          v.jsxs("div", {
-            className: "relative w-full max-w-lg bg-white border-t sm:border border-black/10 rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col max-h-[85vh] sm:max-h-[90vh] overflow-y-auto no-scrollbar text-[#1a030d] z-10 animate-in slide-in-from-bottom duration-300",
-            children: [
-              // Mobile pull indicator bar
-              v.jsx("div", {
-                className: "w-12 h-1 rounded-full bg-black/15 mx-auto mb-4 sm:hidden shrink-0"
-              }),
-
-              // Modal Header
-              v.jsxs("div", {
-                className: "flex items-center justify-between pb-4 border-b border-black/10 shrink-0",
-                children: [
-                  v.jsxs("div", {
-                    className: "flex items-center gap-2.5",
-                    children: [
-                      v.jsx("svg", {
-                        viewBox: "0 0 24 24",
-                        fill: "none",
-                        stroke: "#ad1457",
-                        strokeWidth: "2.2",
-                        style: { width: "15px", height: "15px" },
-                        children: v.jsx("path", {
-                          d: "M4 6h16M7 12h10M10 18h4",
-                          strokeLinecap: "round"
-                        })
-                      }),
-                      v.jsx("span", {
-                        className: "text-xs font-mono uppercase tracking-[0.2em] text-[#ad1457] font-bold",
-                        children: "FILTERS & SORT"
-                      })
-                    ]
-                  }),
-                  v.jsxs("div", {
-                    className: "flex items-center gap-3",
-                    children: [
-                      activeFilterCount > 0 && v.jsx("button", {
-                        type: "button",
-                        onClick: () => {
-                          try { s(); } catch (err) { }
-                          setPriceFilter("all");
-                          setOffersOnly(false);
-                          setSortBy("featured");
-                        },
-                        className: "text-[11px] text-[#6b4a58] hover:text-[#1a030d] uppercase tracking-wider transition-colors cursor-pointer",
-                        children: "Reset All"
-                      }),
-                      v.jsx("button", {
-                        type: "button",
-                        onClick: () => {
-                          try { s(); } catch (err) { }
-                          setIsFilterOpen(false);
-                        },
-                        className: "w-7 h-7 rounded-full bg-black/5 hover:bg-black/10 text-[#1a030d] flex items-center justify-center transition-colors cursor-pointer text-sm",
-                        children: "✕"
-                      })
-                    ]
-                  })
-                ]
-              }),
-
-              // Modal Body with Sort, Price Range, and Offers
-              v.jsxs("div", {
-                className: "space-y-5 py-4 overflow-y-auto no-scrollbar",
-                children: [
-                  // Sort By Chips
-                  v.jsxs("div", {
-                    className: "space-y-2",
-                    children: [
-                      v.jsx("label", {
-                        className: "text-[10px] font-mono text-[#6b4a58] uppercase tracking-widest block",
-                        children: "SORT BY"
-                      }),
-                      v.jsx("div", {
-                        className: "grid grid-cols-2 gap-2",
-                        children: [
-                          { id: "featured", label: "Featured" },
-                          { id: "price-low", label: "Price: Low to High" },
-                          { id: "price-high", label: "Price: High to Low" },
-                          { id: "rating", label: "Top Rated" }
-                        ].map(opt => {
-                          const isSel = sortBy === opt.id;
-                          return v.jsx("button", {
-                            key: opt.id,
-                            type: "button",
-                            onClick: () => {
-                              try { s(); } catch (err) { }
-                              setSortBy(opt.id);
-                            },
-                            className: "px-3 py-2.5 rounded-xl text-xs font-sans font-medium transition-all text-left " +
-                              (isSel
-                                ? "bg-[#ad1457] text-white font-bold shadow-lg shadow-[#ad1457]/35 scale-101 border border-transparent"
-                                : "bg-[#fbf3f7] border border-black/10 text-[#222222] hover:bg-black/5 hover:text-[#1a030d]"),
-                            children: opt.label
-                          });
-                        })
-                      })
-                    ]
-                  }),
-
-                  // Price Range Chips
-                  v.jsxs("div", {
-                    className: "space-y-2",
-                    children: [
-                      v.jsx("label", {
-                        className: "text-[10px] font-mono text-[#6b4a58] uppercase tracking-widest block",
-                        children: "PRICE RANGE"
-                      }),
-                      v.jsx("div", {
-                        className: "grid grid-cols-2 gap-2",
-                        children: [
-                          { id: "all", label: "All Prices" },
-                          { id: "under-2000", label: "Under ₹2,000" },
-                          { id: "2000-4000", label: "₹2,000 – ₹4,000" },
-                          { id: "over-4000", label: "Above ₹4,000" }
-                        ].map(opt => {
-                          const isSel = priceFilter === opt.id;
-                          return v.jsx("button", {
-                            key: opt.id,
-                            type: "button",
-                            onClick: () => {
-                              try { s(); } catch (err) { }
-                              setPriceFilter(opt.id);
-                            },
-                            className: "px-3 py-2.5 rounded-xl text-xs font-sans font-medium transition-all text-left " +
-                              (isSel
-                                ? "bg-[#ad1457] text-white font-bold shadow-lg shadow-[#ad1457]/35 scale-101 border border-transparent"
-                                : "bg-[#fbf3f7] border border-black/10 text-[#222222] hover:bg-black/5 hover:text-[#1a030d]"),
-                            children: opt.label
-                          });
-                        })
-                      })
-                    ]
-                  }),
-
-                  // Special Offers Toggle
-                  v.jsxs("div", {
-                    className: "space-y-2",
-                    children: [
-                      v.jsx("label", {
-                        className: "text-[10px] font-mono text-[#6b4a58] uppercase tracking-widest block",
-                        children: "OFFERS & SPECIALS"
-                      }),
-                      v.jsxs("button", {
-                        type: "button",
-                        onClick: () => {
-                          try { s(); } catch (err) { }
-                          setOffersOnly(prev => !prev);
-                        },
-                        className: "w-full flex items-center justify-between p-3 rounded-xl transition-all cursor-pointer " +
-                          (offersOnly ? "bg-[#fff5fa] border border-[#ad1457] shadow-md shadow-[#ad1457]/15" : "bg-[#fbf3f7] border border-black/10 hover:bg-black/5"),
-                        children: [
-                          v.jsxs("div", {
-                            className: "flex items-center gap-2.5",
-                            children: [
-                              v.jsx("span", { className: "w-2.5 h-2.5 rounded-full bg-[#ad1457]" }),
-                              v.jsx("span", { className: "text-xs font-medium text-[#1a030d]", children: "On sale only" })
-                            ]
-                          }),
-                          v.jsx("span", {
-                            className: "text-[10px] font-bold font-mono px-2 py-0.5 rounded-md " +
-                              (offersOnly ? "bg-[#ad1457] text-white" : "bg-black/5 text-[#6b4a58]"),
-                            children: offersOnly ? "ACTIVE" : "OFF"
-                          })
-                        ]
-                      })
-                    ]
-                  })
-                ]
-              }),
-
-              // Modal Footer: Show Products CTA
-              v.jsx("div", {
-                className: "pt-3 border-t border-black/10 shrink-0",
-                children: v.jsxs("button", {
-                  type: "button",
-                  onClick: () => {
-                    try { s(); } catch (err) { }
-                    setIsFilterOpen(false);
-                  },
-                  className: "w-full py-3.5 rounded-full bg-[#ad1457] hover:bg-[#8a1046] text-white font-extrabold text-xs uppercase tracking-widest shadow-lg shadow-[#ad1457]/40 transition-all cursor-pointer text-center",
-                  children: [
-                    "Show ", displayedProducts.length, " Products"
-                  ]
-                })
-              })
-            ]
-          })
-        ]
-      }),
 
       // Sticky Bottom Cart Bar (shows total payable and direct checkout)
       totalItemsCount > 0 && v.jsx("div", {
@@ -6589,561 +5814,81 @@ function PlezzyMusicPage({ onBackToHome }) {
 
   const ytOrigin = typeof window !== "undefined" ? encodeURIComponent(window.location.origin) : "";
 
-  return v.jsxs("div", {
-    className: "plezzy-music-page relative w-full min-h-screen text-[#1a030d] pt-24 sm:pt-28 pb-24 select-none overflow-x-hidden",
-    style: { backgroundColor: "#ffffff" },
-    children: [
-      v.jsxs("div", {
-        style: { position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0 },
-        children: [
-          v.jsx("div", {
-            style: {
-              position: "absolute",
-              top: "-120px",
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: "960px",
-              height: "540px",
-              background: "radial-gradient(circle at center, rgba(173, 20, 87, 0.08) 0%, rgba(173, 20, 87, 0.02) 48%, transparent 78%)",
-              filter: "blur(95px)"
-            }
-          }),
-          v.jsx("div", {
-            style: {
-              position: "absolute",
-              bottom: "12%",
-              right: "-60px",
-              width: "460px",
-              height: "460px",
-              background: "radial-gradient(circle at center, rgba(173, 20, 87, 0.06) 0%, transparent 70%)",
-              filter: "blur(110px)"
-            }
-          })
-        ]
-      }),
-
-      v.jsxs("div", {
-        className: "relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
-        children: [
-
-          v.jsxs("div", {
-            className: "plezzy-music-topbar flex flex-wrap items-center justify-between gap-2 sm:gap-3 pb-5 sm:pb-6 mb-6 sm:mb-10",
-            style: { borderBottom: "1px solid rgba(26, 3, 13, 0.1)" },
-            children: [
-              v.jsxs("button", {
-                type: "button",
-                onClick: onBackToHome,
-                className: "inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest transition-all cursor-pointer",
-                style: {
-                  backgroundColor: "#fbf3f7",
-                  border: "1px solid rgba(26, 3, 13, 0.14)",
-                  color: "#1a030d"
-                },
-                children: [
-                  v.jsx("span", { children: "←" }),
-                  v.jsx("span", { children: "BACK TO STORE" })
-                ]
-              }),
-              v.jsxs("div", {
-                className: "flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full",
-                style: {
-                  backgroundColor: isPlaying ? "rgba(173, 20, 87, 0.09)" : "#fbf3f7",
-                  border: isPlaying ? "1px solid rgba(173, 20, 87, 0.35)" : "1px solid rgba(26, 3, 13, 0.12)"
-                },
-                children: [
-                  v.jsx("span", {
-                    className: isPlaying ? "animate-pulse" : "",
-                    style: {
-                      width: "8px",
-                      height: "8px",
-                      borderRadius: "9999px",
-                      backgroundColor: isPlaying ? "#ad1457" : "rgba(26, 3, 13, 0.35)",
-                      boxShadow: isPlaying ? "0 0 12px #ad1457" : "none"
-                    }
-                  }),
-                  v.jsx("span", {
-                    className: "font-mono text-[9.5px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest",
-                    style: { color: isPlaying ? "#ad1457" : "#5c3d4a" },
-                    children: isPlaying ? "YOUTUBE LIVE" : "PAUSED"
-                  })
-                ]
-              })
-            ]
-          }),
-
-          v.jsxs("div", {
-            className: "text-center max-w-3xl mx-auto mb-7 sm:mb-12 space-y-3",
-            children: [
-              v.jsx("h1", {
-                className: "font-extrabold tracking-tight text-[#1a030d] leading-none",
-                style: {
-                  fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
-                  fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
-                  letterSpacing: "-0.04em"
-                },
-                children: "Love Music"
-              }),
-              v.jsx("p", {
-                className: "text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed",
-                style: { color: "#5c3d4a" },
-                children: "Twelve YouTube playlists and mixes selected for slow evenings — play straight here or queue by mood."
-              })
-            ]
-          }),
-
-          v.jsx("div", {
-            ref: playerRef,
-            id: "plezzy-music-stage",
-            className: "mb-14 sm:mb-20",
-            children: v.jsxs("div", {
-              className: "rounded-3xl p-3 sm:p-5 md:p-6 shadow-xl",
-              style: {
-                background: "linear-gradient(160deg, #ffffff 0%, #fbf3f7 100%)",
-                border: "1.5px solid rgba(173, 20, 87, 0.25)",
-                boxShadow: "none"
-              },
-              children: [
-
-                v.jsxs("div", {
-                  className: "flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 px-1 sm:px-2",
-                  children: [
-                    v.jsxs("div", {
-                      className: "flex items-center gap-3",
-                      children: [
-                        v.jsx("div", {
-                          className: "flex items-center justify-center rounded-full shrink-0",
-                          style: {
-                            width: "42px",
-                            height: "42px",
-                            backgroundColor: "rgba(173, 20, 87, 0.1)",
-                            border: "1px solid rgba(173, 20, 87, 0.35)"
-                          },
-                          children: v.jsx("span", {
-                            className: isPlaying ? "animate-spin" : "",
-                            style: { fontSize: "17px", color: "#ad1457", animationDuration: "6s" },
-                            children: "💿"
-                          })
-                        }),
-                        v.jsxs("div", {
-                          className: "text-left",
-                          children: [
-                            v.jsx("span", {
-                              className: "font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.25em] block",
-                              style: { color: "#ad1457" },
-                              children: "NOW PLAYING IN LOVE MUSIC"
-                            }),
-                            v.jsxs("h2", {
-                              className: "font-bold text-base sm:text-xl text-[#1a030d] leading-tight",
-                              children: [
-                                activeTrack.title,
-                                " ",
-                                v.jsxs("span", {
-                                  className: "font-normal text-sm",
-                                  style: { color: "#5c3d4a" },
-                                  children: ["— ", activeTrack.artist]
-                                })
-                              ]
-                            })
-                          ]
-                        })
-                      ]
-                    }),
-
-                    v.jsxs("div", {
-                      className: "flex flex-wrap items-center gap-2",
-                      children: [
-                        v.jsxs("a", {
-                          href: `https://www.youtube.com/watch?v=${activeTrack.youtubeId}`,
-                          target: "_blank",
-                          rel: "noopener noreferrer",
-                          className: "px-3.5 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-widest transition-all flex items-center gap-1.5 cursor-pointer",
-                          style: {
-                            backgroundColor: "rgba(173, 20, 87, 0.08)",
-                            border: "1px solid rgba(173, 20, 87, 0.35)",
-                            color: "#ad1457"
-                          },
-                          children: [
-                            v.jsx("span", { children: "OPEN YOUTUBE" }),
-                            v.jsx("span", { children: "↗" })
-                          ]
-                        }),
-                        v.jsx("span", {
-                          className: "px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-widest hidden sm:inline-block",
-                          style: {
-                            backgroundColor: "#f7e8ee",
-                            border: "1px solid rgba(26, 3, 13, 0.1)",
-                            color: "#1a030d"
-                          },
-                          children: activeTrack.categoryLabel
-                        }),
-                        v.jsx("span", {
-                          className: "px-3 py-1.5 rounded-full font-mono text-[10px] tracking-widest",
-                          style: {
-                            backgroundColor: "#f7e8ee",
-                            border: "1px solid rgba(26, 3, 13, 0.1)",
-                            color: "#1a030d"
-                          },
-                          children: activeTrack.duration
-                        })
-                      ]
-                    })
-                  ]
-                }),
-
-                v.jsx("div", {
-                  className: "relative w-full aspect-video rounded-2xl overflow-hidden bg-black",
-                  style: { border: "1px solid rgba(26, 3, 13, 0.12)", pointerEvents: "auto" },
-                  children: v.jsx("iframe", {
-                    ref: iframeRef,
-                    src: `https://www.youtube.com/embed/${activeTrack.youtubeId}?enablejsapi=1&autoplay=1&rel=0&playsinline=1&origin=${ytOrigin}`,
-                    title: `${activeTrack.title} by ${activeTrack.artist}`,
-                    onLoad: registerYTListener,
-                    className: "w-full h-full border-0",
-                    style: { position: "absolute", inset: 0, width: "100%", height: "100%", border: 0, pointerEvents: "auto", zIndex: 10 },
-                    allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
-                    allowFullScreen: true,
-                    referrerPolicy: "strict-origin-when-cross-origin"
-                  }, activeTrack.youtubeId)
-                }),
-
-                v.jsxs("div", {
-                  className: "plezzy-music-transport mt-3 sm:mt-4 p-3 sm:p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4",
-                  style: {
-                    backgroundColor: "#fbf3f7",
-                    border: "1px solid rgba(26, 3, 13, 0.1)"
-                  },
-                  children: [
-                    v.jsxs("div", {
-                      className: "w-full sm:w-auto flex items-center justify-center sm:justify-start gap-2.5 sm:gap-3",
-                      children: [
-                        v.jsx("button", {
-                          type: "button",
-                          onClick: playPrevTrack,
-                          title: "Previous Track",
-                          className: "flex items-center justify-center rounded-full text-[#1a030d] transition-all cursor-pointer shrink-0",
-                          style: {
-                            width: "40px",
-                            height: "40px",
-                            backgroundColor: "#ffffff",
-                            border: "1px solid rgba(26, 3, 13, 0.14)"
-                          },
-                          children: "⏮"
-                        }),
-                        v.jsxs("button", {
-                          type: "button",
-                          onClick: togglePlayPause,
-                          className: "flex-1 sm:flex-initial justify-center px-5 sm:px-7 py-2.5 rounded-full font-mono text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.18em] flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap",
-                          style: isPlaying
-                            ? { backgroundColor: "#ad1457", color: "#ffffff", boxShadow: "none", border: "none", maxWidth: "220px" }
-                            : { backgroundColor: "#1a030d", color: "#ffffff", border: "none", maxWidth: "220px" },
-                          children: [
-                            v.jsx("span", { children: isPlaying ? "⏸" : "▶" }),
-                            v.jsx("span", { children: isPlaying ? "PAUSE TRACK" : "PLAY TRACK" })
-                          ]
-                        }),
-                        v.jsx("button", {
-                          type: "button",
-                          onClick: playNextTrack,
-                          title: "Next Track",
-                          className: "flex items-center justify-center rounded-full text-[#1a030d] transition-all cursor-pointer shrink-0",
-                          style: {
-                            width: "40px",
-                            height: "40px",
-                            backgroundColor: "#ffffff",
-                            border: "1px solid rgba(26, 3, 13, 0.14)"
-                          },
-                          children: "⏭"
-                        })
-                      ]
-                    }),
-
-                    v.jsxs("div", {
-                      className: "hidden md:flex items-center gap-2.5 font-mono text-xs",
-                      children: [
-                        v.jsxs("div", {
-                          className: "flex items-end gap-1",
-                          style: { height: "18px" },
-                          children: [
-                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "16px" : "4px", borderRadius: "99px", backgroundColor: "#ad1457", animationDelay: "0s" } }),
-                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "12px" : "4px", borderRadius: "99px", backgroundColor: "#da95b3", animationDelay: "0.2s" } }),
-                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "18px" : "4px", borderRadius: "99px", backgroundColor: "#ad1457", animationDelay: "0.4s" } }),
-                            v.jsx("span", { className: `plezzy-wave-bar ${isPlaying ? "is-playing" : ""}`, style: { width: "3px", height: isPlaying ? "10px" : "4px", borderRadius: "99px", backgroundColor: "#da95b3", animationDelay: "0.15s" } })
-                          ]
-                        }),
-                        v.jsx("span", {
-                          className: "text-[10px] tracking-widest uppercase",
-                          style: { color: "#5c3d4a" },
-                          children: activeTrack.mood
-                        })
-                      ]
-                    }),
-
-                    v.jsxs("div", {
-                      className: "w-full sm:w-auto grid grid-cols-2 sm:flex items-center justify-center sm:justify-end gap-2",
-                      children: [
-                        v.jsxs("button", {
-                          type: "button",
-                          onClick: toggleMute,
-                          className: "px-3.5 py-2 sm:py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all",
-                          style: isMuted
-                            ? { backgroundColor: "rgba(173, 20, 87, 0.12)", border: "1px solid #ad1457", color: "#ad1457" }
-                            : { backgroundColor: "#ffffff", border: "1px solid rgba(26, 3, 13, 0.14)", color: "#1a030d" },
-                          children: [
-                            v.jsx("span", { children: isMuted ? "🔇" : "🔊" }),
-                            v.jsx("span", { children: isMuted ? "UNMUTE" : "MUTE" })
-                          ]
-                        }),
-                        v.jsxs("button", {
-                          type: "button",
-                          onClick: restartTrack,
-                          title: "Restart track",
-                          className: "px-3.5 py-2 sm:py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all",
-                          style: {
-                            backgroundColor: "#ffffff",
-                            border: "1px solid rgba(26, 3, 13, 0.14)",
-                            color: "#1a030d"
-                          },
-                          children: [
-                            v.jsx("span", { children: "↺" }),
-                            v.jsx("span", { children: "REPLAY" })
-                          ]
-                        })
-                      ]
-                    })
-                  ]
-                }),
-
-                v.jsxs("div", {
-                  className: "mt-5 p-4 sm:p-6 rounded-2xl text-left space-y-3",
-                  style: {
-                    backgroundColor: "#fbf3f7",
-                    border: "1px solid rgba(26, 3, 13, 0.08)"
-                  },
-                  children: [
-                    v.jsxs("div", {
-                      className: "flex flex-wrap items-center justify-between gap-2",
-                      children: [
-                        v.jsxs("div", {
-                          className: "flex flex-wrap items-center gap-2",
-                          children: [
-                            v.jsx("span", {
-                              className: "font-mono text-[10px] font-bold uppercase tracking-[0.2em]",
-                              style: { color: "#ad1457" },
-                              children: "MOOD & LYRIC NOTE"
-                            }),
-                            v.jsx("span", { style: { color: "rgba(26, 3, 13, 0.25)" }, children: "•" }),
-                            v.jsx("span", {
-                              className: "font-mono text-[10px] uppercase tracking-wider",
-                              style: { color: "#5c3d4a" },
-                              children: activeTrack.mood
-                            })
-                          ]
-                        }),
-                        v.jsx("span", {
-                          className: "font-mono text-[10px] uppercase tracking-widest",
-                          style: { color: "#7d5d6a" },
-                          children: activeTrack.categoryLabel
-                        })
-                      ]
-                    }),
-                    v.jsx("blockquote", {
-                      className: "font-serif italic text-base sm:text-xl text-[#1a030d] leading-relaxed pl-4 py-2 my-1 rounded-r-xl",
-                      style: {
-                        fontFamily: "'Cormorant Garamond', Georgia, serif",
-                        borderLeft: "2px solid #ad1457",
-                        backgroundColor: "#ffffff"
-                      },
-                      children: activeTrack.lyricNote
-                    }),
-                    v.jsx("p", {
-                      className: "text-xs sm:text-sm leading-relaxed",
-                      style: { color: "#4e2f3b" },
-                      children: activeTrack.description
-                    })
-                  ]
-                })
-
-              ]
-            })
-          }),
-
-          v.jsxs("div", {
-            className: "mb-16",
-            children: [
-              v.jsxs("div", {
-                className: "flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 pb-6",
-                style: { borderBottom: "1px solid rgba(26, 3, 13, 0.1)" },
-                children: [
-                  v.jsxs("div", {
-                    className: "text-left",
-                    children: [
-                      v.jsx("span", {
-                        className: "font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] block mb-1",
-                        style: { color: "#ad1457" },
-                        children: "LOVE MUSIC JUKEBOX • SELECT A TRACK"
-                      }),
-                      v.jsx("h2", {
-                        className: "font-extrabold text-2xl sm:text-4xl uppercase tracking-tight text-[#1a030d]",
-                        style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" },
-                        children: "LOVE MUSIC PLAYLIST"
-                      })
-                    ]
-                  }),
-
-                  v.jsx("div", {
-                    className: "plezzy-music-filters flex flex-nowrap sm:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar",
-                    children: [
-                      { id: "all", label: `All Tracks (${PLEZZY_INTIMATE_TRACKS.length})` },
-                      { id: "slow-burn", label: "Slow Burn R&B" },
-                      { id: "ambient", label: "Ambient & Dream" },
-                      { id: "groove", label: "Silk Groove" },
-                      { id: "dark-pulse", label: "Dark Bass Pulse" }
-                    ].map((f) => {
-                      const isSel = selectedFilter === f.id;
-                      return v.jsx("button", {
-                        key: f.id,
-                        type: "button",
-                        onClick: () => {
-                          try { s(); } catch (err) { }
-                          setSelectedFilter(f.id);
-                        },
-                        className: "px-3.5 py-1.5 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer",
-                        style: isSel
-                          ? { backgroundColor: "#ad1457", color: "#ffffff", boxShadow: "none", border: "1px solid transparent" }
-                          : { backgroundColor: "#fbf3f7", color: "#4e2f3b", border: "1px solid rgba(26, 3, 13, 0.12)" },
-                        children: f.label
-                      });
-                    })
-                  })
-                ]
-              }),
-
-              v.jsx("div", {
-                className: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6",
-                children: filteredTracks.map((track) => {
-                  const isCurrent = activeTrack.id === track.id;
-                  return v.jsxs("div", {
-                    key: track.id,
-                    onClick: () => handleSelectTrack(track),
-                    role: "button",
-                    tabIndex: 0,
-                    onKeyDown: (e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        handleSelectTrack(track);
-                      }
-                    },
-                    className: `plezzy-music-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer text-left ${isCurrent ? "is-active" : ""}`,
-                    children: [
-                      v.jsxs("div", {
-                        children: [
-                          v.jsxs("div", {
-                            className: "relative aspect-video rounded-xl overflow-hidden mb-4 bg-black",
-                            children: [
-                              v.jsx("img", {
-                                src: `https://img.youtube.com/vi/${track.youtubeId}/hqdefault.jpg`,
-                                alt: `${track.title} — ${track.artist}`,
-                                loading: "lazy",
-                                className: "w-full h-full object-cover"
-                              }),
-                              v.jsx("div", {
-                                style: {
-                                  position: "absolute",
-                                  inset: 0,
-                                  background: "linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.18) 55%, transparent 100%)"
-                                }
-                              }),
-                              v.jsx("div", {
-                                className: "absolute top-3 left-3 z-10",
-                                children: isCurrent && isPlaying ? (
-                                  v.jsxs("div", {
-                                    className: "flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[9px] font-black uppercase tracking-wider shadow-lg",
-                                    style: { backgroundColor: "#ad1457", color: "#ffffff" },
-                                    children: [
-                                      v.jsx("span", { className: "w-2 h-2 rounded-full bg-white animate-ping" }),
-                                      v.jsx("span", { children: "PLAYING NOW" })
-                                    ]
-                                  })
-                                ) : isCurrent ? (
-                                  v.jsx("div", {
-                                    className: "px-3 py-1 rounded-full font-mono text-[9px] font-bold uppercase tracking-wider",
-                                    style: { backgroundColor: "rgba(255,255,255,0.22)", color: "#ffffff" },
-                                    children: "PAUSED"
-                                  })
-                                ) : (
-                                  v.jsx("div", {
-                                    className: "flex items-center justify-center rounded-full text-xs font-bold",
-                                    style: {
-                                      width: "34px",
-                                      height: "34px",
-                                      backgroundColor: "rgba(0,0,0,0.72)",
-                                      border: "1px solid rgba(173, 20, 87, 0.7)",
-                                      color: "#d68aab"
-                                    },
-                                    children: "▶"
-                                  })
-                                )
-                              }),
-                              v.jsx("span", {
-                                className: "absolute bottom-2.5 right-2.5 font-mono text-[10px] px-2 py-0.5 rounded text-white",
-                                style: { backgroundColor: "rgba(0,0,0,0.78)" },
-                                children: track.duration
-                              })
-                            ]
-                          }),
-
-                          v.jsx("span", {
-                            className: "font-mono text-[10px] uppercase tracking-widest block mb-1",
-                            style: { color: "#ad1457" },
-                            children: track.categoryLabel
-                          }),
-                          v.jsx("h3", {
-                            className: "font-extrabold text-lg sm:text-xl text-[#1a030d] leading-tight",
-                            children: track.title
-                          }),
-                          v.jsx("p", {
-                            className: "text-xs font-medium mt-0.5",
-                            style: { color: "#5c3d4a" },
-                            children: track.artist
-                          }),
-                          v.jsx("p", {
-                            className: "text-xs mt-2.5 leading-relaxed line-clamp-2",
-                            style: { color: "#6b4a58" },
-                            children: track.description
-                          })
-                        ]
-                      }),
-
-                      v.jsxs("div", {
-                        className: "mt-4 pt-3 flex items-center justify-between gap-2",
-                        style: { borderTop: "1px solid rgba(26, 3, 13, 0.08)" },
-                        children: [
-                          v.jsx("span", {
-                            className: "font-mono text-[10px] uppercase tracking-wider truncate",
-                            style: { color: "#6b4a58" },
-                            children: track.mood
-                          }),
-                          v.jsx("span", {
-                            className: "px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider shrink-0",
-                            style: isCurrent
-                              ? { backgroundColor: "#ad1457", color: "#ffffff" }
-                              : { backgroundColor: "#f7e8ee", color: "#1a030d", border: "1px solid rgba(26, 3, 13, 0.12)" },
-                            children: isCurrent ? "ACTIVE" : "PLAY ▶"
-                          })
-                        ]
-                      })
-                    ]
-                  });
-                })
-              })
-            ]
-          })
-
-        ]
-      })
-    ]
-  });
+  return pzEl("main", { className: "plezzy-music-page pz-music pz-music-page" },
+    pzEl("div", { className: "pz-wrap" },
+      pzEl("button", { type: "button", className: "pz-link", onClick: onBackToHome }, "← Back to store"),
+      pzEl("div", { className: "pz-head" }, pzEl("div", null,
+        pzEl("h1", null, "Love Music"),
+        pzEl("p", null, "Twelve tracks and mixes chosen for slow evenings. Play them here, or pick by mood."))),
+      pzEl("section", { className: "pz-player", ref: playerRef, id: "plezzy-music-stage" },
+        pzEl("div", { className: "pz-player-video" },
+          pzEl("iframe", {
+            key: activeTrack.youtubeId,
+            ref: iframeRef,
+            src: `https://www.youtube.com/embed/${activeTrack.youtubeId}?enablejsapi=1&autoplay=1&rel=0&playsinline=1&origin=${ytOrigin}`,
+            title: `${activeTrack.title} by ${activeTrack.artist}`,
+            onLoad: registerYTListener,
+            allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+            allowFullScreen: true,
+            referrerPolicy: "strict-origin-when-cross-origin"
+          })),
+        pzEl("div", { className: "pz-player-info" },
+          pzEl("p", { className: "pz-small" }, isPlaying ? "Now playing" : "Paused"),
+          pzEl("h2", null, activeTrack.title),
+          pzEl("p", null, `${activeTrack.artist}, ${activeTrack.duration}`),
+          pzEl("div", { className: "pz-player-main" },
+            pzEl("button", { type: "button", className: "pz-btn pz-btn-paper", onClick: togglePlayPause }, isPlaying ? "Pause" : "Play"),
+            pzEl("button", { type: "button", className: "pz-link", onClick: playPrevTrack }, "Previous"),
+            pzEl("button", { type: "button", className: "pz-link", onClick: playNextTrack }, "Next")),
+          pzEl("blockquote", null, activeTrack.lyricNote),
+          pzEl("p", null, activeTrack.description),
+          pzEl("div", { className: "pz-player-more" },
+            pzEl("button", { type: "button", className: "pz-link", onClick: toggleMute }, isMuted ? "Unmute" : "Mute"),
+            pzEl("button", { type: "button", className: "pz-link", onClick: restartTrack }, "Replay"),
+            pzEl("a", { className: "pz-link", href: `https://www.youtube.com/watch?v=${activeTrack.youtubeId}`, target: "_blank", rel: "noopener noreferrer" }, "Open in YouTube")))),
+      pzEl("section", null,
+        pzEl("div", { className: "pz-tabs", role: "group", "aria-label": "Mood" }, [["all", `All ${PLEZZY_INTIMATE_TRACKS.length}`], ["slow-burn", "Slow burn R&B"], ["ambient", "Ambient and dream"], ["groove", "Silk groove"], ["dark-pulse", "Dark bass"]].map(([id, label]) =>
+          pzEl("button", { key: id, type: "button", "aria-pressed": selectedFilter === id, onClick: () => { try { s(); } catch (err) { } setSelectedFilter(id); } }, label))),
+        pzEl("ol", { className: "pz-tracks" }, filteredTracks.map((t) => pzEl("li", { key: t.id },
+          pzEl("button", { type: "button", "aria-current": t.id === activeTrack.id ? "true" : undefined, onClick: () => handleSelectTrack(t) }, pzTrackFace(t))))))));
 }
+
+/* One line in the bag, used by the bag page and the drawer */
+function PlezzyBagLine({ item, onOpen, onQty, onRemove, saved, onSave }) {
+  const id = item.cartItemId || item.id, was = plzWas(item), price = item.priceINR || item.price || 2499;
+  const shade = item.selectedColor || item.color;
+  return pzEl("li", { className: "pz-line" },
+    pzEl("button", { type: "button", className: "pz-line-photo", "aria-label": `View ${item.name}`, onClick: () => onOpen(item) }, pzEl("img", { src: item.image, alt: "", "data-product": item.productId || item.id })),
+    pzEl("div", { className: "pz-line-name" },
+      pzEl("h3", null, pzEl("button", { type: "button", onClick: () => onOpen(item) }, item.name)),
+      shade && !/^(default|signature)$/i.test(shade) && pzEl("p", null, shade)),
+    pzEl("div", { className: "pz-line-price" }, pzEl("b", null, pzRupee(price * item.quantity)), was > 0 && pzEl("s", null, pzRupee(was * item.quantity))),
+    pzEl("div", { className: "pz-line-tools" },
+      pzEl("div", { className: "pz-step pz-step-line" },
+        pzEl("button", { type: "button", "aria-label": item.quantity > 1 ? `One fewer ${item.name}` : `Remove ${item.name}`, onClick: () => item.quantity > 1 ? onQty(id, item.quantity - 1) : onRemove(id, shade) }, "−"),
+        pzEl("span", { "aria-live": "polite" }, item.quantity),
+        pzEl("button", { type: "button", "aria-label": `One more ${item.name}`, onClick: () => onQty(id, item.quantity + 1) }, "+")),
+      onSave && pzEl("button", { type: "button", className: "pz-link", "aria-pressed": !!saved, onClick: () => onSave(id) }, saved ? "Saved for later" : "Save for later"),
+      pzEl("button", { type: "button", className: "pz-link", onClick: () => onRemove(id, shade) }, "Remove")));
+}
+
+function PlezzyFreeShip({ free, left, pct }) {
+  return pzEl("div", { className: "pz-freeship" },
+    pzEl("p", null, free ? "Your order ships free." : `Add ${left} more for free delivery.`),
+    pzEl("div", { role: "progressbar", "aria-label": "Progress to free delivery", "aria-valuenow": pct, "aria-valuemin": 0, "aria-valuemax": 100 }, pzEl("i", { style: { width: `${pct}%` } })));
+}
+
+function PlezzyPromo({ value, setValue, onApply, applied, onRemove, error, codes, onQuick }) {
+  if (applied) return pzEl("p", { className: "pz-promo-on" }, `Code ${typeof applied === "object" ? applied.code : applied} applied. `, pzEl("button", { type: "button", className: "pz-link", onClick: onRemove }, "Remove"));
+  return pzEl("form", { className: "pz-promo", onSubmit: onApply },
+    pzEl("div", null,
+      pzEl("input", { type: "text", "aria-label": "Promo code", placeholder: "Promo code", autoCapitalize: "characters", value, onChange: (e) => setValue(e.target.value) }),
+      pzEl("button", { type: "submit", className: "pz-btn pz-btn-line" }, "Apply")),
+    error && pzEl("p", { className: "pz-error", role: "alert" }, error),
+    pzEl("p", { className: "pz-small" }, "Try ", codes.map(([c, d], i) => pzEl(G.Fragment, { key: c }, i > 0 && " or ", pzEl("button", { type: "button", className: "pz-link", onClick: () => onQuick(c) }, c), ` for ${d} off`)), "."));
+}
+
+const pzSum = (rows) => pzEl("dl", { className: "pz-sum" }, rows.filter(Boolean).map(([k, val, cls]) => pzEl("div", { key: k, className: cls }, pzEl("dt", null, k), pzEl("dd", null, val))));
 
 function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct }) {
   const {
@@ -7290,7 +6035,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
           try { localStorage.setItem("plezzy_delivery_pincode", formatted); } catch (e) { }
           setLocationFeedback({
             type: "success",
-            message: `✓ Current Location Detected: ${formatted} (Express Delivery Available)`
+            message: `Current Location Detected: ${formatted} (Express Delivery Available)`
           });
         } catch (err) {
           setLocationFeedback({
@@ -7328,7 +6073,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
         try { localStorage.setItem("plezzy_delivery_pincode", raw.trim()); } catch (e) { }
         setLocationFeedback({
           type: "success",
-          message: `✓ Delivery location set to ${raw.trim()} (Express 2-3 Days)`
+          message: `Delivery location set to ${raw.trim()} (Express 2-3 Days)`
         });
         return;
       }
@@ -7354,7 +6099,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
       try { localStorage.setItem("plezzy_delivery_pincode", formatted); } catch (e) { }
       setLocationFeedback({
         type: "success",
-        message: `✓ Delivery Available to ${loc.city}, ${loc.state} (Stealth Express 2-3 Days)`
+        message: `Delivery Available to ${loc.city}, ${loc.state} (Stealth Express 2-3 Days)`
       });
       setPinChecking(false);
       return;
@@ -7375,7 +6120,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
           try { localStorage.setItem("plezzy_delivery_pincode", formatted); } catch (e) { }
           setLocationFeedback({
             type: "success",
-            message: `✓ Delivery Available to ${city}${state ? ", " + state : ""} (Stealth Express 2-3 Days)`
+            message: `Delivery Available to ${city}${state ? ", " + state : ""} (Stealth Express 2-3 Days)`
           });
           setPinChecking(false);
           return;
@@ -7392,7 +6137,7 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
     try { localStorage.setItem("plezzy_delivery_pincode", formatted); } catch (e) { }
     setLocationFeedback({
       type: "success",
-      message: `✓ Delivery Available to ${stateOrRegion} (${cleanPin}) - Free Stealth Shipping`
+      message: `Delivery Available to ${stateOrRegion} (${cleanPin}) - Free Stealth Shipping`
     });
     setPinChecking(false);
   };
@@ -7416,885 +6161,67 @@ function PlezzyCartPage({ onBackToHome, onNavigateToCollections, onSelectProduct
     return d.toLocaleDateString("en-IN", { month: "short", day: "numeric", weekday: "short" });
   })();
 
-  return v.jsxs("div", {
-    className: "plezzy-cart-page w-full min-h-screen text-[#1a030d] pt-24 sm:pt-32 pb-28 px-4 sm:px-6 md:px-8 max-w-[1240px] mx-auto select-none",
-    children: [
-      // ── BREADCRUMB & HEADER ────────────────────────────────────────────────
-      v.jsxs("div", {
-        className: "mb-6 pb-4 border-b border-black/10 flex flex-col sm:flex-row sm:items-end justify-between gap-3",
-        children: [
-          v.jsxs("div", {
-            className: "space-y-1.5",
-            children: [
-              v.jsxs("div", {
-                className: "flex items-center gap-2 text-[11px] font-mono text-[#666666] tracking-wider",
-                children: [
-                  v.jsx("a", {
-                    href: "/",
-                    onClick: (e) => {
-                      if (onBackToHome) {
-                        e.preventDefault();
-                        onBackToHome();
-                        window.location.href = "/";
-                      }
-                    },
-                    className: "hover:text-[#ad1457] transition-colors cursor-pointer",
-                    children: "Home"
-                  }),
-                  v.jsx("span", { children: "/" }),
-                  v.jsx("a", {
-                    href: "/collections",
-                    onClick: (e) => {
-                      if (onNavigateToCollections) {
-                        e.preventDefault();
-                        onNavigateToCollections();
-                      }
-                    },
-                    className: "hover:text-[#ad1457] transition-colors cursor-pointer",
-                    children: "Collections"
-                  }),
-                  v.jsx("span", { children: "/" }),
-                  v.jsxs("span", {
-                    className: "text-[#1a030d] font-semibold",
-                    children: ["Shopping Bag (", totalItemsCount, ")"]
-                  })
-                ]
-              }),
-              v.jsxs("h1", {
-                className: "text-2xl sm:text-3xl font-bold tracking-tight text-[#1a030d] flex items-center gap-2.5",
-                style: { fontFamily: "'Swiss', 'Plus Jakarta Sans', sans-serif" },
-                children: [
-                  "Shopping Bag",
-                  v.jsxs("span", {
-                    className: "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f7e8ee] text-[#4e2f3b] border border-black/10",
-                    children: [totalItemsCount, " ", totalItemsCount === 1 ? "item" : "items"]
-                  })
-                ]
-              })
-            ]
-          }),
-
-          // Stealth Delivery Assurance Badge
-          v.jsxs("div", {
-            className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fbf3f7] border border-black/10 text-[11px] font-medium text-[#1a030d] self-start sm:self-auto",
-            children: [
-              v.jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-500 animate-pulse" }),
-              "🔒 100% Plain Unbranded Box • Discreet Billing"
-            ]
-          })
-        ]
-      }),
-
-      // ── CART CONTENT: EMPTY STATE vs 2-COLUMN STRUCTURE ────────────────────
-      cart.length === 0 ? (
-        v.jsxs("div", {
-          className: "text-center py-20 px-6 rounded-3xl bg-white border border-black/10 max-w-xl mx-auto space-y-6 shadow-xl",
-          children: [
-            v.jsx("div", {
-              className: "w-20 h-20 rounded-full bg-black/[0.04] border border-black/10 flex items-center justify-center mx-auto text-3xl",
-              children: "🛍️"
-            }),
-            v.jsxs("div", {
-              className: "space-y-2",
-              children: [
-                v.jsx("h2", {
-                  className: "text-2xl font-bold text-[#1a030d] tracking-tight",
-                  style: { fontFamily: "'Swiss', sans-serif" },
-                  children: "Your Bag is Currently Empty"
-                }),
-                v.jsx("p", {
-                  className: "text-xs sm:text-sm text-[#666666] max-w-md mx-auto leading-relaxed",
-                  children: "Explore our thoughtfully designed tactile sensory objects, dual-resonance wand sculptures, and botanical hydration formulations."
-                })
-              ]
-            }),
-            v.jsx("a", {
-              href: "/collections",
-              onClick: (e) => {
-                if (onNavigateToCollections) {
-                  e.preventDefault();
-                  onNavigateToCollections();
+  const toShop = (e) => { if (onNavigateToCollections) { e.preventDefault(); onNavigateToCollections(); } };
+  const tap = (fn) => (...args) => { try { s(); } catch (err) { } fn(...args); };
+  if (cart.length === 0) return pzEl("main", { className: "plezzy-cart-page pz-wrap pz-bag" },
+    pzEl("h1", null, "Your bag is empty"),
+    pzEl("p", null, "Six things to choose from, all sent in a plain box."),
+    pzEl("a", { className: "pz-btn pz-btn-fill", href: "/collections", onClick: toShop }, "Browse the collection"));
+  return pzEl("main", { className: "plezzy-cart-page pz-wrap pz-bag" },
+    pzEl("div", { className: "pz-bag-head" },
+      pzEl("h1", null, "Your bag"),
+      pzEl("a", { className: "pz-link", href: "/collections", onClick: toShop }, "Continue shopping")),
+    pzEl("div", { className: "pz-bag-cols" },
+      pzEl("div", null,
+        pzEl(PlezzyFreeShip, { free: isFreeShip, left: formatPrice(remainingForFree), pct: freeProgress }),
+        pzEl("ul", { className: "pz-lines" }, cart.map((item) => pzEl(PlezzyBagLine, {
+          key: item.cartItemId || item.id, item,
+          onOpen: (it) => { if (onSelectProduct) onSelectProduct(it); },
+          onQty: tap(updateQuantity), onRemove: tap((id) => removeFromCart(id)),
+          saved: savedMap[item.cartItemId || item.id], onSave: handleSaveForLater
+        }))),
+        pzEl("button", { type: "button", className: "pz-link pz-bag-clear", onClick: tap(() => { if (clearCart) clearCart(); }) }, "Clear bag")),
+      pzEl("aside", { "aria-label": "Order summary" },
+        pzEl("section", { className: "pz-deliver" },
+          pzEl("div", { className: "pz-deliver-now" },
+            pzEl("p", null, "Deliver to ", pzEl("b", null, deliveryAddress), pzEl("br"), `Arrives by ${deliveryDateStr}`),
+            pzEl("button", { type: "button", className: "pz-link", "aria-expanded": isEditingAddress, onClick: tap(() => { setIsEditingAddress(!isEditingAddress); setLocationFeedback(null); }) }, isEditingAddress ? "Close" : "Change")),
+          isEditingAddress && pzEl("form", { onSubmit: (e) => { e.preventDefault(); handlePinLookup(); } },
+            pzEl("div", { className: "pz-field-row" },
+              pzEl("input", {
+                type: "text", "aria-label": "PIN code or city", placeholder: "PIN code or city", value: addressInput,
+                onChange: (e) => {
+                  setAddressInput(e.target.value);
+                  const digits = e.target.value.replace(/\D/g, "");
+                  if (digits.length === 6 && e.target.value.length === 6) handlePinLookup(digits);
                 }
-              },
-              style: {
-                backgroundColor: "#ad1457",
-                color: "#ffffff",
-                boxShadow: "none"
-              },
-              className: "plezzy-cart-empty-btn inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#ad1457] hover:bg-[#8a1046] text-white font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer select-none",
-              children: "Explore The Collection →"
-            })
-          ]
-        })
-      ) : (
-        v.jsxs("div", {
-          className: "grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start w-full",
-          children: [
-
-            // ── LEFT COLUMN: DELIVERY BAR + PRODUCTS LIST ────────────────────
-            v.jsxs("div", {
-              className: "lg:col-span-7 xl:col-span-8 space-y-4 w-full",
-              children: [
-
-                // 1. DELIVERY TO LOCATION BAR (Enhanced with Geolocation & PIN Lookup)
-                !isEditingAddress ? v.jsxs("div", {
-                  className: "p-3.5 sm:p-4 rounded-2xl bg-white border border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm select-none",
-                  children: [
-                    v.jsxs("div", {
-                      className: "flex items-center gap-2.5 min-w-0 flex-wrap sm:flex-nowrap",
-                      children: [
-                        v.jsx("span", { className: "text-lg shrink-0", children: "📍" }),
-                        v.jsxs("div", {
-                          className: "text-xs text-[#555555] truncate",
-                          children: [
-                            "Deliver to: ",
-                            v.jsx("span", { className: "font-bold text-[#1a030d] text-sm", children: deliveryAddress }),
-                            v.jsx("span", {
-                              className: "ml-2.5 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 border border-emerald-200",
-                              children: [
-                                v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse" }),
-                                "Express Delivery Available"
-                              ]
-                            })
-                          ]
-                        })
-                      ]
-                    }),
-                    v.jsx("button", {
-                      type: "button",
-                      onClick: () => {
-                        setAddressInput(deliveryAddress);
-                        setIsEditingAddress(true);
-                        setLocationFeedback(null);
-                      },
-                      className: "px-4 py-1.5 text-xs font-bold text-[#1a030d] hover:text-[#ad1457] hover:border-[#ad1457] border border-black/15 rounded-lg transition-colors cursor-pointer self-end sm:self-auto shrink-0 shadow-xs",
-                      children: "Change"
-                    })
-                  ]
-                }) : v.jsxs("div", {
-                  style: {
-                    borderColor: "#ad1457",
-                    boxShadow: "none"
-                  },
-                  className: "p-4 sm:p-5 rounded-2xl bg-white border-2 space-y-3.5 select-none transition-all w-full",
-                  children: [
-                    // Header Row: Title & Close
-                    v.jsxs("div", {
-                      className: "flex items-center justify-between pb-2.5 border-b border-black/5",
-                      children: [
-                        v.jsxs("div", {
-                          className: "flex items-center gap-2",
-                          children: [
-                            v.jsx("span", { className: "text-base", children: "📍" }),
-                            v.jsx("span", {
-                              className: "text-xs font-extrabold text-[#1a030d] uppercase tracking-wider",
-                              children: "Select Delivery Location"
-                            })
-                          ]
-                        }),
-                        v.jsx("button", {
-                          type: "button",
-                          onClick: () => {
-                            setIsEditingAddress(false);
-                            setLocationFeedback(null);
-                          },
-                          className: "text-xs font-semibold text-[#888888] hover:text-[#1a030d] px-2 py-1 rounded transition-colors cursor-pointer",
-                          children: "✕ Close"
-                        })
-                      ]
-                    }),
-
-                    // Method 1: "Get Current Location" Button
-                    v.jsx("button", {
-                      type: "button",
-                      onClick: handleGetCurrentLocation,
-                      disabled: isLocating,
-                      style: {
-                        background: isLocating ? "#fce7f3" : "linear-gradient(135deg, #fbf3f7 0%, #f7e8ee 100%)",
-                        borderColor: "#ad1457"
-                      },
-                      className: "w-full py-2.5 px-4 rounded-xl border border-[#ad1457]/60 flex items-center justify-center gap-2 text-xs font-bold text-[#ad1457] hover:bg-[#f7e8ee] transition-all shadow-xs cursor-pointer active:scale-[0.99] disabled:opacity-75 disabled:cursor-wait",
-                      children: isLocating ? [
-                        v.jsx("svg", {
-                          className: "animate-spin h-3.5 w-3.5 text-[#ad1457]",
-                          xmlns: "http://www.w3.org/2000/svg",
-                          fill: "none",
-                          viewBox: "0 0 24 24",
-                          children: [
-                            v.jsx("circle", { className: "opacity-25", cx: "12", cy: "12", r: "10", stroke: "currentColor", strokeWidth: "4" }),
-                            v.jsx("path", { className: "opacity-75", fill: "currentColor", d: "M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" })
-                          ]
-                        }),
-                        "Detecting Current Location via GPS..."
-                      ] : [
-                        v.jsx("span", { className: "text-base", children: "🎯" }),
-                        "Use My Current Location",
-                        v.jsx("span", {
-                          className: "ml-auto text-[10px] font-bold text-[#ad1457] uppercase tracking-wider bg-white/90 px-2 py-0.5 rounded-md border border-[#ad1457]/30",
-                          children: "Auto Detect"
-                        })
-                      ]
-                    }),
-
-                    // Divider: "OR ENTER PIN CODE"
-                    v.jsxs("div", {
-                      className: "relative flex py-0.5 items-center",
-                      children: [
-                        v.jsx("div", { className: "flex-grow border-t border-black/10" }),
-                        v.jsx("span", {
-                          className: "flex-shrink mx-3 text-[10px] font-bold text-[#888888] uppercase tracking-wider",
-                          children: "Or Enter 6-Digit PIN Code"
-                        }),
-                        v.jsx("div", { className: "flex-grow border-t border-black/10" })
-                      ]
-                    }),
-
-                    // Method 2: PIN Code / City Input with Check, Save, and Cancel
-                    v.jsxs("div", {
-                      className: "flex flex-col sm:flex-row items-stretch sm:items-center gap-2",
-                      children: [
-                        v.jsxs("div", {
-                          className: "relative flex-1",
-                          children: [
-                            v.jsx("input", {
-                              type: "text",
-                              value: addressInput,
-                              onChange: (e) => {
-                                setAddressInput(e.target.value);
-                                if (locationFeedback) setLocationFeedback(null);
-                                const digits = e.target.value.replace(/\D/g, "");
-                                if (digits.length === 6 && e.target.value.length === 6) {
-                                  handlePinLookup(digits);
-                                }
-                              },
-                              onKeyDown: (e) => {
-                                if (e.key === "Enter") {
-                                  e.preventDefault();
-                                  handlePinLookup();
-                                }
-                              },
-                              placeholder: "Enter PIN code or City (e.g. 302001)",
-                              style: { borderColor: "#ad1457" },
-                              className: "w-full pl-3.5 pr-20 py-2.5 text-xs font-semibold text-[#1a030d] bg-white border-2 rounded-xl outline-none focus:ring-2 focus:ring-[#ad1457]/20 shadow-xs"
-                            }),
-                            v.jsx("button", {
-                              type: "button",
-                              onClick: () => handlePinLookup(),
-                              disabled: pinChecking,
-                              className: "absolute right-1.5 top-1/2 -translate-y-1/2 px-3 py-1.5 text-[11px] font-extrabold text-[#ad1457] hover:text-[#8a1046] bg-pink-50 hover:bg-pink-100 rounded-lg transition-colors cursor-pointer disabled:opacity-50",
-                              children: pinChecking ? "..." : "Check"
-                            })
-                          ]
-                        }),
-                        v.jsx("button", {
-                          type: "button",
-                          onClick: handleSaveAddress,
-                          style: {
-                            backgroundColor: "#ad1457",
-                            boxShadow: "none"
-                          },
-                          className: "px-5 py-2.5 text-xs font-bold text-white hover:bg-[#8a1046] rounded-xl transition-all cursor-pointer shrink-0 text-center active:scale-95",
-                          children: "Save"
-                        }),
-                        v.jsx("button", {
-                          type: "button",
-                          onClick: () => {
-                            setIsEditingAddress(false);
-                            setLocationFeedback(null);
-                          },
-                          className: "px-3 py-2.5 text-xs font-medium text-[#777777] hover:text-[#1a030d] transition-colors cursor-pointer text-center",
-                          children: "Cancel"
-                        })
-                      ]
-                    }),
-
-                    // Quick Metro Hub Selector Chips
-                    v.jsxs("div", {
-                      className: "flex flex-wrap items-center gap-1.5 pt-0.5",
-                      children: [
-                        v.jsx("span", {
-                          className: "text-[10px] font-bold text-[#888888] uppercase tracking-wider mr-1",
-                          children: "Popular Hubs:"
-                        }),
-                        [
-                          { label: "Jaipur (302001)", val: "Jaipur - 302001", pin: "302001" },
-                          { label: "Delhi (110001)", val: "New Delhi - 110001", pin: "110001" },
-                          { label: "Mumbai (400050)", val: "Mumbai - 400050", pin: "400050" },
-                          { label: "Bengaluru (560001)", val: "Bengaluru - 560001", pin: "560001" }
-                        ].map((hub) =>
-                          v.jsx("button", {
-                            key: hub.pin,
-                            type: "button",
-                            onClick: () => {
-                              setAddressInput(hub.val);
-                              handlePinLookup(hub.pin);
-                            },
-                            className: "text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-[#f7e8ee] hover:text-[#ad1457] text-[#444444] transition-colors cursor-pointer border border-black/5 active:scale-95",
-                            children: hub.label
-                          })
-                        )
-                      ]
-                    }),
-
-                    // Location / Serviceability Feedback Alert
-                    locationFeedback && v.jsxs("div", {
-                      className: `p-2.5 rounded-xl text-xs flex items-center gap-2 ${
-                        locationFeedback.type === "success"
-                          ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                          : locationFeedback.type === "error"
-                          ? "bg-rose-50 text-rose-800 border border-rose-200"
-                          : "bg-blue-50 text-blue-800 border border-blue-200"
-                      }`,
-                      children: [
-                        v.jsx("span", {
-                          className: "shrink-0 font-bold",
-                          children: locationFeedback.type === "success" ? "✓" : locationFeedback.type === "error" ? "⚠️" : "ℹ️"
-                        }),
-                        v.jsx("span", {
-                          className: "flex-1 font-medium",
-                          children: locationFeedback.message
-                        })
-                      ]
-                    })
-                  ]
-                }),
-
-                // 2. FREE SHIPPING THRESHOLD PROGRESS BAR (Elevated Celebratory Banner)
-                v.jsxs("div", {
-                  style: {
-                    background: isFreeShip ? "#f0fdf4" : "#ffffff",
-                    borderColor: isFreeShip ? "#bbf7d0" : "rgba(0, 0, 0, 0.1)"
-                  },
-                  className: "p-3.5 sm:p-4 rounded-2xl border space-y-2.5 shadow-sm transition-all",
-                  children: [
-                    v.jsxs("div", {
-                      className: "flex items-center justify-between text-xs",
-                      children: [
-                        v.jsxs("span", {
-                          className: "font-bold flex items-center gap-1.5 " + (isFreeShip ? "text-[#15803d]" : "text-[#1a030d]"),
-                          children: [
-                            v.jsx("span", { className: "text-sm", children: isFreeShip ? "🎉" : "🚚" }),
-                            isFreeShip
-                              ? "Complimentary Express Stealth Shipping Unlocked!"
-                              : `Add ${formatPrice(remainingForFree)} more for FREE Express Stealth Delivery`
-                          ]
-                        }),
-                        v.jsxs("span", {
-                          className: "font-mono font-extrabold text-[11px] px-2 py-0.5 rounded-full " + (isFreeShip ? "bg-emerald-100 text-emerald-800" : "bg-black/5 text-[#555555]"),
-                          children: [freeProgress, "%"]
-                        })
-                      ]
-                    }),
-                    v.jsx("div", {
-                      className: "w-full h-2 rounded-full bg-black/10 overflow-hidden",
-                      children: v.jsx("div", {
-                        className: "h-full rounded-full transition-all duration-500",
-                        style: {
-                          width: `${freeProgress}%`,
-                          background: isFreeShip ? "linear-gradient(90deg, #10b981 0%, #059669 100%)" : "linear-gradient(90deg, #ad1457 0%, #10b981 100%)"
-                        }
-                      })
-                    })
-                  ]
-                }),
-
-                // 3. PRODUCT CARDS (SMALL SIZE ON LEFT + CLEAN 2-ACTION ROW: SAVE & REMOVE)
-                v.jsx("div", {
-                  className: "space-y-3.5",
-                  children: cart.map((item) => {
-                    const itemId = item.cartItemId || item.id;
-                    const itemPrice = item.priceINR || item.price || 2499;
-                    const itemOriginalPrice = plzWas(item) || itemPrice;
-                    const discountPct = Math.round(((itemOriginalPrice - itemPrice) / itemOriginalPrice) * 100);
-                    const isSaved = savedMap[itemId];
-
-                    return v.jsxs("div", {
-                      key: itemId,
-                      className: "plezzy-cart-item-card bg-white rounded-2xl border border-black/10 shadow-sm overflow-hidden select-none transition-all hover:shadow-md",
-                      children: [
-                        // Card Top Section: Small Thumbnail + Info + Pricing + Quantity
-                        v.jsxs("div", {
-                          className: "p-4 sm:p-5 flex items-start gap-4 sm:gap-5",
-                          children: [
-                            // SMALL THUMBNAIL (Fixed 96x96px dimensions to prevent stretching)
-                            v.jsx("div", {
-                              style: {
-                                width: "96px",
-                                minWidth: "96px",
-                                maxWidth: "96px",
-                                height: "96px",
-                                minHeight: "96px",
-                                maxHeight: "96px",
-                                borderRadius: "14px",
-                                overflow: "hidden",
-                                background: "#f8f8fa",
-                                border: "1px solid rgba(0, 0, 0, 0.08)",
-                                display: "flex",
-                                alignItems: "center",
-                                justifyContent: "center",
-                                flexShrink: 0,
-                                cursor: "pointer",
-                                position: "relative"
-                              },
-                              onClick: () => {
-                                if (onSelectProduct) onSelectProduct(item);
-                              },
-                              children: v.jsx("img", {
-                                src: item.image,
-                                alt: item.name,
-                                style: {
-                                  width: "100%",
-                                  height: "100%",
-                                  objectFit: "cover",
-                                  objectPosition: "center",
-                                  display: "block"
-                                },
-                                className: "hover:scale-105 transition-transform duration-300"
-                              })
-                            }),
-
-                            // Right Side: Title, Details, Price Row, Quantity, Delivery
-                            v.jsxs("div", {
-                              className: "flex-1 min-w-0 space-y-2",
-                              children: [
-                                // Title & Shade
-                                v.jsxs("div", {
-                                  children: [
-                                    v.jsx("h3", {
-                                      className: "font-bold text-sm sm:text-base text-[#1a030d] hover:text-[#ad1457] transition-colors leading-snug cursor-pointer truncate",
-                                      onClick: () => {
-                                        if (onSelectProduct) onSelectProduct(item);
-                                      },
-                                      children: item.name
-                                    }),
-                                    item.selectedColor && item.selectedColor !== "default" && item.selectedColor !== "Default" && v.jsxs("p", {
-                                      className: "text-[11.5px] text-[#666666] tracking-tight pt-0.5",
-                                      children: [
-                                        "Edition: ",
-                                        v.jsx("span", { className: "text-[#1a030d] font-semibold capitalize", children: item.selectedColor })
-                                      ]
-                                    })
-                                  ]
-                                }),
-
-                                // Rating & Social Proof Pill
-                                v.jsxs("div", {
-                                  className: "flex items-center gap-2",
-                                  children: [
-                                    v.jsxs("span", {
-                                      className: "inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[#15803d] text-[11px] font-bold",
-                                      children: [
-                                        "★ ", (item.rating || 4.9).toFixed(1)
-                                      ]
-                                    }),
-                                    v.jsxs("span", {
-                                      className: "text-[11px] text-[#777777]",
-                                      children: ["(", item.reviewsCount || 348, ")"]
-                                    }),
-                                    v.jsx("span", {
-                                      className: "text-[11px] text-emerald-600 font-semibold flex items-center gap-1",
-                                      children: "🛡️ Assured"
-                                    })
-                                  ]
-                                }),
-
-                                // Pricing Row (Discount % + Cut Price + Bold Current Price)
-                                v.jsxs("div", {
-                                  className: "flex flex-wrap items-baseline gap-2.5 pt-0.5",
-                                  children: [
-                                    discountPct > 0 && v.jsxs("span", {
-                                      className: "plezzy-off text-xs sm:text-[13px] font-extrabold text-emerald-600 flex items-center gap-0.5",
-                                      children: ["↓ ", discountPct, "% OFF"]
-                                    }),
-                                    discountPct > 0 && v.jsxs("span", {
-                                      className: "text-xs sm:text-sm text-[#888888] line-through font-medium",
-                                      children: ["₹", itemOriginalPrice.toLocaleString("en-IN")]
-                                    }),
-                                    v.jsxs("span", {
-                                      className: "text-base sm:text-lg font-extrabold text-[#1a030d] font-mono",
-                                      children: ["₹", itemPrice.toLocaleString("en-IN")]
-                                    })
-                                  ]
-                                }),
-
-                                // Quantity Stepper & Delivery Date
-                                v.jsxs("div", {
-                                  className: "flex flex-wrap items-center justify-between gap-3 pt-1",
-                                  children: [
-                                    // Compact Quantity Stepper Pill
-                                    v.jsxs("div", {
-                                      className: "inline-flex items-center rounded-full border border-black/15 bg-black/[0.03] px-2.5 py-0.5 gap-2 select-none",
-                                      children: [
-                                        v.jsx("button", {
-                                          type: "button",
-                                          onClick: () => {
-                                            try { s(); } catch (err) { }
-                                            if (item.quantity > 1) {
-                                              updateQuantity(itemId, item.quantity - 1);
-                                            } else {
-                                              removeFromCart(itemId);
-                                            }
-                                          },
-                                          className: "w-6 h-6 flex items-center justify-center rounded-full text-[#444444] hover:text-[#1a030d] hover:bg-black/10 transition-colors cursor-pointer text-sm font-bold active:scale-90",
-                                          title: item.quantity > 1 ? "Decrease quantity" : "Remove item",
-                                          children: "−"
-                                        }),
-                                        v.jsx("span", {
-                                          className: "font-mono font-bold text-xs text-[#1a030d] min-w-[18px] text-center",
-                                          children: item.quantity
-                                        }),
-                                        v.jsx("button", {
-                                          type: "button",
-                                          onClick: () => {
-                                            try { s(); } catch (err) { }
-                                            updateQuantity(itemId, item.quantity + 1);
-                                          },
-                                          className: "w-6 h-6 flex items-center justify-center rounded-full text-[#444444] hover:text-[#1a030d] hover:bg-black/10 transition-colors cursor-pointer text-sm font-bold active:scale-90",
-                                          title: "Increase quantity",
-                                          children: "+"
-                                        })
-                                      ]
-                                    }),
-
-                                    // Delivery Estimate
-                                    v.jsxs("div", {
-                                      className: "text-[11.5px] text-[#555555] font-medium flex items-center gap-1",
-                                      children: [
-                                        v.jsx("span", { className: "text-emerald-500", children: "⚡" }),
-                                        "Delivery by ",
-                                        v.jsx("span", { className: "font-bold text-[#1a030d]", children: deliveryDateStr })
-                                      ]
-                                    })
-                                  ]
-                                })
-
-                              ]
-                            })
-                          ]
-                        }),
-
-                        // Bottom Action Row (Save for later | Remove - Clean 2-action standard, no extra buttons)
-                        v.jsxs("div", {
-                          className: "border-t border-black/10 grid grid-cols-2 bg-black/[0.015] text-center divide-x divide-black/10 text-xs font-semibold select-none",
-                          children: [
-                            v.jsxs("button", {
-                              type: "button",
-                              onClick: () => handleSaveForLater(itemId),
-                              style: {
-                                color: isSaved ? "#ad1457" : "#444444"
-                              },
-                              className: "py-3 px-3 hover:bg-pink-50/70 transition-colors cursor-pointer flex items-center justify-center gap-1.5 active:scale-[0.98]",
-                              children: [
-                                v.jsx("span", { className: "text-sm", children: isSaved ? "♥" : "♡" }),
-                                v.jsx("span", { children: isSaved ? "Saved for Later" : "Save for Later" })
-                              ]
-                            }),
-                            v.jsxs("button", {
-                              type: "button",
-                              onClick: () => {
-                                try { s(); } catch (err) { }
-                                removeFromCart(itemId);
-                              },
-                              className: "py-3 px-3 hover:bg-rose-50 text-[#555555] hover:text-rose-600 transition-colors cursor-pointer flex items-center justify-center gap-1.5 active:scale-[0.98]",
-                              children: [
-                                v.jsx("span", { className: "text-sm", children: "🗑" }),
-                                v.jsx("span", { children: "Remove" })
-                              ]
-                            })
-                          ]
-                        })
-
-                      ]
-                    });
-                  })
-                }),
-
-                // Guarantee Banner & Continue Shopping
-                v.jsxs("div", {
-                  className: "pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-black/10 text-xs text-[#5c3d4a]",
-                  children: [
-                    v.jsx("a", {
-                      href: "/collections",
-                      onClick: (e) => {
-                        if (onNavigateToCollections) {
-                          e.preventDefault();
-                          onNavigateToCollections();
-                        }
-                      },
-                      className: "hover:text-[#ad1457] transition-colors font-medium flex items-center gap-1.5 cursor-pointer text-[#1a030d]",
-                      children: "← Continue Browsing Collections"
-                    }),
-                    v.jsx("button", {
-                      type: "button",
-                      onClick: () => {
-                        try { s(); } catch (err) { }
-                        if (clearCart) clearCart();
-                      },
-                      className: "text-[#6b4a58] hover:text-rose-600 transition-colors cursor-pointer",
-                      children: "Clear Bag"
-                    })
-                  ]
-                })
-
-              ]
-            }),
-
-            // ── RIGHT COLUMN: CALCULATION / PRICE DETAILS (FLIPKART STYLE) ──
-            v.jsxs("div", {
-              className: "lg:col-span-5 xl:col-span-4 space-y-4 lg:sticky lg:top-28 w-full",
-              children: [
-                v.jsxs("div", {
-                  className: "plezzy-cart-summary-box p-6 sm:p-7 space-y-4 bg-white rounded-2xl border border-black/10 shadow-sm select-none",
-                  children: [
-                    // Heading
-                    v.jsx("h2", {
-                      className: "font-extrabold text-xs sm:text-[13px] tracking-wider uppercase text-[#777777] pb-3 border-b border-black/10",
-                      children: ["PRICE DETAILS", totalItemsCount ? ` (${totalItemsCount} ${totalItemsCount === 1 ? 'ITEM' : 'ITEMS'})` : ""]
-                    }),
-
-                    // Summary Line Items
-                    v.jsxs("div", {
-                      className: "space-y-3 text-xs sm:text-[13px]",
-                      children: [
-                        // Selling Price (Total MRP)
-                        v.jsxs("div", {
-                          className: "flex justify-between text-[#333333]",
-                          children: [
-                            v.jsx("span", { children: `Selling Price (${totalItemsCount} items)` }),
-                            v.jsxs("span", { className: "font-mono font-medium text-[#1a030d]", children: ["₹", totalOriginalMRP.toLocaleString("en-IN")] })
-                          ]
-                        }),
-
-                        // Product Level Discount
-                        totalProductDiscount > 0 && v.jsxs("div", {
-                          className: "flex justify-between text-[#15803d]",
-                          children: [
-                            v.jsx("span", { children: "Special Discount" }),
-                            v.jsxs("span", { className: "font-mono font-bold", children: ["− ₹", totalProductDiscount.toLocaleString("en-IN")] })
-                          ]
-                        }),
-
-                        // Promo Code Discount
-                        appliedPromo && v.jsxs("div", {
-                          className: "flex justify-between items-center text-[#15803d]",
-                          children: [
-                            v.jsxs("span", {
-                              className: "flex items-center gap-1",
-                              children: [
-                                `Promo (${appliedPromo.code})`,
-                                v.jsx("button", {
-                                  type: "button",
-                                  onClick: removePromoCode,
-                                  className: "text-[10px] text-rose-500 hover:underline ml-1 cursor-pointer",
-                                  children: "Remove"
-                                })
-                              ]
-                            }),
-                            v.jsxs("span", {
-                              className: "font-mono font-bold",
-                              children: ["− ", formatPrice(discountAmountINR)]
-                            })
-                          ]
-                        }),
-
-                        // Delivery Charges
-                        v.jsxs("div", {
-                          className: "flex justify-between text-[#333333]",
-                          children: [
-                            v.jsx("span", { children: "Delivery Charges" }),
-                            v.jsx("span", {
-                              className: "font-bold text-emerald-600",
-                              children: isFreeShip ? "FREE" : formatPrice(shippingCostINR)
-                            })
-                          ]
-                        }),
-
-                        // Discreet Packaging
-                        v.jsxs("div", {
-                          className: "flex justify-between text-[#333333]",
-                          children: [
-                            v.jsx("span", { children: "Discreet Plain Box Packaging" }),
-                            v.jsx("span", { className: "font-bold text-emerald-600", children: "FREE" })
-                          ]
-                        })
-                      ]
-                    }),
-
-                    // Promo Code Input Box
-                    v.jsxs("form", {
-                      onSubmit: handleApply,
-                      className: "pt-1 space-y-1.5",
-                      children: [
-                        v.jsxs("div", {
-                          className: "flex gap-2",
-                          children: [
-                            v.jsx("input", {
-                              type: "text",
-                              placeholder: "Enter Promo Code",
-                              value: promoInput,
-                              onChange: (e) => setPromoInput(e.target.value),
-                              className: "flex-1 bg-[#f8f8fa] border border-black/15 rounded-xl px-3 py-2 text-xs text-[#1a030d] placeholder:text-neutral-400 uppercase font-mono tracking-wider outline-none focus:border-[#ad1457] transition-colors"
-                            }),
-                            v.jsx("button", {
-                              type: "submit",
-                              className: "px-4 py-2 rounded-xl bg-[#1a030d] hover:bg-[#ad1457] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shrink-0",
-                              children: "Apply"
-                            })
-                          ]
-                        }),
-                        promoError && v.jsx("p", { className: "text-[11px] text-rose-500 pt-0.5", children: promoError }),
-                        !appliedPromo && v.jsxs("div", {
-                          className: "flex items-center gap-2 pt-1 text-[11px] text-[#777777]",
-                          children: [
-                            v.jsx("span", { children: "Use coupon:" }),
-                            v.jsx("button", {
-                              type: "button",
-                              onClick: () => applyPromoCode("PLEZZY10"),
-                              style: {
-                                backgroundColor: "#fbf3f7",
-                                color: "#ad1457",
-                                border: "1px dashed #ad1457"
-                              },
-                              className: "px-2.5 py-0.5 rounded-md font-mono font-bold text-xs hover:opacity-80 transition-opacity cursor-pointer active:scale-95",
-                              children: "PLEZZY10"
-                            }),
-                            v.jsx("span", { className: "text-emerald-600 font-semibold", children: "for 10% off" })
-                          ]
-                        })
-                      ]
-                    }),
-
-                    // Total Row (Dashed Top Border)
-                    v.jsxs("div", {
-                      className: "pt-3.5 border-t border-dashed border-black/20 flex justify-between items-baseline",
-                      children: [
-                        v.jsxs("div", {
-                          children: [
-                            v.jsx("span", { className: "text-sm sm:text-base font-extrabold text-[#1a030d] block", children: "Total Amount" }),
-                            v.jsx("span", { className: "text-[10px] text-[#777777] block", children: "All taxes inclusive" })
-                          ]
-                        }),
-                        v.jsx("span", {
-                          className: "text-2xl sm:text-[26px] font-extrabold font-mono text-[#1a030d]",
-                          children: formatPrice(totalAmountINR)
-                        })
-                      ]
-                    }),
-
-                    // Green Savings Callout Banner (Exact Reference Style)
-                    totalOrderSavings > 0 && v.jsxs("div", {
-                      className: "p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center text-xs font-bold text-[#15803d] flex items-center justify-center gap-1.5",
-                      children: [
-                        v.jsx("span", { className: "text-sm", children: "🎉" }),
-                        "You will save ",
-                        v.jsxs("span", { className: "font-mono underline", children: ["₹", totalOrderSavings.toLocaleString("en-IN")] }),
-                        " on this order"
-                      ]
-                    }),
-
-                    // Discreet Outer Carton Guarantee Checkbox
-                    v.jsxs("label", {
-                      className: "flex items-start gap-2 p-2.5 rounded-xl bg-black/[0.02] border border-black/10 cursor-pointer select-none",
-                      children: [
-                        v.jsx("input", {
-                          type: "checkbox",
-                          checked: stealthBox,
-                          onChange: (e) => setStealthBox(e.target.checked),
-                          className: "accent-[#ad1457] mt-0.5 rounded cursor-pointer"
-                        }),
-                        v.jsx("span", {
-                          className: "text-[10.5px] text-[#444444] leading-snug",
-                          children: "Discreet Outer Carton Guarantee (Zero exterior brand logos, non-descriptive sender name)."
-                        })
-                      ]
-                    }),
-
-                    // PROCEED TO CHECKOUT BUTTON (Vibrant Luxury Pink)
-                    v.jsxs("button", {
-                      type: "button",
-                      onClick: handleCheckout,
-                      style: {
-                        backgroundColor: "#ad1457",
-                        color: "#ffffff",
-                        boxShadow: "none"
-                      },
-                      className: "plezzy-cart-checkout-btn w-full py-3.5 px-6 rounded-full text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl hover:brightness-110 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer select-none",
-                      children: [
-                        v.jsx("span", { children: "Proceed To Checkout" }),
-                        v.jsx("span", { children: "→" })
-                      ]
-                    })
-                  ]
-                }),
-
-                // Safe and Secure Payments Badge (Exact Reference Style)
-                v.jsxs("div", {
-                  className: "p-3 rounded-xl bg-white border border-black/10 flex items-center gap-2.5 text-xs text-[#555555] shadow-sm",
-                  children: [
-                    v.jsx("span", { className: "text-lg shrink-0", children: "🛡️" }),
-                    v.jsx("span", {
-                      className: "text-[11.5px] leading-snug",
-                      children: "Safe and secure payments. 30-Day Guarantee. 100% Authentic products."
-                    })
-                  ]
-                }),
-
-                // Trust Badges Line
-                v.jsxs("div", {
-                  className: "flex items-center justify-center gap-3 text-[10.5px] text-[#6b4a58] font-medium tracking-wide text-center pt-1",
-                  children: [
-                    v.jsx("span", { children: "🔒 256-Bit SSL" }),
-                    v.jsx("span", { children: "•" }),
-                    v.jsx("span", { children: "⚡ 2-3 Day Priority" }),
-                    v.jsx("span", { children: "•" }),
-                    v.jsx("span", { children: "💳 COD / UPI" })
-                  ]
-                })
-
-              ]
-            })
-
-          ]
-        })
-      ),
-
-      // ── MOBILE STICKY BOTTOM BAR (Total on left, Place Order button on right) ──
-      cart.length > 0 && v.jsxs("div", {
-        className: "lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-black/10 p-3 px-4 z-40 flex items-center justify-between shadow-[0_-4px_20px_rgba(0,0,0,0.12)] select-none",
-        children: [
-          v.jsxs("div", {
-            className: "flex flex-col",
-            children: [
-              totalOriginalMRP > totalAmountINR && v.jsxs("span", {
-                className: "text-[11px] text-[#888888] line-through font-mono",
-                children: ["₹", totalOriginalMRP.toLocaleString("en-IN")]
               }),
-              v.jsxs("span", {
-                className: "text-lg font-mono font-extrabold text-[#1a030d]",
-                children: [formatPrice(totalAmountINR)]
-              })
-            ]
-          }),
-          v.jsxs("button", {
-            type: "button",
-            onClick: handleCheckout,
-            style: {
-              backgroundColor: "#ad1457",
-              color: "#ffffff",
-              boxShadow: "none"
-            },
-            className: "py-2.5 px-6 rounded-full text-white font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer",
-            children: [
-              v.jsx("span", { children: "Place Order" }),
-              v.jsx("span", { children: "→" })
-            ]
-          })
-        ]
-      })
-
-    ]
-  });
+              pzEl("button", { type: "submit", className: "pz-btn pz-btn-line", disabled: pinChecking }, pinChecking ? "Checking" : "Check")),
+            pzEl("div", { className: "pz-deliver-more" },
+              pzEl("button", { type: "button", className: "pz-link", disabled: isLocating, onClick: handleGetCurrentLocation }, isLocating ? "Finding you" : "Use my location"),
+              [["Jaipur", "302001"], ["New Delhi", "110001"], ["Mumbai", "400050"], ["Bengaluru", "560001"]].map(([city, pin]) => pzEl("button", { key: pin, type: "button", className: "pz-link", onClick: () => { setAddressInput(`${city} - ${pin}`); handlePinLookup(pin); } }, city)),
+              pzEl("button", { type: "button", className: "pz-link", onClick: handleSaveAddress }, "Save"))),
+          locationFeedback && pzEl("p", { className: locationFeedback.type === "error" ? "pz-error" : "pz-small", role: "status" }, locationFeedback.message.replace(/^✓\s*/, ""))),
+        pzSum([
+          [`Price, ${totalItemsCount} ${totalItemsCount === 1 ? "item" : "items"}`, pzRupee(totalOriginalMRP)],
+          totalProductDiscount > 0 && ["Discount", `− ${pzRupee(totalProductDiscount)}`],
+          appliedPromo && [`Promo ${appliedPromo.code}`, `− ${formatPrice(discountAmountINR)}`],
+          ["Delivery", isFreeShip ? "Free" : formatPrice(shippingCostINR)],
+          ["Plain box", "Free"],
+          ["Total", formatPrice(totalAmountINR), "pz-total"]
+        ]),
+        pzEl("p", { className: "pz-small" }, "All taxes included.", totalOrderSavings > 0 && pzEl(G.Fragment, null, " You save ", pzEl("mark", null, pzRupee(totalOrderSavings)), " on this order.")),
+        pzEl(PlezzyPromo, { value: promoInput, setValue: setPromoInput, onApply: handleApply, applied: appliedPromo, onRemove: removePromoCode, error: promoError, codes: [["PLEZZY10", "10%"]], onQuick: (c) => applyPromoCode(c) }),
+        pzEl("label", { className: "pz-check" },
+          pzEl("input", { type: "checkbox", checked: stealthBox, onChange: (e) => setStealthBox(e.target.checked) }),
+          pzEl("span", null, "Plain outer carton: no logos, and a sender name that gives nothing away.")),
+        pzEl("button", { type: "button", className: "pz-btn pz-btn-fill pz-bag-go", onClick: handleCheckout }, "Checkout"),
+        pzEl("p", { className: "pz-small" }, "Pay by UPI, card or cash on delivery. Arrives in 2 to 3 days. 30-\u2060day guarantee."))),
+    pzEl("div", { className: "pz-buybar pz-bag-bar" },
+      pzEl("p", null, pzEl("b", null, formatPrice(totalAmountINR)), totalOriginalMRP > totalAmountINR && pzEl("s", null, pzRupee(totalOriginalMRP))),
+      pzEl("button", { type: "button", className: "pz-btn pz-btn-fill", onClick: handleCheckout }, "Checkout")));
 }
+
 
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -8365,7 +6292,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
       localStorage.setItem("plezzy_user_name", `${profileForm.firstName} ${profileForm.lastName}`.trim());
     } catch (err) { }
     setIsEditingProfile(false);
-    showToast("✓ Personal details updated successfully!");
+    showToast("Personal details updated successfully!");
   };
 
   // 2. SAVED ADDRESSES STATE
@@ -8420,7 +6347,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
     }
     setAddresses(updated);
     try { localStorage.setItem("plezzy_user_addresses", JSON.stringify(updated)); } catch (e) { }
-    showToast("✓ Address removed successfully");
+    showToast("Address removed successfully");
   };
 
   const handleSetDefaultAddress = (id) => {
@@ -8433,7 +6360,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
         localStorage.setItem("plezzy_user_addresses", JSON.stringify(updated));
         localStorage.setItem("plezzy_delivery_pincode", `${def.city} - ${def.pincode}`);
       } catch (e) { }
-      showToast(`✓ Default address updated to ${def.city} - ${def.pincode}`);
+      showToast(`Default address updated to ${def.city} - ${def.pincode}`);
     }
   };
 
@@ -8462,7 +6389,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
     setAddresses(updated);
     try { localStorage.setItem("plezzy_user_addresses", JSON.stringify(updated)); } catch (e) { }
     setIsAddressModalOpen(false);
-    showToast(editingAddressId ? "✓ Address updated successfully!" : "✓ New address added!");
+    showToast(editingAddressId ? "Address updated successfully!" : "New address added!");
   };
 
   // 3. ORDERS STATE
@@ -8502,7 +6429,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
     const updated = wishlist.filter(w => w.id !== item.id);
     setWishlist(updated);
     try { localStorage.setItem("plezzy_user_wishlist", JSON.stringify(updated)); } catch (e) { }
-    showToast(`✓ "${item.name}" moved to your Shopping Bag!`);
+    showToast(`"${item.name}" moved to your Shopping Bag!`);
   };
 
   const handleRemoveFromWishlist = (id) => {
@@ -8522,7 +6449,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
   const handleMarkAllNotificationsRead = () => {
     try { s(); } catch (err) { }
     setNotifications(prev => prev.map(n => ({ ...n, read: true })));
-    showToast("✓ All notifications marked as read");
+    showToast("All notifications marked as read");
   };
 
   // 6. LOGOUT MODAL STATE
@@ -8531,7 +6458,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
     try { s(); } catch (err) { }
     setIsLogoutModalOpen(false);
     try { localStorage.removeItem("plezzy_user_logged_in"); } catch (err) { }
-    showToast("✓ Logged out securely");
+    showToast("Logged out securely");
     setTimeout(() => {
       if (onBackToHome) onBackToHome();
       window.location.href = "/";
@@ -8540,12 +6467,12 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
 
   // Nav Tab Definitions (Sidebar Items matching Flipkart reference)
   const navTabs = [
-    { id: "profile", label: "My Profile", icon: "👤", desc: "Personal info & preferences" },
-    { id: "orders", label: "Orders", icon: "📦", badge: allOrders.length, desc: "Order history & live tracking" },
-    { id: "addresses", label: "Saved Addresses", icon: "📍", badge: addresses.length, desc: "Delivery locations" },
+    { id: "profile", label: "My Profile", icon: "", desc: "Personal info & preferences" },
+    { id: "orders", label: "Orders", icon: "", badge: allOrders.length, desc: "Order history & live tracking" },
+    { id: "addresses", label: "Saved Addresses", icon: "", badge: addresses.length, desc: "Delivery locations" },
     { id: "wishlist", label: "Wishlist", icon: "♡", badge: wishlist.length, desc: "Saved luxury items" },
-    { id: "notifications", label: "Notifications", icon: "🔔", badge: unreadCount ? `${unreadCount} new` : null, desc: "Alerts & parcel updates" },
-    { id: "logout", label: "Log Out", icon: "🚪", isDestructive: true, desc: "End discreet session" }
+    { id: "notifications", label: "Notifications", icon: "", badge: unreadCount ? `${unreadCount} new` : null, desc: "Alerts & parcel updates" },
+    { id: "logout", label: "Log Out", icon: "", isDestructive: true, desc: "End discreet session" }
   ];
 
   return v.jsxs("div", {
@@ -8593,7 +6520,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                   "Your Account",
                   v.jsx("span", {
                     className: "text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f7e8ee] text-[#4e2f3b] border border-black/10",
-                    children: "VIP Discreet Member"
+                    children: "Member"
                   })
                 ]
               })
@@ -8602,10 +6529,9 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
 
           // Privacy Guarantee Pill
           v.jsxs("div", {
-            className: "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fbf3f7] border border-black/10 text-[11px] font-medium text-[#1a030d] self-start sm:self-auto",
+            className: "text-sm",
             children: [
-              v.jsx("span", { className: "w-2 h-2 rounded-full bg-emerald-500 animate-pulse" }),
-              "🔒 100% Confidential Profile • Zero Ad Tracking"
+              "Confidential, with no ad tracking"
             ]
           })
         ]
@@ -8632,7 +6558,6 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
             },
             className: "shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold shadow-sm border border-black/10 transition-all cursor-pointer whitespace-nowrap active:scale-95",
             children: [
-              v.jsx("span", { children: tab.icon }),
               v.jsx("span", { children: tab.label }),
               tab.badge && v.jsx("span", {
                 className: `text-[10px] px-1.5 py-0.2 rounded-full font-mono ${isActive ? "bg-white/20 text-white" : "bg-black/5 text-[#666666]"}`,
@@ -8679,7 +6604,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       minWidth: "52px",
                       minHeight: "52px",
                       borderRadius: "50%",
-                      background: "linear-gradient(135deg, #1a030d 0%, #333333 50%, #ad1457 100%)",
+                      background: "#ad1457",
                       boxShadow: "none",
                       display: "flex",
                       alignItems: "center",
@@ -8732,7 +6657,6 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                       v.jsxs("div", {
                         className: "flex items-center gap-3",
                         children: [
-                          v.jsx("span", { className: "text-base", children: tab.icon }),
                           v.jsxs("div", {
                             children: [
                               v.jsx("p", { className: "leading-none", children: tab.label }),
@@ -8760,7 +6684,6 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                   v.jsxs("div", {
                     className: "flex items-center gap-2 font-bold text-[#1a030d]",
                     children: [
-                      v.jsx("span", { children: "🔒" }),
                       v.jsx("span", { children: "Stealth Shopping Guarantee" })
                     ]
                   }),
@@ -8875,7 +6798,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                     className: "flex items-center justify-between text-xs font-bold text-[#333333]",
                                     children: [
                                       v.jsx("span", { children: "Email Address" }),
-                                      v.jsx("span", { className: "text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.2 rounded-full", children: "✓ Verified" })
+                                      v.jsx("span", { className: "text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.2 rounded-full", children: "Verified" })
                                     ]
                                   }),
                                   v.jsx("input", {
@@ -9013,7 +6936,6 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                     v.jsxs("div", {
                       className: "p-12 rounded-2xl bg-white border border-black/10 text-center space-y-3",
                       children: [
-                        v.jsx("span", { className: "text-4xl", children: "📦" }),
                         v.jsx("h3", { className: "font-bold text-base text-[#1a030d]", children: "No orders found" }),
                         v.jsx("p", { className: "text-xs text-[#777777]", children: allOrders.length ? "No orders match your selected filter." : "Your orders will appear here." })
                       ]
@@ -9150,7 +7072,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                             children: [
                               v.jsx("span", {
                                 className: "text-[11px] text-[#666666]",
-                                children: "🔒 100% Plain Unbranded Box • Tamper-Evident Seal"
+                                children: "100% Plain Unbranded Box • Tamper-Evident Seal"
                               }),
                               v.jsxs("div", {
                                 className: "flex items-center gap-2",
@@ -9159,10 +7081,10 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                                     type: "button",
                                     onClick: () => {
                                       try { s(); } catch (e) { }
-                                      showToast("✓ Invoice downloaded to your device");
+                                      showToast("Invoice downloaded to your device");
                                     },
                                     className: "px-3 py-1.5 rounded-lg border border-black/15 hover:border-black/30 font-bold text-xs text-[#333333] transition-colors cursor-pointer",
-                                    children: "Invoice ⬇"
+                                    children: "Invoice"
                                   }),
                                   v.jsx("button", {
                                     type: "button",
@@ -9344,7 +7266,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           });
                           setWishlist([]);
                           try { localStorage.setItem("plezzy_user_wishlist", "[]"); } catch (e) { }
-                          showToast("✓ All wishlist items moved to Shopping Bag!");
+                          showToast("All wishlist items moved to Shopping Bag!");
                         },
                         className: "px-4 py-2 rounded-xl bg-[#1a030d] hover:bg-[#ad1457] text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer shrink-0",
                         children: "Move All to Bag"
@@ -9514,7 +7436,7 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
                           // Icon
                           v.jsx("div", {
                             className: `w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0 ${notif.read ? "bg-black/5" : "bg-[#ad1457]/15 text-[#ad1457]"}`,
-                            children: notif.type === "order" ? "📦" : notif.type === "shipping" ? "🚚" : notif.type === "exclusive" ? "⚡" : "🔒"
+                            children: notif.type === "order" ? "" : notif.type === "shipping" ? "" : notif.type === "exclusive" ? "" : ""
                           }),
 
                           // Content
@@ -9764,10 +7686,6 @@ function PlezzyAccountPage({ onBackToHome, onNavigateToCollections, onSelectProd
         children: v.jsxs("div", {
           className: "bg-white w-full max-w-sm rounded-3xl p-6 text-center space-y-4 shadow-2xl border border-black/10",
           children: [
-            v.jsx("div", {
-              className: "w-14 h-14 rounded-full bg-rose-50 text-rose-600 text-2xl flex items-center justify-center mx-auto",
-              children: "🚪"
-            }),
             v.jsxs("div", {
               className: "space-y-1",
               children: [
@@ -10185,15 +8103,11 @@ function _F() {
   // Slider refs
   const sliderRef = G.useRef(null);
   const essentialsRef = G.useRef(null);
-  const galleryRef = G.useRef(null);
-  const pdpTouchStartX = G.useRef(null);
 
   const slidePrev = () => { if (sliderRef.current) sliderRef.current.scrollBy({ left: -320, behavior: "smooth" }); };
   const slideNext = () => { if (sliderRef.current) sliderRef.current.scrollBy({ left: 320, behavior: "smooth" }); };
   const slideEssentialsPrev = () => { if (essentialsRef.current) essentialsRef.current.scrollBy({ left: -320, behavior: "smooth" }); };
   const slideEssentialsNext = () => { if (essentialsRef.current) essentialsRef.current.scrollBy({ left: 320, behavior: "smooth" }); };
-  const slideGalleryPrev = () => { if (galleryRef.current) galleryRef.current.scrollBy({ left: -300, behavior: "smooth" }); };
-  const slideGalleryNext = () => { if (galleryRef.current) galleryRef.current.scrollBy({ left: 300, behavior: "smooth" }); };
 
   // Products definition
 
@@ -10876,9 +8790,6 @@ function _F() {
       window.history.pushState({ path: newUrl }, '', newUrl);
     } catch (e) { }
     setActiveThumb(0);
-    if (galleryRef.current) {
-      try { galleryRef.current.scrollTo({ left: 0, behavior: "smooth" }); } catch (e) { }
-    }
     setSelectedColor((product.shades && product.shades.length > 0) ? (product.shades.find(sh => sh.name === "monet") ? "monet" : product.shades[0].name) : "default");
     setIsShopMenuOpen(false);
     setIsMobileNavOpen(false);
@@ -10908,24 +8819,6 @@ function _F() {
     setAdded(true);
     setTimeout(() => setAdded(false), 2400);
 
-    // Live calculate updated total payable amount
-    const currTotal = (cart || []).reduce((acc, it) => acc + (Number(it.priceINR || it.price || 2499) * Number(it.quantity || 1)), 0);
-    const newSubtotal = currTotal + (prodPrice * addCount);
-    const newShipping = newSubtotal >= 999 ? 0 : 149;
-    const newTotalPayable = newSubtotal + newShipping;
-
-    if (cartNotifTimerRef.current) clearTimeout(cartNotifTimerRef.current);
-    setCartNotification({
-      name: prodName,
-      image: itemImg,
-      price: prodPrice,
-      quantity: addCount,
-      totalPayableINR: newTotalPayable,
-      totalItems: (totCount || 0) + addCount
-    });
-    cartNotifTimerRef.current = setTimeout(() => {
-      setCartNotification(null);
-    }, 6000);
   };
 
   const handleBackToHome = (e) => {
@@ -10966,91 +8859,6 @@ function _F() {
     }
   };
 
-  const handleCategoryNavigation = (category, e) => {
-    if (e) try { e.stopPropagation(); } catch (err) { }
-    try { s(); } catch (err) { }
-    const cat = (category || "").toLowerCase();
-    window.location.href = "/collections?collection=" + encodeURIComponent(cat);
-  };
-
-  const scrollToSlide = (idx) => {
-    try { s(); } catch (e) { }
-    if (!cur || !cur.images) return;
-    const targetIdx = Math.max(0, Math.min(cur.images.length - 1, idx));
-    setActiveThumb(targetIdx);
-    if (galleryRef.current) {
-      const slideWidth = galleryRef.current.clientWidth;
-      galleryRef.current.scrollTo({
-        left: targetIdx * slideWidth,
-        behavior: "smooth"
-      });
-    }
-  };
-
-  const handleGalleryScroll = () => {
-    if (galleryRef.current && cur && cur.images) {
-      const scrollLeft = galleryRef.current.scrollLeft;
-      const slideWidth = galleryRef.current.clientWidth;
-      if (slideWidth > 0) {
-        const newIdx = Math.round(scrollLeft / slideWidth);
-        if (newIdx !== activeThumb && newIdx >= 0 && newIdx < cur.images.length) {
-          setActiveThumb(newIdx);
-        }
-      }
-    }
-  };
-
-  // Dynamic Alternating Cards for Meet The Product
-  const meetCards = [
-    {
-      type: "image",
-      src: cur.images[1]?.src || cur.image,
-      alt: "tactile texture and lifestyle",
-      tag: "tactile lifestyle"
-    },
-    {
-      type: "text",
-      category: "ACOUSTIC DEPTH",
-      title: `sculpted for deep ${cur.role || "sensory resonance"}`,
-      desc: "Engineered with whisper-quiet multi-tonal sound waves (<28dB) that awaken sensory nerves without skin desensitization."
-    },
-    {
-      type: "image",
-      src: cur.images[1]?.src || cur.image,
-      alt: "curved ergonomic silhouette",
-      tag: "ergonomic curve"
-    },
-    {
-      type: "text",
-      category: "MATERIAL PURITY",
-      title: "100% hypoallergenic liquid silicone",
-      desc: "Double-cured medical-grade silicone with velvet tactile finish that gently adapts to natural skin temperature within seconds."
-    },
-    {
-      type: "image",
-      src: cur.images[2]?.src || cur.image,
-      alt: "tactile acoustic detail",
-      tag: "tactile resonance"
-    },
-    {
-      type: "text",
-      category: "IPX7 SUBMERSIBLE",
-      title: "waterproof bath & shower rituals",
-      desc: "Fully hermetic unibody seal tested to 1 meter depth. Seamless magnetic rapid-charge delivers 90 minutes of continuous ritual."
-    },
-    {
-      type: "image",
-      src: cur.images[3]?.src || cur.image,
-      alt: "magnetic rapid dock",
-      tag: "magnetic dock"
-    },
-    {
-      type: "text",
-      category: "STEALTH ASSURANCE",
-      title: "neutral discreet doorstep delivery",
-      desc: "Arrives in a completely unbranded, plain protective shipping box with zero sensitive billing markers, backed by 1-year replacement warranty."
-    }
-  ];
 
   const filteredReviews = activeReviewFilter === "All" ? reviews : reviews.filter(r => r.text.toLowerCase().includes(activeReviewFilter.toLowerCase()) || r.title.toLowerCase().includes(activeReviewFilter.toLowerCase()));
 
@@ -11213,7 +9021,6 @@ function _F() {
                             },
                             className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fbf3f7] hover:text-[#ad1457] transition-colors cursor-pointer text-left",
                             children: [
-                              v.jsx("span", { className: "text-base", children: "📦" }),
                               v.jsx("span", { children: "Orders & Tracking" })
                             ]
                           }),
@@ -11236,7 +9043,6 @@ function _F() {
                           v.jsxs("div", {
                             className: "px-3.5 py-2 text-[10px] text-[#888888] flex items-center gap-1.5 border-t border-black/5 mt-1 text-left",
                             children: [
-                              v.jsx("span", { className: "text-xs", children: "🔒" }),
                               v.jsx("span", { children: "Discreet 21+ shopping session" })
                             ]
                           })
@@ -11261,7 +9067,6 @@ function _F() {
                             onClick: () => navigateToAccount("profile"),
                             className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fbf3f7] hover:text-[#ad1457] transition-colors cursor-pointer text-left",
                             children: [
-                              v.jsx("span", { className: "text-base", children: "👤" }),
                               v.jsx("span", { children: "My Profile" })
                             ]
                           }),
@@ -11275,7 +9080,6 @@ function _F() {
                               v.jsxs("div", {
                                 className: "flex items-center gap-3",
                                 children: [
-                                  v.jsx("span", { className: "text-base", children: "📦" }),
                                   v.jsx("span", { children: "Orders" })
                                 ]
                               })
@@ -11288,7 +9092,6 @@ function _F() {
                             onClick: () => navigateToAccount("addresses"),
                             className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-[#222222] hover:bg-[#fbf3f7] hover:text-[#ad1457] transition-colors cursor-pointer text-left",
                             children: [
-                              v.jsx("span", { className: "text-base", children: "📍" }),
                               v.jsx("span", { children: "Saved Addresses" })
                             ]
                           }),
@@ -11318,7 +9121,6 @@ function _F() {
                               v.jsxs("div", {
                                 className: "flex items-center gap-3",
                                 children: [
-                                  v.jsx("span", { className: "text-base", children: "🔔" }),
                                   v.jsx("span", { children: "Notifications" })
                                 ]
                               }),
@@ -11338,7 +9140,6 @@ function _F() {
                             },
                             className: "w-full flex items-center gap-3 px-3.5 py-2 text-xs font-semibold rounded-xl text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer text-left",
                             children: [
-                              v.jsx("span", { className: "text-base", children: "🚪" }),
                               v.jsx("span", { children: "Logout" })
                             ]
                           })
@@ -11548,11 +9349,6 @@ function _F() {
                             className: "plezzy-menu-nav-left flex items-center gap-3.5 sm:gap-6 text-left",
                             children: [
                               v.jsx("span", {
-                                className: "plezzy-menu-num font-mono text-xs sm:text-sm font-semibold text-neutral-500 tracking-wider shrink-0 text-left",
-                                style: { minWidth: "24px" },
-                                children: item.num
-                              }),
-                              v.jsx("span", {
                                 className: "plezzy-menu-nav-label font-serif font-bold text-2xl sm:text-3xl md:text-5xl text-neutral-900 group-hover:text-[#ad1457] transition-all leading-tight whitespace-nowrap",
                                 style: {
                                   fontFamily: "'Cormorant Garamond', 'Playfair Display', Georgia, serif",
@@ -11561,10 +9357,6 @@ function _F() {
                                 children: item.label
                               })
                             ]
-                          }),
-                          v.jsx("span", {
-                            className: "plezzy-menu-nav-arrow text-neutral-400 group-hover:text-[#ad1457] group-hover:translate-x-1 transition-all text-sm sm:text-base font-mono pl-3 shrink-0",
-                            children: "→"
                           })
                         ]
                       })
@@ -11629,1666 +9421,75 @@ function _F() {
         })
       ) : isPdp ? (
         // ═══════════════════════════════════════════════════════════════════════
-        // CRISP PEARL WHITE EDITORIAL PRODUCT DETAIL PAGE
+        // PRODUCT
         // ═══════════════════════════════════════════════════════════════════════
-        v.jsxs("div", {
-          className: "w-full min-h-screen bg-white text-[#1a030d] animate-in fade-in duration-300 pt-24 sm:pt-32 pb-24 relative overflow-x-hidden select-none",
-          children: [
-            // Ambient subtle luxury lighting
-            v.jsx("div", {
-              className: "absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[450px] bg-gradient-to-b from-[#ad1457]/7 via-transparent to-transparent blur-3xl pointer-events-none rounded-full"
-            }),
-            v.jsx("div", {
-              className: "absolute top-1/3 -left-48 w-96 h-96 bg-[#ad1457]/6 blur-[130px] rounded-full pointer-events-none"
-            }),
-            v.jsx("div", {
-              className: "absolute top-2/3 -right-48 w-96 h-96 bg-[#ad1457]/5 blur-[130px] rounded-full pointer-events-none"
-            }),
-
-            // ── TOP LUXURY NAVIGATION & PRODUCT SWITCHER BAR ─────────────────────
-            v.jsx("div", {
-              className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8 relative z-10 w-full",
-              children: v.jsxs("div", {
-                className: "flex flex-col md:flex-row md:items-center justify-between gap-3 p-3 sm:px-5 sm:py-3 rounded-2xl w-full",
-                style: {
-                  background: "linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%)",
-                  backdropFilter: "blur(20px)",
-                  WebkitBackdropFilter: "blur(20px)",
-                  border: "1px solid rgba(26, 3, 13, 0.1)",
-                  boxShadow: "none"
-                },
-                children: [
-                  // Left: Back button + Breadcrumbs
-                  v.jsxs("div", {
-                    className: "flex items-center gap-3 sm:gap-4 shrink-0",
-                    children: [
-                      v.jsxs("button", {
-                        onClick: (e) => {
-                          try { s(); } catch (err) { }
-                          if (isCollectionsView || (typeof window !== "undefined" && window.location.pathname.includes("collection"))) {
-                            setSelectedProd(null);
-                            if (setProd) try { setProd(null); } catch (err) { }
-                            setIsCollectionsView(true);
-                            window.scrollTo({ top: 0, behavior: "smooth" });
-                          } else {
-                            handleBackToHome(e);
-                          }
-                        },
-                        className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/5 hover:bg-[#ad1457] text-[#1a030d] hover:text-white text-xs font-extrabold uppercase tracking-wider transition-all hover:scale-105 active:scale-95 shadow-xs cursor-pointer",
-                        style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                        children: [
-                          v.jsx("span", { className: "text-sm", children: "←" }),
-                          "ALL PRODUCTS"
-                        ]
-                      }),
-                      v.jsx("div", { className: "h-4 w-px bg-black/15 hidden sm:block" }),
-                      v.jsxs("div", {
-                        className: "hidden sm:flex items-center gap-2 text-xs font-bold text-[#6b4a58] tracking-wider uppercase",
-                        children: [
-                          v.jsx("span", {
-                            className: "hover:text-[#1a030d] cursor-pointer transition-colors",
-                            onClick: navigateToCollections,
-                            children: "THE COLLECTION"
-                          }),
-                          v.jsx("span", { className: "text-black/25", children: "/" }),
-                          v.jsx("span", { className: "text-[#5c3d4a]", children: cur.category }),
-                          v.jsx("span", { className: "text-black/25", children: "/" }),
-                          v.jsx("span", { className: "font-extrabold text-[#1a030d]", children: cur.name })
-                        ]
-                      })
-                    ]
-                  }),
-
-                  // Right: Switch Product Pills
-                  v.jsxs("div", {
-                    className: "flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5",
-                    children: [
-                      v.jsx("span", {
-                        className: "hidden lg:inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#7d5d6a] pr-1",
-                        children: "SELECT:"
-                      }),
-                      prods.map(p => v.jsx("button", {
-                        key: p.id,
-                        onClick: () => handleSelectProduct(p),
-                        className: "px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer " +
-                          (p.id === cur.id
-                            ? "bg-[#ad1457] text-white shadow-md shadow-[#ad1457]/35 scale-105"
-                            : "bg-black/[0.04] text-[#4e2f3b] hover:bg-black/10 hover:text-[#1a030d] border border-black/10"),
-                        style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                        children: p.name
-                      }))
-                    ]
-                  })
-                ]
-              })
-            }),
-
-            // ── FRAME 1: MAIN 2-COLUMN HERO (GALLERY & SLEEK SILVER BUY BOX) ──────
-            v.jsx("div", {
-              className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-4 relative z-10 w-full",
-              children: v.jsxs("div", {
-                className: "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start w-full",
-                children: [
-
-                  // ── LEFT: FULL-IMAGE BORDERLESS GALLERY (7 Cols) ─────────────
-                  v.jsxs("div", {
-                    className: "lg:col-span-7 space-y-4 w-full max-w-full",
-                    children: [
-                      // Main Display Stage (Fixed Bounds — Arrows & Badges Stay Locked Across Every Slide)
-                      v.jsxs("div", {
-                        onTouchStart: (e) => {
-                          try { pdpTouchStartX.current = e.touches[0].clientX; } catch (err) { }
-                        },
-                        onTouchEnd: (e) => {
-                          try {
-                            if (pdpTouchStartX.current === null || !cur.images || cur.images.length < 2) return;
-                            const dx = e.changedTouches[0].clientX - pdpTouchStartX.current;
-                            pdpTouchStartX.current = null;
-                            if (Math.abs(dx) > 40) {
-                              scrollToSlide(dx < 0 ? activeThumb + 1 : activeThumb - 1);
-                            }
-                          } catch (err) { }
-                        },
-                        className: "pdp-fixed-stage select-none",
-                        children: [
-                          // Floating Top Badge (Locked Top-Left of Fixed Stage)
-                          v.jsx("div", {
-                            style: {
-                              position: "absolute",
-                              top: "12px",
-                              left: "12px",
-                              zIndex: 20,
-                              pointerEvents: "none"
-                            },
-                            children: v.jsx("span", {
-                              className: /%/.test(plzBadge(cur)) ? "plezzy-sale" : "",
-                              style: {
-                                display: "inline-block",
-                                padding: "6px 14px",
-                                borderRadius: "9999px",
-                                fontSize: "10.5px",
-                                fontWeight: 800,
-                                textTransform: "uppercase",
-                                letterSpacing: "0.18em",
-                                backgroundColor: "#ad1457",
-                                color: "#ffffff",
-                                boxShadow: "none"
-                              },
-                              children: plzBadge(cur) || "PLEZZY"
-                            })
-                          }),
-
-                          // Floating Top Right Controls (Rating + Zoom Locked Top-Right of Fixed Stage)
-                          v.jsxs("div", {
-                            style: {
-                              position: "absolute",
-                              top: "12px",
-                              right: "12px",
-                              zIndex: 20,
-                              display: "flex",
-                              alignItems: "center",
-                              gap: "8px"
-                            },
-                            children: [
-                              v.jsxs("div", {
-                                style: {
-                                  display: "inline-flex",
-                                  alignItems: "center",
-                                  gap: "6px",
-                                  padding: "6px 12px",
-                                  borderRadius: "9999px",
-                                  backgroundColor: "#ffffff",
-                                  border: "1px solid rgba(26, 3, 13, 0.16)",
-                                  boxShadow: "none",
-                                  color: "#1a030d",
-                                  pointerEvents: "none",
-                                  userSelect: "none"
-                                },
-                                children: [
-                                  v.jsx("span", { style: { color: "#d95e02", fontSize: "13px", lineHeight: 1 }, children: "★" }),
-                                  v.jsx("span", { style: { color: "#1a030d", fontWeight: 800, fontSize: "12px", lineHeight: 1 }, children: (cur.rating || 4.9).toFixed(1) }),
-                                  v.jsx("span", { style: { color: "rgba(26, 3, 13, 0.55)", fontWeight: 500, fontSize: "11px", lineHeight: 1 }, children: "(" + (cur.reviewsCount || 348) + ")" })
-                                ]
-                              }),
-                              v.jsx("button", {
-                                type: "button",
-                                className: "pdp-stage-zoom",
-                                onClick: () => {
-                                  try {
-                                    const imgUrl = (cur.images && cur.images[activeThumb]) ? cur.images[activeThumb].src : cur.image;
-                                    window.open(imgUrl, "_blank");
-                                  } catch (e) { }
-                                },
-                                style: {
-                                  width: "36px",
-                                  height: "36px",
-                                  borderRadius: "9999px",
-                                  display: "inline-flex",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  backgroundColor: "#ffffff",
-                                  border: "1.5px solid rgba(26, 3, 13, 0.18)",
-                                  boxShadow: "none",
-                                  color: "#1a030d",
-                                  padding: 0,
-                                  cursor: "pointer"
-                                },
-                                "aria-label": "Open full resolution image",
-                                children: v.jsx("svg", {
-                                  width: "16",
-                                  height: "16",
-                                  viewBox: "0 0 24 24",
-                                  fill: "none",
-                                  stroke: "#1a030d",
-                                  strokeWidth: "2.4",
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round",
-                                  children: [
-                                    v.jsx("circle", { cx: "11", cy: "11", r: "8" }),
-                                    v.jsx("line", { x1: "21", y1: "21", x2: "16.65", y2: "16.65" }),
-                                    v.jsx("line", { x1: "11", y1: "8", x2: "11", y2: "14" }),
-                                    v.jsx("line", { x1: "8", y1: "11", x2: "14", y2: "11" })
-                                  ]
-                                })
-                              })
-                            ]
-                          }),
-
-                          // Uncropped Full Image or Video Display Centered Inside Fixed Stage
-                          isActiveVideo ? v.jsx("video", {
-                            key: activeMediaObj.src,
-                            src: activeMediaObj.src,
-                            poster: activeMediaObj.poster || undefined,
-                            autoPlay: true,
-                            loop: true,
-                            muted: true,
-                            playsInline: true,
-                            controls: true,
-                            className: "pdp-stage-media"
-                          }) : v.jsx("img", {
-                            src: activeMediaObj.src || cur.image,
-                            alt: activeMediaObj.label || cur.name,
-                            className: "pdp-stage-media select-none"
-                          }),
-
-                          // Left Arrow Button (Locked Fixed Position on Outer Stage)
-                          cur.images && cur.images.length > 1 && v.jsx("button", {
-                            type: "button",
-                            className: "pdp-stage-prev",
-                            onClick: () => scrollToSlide(activeThumb - 1),
-                            disabled: activeThumb === 0,
-                            style: {
-                              position: "absolute",
-                              left: "10px",
-                              top: "50%",
-                              transform: "translateY(-50%)",
-                              zIndex: 25,
-                              width: "40px",
-                              height: "40px",
-                              borderRadius: "9999px",
-                              backgroundColor: "#ffffff",
-                              color: "#1a030d",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              border: "1.5px solid rgba(26, 3, 13, 0.18)",
-                              padding: 0,
-                              boxShadow: "none",
-                              cursor: activeThumb === 0 ? "default" : "pointer",
-                              opacity: activeThumb === 0 ? 0.35 : 1,
-                              pointerEvents: activeThumb === 0 ? "none" : "auto",
-                              transition: "transform 0.2s ease, opacity 0.2s ease"
-                            },
-                            "aria-label": "Previous image",
-                            children: v.jsx("span", { style: { fontSize: "18px", fontWeight: 700, lineHeight: 1 }, children: "←" })
-                          }),
-
-                          // Right Arrow Button (Locked Fixed Position on Outer Stage)
-                          cur.images && cur.images.length > 1 && v.jsx("button", {
-                            type: "button",
-                            className: "pdp-stage-next",
-                            onClick: () => scrollToSlide(activeThumb + 1),
-                            disabled: activeThumb === cur.images.length - 1,
-                            style: {
-                              position: "absolute",
-                              right: "10px",
-                              top: "50%",
-                              transform: "translateY(-50%)",
-                              zIndex: 25,
-                              width: "40px",
-                              height: "40px",
-                              borderRadius: "9999px",
-                              backgroundColor: "#ffffff",
-                              color: "#1a030d",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              border: "1.5px solid rgba(26, 3, 13, 0.18)",
-                              padding: 0,
-                              boxShadow: "none",
-                              cursor: activeThumb === cur.images.length - 1 ? "default" : "pointer",
-                              opacity: activeThumb === cur.images.length - 1 ? 0.35 : 1,
-                              pointerEvents: activeThumb === cur.images.length - 1 ? "none" : "auto",
-                              transition: "transform 0.2s ease, opacity 0.2s ease"
-                            },
-                            "aria-label": "Next image",
-                            children: v.jsx("span", { style: { fontSize: "18px", fontWeight: 700, lineHeight: 1 }, children: "→" })
-                          }),
-
-                          // Slide Indicator Dots (Locked Bottom-Center on Image/GIF slides)
-                          !isActiveVideo && cur.images && cur.images.length > 1 && v.jsx("div", {
-                            style: {
-                              position: "absolute",
-                              bottom: "12px",
-                              left: 0,
-                              right: 0,
-                              zIndex: 20,
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              gap: "8px"
-                            },
-                            children: cur.images.map((_, idx) => v.jsx("button", {
-                              key: idx,
-                              type: "button",
-                              onClick: () => scrollToSlide(idx),
-                              style: {
-                                width: activeThumb === idx ? "28px" : "8px",
-                                height: "8px",
-                                borderRadius: "9999px",
-                                border: activeThumb === idx ? "none" : "1px solid rgba(26, 3, 13, 0.2)",
-                                padding: 0,
-                                cursor: "pointer",
-                                backgroundColor: activeThumb === idx ? "#ad1457" : "rgba(255, 255, 255, 0.85)",
-                                boxShadow: "none",
-                                transition: "all 0.2s ease"
-                              },
-                              "aria-label": `Go to slide ${idx + 1}`
-                            }))
-                          })
-                        ]
-                      }),
-
-                      // Synchronized Borderless Thumbnails Row (Whole Images, Zero Shadows)
-                      cur.images && cur.images.length > 1 && v.jsx("div", {
-                        style: {
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          gap: "12px",
-                          overflowX: "auto",
-                          padding: "8px 4px"
-                        },
-                        className: "no-scrollbar",
-                        children: cur.images.map((img, idx) => {
-                          const isVidThumb = img.type === "video" || /\.(mp4|mov|webm)(\?|$)/i.test(img.src || "");
-                          const thumbSrc = isVidThumb ? (img.poster || cur.image) : img.src;
-                          return v.jsxs("button", {
-                            key: idx,
-                            type: "button",
-                            onClick: () => scrollToSlide(idx),
-                            style: {
-                              position: "relative",
-                              height: "64px",
-                              borderRadius: "12px",
-                              overflow: "hidden",
-                              cursor: "pointer",
-                              flexShrink: 0,
-                              border: activeThumb === idx ? "2px solid #ad1457" : "1px solid rgba(26, 3, 13, 0.12)",
-                              padding: 0,
-                              background: "transparent",
-                              opacity: activeThumb === idx ? 1 : 0.72,
-                              transform: activeThumb === idx ? "translateY(-2px) scale(1.03)" : "none",
-                              boxShadow: "none",
-                              transition: "all 0.2s ease"
-                            },
-                            "aria-label": img.label || `View angle ${idx + 1}`,
-                            children: [
-                              v.jsx("img", {
-                                src: thumbSrc,
-                                alt: img.label || cur.name,
-                                style: { height: "64px", width: "auto", maxWidth: "92px", objectFit: "contain", display: "block", borderRadius: "10px" }
-                              }),
-                              isVidThumb && v.jsx("span", {
-                                style: {
-                                  position: "absolute",
-                                  inset: 0,
-                                  display: "flex",
-                                  alignItems: "center",
-                                  justifyContent: "center",
-                                  backgroundColor: "rgba(0, 0, 0, 0.22)",
-                                  pointerEvents: "none"
-                                },
-                                children: v.jsx("span", {
-                                  style: {
-                                    width: "26px",
-                                    height: "26px",
-                                    borderRadius: "9999px",
-                                    backgroundColor: "rgba(255, 255, 255, 0.94)",
-                                    border: "1px solid rgba(26, 3, 13, 0.18)",
-                                    color: "#1a030d",
-                                    display: "inline-flex",
-                                    alignItems: "center",
-                                    justifyContent: "center",
-                                    fontSize: "10px",
-                                    paddingLeft: "2px",
-                                    boxShadow: "none"
-                                  },
-                                  children: "▶"
-                                })
-                              })
-                            ]
-                          });
-                        })
-                      }),
-
-                      // Photo Caption
-                      v.jsxs("p", {
-                        className: "text-center text-[11px] font-mono tracking-[0.2em] uppercase text-[#6b4a58] pt-0.5",
-                        children: [
-                          "ANGLE ", activeThumb + 1, " OF ", (cur.images ? cur.images.length : 1), " • ", ((cur.images && cur.images[activeThumb]) ? cur.images[activeThumb].label : cur.name)
-                        ]
-                      })
-                    ]
-                  }),
-
-                  // ── RIGHT: CRISP PEARL WHITE BUY BOX (5 Cols, Sticky) ─────────────
-                  v.jsxs("div", {
-                    className: "lg:col-span-5 text-left space-y-4 lg:sticky lg:top-24 w-full",
-                    children: [
-                      v.jsxs("div", {
-                        className: "rounded-[32px] p-6 sm:p-8 space-y-4 text-left relative overflow-hidden w-full",
-                        style: {
-                          borderRadius: "32px",
-                          overflow: "hidden",
-                          background: "linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%)",
-                          border: "1px solid rgba(26, 3, 13, 0.1)",
-                          boxShadow: "none",
-                          backdropFilter: "blur(28px)",
-                          WebkitBackdropFilter: "blur(28px)"
-                        },
-                        children: [
-
-                          // Category & Live Stock line
-                          v.jsxs("div", {
-                            className: "flex items-center justify-between",
-                            children: [
-                              v.jsx("span", {
-                                className: "text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#ad1457]",
-                                children: cur.category
-                              }),
-                              v.jsxs("span", {
-                                className: "text-[10.5px] font-bold uppercase tracking-wider text-[#16a34a] flex items-center gap-1.5",
-                                children: [
-                                  v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#16a34a] animate-pulse" }),
-                                  "IN STOCK • READY TO SHIP"
-                                ]
-                              })
-                            ]
-                          }),
-
-                          // Title: Heavy Luxury Typography
-                          v.jsx("h1", {
-                            className: "text-3xl sm:text-4xl lg:text-[42px] text-[#1a030d] tracking-tight leading-none",
-                            style: { fontFamily: "'Rektorat Heavy', Swiss, -apple-system, sans-serif", fontWeight: 800 },
-                            children: cur.name
-                          }),
-
-                          // Subtitle
-                          v.jsx("p", {
-                            className: "text-xs sm:text-[12.5px] font-bold tracking-[0.14em] text-[#5c3d4a] uppercase leading-snug pt-0.5",
-                            style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                            children: cur.subtitle
-                          }),
-
-                          // Rating Social Proof
-                          v.jsxs("div", {
-                            className: "flex items-center gap-2 pt-0.5",
-                            children: [
-                              v.jsx("div", {
-                                className: "flex text-[#d95e02] text-xs",
-                                children: "★★★★★"
-                              }),
-                              v.jsxs("span", {
-                                className: "text-xs text-[#5c3d4a] font-medium",
-                                children: [
-                                  (cur.rating || 4.9).toFixed(1),
-                                  " • 348+ Verified Rituals"
-                                ]
-                              })
-                            ]
-                          }),
-
-                          // Pricing Row (Indian Rupee INR with Prominent Cut & Exact Discount, No Pink Bar)
-                          v.jsxs("div", {
-                            className: "flex flex-wrap items-baseline gap-2.5 sm:gap-3 pt-1",
-                            children: [
-                              v.jsxs("span", {
-                                className: "text-3xl sm:text-4xl font-extrabold text-[#1a030d] tracking-tight",
-                                style: { fontFamily: "'Rektorat Heavy', Swiss, sans-serif" },
-                                children: [
-                                  "₹",
-                                  (cur.priceINR ? cur.priceINR.toLocaleString('en-IN') : "2,499")
-                                ]
-                              }),
-                              plzWas(cur) > 0 && v.jsxs("span", {
-                                className: "text-base sm:text-lg font-medium text-[#7d5d6a]",
-                                style: {
-                                  textDecoration: "line-through",
-                                  textDecorationThickness: "2px",
-                                  textDecorationColor: "rgba(26, 3, 13, 0.45)"
-                                },
-                                children: [
-                                  "₹",
-                                  plzWas(cur).toLocaleString('en-IN')
-                                ]
-                              }),
-                              plzWas(cur) > 0 && v.jsx("span", {
-                                className: "plezzy-off text-sm sm:text-base font-extrabold text-[#ad1457] tracking-wide",
-                                style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                                children: `${plzPct(cur)}% OFF`
-                              }),
-                              v.jsx("span", {
-                                className: "w-full text-xs font-semibold text-[#16a34a] flex items-center gap-1 mt-0.5",
-                                children: "⚡ Tax Inclusive • Free Discreet Express Delivery"
-                              })
-                            ]
-                          }),
-
-                          // Description Paragraphs
-                          v.jsxs("div", {
-                            className: "space-y-2 text-[13px] text-[#3a3642] leading-relaxed pt-1",
-                            style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                            children: [
-                              v.jsx("p", { children: cur.desc1 }),
-                              cur.desc2 && v.jsx("p", { className: "text-xs text-[#5c3d4a]", children: cur.desc2 })
-                            ]
-                          }),
-
-                          // 4 Quick Value Bento Feature Boxes (Crisp Light Tiles)
-                          v.jsxs("div", {
-                            className: "grid grid-cols-2 gap-3 pt-1.5",
-                            children: (cur.id === "plz-pebble" ? [
-                              {
-                                icon: "🎀",
-                                color: "#ad1457",
-                                title: "Wearable Heart Harness"
-                              },
-                              {
-                                icon: "📡",
-                                color: "#7c3aed",
-                                title: "Wireless Pebble Remote"
-                              },
-                              {
-                                icon: "🤫",
-                                color: "#d95e02",
-                                title: "Hands-Free Secret Fit"
-                              },
-                              {
-                                icon: "⚡",
-                                color: "#0284c7",
-                                title: "Magnetic Rapid USB"
-                              }
-                            ] : [
-                              {
-                                icon: "🔇",
-                                color: "#d95e02",
-                                title: "<28dB Whisper Core"
-                              },
-                              {
-                                icon: "💧",
-                                color: "#0284c7",
-                                title: "IPX7 100% Waterproof"
-                              },
-                              {
-                                icon: "✨",
-                                color: "#ad1457",
-                                title: "Medical Liquid Silicone"
-                              },
-                              {
-                                icon: "⚡",
-                                color: "#7c3aed",
-                                title: "Magnetic Rapid USB"
-                              }
-                            ]).map((pill, pIdx) => v.jsxs("div", {
-                              key: pIdx,
-                              className: "flex items-center gap-2.5 transition-all hover:border-[#ad1457]/40 group cursor-default select-none shadow-xs",
-                              style: {
-                                borderRadius: "12px",
-                                padding: "12px 14px",
-                                minHeight: "48px",
-                                background: "#ffffff",
-                                border: "1px solid rgba(26, 3, 13, 0.1)",
-                                boxShadow: "none"
-                              },
-                              children: [
-                                v.jsx("span", {
-                                  className: "text-base sm:text-lg shrink-0 group-hover:scale-110 transition-transform",
-                                  style: { color: pill.color, lineHeight: "1" },
-                                  children: pill.icon
-                                }),
-                                v.jsx("span", {
-                                  className: "text-xs sm:text-[12.5px] font-semibold text-[#1a030d] truncate tracking-wide",
-                                  style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                                  children: pill.title
-                                })
-                              ]
-                            }))
-                          }),
-
-                          // Divider
-                          v.jsx("div", { className: "border-b border-black/10 my-2" }),
-
-                          // Color / Shade Selector
-                          cur.shades && cur.shades.length > 0 && v.jsxs("div", {
-                            className: "space-y-2",
-                            children: [
-                              v.jsxs("div", {
-                                className: "flex items-center justify-between text-xs sm:text-sm text-[#1a030d]",
-                                style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                                children: [
-                                  v.jsxs("div", {
-                                    className: "flex items-center gap-1.5",
-                                    children: [
-                                      v.jsx("span", { className: "text-[#5c3d4a]", children: "Finish / Shade:" }),
-                                      v.jsx("span", {
-                                        className: "font-bold text-[#1a030d] border-b border-[#ad1457] pb-0.5",
-                                        children: currentShadeObj.name + (currentShadeObj.desc ? " — " + currentShadeObj.desc : "")
-                                      })
-                                    ]
-                                  }),
-                                  currentShadeObj.badge && v.jsx("span", {
-                                    className: "text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/5 text-[#1a030d] border border-black/10",
-                                    children: currentShadeObj.badge
-                                  })
-                                ]
-                              }),
-
-                              // Swatches Row
-                              v.jsx("div", {
-                                className: "flex flex-wrap items-center gap-3 pt-1 pb-1",
-                                children: cur.shades.map(sh => v.jsxs("button", {
-                                  key: sh.name,
-                                  onClick: () => { try { s(); } catch (e) { } setSelectedColor(sh.name); },
-                                  className: "rounded-full transition-all cursor-pointer relative overflow-hidden flex items-center justify-center " +
-                                    (selectedColor === sh.name
-                                      ? "ring-2 ring-offset-2 ring-offset-white ring-[#1a030d] scale-110 shadow-md"
-                                      : "border border-black/25 hover:scale-105 opacity-85 hover:opacity-100"),
-                                  style: { width: "32px", height: "32px", minWidth: "32px", minHeight: "32px", backgroundColor: sh.color },
-                                  title: sh.name + " - " + sh.desc,
-                                  children: [
-                                    sh.badge === "sold out" && v.jsx("div", { className: "absolute w-full h-[1.5px] bg-white rotate-45" })
-                                  ]
-                                }))
-                              })
-                            ]
-                          }),
-
-                          // Quantity Stepper + Add to Bag CTA Row
-                          v.jsxs("div", {
-                            className: "pt-2 space-y-2.5",
-                            children: [
-                              v.jsxs("div", {
-                                className: "flex items-center gap-3",
-                                children: [
-                                  // Quantity Pill Stepper
-                                  v.jsxs("div", {
-                                    className: "flex items-center justify-between rounded-full select-none shadow-xs shrink-0",
-                                    style: {
-                                      width: "128px",
-                                      minWidth: "128px",
-                                      height: "46px",
-                                      padding: "0 10px",
-                                      background: "#ffffff",
-                                      border: "1px solid rgba(26, 3, 13, 0.14)",
-                                      borderRadius: "9999px"
-                                    },
-                                    children: [
-                                      v.jsx("button", {
-                                        type: "button",
-                                        onClick: () => { try { s(); } catch (e) { } setQty(Math.max(0, qty - 1)); },
-                                        disabled: qty === 0,
-                                        className: "flex items-center justify-center rounded-full text-[#4e2f3b] hover:text-[#1a030d] hover:bg-black/5 cursor-pointer transition-all active:scale-90 disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent",
-                                        style: {
-                                          width: "32px",
-                                          height: "32px",
-                                          minWidth: "32px",
-                                          minHeight: "32px",
-                                          fontSize: "18px",
-                                          fontWeight: "700",
-                                          lineHeight: "1"
-                                        },
-                                        "aria-label": "Decrease quantity",
-                                        children: "−"
-                                      }),
-                                      v.jsx("span", {
-                                        className: "font-mono font-bold text-[#1a030d] text-center select-none",
-                                        style: {
-                                          fontSize: "15px",
-                                          minWidth: "24px",
-                                          lineHeight: "1"
-                                        },
-                                        children: qty
-                                      }),
-                                      v.jsx("button", {
-                                        type: "button",
-                                        onClick: () => { try { s(); } catch (e) { } setQty(qty + 1); },
-                                        className: "flex items-center justify-center rounded-full text-[#4e2f3b] hover:text-[#1a030d] hover:bg-black/5 cursor-pointer transition-all active:scale-90",
-                                        style: {
-                                          width: "32px",
-                                          height: "32px",
-                                          minWidth: "32px",
-                                          minHeight: "32px",
-                                          fontSize: "18px",
-                                          fontWeight: "700",
-                                          lineHeight: "1"
-                                        },
-                                        "aria-label": "Increase quantity",
-                                        children: "+"
-                                      })
-                                    ]
-                                  }),
-
-                                  // Primary Button: ADD TO BAG
-                                  (() => {
-                                    const pdpStatus = getProductStatus(cur);
-                                    const pdpLocked = pdpStatus === "out_of_stock" || pdpStatus === "coming_soon" || pdpStatus === "unavailable";
-                                    const pdpLabel = pdpStatus === "out_of_stock"
-                                      ? "OUT OF STOCK"
-                                      : (pdpStatus === "coming_soon"
-                                        ? "COMING SOON"
-                                        : (pdpStatus === "unavailable"
-                                          ? "CURRENTLY UNAVAILABLE"
-                                          : (qty === 0
-                                            ? "SELECT QUANTITY"
-                                            : (added
-                                              ? "ADDED TO BAG ✓"
-                                              : ("ADD TO BAG • ₹" + ((cur.priceINR || 2499) * qty).toLocaleString('en-IN'))))));
-                                    return v.jsx("button", {
-                                      onClick: () => !pdpLocked && qty > 0 && handleAdd(cur, selectedColor, qty),
-                                      disabled: pdpLocked || qty === 0,
-                                      className: "flex-1 py-3 px-6 rounded-full font-extrabold text-xs sm:text-sm tracking-wider uppercase transition-all shadow-lg flex items-center justify-center gap-2 " +
-                                        (pdpLocked || qty === 0
-                                          ? "bg-[#f7e8ee] text-[#7a6872] border border-[#efd0dd] shadow-none cursor-not-allowed"
-                                          : "bg-[#ad1457] hover:bg-[#790e3d] text-white shadow-[#ad1457]/30 cursor-pointer hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"),
-                                      style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                                      children: pdpLabel
-                                    });
-                                  })()
-                                ]
-                              }),
-
-                              // Secondary Instant Buy Button
-                              (() => {
-                                const pdpStatus = getProductStatus(cur);
-                                const pdpLocked = pdpStatus === "out_of_stock" || pdpStatus === "coming_soon" || pdpStatus === "unavailable";
-                                return v.jsx("button", {
-                                  onClick: () => {
-                                    try { s(); } catch (e) { }
-                                    if (!pdpLocked && qty > 0) {
-                                      handleAdd(cur, selectedColor, qty);
-                                      if (openCart) openCart(true);
-                                    }
-                                  },
-                                  disabled: pdpLocked || qty === 0,
-                                  className: "w-full py-3 px-6 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 " +
-                                    (pdpLocked || qty === 0
-                                      ? "bg-black/5 text-black/35 border border-black/10 cursor-not-allowed"
-                                      : "bg-[#2b0516] hover:bg-[#1a030d] text-white cursor-pointer shadow-md hover:scale-[1.01] active:scale-[0.99]"),
-                                  style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                                  children: pdpStatus === "coming_soon"
-                                    ? "LAUNCHING SOON"
-                                    : (pdpStatus === "out_of_stock"
-                                      ? "CURRENTLY OUT OF STOCK"
-                                      : (pdpStatus === "unavailable"
-                                        ? "NOT AVAILABLE FOR PURCHASE"
-                                        : "INSTANT CHECKOUT • BUY NOW"))
-                                });
-                              })(),
-
-                              // Save to Wishlist Button
-                              v.jsxs("button", {
-                                type: "button",
-                                onClick: handleToggleWishlist,
-                                className: "w-full py-3 px-6 rounded-full font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2.5 cursor-pointer active:scale-[0.98]",
-                                style: {
-                                  fontFamily: "Swiss, -apple-system, sans-serif",
-                                  backgroundColor: wishlisted ? "rgba(173, 20, 87, 0.08)" : "#ffffff",
-                                  border: wishlisted ? "1px solid rgba(173, 20, 87, 0.45)" : "1px solid rgba(26, 3, 13, 0.16)",
-                                  color: wishlisted ? "#ad1457" : "#4e2f3b"
-                                },
-                                children: [
-                                  v.jsx("span", {
-                                    style: {
-                                      fontSize: "16px",
-                                      transition: "transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)",
-                                      transform: wishlisted ? "scale(1.3)" : "scale(1)",
-                                      display: "inline-block"
-                                    },
-                                    children: wishlisted ? "♥" : "♡"
-                                  }),
-                                  wishlisted ? "SAVED TO WISHLIST" : "SAVE TO WISHLIST"
-                                ]
-                              }),
-
-                              // Discreet Shipping & Guarantee Notice
-                              v.jsx("div", {
-                                className: "p-3 rounded-2xl bg-[#f7f5f8] border border-black/10 text-center",
-                                children: v.jsx("p", {
-                                  className: "text-[11px] text-[#4e2f3b] font-medium leading-relaxed",
-                                  children: "🔒 100% Plain Unbranded Box • Zero External Markers • 30-Day Guarantee • Free Replacement"
-                                })
-                              })
-                            ]
-                          }),
-
-                          // Collapsible Product Accordions
-                          v.jsx("div", {
-                            className: "pt-2 border-t border-black/10 space-y-1",
-                            children: (cur.accordions || [
-                              { title: "Sensory Acoustics & Vibration Modes", content: "Engineered with whisper-quiet multi-tonal resonance (<28dB) across 10 rhythmic speeds, offering deep cellular relaxation without sensory fatigue." },
-                              { title: "Material Purity & Medical Liquid Silicone", content: "100% hypoallergenic, phthalate-free, medical-grade liquid silicone that quickly warms to body temperature. Velvet-touch and effortlessly body-safe." },
-                              { title: "Magnetic Rapid Charging & Battery Life", content: "Hermetically sealed gold-plated magnetic dock provides 90+ minutes of continuous ritual on a 60-minute charge. Global USB compatible." },
-                              { title: "Discreet Delivery & 30-Day Guarantee", content: "Shipped in plain unbranded cardboard packaging with zero product keywords on label. Protected by Plezzy's unconditional 30-day warranty." }
-                            ]).map((acc, idx) => v.jsxs("div", {
-                              key: idx,
-                              className: "border-b border-black/10 py-2.5 text-left",
-                              children: [
-                                v.jsxs("button", {
-                                  onClick: () => setOpenAccordion(openAccordion === idx ? null : idx),
-                                  className: "w-full flex items-center justify-between text-xs sm:text-[13px] font-bold text-[#1a030d] hover:text-[#ad1457] transition-colors py-1 cursor-pointer",
-                                  style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                                  children: [
-                                    v.jsx("span", { children: acc.title }),
-                                    v.jsx("span", {
-                                      className: "text-base font-normal text-[#6b4a58]",
-                                      children: openAccordion === idx ? "−" : "+"
-                                    })
-                                  ]
-                                }),
-                                openAccordion === idx && v.jsx("p", {
-                                  className: "text-xs text-[#5c3d4a] leading-relaxed pt-1.5 pb-2 animate-in fade-in duration-150",
-                                  style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                                  children: acc.content
-                                })
-                              ]
-                            }))
-                          })
-
-                        ]
-                      })
-                    ]
-                  })
-
-                ]
-              })
-            }),
-
-            // ── HORIZONTALLY LONG EDITORIAL SHOWCASE BANNER ───────────────────────
-            cur.bannerImage && v.jsx("div", {
-              className: "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 my-8 sm:my-14 relative z-10 w-full",
-              children: v.jsx("div", {
-                className: "relative w-full rounded-[32px] overflow-hidden group select-none border border-black/10",
-                style: {
-                  borderRadius: "32px",
-                  overflow: "hidden",
-                  boxShadow: "none",
-                  background: "#fbf3f7"
-                },
-                children: v.jsx("img", {
-                  src: cur.bannerImage,
-                  alt: (cur.name || "Plezzy") + " Editorial Visual",
-                  loading: "lazy",
-                  className: "w-full h-auto min-h-[160px] sm:min-h-[240px] md:min-h-[320px] max-h-[500px] object-cover select-none transition-transform duration-700 group-hover:scale-102 block rounded-[32px]",
-                  style: {
-                    width: "100%",
-                    display: "block",
-                    borderRadius: "32px"
-                  }
-                })
-              })
-            }),
-
-            // ── FRAME 2: ARCHITECTURAL PERFORMANCE PILLARS (4 CRISP WHITE BENTO TILES) ──────
-            v.jsx("div", {
-              className: "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10 w-full",
-              children: v.jsxs("div", {
-                className: "text-center relative z-10",
-                children: [
-                  v.jsxs("div", {
-                    className: "text-center mb-8 sm:mb-12 relative z-10",
-                    style: { marginBottom: "2.5rem" },
-                    children: [
-                      v.jsx("h3", {
-                        className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#1a030d]",
-                        style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
-                        children: "Thoughtful by design."
-                      })
-                    ]
-                  }),
-                  v.jsx("div", {
-                    className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-left items-stretch",
-                    children: (cur.id === "plz-pebble" ? [
-                      {
-                        icon: "🎀",
-                        title: "Adjustable Heart-Buckle Fit",
-                        desc: "Breathable elastic waist and bikini straps adjust securely to hold the frosted silicone pad comfortably in place."
-                      },
-                      {
-                        icon: "📡",
-                        title: "Wireless Pebble Remote",
-                        desc: "Cycle modes smoothly with one hand or pass control to a partner from across the room."
-                      },
-                      {
-                        icon: "✨",
-                        title: "Frosted Liquid Silicone",
-                        desc: "Dual-contour body-safe translucent silicone over a luminous pink core that stays gentle against skin."
-                      },
-                      {
-                        icon: "⚡",
-                        title: "Magnetic USB Recharge",
-                        desc: "Snap-on 2-pin USB charger and single recessed power button keep setup simple and travel-ready."
-                      }
-                    ] : [
-                      {
-                        icon: "🔇",
-                        title: "Sub-28dB Acoustic Core",
-                        desc: "Whisper-quiet motor engineering built for personal discretion and calm unwinding."
-                      },
-                      {
-                        icon: "💧",
-                        title: "100% IPX7 Waterproof",
-                        desc: "Hermetically sealed body fully submersible up to 1 meter for bath use and simple rinsing."
-                      },
-                      {
-                        icon: "✨",
-                        title: "Medical-Grade Silicone",
-                        desc: "Non-porous, hypoallergenic liquid silicone with a matte finish that warms quickly to skin."
-                      },
-                      {
-                        icon: "⚡",
-                        title: "Magnetic Rapid Dock",
-                        desc: "Sealed 2-pin magnetic USB charging delivers 90+ minutes of run time per full charge."
-                      }
-                    ]).map((feat, idx) => v.jsxs("div", {
-                      key: idx,
-                      className: "p-6 rounded-3xl space-y-2.5 transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between",
-                      style: {
-                        background: "linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%)",
-                        border: "1px solid rgba(26, 3, 13, 0.09)",
-                        boxShadow: "none"
-                      },
-                      children: [
-                        v.jsxs("div", {
-                          className: "space-y-2",
-                          children: [
-                            v.jsx("span", { className: "text-3xl inline-block group-hover:scale-110 transition-transform", children: feat.icon }),
-                            v.jsx("h4", { className: "text-sm font-extrabold uppercase tracking-wider text-[#1a030d] pt-1", children: feat.title })
-                          ]
-                        }),
-                        v.jsx("p", { className: "text-xs text-[#5c3d4a] leading-relaxed pt-1", children: feat.desc })
-                      ]
-                    }))
-                  })
-                ]
-              })
-            }),
-
-            // ── FRAME 3: VERIFIED CLIENT EXPERIENCES (CUSTOMER REVIEWS BENTO) ──────
-            v.jsx("div", {
-              className: "max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10 w-full",
-              children: v.jsxs("div", {
-                className: "text-center relative z-10",
-                children: [
-                  v.jsxs("div", {
-                    className: "text-center mb-8 sm:mb-12 relative z-10",
-                    style: { marginBottom: "2.5rem" },
-                    children: [
-                      v.jsx("h3", {
-                        className: "text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#1a030d]",
-                        style: { fontFamily: "'Plus Jakarta Sans', Swiss, -apple-system, sans-serif" },
-                        children: "What buyers say."
-                      })
-                    ]
-                  }),
-                  v.jsx("div", {
-                    className: "grid grid-cols-1 md:grid-cols-3 gap-5 text-left items-stretch",
-                    children: reviews.map(rev => v.jsxs("div", {
-                      key: rev.id,
-                      className: "p-6 rounded-3xl space-y-3 flex flex-col justify-between",
-                      style: {
-                        background: "linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%)",
-                        border: "1px solid rgba(26, 3, 13, 0.09)",
-                        boxShadow: "none"
-                      },
-                      children: [
-                        v.jsxs("div", {
-                          className: "space-y-2",
-                          children: [
-                            v.jsxs("div", {
-                              className: "flex items-center justify-between",
-                              children: [
-                                v.jsx("div", { className: "text-[#d95e02] text-xs", children: "★★★★★" }),
-                                v.jsx("span", { className: "text-[11px] font-mono text-[#7d5d6a]", children: rev.date })
-                              ]
-                            }),
-                            v.jsx("h5", {
-                              className: "text-sm font-bold text-[#1a030d] leading-snug",
-                              children: `"${rev.title}"`
-                            }),
-                            v.jsx("p", {
-                              className: "text-xs text-[#5c3d4a] leading-relaxed",
-                              children: rev.text
-                            })
-                          ]
-                        }),
-                        v.jsxs("div", {
-                          className: "flex items-center gap-1.5 pt-2 text-[11px] font-semibold text-[#5c3d4a] border-t border-black/10",
-                          children: [
-                            v.jsx("span", { className: "text-[#16a34a]", children: "✓" }),
-                            rev.author,
-                            " • Verified Buyer"
-                          ]
-                        })
-                      ]
-                    }))
-                  })
-                ]
-              })
-            }),
-
-            // ── FRAME 4: PLEZZY'S GUARANTEE (REUSING OUR BEAUTIFUL BORDERLESS SECTION) ──
-            v.jsx(PlezzyGuaranteeSection, {
-              className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-10 sm:my-14 flex justify-center relative z-10 w-full"
-            }),
-
-            // ── FRAME 5: STICKY BOTTOM ATB BAR (SLIDES UP ON SCROLL) ─────────────
-            showStickyBar && v.jsx("div", {
-              className: "sticky-atb-bar py-3 px-4 sm:px-6 lg:px-8 shadow-xl animate-in slide-in-from-bottom duration-300",
-              style: {
-                position: "fixed",
-                bottom: 0,
-                left: 0,
-                right: 0,
-                width: "100%",
-                zIndex: 50,
-                boxSizing: "border-box",
-                background: "rgba(255, 255, 255, 0.94)",
-                backdropFilter: "blur(24px)",
-                WebkitBackdropFilter: "blur(24px)",
-                borderTop: "1px solid rgba(26, 3, 13, 0.1)"
-              },
-              children: v.jsxs("div", {
-                className: "max-w-7xl mx-auto flex items-center justify-between gap-4",
-                children: [
-                  v.jsxs("div", {
-                    className: "flex items-center gap-3 min-w-0",
-                    children: [
-                      v.jsx("div", {
-                        style: {
-                          width: "44px",
-                          height: "44px",
-                          minWidth: "44px",
-                          minHeight: "44px",
-                          borderRadius: "12px",
-                          overflow: "hidden",
-                          flexShrink: 0,
-                          backgroundColor: "#f7e8ee",
-                          border: "1px solid rgba(26, 3, 13, 0.1)"
-                        },
-                        children: v.jsx("img", {
-                          src: activeImgUrl,
-                          alt: cur.name,
-                          style: { width: "100%", height: "100%", objectFit: "cover", display: "block" }
-                        })
-                      }),
-                      v.jsxs("div", {
-                        className: "text-left min-w-0",
-                        children: [
-                          v.jsx("p", {
-                            className: "text-xs font-extrabold text-[#1a030d] truncate",
-                            style: { fontFamily: "'Rektorat Heavy', Swiss, sans-serif" },
-                            children: cur.name
-                          }),
-                          v.jsx("p", {
-                            className: "text-[10px] text-[#5c3d4a] truncate mt-0.5",
-                            children: currentShadeObj.name + " • ₹" + (cur.priceINR ? cur.priceINR.toLocaleString('en-IN') : "2,499")
-                          })
-                        ]
-                      })
-                    ]
-                  }),
-                  (() => {
-                    const stStatus = getProductStatus(cur);
-                    const stLocked = stStatus === "out_of_stock" || stStatus === "coming_soon" || stStatus === "unavailable";
-                    return v.jsx("button", {
-                      disabled: stLocked,
-                      onClick: () => !stLocked && handleAdd(cur, selectedColor, 1),
-                      className: "px-6 py-2.5 rounded-full font-extrabold text-xs uppercase tracking-wider shadow-lg transition-all shrink-0 " +
-                        (stLocked
-                          ? "bg-[#f7e8ee] text-[#7a6872] border border-[#efd0dd] shadow-none cursor-not-allowed"
-                          : "bg-[#ad1457] hover:bg-[#790e3d] text-white shadow-[#ad1457]/35 cursor-pointer hover:scale-105 active:scale-95"),
-                      style: { fontFamily: "Swiss, -apple-system, sans-serif" },
-                      children: stStatus === "out_of_stock"
-                        ? "OUT OF STOCK"
-                        : (stStatus === "coming_soon"
-                          ? "COMING SOON"
-                          : (stStatus === "unavailable"
-                            ? "UNAVAILABLE"
-                            : (added
-                              ? "ADDED ✓"
-                              : ("ADD TO BAG • ₹" + (cur.priceINR ? cur.priceINR.toLocaleString('en-IN') : "2,499")))))
-                    });
-                  })()
-                ]
-              })
-            })
-
-          ]
+        pzEl(PlezzyProductPage, {
+          key: "product", cur, prods, reviews, qty, setQty, added,
+          shade: selectedColor, setShade: setSelectedColor, shadeObj: currentShadeObj,
+          active: activeThumb, setActive: setActiveThumb,
+          wished: wishlisted, onWish: handleToggleWishlist,
+          openAcc: openAccordion, setOpenAcc: setOpenAccordion,
+          bar: showStickyBar, barImg: activeImgUrl,
+          click: () => { try { s(); } catch (err) { } },
+          onSelect: handleSelectProduct,
+          onAdd: (n) => handleAdd(cur, selectedColor, n),
+          onBuyNow: () => { try { s(); } catch (err) { } handleAdd(cur, selectedColor, qty); if (openCart) openCart(true); },
+          onBack: () => {
+            try { s(); } catch (err) { }
+            setSelectedProd(null);
+            if (setProd) setProd(null);
+            setIsCollectionsView(true);
+            window.history.pushState(null, "", "/collections");
+            window.dispatchEvent(new PopStateEvent("popstate", { state: null }));
+            window.scrollTo({ top: 0, behavior: "instant" });
+          }
         })
       ) : (
         // ═══════════════════════════════════════════════════════════════════════
-        // HOMEPAGE VIEW (TOPICALS.COM LUXURY DTC HOMEPAGE ARCHITECTURE)
+        // HOME
         // ═══════════════════════════════════════════════════════════════════════
         v.jsxs("div", {
-          className: "w-full animate-in fade-in duration-200", children: [
+            className: "w-full", children: [
 
-            // Keeps the hero clear of the fixed header
-            v.jsx("div", { className: "plezzy-header-spacer", "aria-hidden": "true" }),
+              // Keeps the hero clear of the fixed header
+              v.jsx("div", { className: "plezzy-header-spacer", "aria-hidden": "true" }, "sp"),
 
-            // ══════════════════════════════════════════════════════════════
-            // SECTION 1: TOPICALS FULL-BLEED EDITORIAL HERO
-            // ══════════════════════════════════════════════════════════════
-            v.jsxs("section", {
-              id: "hero",
-              className: "w-full relative overflow-hidden flex flex-col justify-end select-none",
-              style: {
-                width: "100%",
-                marginTop: "0px",
-                aspectRatio: "1024 / 388",
-                backgroundColor: "#2c2a27",
-                paddingTop: "0px"
-              },
-              children: [
+              pzEl("section", { id: "hero", key: "hero" },
+                pzEl("picture", null,
+                  pzEl("source", { media: "(max-width: 768px)", srcSet: "/assets/plezzy-hero-wholecake-mobile.jpg?v=20261230_hero_wholecake_v154" }),
+                  pzEl("img", { id: "plezzy-hero-video-banner", src: "/assets/plezzy-hero-wholecake-desktop.jpg?v=20261230_hero_wholecake_v154", alt: "PLEZZY. Make room for pleasure.", fetchPriority: "high" })),
+                pzEl("div", { className: "pz-hero-copy" },
+                  pzEl("h1", { id: "hero-headline" }, "Make room", pzEl("br"), "for pleasure."),
+                  pzEl("a", { id: "hero-explore-btn", className: "pz-btn pz-btn-paper", href: "/collections" }, "Explore now"))),
 
-                // Full-Bleed Editorial Campaign Hero Banner
-                v.jsxs("picture", {
-                  className: "w-full h-full block absolute inset-0",
-                  children: [
-                    v.jsx("source", {
-                      media: "(max-width: 768px)",
-                      srcSet: "/assets/plezzy-hero-wholecake-mobile.jpg?v=20261230_hero_wholecake_v154"
-                    }),
-                    v.jsx("img", {
-                      id: "plezzy-hero-video-banner",
-                      src: "/assets/plezzy-hero-wholecake-desktop.jpg?v=20261230_hero_wholecake_v154",
-                      alt: "PLEZZY. Make room for pleasure.",
-                      loading: "eager",
-                      decoding: "async",
-                      fetchPriority: "high",
-                      className: "editorial-bw-img w-full h-full select-none",
-                      style: {
-                        position: "absolute",
-                        inset: 0,
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        objectPosition: "center center",
-                        zIndex: 0
-                      }
-                    })
-                  ]
-                }),
+              pzEl("section", { id: "plezzy-editorial-products-grid", key: "shop", className: "pz-wrap pz-split pz-shop" },
+                pzEl("div", { className: "pz-intro" },
+                  pzEl("h2", null, "Temptations"),
+                  pzEl("a", { className: "pz-link", href: "/collections" }, "Browse all collections")),
+                pzEl("div", { className: "pz-grid" }, (() => {
+                  const order = ["plz-dual-wand", "plz-cloud-nine", "plz-pompom", "plz-elixir", "plz-pebble", "plz-ritual-set"];
+                  const rank = (p) => { const i = order.indexOf(p.id); return i < 0 ? 99 : i; };
+                  return (prods || []).filter((p) => getProductStatus(p) !== "unavailable").sort((x, y) => rank(x) - rank(y)).slice(0, 6).map((p, i) => pzEl(PlezzyProductCard, {
+                    key: p.id, p, eager: i < 3,
+                    cartItem: (cart || []).find((it) => it.id === p.id || it.productId === p.id || it.slug === p.slug),
+                    onOpen: handleSelectProduct,
+                    onAdd: (x) => { try { s(); } catch (err) { } handleAdd(x, x.shades?.[0]?.name || "signature", 1); },
+                    onSetQty: (it, n) => { try { s(); } catch (err) { } n > 0 ? updateQuantityFn(it.cartItemId || it.id, n) : removeFromCartFn(it.cartItemId || it.id); }
+                  }));
+                })())),
 
-                // Atmospheric Contrast Vignette (Subtle bottom gradient for CTA button contrast)
-                v.jsx("div", {
-                  style: {
-                    position: "absolute",
-                    inset: 0,
-                    background: "linear-gradient(to top, rgba(0,0,0,0.12) 0%, transparent 22%)",
-                    zIndex: 1,
-                    pointerEvents: "none"
-                  }
-                }),
+              pzEl(PlezzyMusicTeaser, { key: "music", onOpen: navigateToMusic }),
 
-                // CRISP VECTOR EDITORIAL HEADLINE (MAKE ROOM FOR PLEASURE.)
-                v.jsx("div", {
-                  id: "hero-headline-wrap",
-                  children: v.jsxs("h1", {
-                    id: "hero-headline",
-                    children: [
-                      "Make room",
-                      v.jsx("br", {}),
-                      "for ",
-                      v.jsx("em", { children: "pleasure." })
-                    ]
-                  })
-                }),
+              pzEl("section", { id: "community", key: "set", className: "pz-set" },
+                pzEl(PlezzyCommunitySlideshow, { products: prods, onSelectProduct: handleSelectProduct }),
+                pzEl("p", { className: "pz-wrap" }, pzEl("a", { className: "pz-link", href: "https://instagram.com", target: "_blank", rel: "noopener noreferrer" }, "Follow @plezzy"))),
 
-                // LOWER-LEFT EDITORIAL CTA BUTTON (EXPLORE NOW)
-                v.jsx("div", {
-                  id: "hero-left-content",
-                  className: "absolute bottom-3.5 sm:bottom-6 lg:bottom-8 left-3.5 sm:left-6 lg:left-8 z-10 text-left pointer-events-auto",
-                  children: v.jsxs("button", {
-                    id: "hero-explore-btn",
-                    onClick: () => {
-                      try { s(); } catch (e) { }
-                      window.location.href = "/collections";
-                    },
-                    className: "hover:scale-[1.03] active:scale-[0.98] transition-all",
-                    children: [
-                      "Explore Now",
-                      v.jsx("span", { className: "hero-btn-arrow", "aria-hidden": "true", children: "→" })
-                    ]
-                  })
-                })
-
-              ]
-            }),
-
-            // SECTION 2 & 3: PLEZZY EDITORIAL BENTO PRODUCT GRID
-            // ══════════════════════════════════════════════════════════════
-            v.jsxs("section", {
-              id: "plezzy-editorial-products-grid",
-              className: "plezzy-editorial-grid-section select-none",
-              children: [
-                // Editorial Header: "Temptations"
-                v.jsx("div", {
-                  className: "text-center mb-5 sm:mb-8",
-                  children: v.jsx("div", {
-                    className: "plezzy-editorial-header",
-                    children: [
-                      v.jsx("h2", {
-                        className: "plezzy-editorial-title",
-                        style: { color: "#790e3d", textShadow: "none" },
-                        children: "Temptations"
-                      })
-                    ]
-                  })
-                }),
-
-                // Curated 6-Product Bento Grid (real prices, dynamic badges & subtitles)
-                v.jsx("div", {
-                  className: "plezzy-bento-grid",
-                  children: (() => {
-                    const featuredOrder = ["plz-dual-wand", "plz-cloud-nine", "plz-pompom", "plz-elixir", "plz-pebble", "plz-ritual-set"];
-                    const availablePool = (prods || []).filter(item => getProductStatus(item) !== "unavailable");
-                    const ordered = [];
-                    featuredOrder.forEach(id => {
-                      const match = availablePool.find(item => item.id === id);
-                      if (match) ordered.push(match);
-                    });
-                    availablePool.forEach(item => {
-                      if (ordered.length < 6 && !ordered.some(o => o.id === item.id)) ordered.push(item);
-                    });
-                    const baseProds = ordered.slice(0, 6);
-                    return baseProds.map((p, idx) => {
-                      const bentoStatus = getProductStatus(p);
-                      const bentoBuyable = bentoStatus === "in_stock" || bentoStatus === "limited";
-                      const mainImg = (p.images && p.images[0]?.src) || p.image || "/assets/products/panty-vibrator-main.jpg?v=20261221_panty_vibrator_v115";
-                      const priceNum = Number(p.priceINR || p.price || 0);
-                      const origNum = plzWas(p);
-                      const hasRealDiscount = origNum > priceNum && priceNum > 0;
-                      const discountPct = hasRealDiscount ? Math.round(((origNum - priceNum) / origNum) * 100) : 0;
-                      const statusBadgeLabel = bentoStatus === "out_of_stock" ? "OUT OF STOCK" : (bentoStatus === "coming_soon" ? "COMING SOON" : (bentoStatus === "limited" ? "LIMITED" : ""));
-                      const badgeLabel = (bentoStatus === "out_of_stock" || bentoStatus === "coming_soon") ? statusBadgeLabel : (plzBadge(p) || statusBadgeLabel);
-                      const isDiscountBadge = badgeLabel.toUpperCase().includes("OFF") || badgeLabel.toUpperCase().includes("SAVE");
-                      const priceStr = "₹" + priceNum.toLocaleString("en-IN");
-                      const compStr = hasRealDiscount ? ("₹" + origNum.toLocaleString("en-IN")) : "";
-                      const revCount = p.reviewsCount || 0;
-
-                      // Balanced alternating Bento split across 3 rows: (5,7), (7,5), (5,7)
-                      const colClass = (idx % 4 === 0 || idx % 4 === 3) ? "plezzy-bento-card-5" : "plezzy-bento-card-7";
-
-                      return v.jsxs("div", {
-                        key: p.id,
-                        onClick: () => {
-                          try { s(); } catch (e) { }
-                          handleSelectProduct(p);
-                        },
-                        className: `plezzy-bento-card group ${colClass}`,
-                        role: "button",
-                        tabIndex: 0,
-                        onKeyDown: (e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            handleSelectProduct(p);
-                          }
-                        },
-                        children: [
-                          // 1. Upper Image Section (Unobstructed photo with top badges)
-                          v.jsxs("div", {
-                            className: "plezzy-bento-image-wrap",
-                            children: [
-                              v.jsx("img", {
-                                src: mainImg,
-                                alt: p.name,
-                                loading: idx < 2 ? "eager" : "lazy",
-                                className: "plezzy-bento-bg-img"
-                              }),
-
-                              // Top Row: Real Badge & Ratings
-                              v.jsxs("div", {
-                                className: "plezzy-bento-top-bar",
-                                children: [
-                                  badgeLabel ? v.jsx("span", {
-                                    className: bentoStatus === "out_of_stock"
-                                      ? "plezzy-bento-badge plezzy-status-pill-oos"
-                                      : (bentoStatus === "coming_soon"
-                                        ? "plezzy-bento-badge plezzy-status-pill-soon"
-                                        : (isDiscountBadge ? "plezzy-bento-badge plezzy-sale" : "plezzy-bento-badge plezzy-bento-badge-neutral")),
-                                    children: badgeLabel
-                                  }) : v.jsx("span", {}),
-
-                                  v.jsxs("div", {
-                                    className: "plezzy-bento-rating",
-                                    children: [
-                                      v.jsx("span", { style: { color: "#ff6f02", fontSize: "12px" }, children: "★" }),
-                                      v.jsx("span", { children: Number(p.rating || 4.9).toFixed(1) }),
-                                      revCount > 0 && v.jsxs("span", { style: { opacity: 0.7, fontSize: "10px" }, children: ["(", revCount, ")"] })
-                                    ]
-                                  })
-                                ]
-                              })
-                            ]
-                          }),
-
-                          // 2. Clean Info Panel Below Image
-                          v.jsxs("div", {
-                            className: "plezzy-bento-bottom-panel",
-                            children: [
-                              v.jsx("h3", {
-                                className: "plezzy-bento-product-name",
-                                children: p.name
-                              }),
-                              p.subtitle && v.jsx("p", {
-                                className: "plezzy-bento-subtitle",
-                                children: p.subtitle
-                              }),
-
-                              v.jsxs("div", {
-                                className: "plezzy-bento-footer-row",
-                                children: [
-                                  v.jsxs("div", {
-                                    className: "plezzy-bento-pricing",
-                                    children: [
-                                      v.jsx("span", {
-                                        className: "plezzy-bento-price",
-                                        children: priceStr
-                                      }),
-                                      compStr && v.jsx("span", {
-                                        className: "plezzy-bento-compare",
-                                        children: compStr
-                                      })
-                                    ]
-                                  }),
-
-                                  (() => {
-                                    if (!bentoBuyable) {
-                                      return v.jsx("button", {
-                                        type: "button",
-                                        disabled: true,
-                                        onClick: (e) => e.stopPropagation(),
-                                        className: "plezzy-bento-add-btn plezzy-bento-add-btn-disabled",
-                                        children: bentoStatus === "coming_soon" ? "COMING SOON" : "OUT OF STOCK"
-                                      });
-                                    }
-                                    const bentoCartItem = (cart || []).find(it => it.id === p.id || it.productId === p.id || it.slug === p.slug);
-                                    const bentoQty = bentoCartItem ? (bentoCartItem.quantity || 1) : 0;
-                                    return bentoQty > 0 ? (
-                                      v.jsxs("div", {
-                                        onClick: (e) => e.stopPropagation(),
-                                        className: "plezzy-qty-pill rounded-full bg-[#ad1457] text-white flex items-center justify-between px-3 py-1.5 gap-2.5 select-none",
-                                        children: [
-                                          v.jsx("button", {
-                                            type: "button",
-                                            onClick: (e) => {
-                                              e.stopPropagation();
-                                              try { s(); } catch (err) { }
-                                              if (bentoQty > 1) {
-                                                updateQuantityFn(bentoCartItem.cartItemId || bentoCartItem.id, bentoQty - 1);
-                                              } else {
-                                                removeFromCartFn(bentoCartItem.cartItemId || bentoCartItem.id);
-                                              }
-                                            },
-                                            className: "w-5 h-5 flex items-center justify-center rounded hover:bg-black/20 text-white font-extrabold text-sm cursor-pointer",
-                                            "aria-label": "Decrease quantity",
-                                            children: "−"
-                                          }),
-                                          v.jsx("span", {
-                                            className: "font-mono font-black text-xs text-white px-1",
-                                            children: bentoQty
-                                          }),
-                                          v.jsx("button", {
-                                            type: "button",
-                                            onClick: (e) => {
-                                              e.stopPropagation();
-                                              try { s(); } catch (err) { }
-                                              updateQuantityFn(bentoCartItem.cartItemId || bentoCartItem.id, bentoQty + 1);
-                                            },
-                                            className: "w-5 h-5 flex items-center justify-center rounded hover:bg-black/20 text-white font-extrabold text-sm cursor-pointer",
-                                            "aria-label": "Increase quantity",
-                                            children: "+"
-                                          })
-                                        ]
-                                      })
-                                    ) : (
-                                      v.jsxs("button", {
-                                        type: "button",
-                                        onClick: (e) => {
-                                          e.stopPropagation();
-                                          try { s(); } catch (err) { }
-                                          handleAdd(p, p.shades?.[0]?.name || "signature", 1);
-                                        },
-                                        className: "plezzy-bento-add-btn",
-                                        "aria-label": `Add ${p.name} to Cart`,
-                                        children: [
-                                          v.jsx("svg", {
-                                            viewBox: "0 0 24 24",
-                                            fill: "none",
-                                            stroke: "currentColor",
-                                            strokeWidth: "2.2",
-                                            style: { width: "13px", height: "13px" },
-                                            children: v.jsx("path", {
-                                              d: "M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
-                                            })
-                                          }),
-                                          "ADD TO CART"
-                                        ]
-                                      })
-                                    );
-                                  })()
-                                ]
-                              })
-                            ]
-                          })
-                        ]
-                      });
-                    });
-                  })()
-                }),
-
-                // Centered "BROWSE ALL ESSENTIALS" Button with Horizontal Dividing Line
-                v.jsxs("div", {
-                  className: "plezzy-divider-cta-wrap",
-                  children: [
-                    v.jsx("div", {
-                      className: "plezzy-divider-line",
-                      "aria-hidden": "true",
-                      children: v.jsx("div", {
-                        className: "plezzy-divider-line-inner"
-                      })
-                    }),
-                    v.jsx("a", {
-                      href: "/collections",
-                      onClick: (e) => {
-                        e.preventDefault();
-                        try { s(); } catch (err) { }
-                        window.location.href = "/collections";
-                      },
-                      className: "plezzy-divider-btn",
-                      children: "BROWSE ALL COLLECTIONS"
-                    })
-                  ]
-                })
-              ]
-            }),
-
-            // ══════════════════════════════════════════════════════════════
-            // SECTION 5: LOVE MUSIC EDITORIAL SOUNDROOM PREVIEW (LINKS TO /music)
-            // ══════════════════════════════════════════════════════════════
-            v.jsx("section", {
-              id: "love-music-home",
-              className: "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 select-none",
-              children: v.jsxs("div", {
-                className: "rounded-[32px] p-5 sm:p-8 lg:p-10 bg-[#fbf3f7]",
-                style: {
-                  border: "1px solid rgba(173, 20, 87, 0.1)",
-                  boxShadow: "none"
-                },
-                children: [
-                  v.jsxs("div", {
-                    className: "flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-black/10 text-left",
-                    children: [
-                      v.jsxs("div", {
-                        className: "space-y-1.5 max-w-2xl",
-                        children: [
-                          v.jsx("h2", {
-                            className: "font-extrabold tracking-tight text-[#1a030d] leading-none",
-                            style: {
-                              fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif",
-                              fontSize: "clamp(1.85rem, 4vw, 2.85rem)",
-                              letterSpacing: "-0.035em"
-                            },
-                            children: "Love Music"
-                          }),
-                          v.jsx("p", {
-                            className: "text-xs sm:text-sm text-[#5c3d4a] leading-relaxed",
-                            children: `${PLEZZY_INTIMATE_TRACKS.length} curated YouTube tracks of slow R&B, candlelight ambience, and late-night mixes.`
-                          })
-                        ]
-                      }),
-
-                      v.jsxs("a", {
-                        href: "/music",
-                        onClick: (e) => navigateToMusic(e),
-                        className: "plezzy-love-music-cta inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#ad1457] hover:bg-[#8a1046] text-white font-bold text-xs tracking-wide transition-all shrink-0 cursor-pointer self-start md:self-end",
-                        style: { backgroundColor: "#ad1457", color: "#ffffff", boxShadow: "none" },
-                        children: [
-                          v.jsx("span", { children: "Open Love Music" }),
-                          v.jsx("span", { children: "→" })
-                        ]
-                      })
-                    ]
-                  }),
-
-                  v.jsx("div", {
-                    className: "plezzy-love-music-preview-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4",
-                    children: PLEZZY_INTIMATE_TRACKS.slice(0, 4).map((track) =>
-                      v.jsxs("a", {
-                        key: track.id,
-                        href: `/music?track=${track.id}`,
-                        onClick: (e) => navigateToMusic(e, track.id),
-                        className: "plezzy-love-music-preview-card group rounded-2xl p-3.5 bg-white border border-black/12 transition-all flex flex-col justify-between text-left cursor-pointer",
-                        style: {
-                          border: "1px solid rgba(173, 20, 87, 0.11)",
-                          boxShadow: "none",
-                          textDecoration: "none"
-                        },
-                        children: [
-                          v.jsxs("div", {
-                            children: [
-                              v.jsxs("div", {
-                                className: "relative aspect-video rounded-xl overflow-hidden bg-black mb-3 border border-black/10",
-                                children: [
-                                  v.jsx("img", {
-                                    src: `https://img.youtube.com/vi/${track.youtubeId}/hqdefault.jpg`,
-                                    alt: `${track.title} — ${track.artist}`,
-                                    loading: "lazy",
-                                    className: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                                  }),
-                                  v.jsx("span", {
-                                    className: "absolute top-2.5 left-2.5 flex items-center justify-center rounded-full text-[11px] font-bold",
-                                    style: {
-                                      width: "30px",
-                                      height: "30px",
-                                      backgroundColor: "#ffffff",
-                                      border: "1px solid rgba(173, 20, 87, 0.16)",
-                                      color: "#ad1457",
-                                      boxShadow: "none"
-                                    },
-                                    children: "▶"
-                                  }),
-                                  v.jsx("span", {
-                                    className: "absolute bottom-2 right-2 font-mono text-[10px] px-2 py-0.5 rounded text-white",
-                                    style: { backgroundColor: "rgba(43, 5, 22, 0.85)" },
-                                    children: track.duration
-                                  })
-                                ]
-                              }),
-                              v.jsx("span", {
-                                className: "text-[11px] font-semibold block mb-1",
-                                style: { color: "#790e3d" },
-                                children: track.categoryLabel
-                              }),
-                              v.jsx("h3", {
-                                className: "font-extrabold text-base text-[#2b0516] transition-colors leading-tight truncate",
-                                children: track.title
-                              }),
-                              v.jsx("p", {
-                                className: "text-xs text-[#65545f] font-medium mt-0.5 truncate",
-                                children: track.artist
-                              })
-                            ]
-                          }),
-                          v.jsxs("div", {
-                            className: "mt-3 pt-2.5 flex items-center justify-between gap-2",
-                            style: { borderTop: "1px solid rgba(173, 20, 87, 0.08)" },
-                            children: [
-                              v.jsx("span", {
-                                className: "text-[11px] font-medium text-[#65545f] truncate",
-                                children: track.mood
-                              }),
-                              v.jsx("span", {
-                                className: "px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0",
-                                style: {
-                                  backgroundColor: "#fbf3f7",
-                                  color: "#790e3d",
-                                  border: "1px solid rgba(173, 20, 87, 0.18)"
-                                },
-                                children: "Play"
-                              })
-                            ]
-                          })
-                        ]
-                      })
-                    )
-                  })
-                ]
-              })
-            }),
-
-            // ══════════════════════════════════════════════════════════════
-            // SECTION 8: EDITORIAL PRODUCT SHOWCASE ("SHOT ON SET")
-            // ══════════════════════════════════════════════════════════════
-            v.jsx("section", {
-              id: "community",
-              className: "w-full py-16 sm:py-24 select-none",
-              children: v.jsxs("div", {
-                className: "space-y-8 sm:space-y-12", children: [
-
-                  // Clickable High-Res Editorial Showcase
-                  v.jsx(PlezzyCommunitySlideshow, {
-                    products: prods,
-                    onSelectProduct: handleSelectProduct
-                  }),
-
-                  // Follow CTA
-                  v.jsx("div", {
-                    className: "text-center pt-2", children:
-                      v.jsx("a", {
-                        href: "https://instagram.com",
-                        target: "_blank",
-                        rel: "noopener noreferrer",
-                        className: "plezzy-follow-cta inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#2b0516] text-white border border-transparent text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm cursor-pointer",
-                        children: "FOLLOW @PLEZZY"
-                      })
-                  })
-
-                ]
-              })
-            }),
-
-            // ══════════════════════════════════════════════════════════════
-            // SECTION 9: NEWSLETTER SIGNUP ("STAY IN THE LOOP.")
-            // ══════════════════════════════════════════════════════════════
-            v.jsx("section", {
-              id: "newsletter",
-              className: "max-w-3xl mx-auto px-4 sm:px-8 py-14 text-center select-none",
-              children: v.jsxs("div", {
-                className: "p-8 sm:p-14 rounded-[32px] bg-[#fbf3f7] space-y-4",
-                style: { border: "1px solid rgba(173, 20, 87, 0.1)", boxShadow: "none" },
-                children: [
-                  v.jsx("h3", {
-                    className: "text-2xl sm:text-3xl font-extrabold text-[#2b0516] tracking-tight",
-                    style: { fontFamily: "'Plus Jakarta Sans', -apple-system, sans-serif" },
-                    children: "Stay in the loop"
-                  }),
-                  v.jsx("p", {
-                    className: "text-xs sm:text-sm text-[#65545f] max-w-md mx-auto leading-relaxed",
-                    children: "New editions, member offers, and essentials worth knowing."
-                  }),
-                  newsletterSubmitted ? (
-                    v.jsxs("div", {
-                      className: "p-5 rounded-2xl bg-[#fffafc] border border-[#ad1457]/30 text-[#2b0516] text-xs animate-in zoom-in-95 duration-300 space-y-1.5 max-w-md mx-auto text-center",
-                      children: [
-                        v.jsx("p", { className: "font-extrabold text-sm text-[#790e3d]", children: "✓ YOU'RE ON THE VIP LIST" }),
-                        v.jsx("p", { className: "text-[#65545f] text-xs", children: newsletterMessage || "Welcome to the PLEZZY ritual. Check your inbox for your 10% VIP gift code (PLEZZY10)." })
-                      ]
-                    })
-                  ) : (
-                    v.jsxs("form", {
-                      onSubmit: async (e) => {
+              pzEl("section", { id: "newsletter", key: "news", className: "pz-news" },
+                pzEl("div", { className: "pz-wrap pz-split" },
+                  pzEl("div", { className: "pz-intro" }, pzEl("h2", null, "Stay in the loop"), pzEl("p", null, "New editions, member offers, and essentials worth knowing.")),
+                  newsletterSubmitted
+                    ? pzEl("p", { className: "pz-news-done", role: "status" }, (newsletterMessage || "You’re in the loop. Check your inbox for your 10% code (PLEZZY10).").replace(/^✓\s*/, ""))
+                    : pzEl("form", { onSubmit: async (e) => {
                         e.preventDefault();
                         const trimmed = newsletterEmail.trim();
                         if (!trimmed) return;
@@ -13302,408 +9503,48 @@ function _F() {
                           const data = await res.json();
                           if (data && data.success) {
                             s();
-                            setNewsletterMessage(data.message || "✓ You're in the loop. Welcome to the PLEZZY ritual.");
+                            setNewsletterMessage(data.message || "You're in the loop. Welcome to the PLEZZY ritual.");
                             setNewsletterSubmitted(true);
                           } else {
                             alert(data.error || "Subscription failed. Please check your email.");
                           }
                         } catch(err) {
                           s();
-                          setNewsletterMessage("✓ You're in the loop. Welcome to the PLEZZY ritual.");
+                          setNewsletterMessage("You're in the loop. Welcome to the PLEZZY ritual.");
                           setNewsletterSubmitted(true);
                         } finally {
                           setIsSubmittingNewsletter(false);
                         }
-                      },
-                      className: "flex flex-col sm:flex-row items-center gap-2 max-w-md mx-auto pt-2",
-                      children: [
-                        v.jsx("input", {
-                          type: "email",
-                          required: true,
-                          "aria-label": "Email address",
-                          autoComplete: "email",
-                          disabled: isSubmittingNewsletter,
-                          value: newsletterEmail,
-                          onChange: (e) => setNewsletterEmail(e.target.value),
-                          placeholder: "Email address",
-                          className: "w-full sm:flex-1 bg-white border border-black/15 rounded-full px-5 py-3 text-xs text-[#1a030d] placeholder:text-black/45 focus:outline-none focus:border-[#8a1046]"
-                        }),
-                        v.jsx("button", {
-                          type: "submit",
-                          disabled: isSubmittingNewsletter,
-                          className: "w-full sm:w-auto px-7 py-3 rounded-full bg-[#ad1457] text-white hover:bg-[#8a1046] font-bold text-xs tracking-wide transition-colors duration-200 shrink-0 cursor-pointer disabled:opacity-60",
-                          style: { backgroundColor: "#ad1457", color: "#ffffff", boxShadow: "none" },
-                          children: isSubmittingNewsletter ? "Subscribing..." : "Subscribe"
-                        })
-                      ]
-                    })
-                  ),
-                  v.jsx("p", {
-                    className: "text-[11px] text-[#5c3d4a] pt-1",
-                    children: "Discreet updates only — we send your 10% welcome code immediately. Unsubscribe anytime."
-                  })
-                ]
-              })
-            }),
+                      } },
+                      pzEl("div", null,
+                        pzEl("input", { type: "email", required: true, "aria-label": "Email address", autoComplete: "email", disabled: isSubmittingNewsletter, value: newsletterEmail, onChange: (e) => setNewsletterEmail(e.target.value), placeholder: "Email address" }),
+                        pzEl("button", { type: "submit", className: "pz-btn pz-btn-paper", disabled: isSubmittingNewsletter }, isSubmittingNewsletter ? "Subscribing" : "Subscribe")),
+                      pzEl("p", { className: "pz-small" }, "Discreet updates only. We send your 10% welcome code straight away. Unsubscribe anytime.")))),
 
-            // ══════════════════════════════════════════════════════════════
-            // PLEZZY'S GUARANTEE (HOME PAGE)
-            // ══════════════════════════════════════════════════════════════
-            v.jsx(PlezzyGuaranteeSection, {
-              className: "px-3 sm:px-8 my-10 flex justify-center"
-            }),
+              pzEl(PlezzyGuaranteeSection, { key: "promise" }),
 
-            // ══════════════════════════════════════════════════════════════
-            // SECTION 10: GIANT TACTILE PLEZZY WORDMARK BANNER
-            // ══════════════════════════════════════════════════════════════
-            v.jsx("div", {
-              id: "campaign-statement",
-              style: {
-                borderRadius: "36px",
-                overflow: "hidden",
-                background: "radial-gradient(circle at 50% 50%, rgba(214, 138, 171, 0.18) 0%, #fbf3f7 78%)",
-                border: "1px solid rgba(173, 20, 87, 0.1)",
-                boxShadow: "none"
-              },
-              className: "mx-3 sm:mx-8 my-12 rounded-[36px] py-20 sm:py-28 px-6 text-center overflow-hidden relative select-none",
-              children:
-                v.jsxs("div", {
-                  className: "relative z-10 space-y-4 max-w-4xl mx-auto", children: [
-                    v.jsxs("p", {
-                      className: "text-base sm:text-xl font-normal tracking-tight text-[#65545f] pb-2",
-                      children: [
-                        "No awkward scripts. ",
-                        v.jsx("span", { className: "font-semibold text-[#790e3d]", children: "Just better nights." })
-                      ]
-                    }),
-                    v.jsx("h2", {
-                      className: "plezzy-wordmark-xl",
-                      children: v.jsx("img", { src: "/assets/plezzy-wordmark.svg?v=2", alt: "PLEZZY", width: 924, height: 185, loading: "lazy", draggable: false })
-                    }),
-                    v.jsx("p", {
-                      className: "text-sm sm:text-base md:text-lg tracking-[0.04em] font-semibold",
-                      style: { color: "#790e3d", textShadow: "none" },
-                      children: "Everyday essentials, done well."
-                    })
-                  ]
-                })
-            })
-
-          ]
-        })
+              pzEl("section", { id: "campaign-statement", key: "end", className: "pz-wrap pz-signoff" },
+                pzEl("p", null, "No awkward scripts. Just better nights."),
+                pzEl("img", { src: "/assets/plezzy-wordmark.svg?v=2", alt: "PLEZZY", width: 924, height: 185, loading: "lazy", draggable: false }),
+                pzEl("p", null, "Everyday essentials, done well."))
+            ]
+          })
       ),
 
       // ══════════════════════════════════════════════════════════════
-      // TOPICALS STRUCTURED 5-COLUMN FOOTER
+      // FOOTER
       // ══════════════════════════════════════════════════════════════
-      v.jsx("footer", {
-        className: "w-full bg-[#fbf3f7] backdrop-blur-3xl border-t border-black/10 pt-14 pb-10 px-4 sm:px-8 mt-14 relative z-10 select-none text-[#1a030d]", children:
-          v.jsxs("div", {
-            className: "max-w-7xl mx-auto space-y-12", children: [
-
-              // 1. Discreet Brand Trust & Reassurance Strip
-              v.jsx("div", {
-                className: "border-b border-black/10 pb-12",
-                children: v.jsxs("div", {
-                  className: "space-y-6",
-                  children: [
-                    v.jsxs("div", {
-                      className: "flex items-center justify-between px-1",
-                      children: [
-                        v.jsxs("div", {
-                          className: "flex items-center gap-2.5",
-                          children: [
-                            v.jsx("span", { className: "w-2 h-2 rounded-full bg-[#8a1046]" }),
-                            v.jsx("span", { className: "text-sm font-bold text-[#1a030d]", children: "Discretion Standards" })
-                          ]
-                        }),
-                        v.jsx("span", { className: "hidden sm:inline-block text-[11.5px] text-[#6b4a58] tracking-wider font-medium", children: "Standard on Every Order • 100% Confidential" })
-                      ]
-                    }),
-                    v.jsxs("div", {
-                      className: "plezzy-trust-bento-grid text-left",
-                      children: [
-                        // Card 1: 100% Plain Packaging
-                        v.jsxs("div", {
-                          className: "plezzy-trust-card",
-                          children: [
-                            v.jsx("div", {
-                              className: "plezzy-trust-icon-box",
-                              children: v.jsx("svg", {
-                                className: "w-5 h-5",
-                                fill: "none",
-                                viewBox: "0 0 24 24",
-                                stroke: "currentColor",
-                                strokeWidth: "1.8",
-                                children: v.jsx("path", {
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round",
-                                  d: "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
-                                })
-                              })
-                            }),
-                            v.jsxs("div", {
-                              className: "min-w-0 flex-1",
-                              children: [
-                                v.jsx("h6", { className: "plezzy-trust-card-title", children: "100% Plain Packaging" }),
-                                v.jsx("p", { className: "plezzy-trust-card-desc", children: "Unmarked carton with zero brand or product labels." })
-                              ]
-                            })
-                          ]
-                        }),
-                        // Card 2: Discreet Billing
-                        v.jsxs("div", {
-                          className: "plezzy-trust-card",
-                          children: [
-                            v.jsx("div", {
-                              className: "plezzy-trust-icon-box",
-                              children: v.jsxs("svg", {
-                                className: "w-5 h-5",
-                                fill: "none",
-                                viewBox: "0 0 24 24",
-                                stroke: "currentColor",
-                                strokeWidth: "1.8",
-                                children: [
-                                  v.jsx("rect", { x: "3", y: "11", width: "18", height: "11", rx: "2", ry: "2" }),
-                                  v.jsx("path", { strokeLinecap: "round", strokeLinejoin: "round", d: "M7 11V7a5 5 0 0110 0v4" })
-                                ]
-                              })
-                            }),
-                            v.jsxs("div", {
-                              className: "min-w-0 flex-1",
-                              children: [
-                                v.jsx("h6", { className: "plezzy-trust-card-title", children: "Discreet Billing" }),
-                                v.jsx("p", { className: "plezzy-trust-card-desc", children: "Neutral billing descriptor on your payment statement." })
-                              ]
-                            })
-                          ]
-                        }),
-                        // Card 3: Express Stealth Dispatch
-                        v.jsxs("div", {
-                          className: "plezzy-trust-card",
-                          children: [
-                            v.jsx("div", {
-                              className: "plezzy-trust-icon-box",
-                              children: v.jsx("svg", {
-                                className: "w-5 h-5",
-                                fill: "none",
-                                viewBox: "0 0 24 24",
-                                stroke: "currentColor",
-                                strokeWidth: "1.8",
-                                children: v.jsx("path", {
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round",
-                                  d: "M13 10V3L4 14h7v7l9-11h-7z"
-                                })
-                              })
-                            }),
-                            v.jsxs("div", {
-                              className: "min-w-0 flex-1",
-                              children: [
-                                v.jsx("h6", { className: "plezzy-trust-card-title", children: "Express Stealth Dispatch" }),
-                                v.jsx("p", { className: "plezzy-trust-card-desc", children: "Priority 2-3 day shipping across India." })
-                              ]
-                            })
-                          ]
-                        }),
-                        // Card 4: Hygienic Factory Seals
-                        v.jsxs("div", {
-                          className: "plezzy-trust-card",
-                          children: [
-                            v.jsx("div", {
-                              className: "plezzy-trust-icon-box",
-                              children: v.jsx("svg", {
-                                className: "w-5 h-5",
-                                fill: "none",
-                                viewBox: "0 0 24 24",
-                                stroke: "currentColor",
-                                strokeWidth: "1.8",
-                                children: v.jsx("path", {
-                                  strokeLinecap: "round",
-                                  strokeLinejoin: "round",
-                                  d: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-                                })
-                              })
-                            }),
-                            v.jsxs("div", {
-                              className: "min-w-0 flex-1",
-                              children: [
-                                v.jsx("h6", { className: "plezzy-trust-card-title", children: "Hygienic Factory Seals" }),
-                                v.jsx("p", { className: "plezzy-trust-card-desc", children: "100% body-safe medical silicone & 1-year guarantee." })
-                              ]
-                            })
-                          ]
-                        })
-                      ]
-                    })
-                  ]
-                })
-              }),
-
-              // 2. 5-Column Balanced Navigation Grid
-              v.jsxs("div", {
-                id: "footer-nav-grid",
-                className: "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 sm:gap-10 text-left text-xs",
-                children: [
-                  // Col 1: The Editions (Devices)
-                  v.jsxs("div", {
-                    className: "space-y-3.5", children: [
-                      v.jsxs("h5", {
-                        className: "font-bold text-xs text-[#1a030d] tracking-[0.16em] uppercase flex items-center gap-2",
-                        children: [
-                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#ad1457]" }),
-                          "The Editions"
-                        ]
-                      }),
-                      v.jsx("ul", {
-                        className: "space-y-2 text-[#5c3d4a]",
-                        children: prods.slice(0, 5).map(p => v.jsx("li", {
-                          key: p.id,
-                          children: v.jsx("button", {
-                            onClick: () => handleSelectProduct(p),
-                            className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer text-left normal-case text-xs text-[#4e2f3b] leading-relaxed block",
-                            children: p.name
-                          })
-                        }))
-                      })
-                    ]
-                  }),
-
-                  // Col 2: Sets & Accessories
-                  v.jsxs("div", {
-                    className: "space-y-3.5", children: [
-                      v.jsxs("h5", {
-                        className: "font-bold text-xs text-[#1a030d] tracking-[0.16em] uppercase flex items-center gap-2",
-                        children: [
-                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-[#ad1457]" }),
-                          "Sets & Rituals"
-                        ]
-                      }),
-                      v.jsxs("ul", {
-                        className: "space-y-2 text-[#5c3d4a]",
-                        children: [
-                          prods.slice(5).map(p => v.jsx("li", {
-                            key: p.id,
-                            children: v.jsx("button", {
-                              onClick: () => handleSelectProduct(p),
-                              className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer text-left normal-case text-xs text-[#4e2f3b] leading-relaxed block",
-                              children: p.name
-                            })
-                          })),
-                          v.jsx("li", {
-                            className: "pt-1",
-                            children: v.jsx("button", {
-                              onClick: handleShopClick,
-                              className: "text-[#ad1457] hover:text-[#8a1046] font-bold transition-colors cursor-pointer text-xs flex items-center gap-1",
-                              children: "All Editions & Bundles →"
-                            })
-                          })
-                        ]
-                      })
-                    ]
-                  }),
-
-                  // Col 3: Concierge & Help
-                  v.jsxs("div", {
-                    className: "space-y-3.5", children: [
-                      v.jsxs("h5", {
-                        className: "font-bold text-xs text-[#1a030d] tracking-[0.16em] uppercase flex items-center gap-2",
-                        children: [
-                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-black/25" }),
-                          "Concierge & Help"
-                        ]
-                      }),
-                      v.jsxs("ul", {
-                        className: "space-y-2 text-[#5c3d4a]",
-                        children: [
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("contact"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Contact Concierge" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "FAQs & Ritual Guides" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Discreet Stealth Shipping" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Returns & Exchanges" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("tracking"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Track Your Order" }) })
-                        ]
-                      })
-                    ]
-                  }),
-
-                  // Col 4: About Plezzy
-                  v.jsxs("div", {
-                    className: "space-y-3.5", children: [
-                      v.jsxs("h5", {
-                        className: "font-bold text-xs text-[#1a030d] tracking-[0.16em] uppercase flex items-center gap-2",
-                        children: [
-                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-black/25" }),
-                          "About Plezzy"
-                        ]
-                      }),
-                      v.jsxs("ul", {
-                        className: "space-y-2 text-[#5c3d4a]",
-                        children: [
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Our Story & Ethos" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("community"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "The Pleasure Journal" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: navigateToMusic, className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Love Music" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Body-Safe Standards" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => { s(); if (isPdp) handleBackToHome(); setTimeout(() => { const el = document.getElementById("campaign-statement"); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 100) }, className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Careers & Press" }) })
-                        ]
-                      })
-                    ]
-                  }),
-
-                  // Col 5: Connect & Legal
-                  v.jsxs("div", {
-                    className: "space-y-3.5", children: [
-                      v.jsxs("h5", {
-                        className: "font-bold text-xs text-[#1a030d] tracking-[0.16em] uppercase flex items-center gap-2",
-                        children: [
-                          v.jsx("span", { className: "w-1.5 h-1.5 rounded-full bg-black/25" }),
-                          "Connect & Legal"
-                        ]
-                      }),
-                      v.jsxs("ul", {
-                        className: "space-y-2 text-[#5c3d4a]",
-                        children: [
-                          v.jsx("li", { children: v.jsx("a", { href: "https://instagram.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4e2f3b] flex items-center gap-1.5", children: ["Instagram", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
-                          v.jsx("li", { children: v.jsx("a", { href: "https://tiktok.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4e2f3b] flex items-center gap-1.5", children: ["TikTok", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
-                          v.jsx("li", { children: v.jsx("a", { href: "https://youtube.com", target: "_blank", rel: "noopener noreferrer", className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all normal-case text-xs text-[#4e2f3b] flex items-center gap-1.5", children: ["YouTube", v.jsx("span", { className: "text-[10px] text-black/30", children: "↗" })] }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Privacy Policy" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("faq"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Terms of Service" }) }),
-                          v.jsx("li", { children: v.jsx("button", { onClick: () => a("shipping"), className: "hover:text-[#ad1457] hover:translate-x-0.5 transition-all cursor-pointer normal-case text-xs text-[#4e2f3b] block", children: "Shipping & Refunds" }) })
-                        ]
-                      })
-                    ]
-                  })
-
-                ]
-              }),
-
-              // 3. Bottom Bar: Currency + Discreet Guarantee + Copyright
-              v.jsxs("div", {
-                className: "pt-8 border-t border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#6b4a58]",
-                children: [
-                  v.jsxs("div", {
-                    className: "flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center",
-                    children: [
-                      v.jsx("span", { className: "font-bold text-[#1a030d]", children: "India (INR ₹)" }),
-                      v.jsx("span", { className: "text-black/25", children: "•" }),
-                      v.jsx("span", { children: "All taxes included" }),
-                      v.jsx("span", { className: "text-black/25", children: "•" }),
-                      v.jsx("span", { className: "text-[#ad1457] font-semibold", children: "100% discreet packaging guaranteed" })
-                    ]
-                  }),
-                  v.jsxs("div", {
-                    className: "flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-4 text-center",
-                    children: [
-                      v.jsx("span", { children: "plezzy © 2026 • modern pleasure essentials, done well." })
-                    ]
-                  })
-                ]
-              })
-
-            ]
-          })
+      pzEl(PlezzyFooter, {
+        key: "footer", prods, click: s, onSelect: handleSelectProduct, onInfo: a, onMusic: navigateToMusic,
+        goToSection: (id) => {
+          const show = () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth" }); return !!el; };
+          if (show()) return;
+          setSelectedProd(null);
+          if (setProd) setProd(null);
+          plzDockGo(PLZ_DOCK[0]);
+          setTimeout(show, 350);
+        }
       })
-
-
     ]
   });
 }
@@ -13778,380 +9619,37 @@ function wF() {
   const L = Math.max(0, f - o);
   const totalItemCount = n.reduce((acc, it) => acc + (it.quantity || 1), 0);
 
-  return v.jsxs("div", {
-    className: "fixed inset-0 z-50 overflow-hidden bg-black/45 backdrop-blur-sm animate-in fade-in duration-200",
-    style: { zIndex: 99999 },
-    children: [
-      // Backdrop click to close
-      v.jsx("div", {
-        className: "absolute inset-0 cursor-pointer",
-        onClick: () => t(false),
-        "aria-label": "Close cart"
-      }),
-
-      // Slide-Out Cart Panel
-      v.jsx("div", {
-        className: "absolute inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10",
-        children: v.jsxs("div", {
-          className: "w-screen max-w-md sm:max-w-lg shadow-2xl flex flex-col justify-between overflow-hidden",
-          style: {
-            background: "rgba(255, 255, 255, 0.98)",
-            backdropFilter: "blur(32px)",
-            WebkitBackdropFilter: "blur(32px)",
-            borderLeft: "1px solid rgba(26, 3, 13, 0.1)",
-            color: "#1a030d",
-            boxShadow: "none",
-            height: "100%",
-            maxHeight: "100dvh"
-          },
-          children: [
-
-            // TOP SCROLLABLE SECTION (Header + Free Shipping + Items)
-            v.jsxs("div", {
-              className: "flex-1 overflow-y-auto px-5 sm:px-7 pt-5 sm:pt-6 pb-4 space-y-4 no-scrollbar",
-              children: [
-
-                // 1. Header Row
-                v.jsxs("div", {
-                  className: "flex items-center justify-between pb-4 border-b border-black/10",
-                  children: [
-                    v.jsxs("div", {
-                      className: "flex items-center gap-2.5",
-                      children: [
-                        v.jsx("h3", {
-                          className: "text-lg sm:text-xl font-bold tracking-tight text-[#1a030d]",
-                          style: { fontFamily: "'Playfair Display', Georgia, serif" },
-                          children: "Your Bag"
-                        }),
-                        v.jsxs("span", {
-                          className: "px-2.5 py-0.5 rounded-full text-xs font-black bg-[#f7e8ee] text-[#1a030d] border border-black/10",
-                          children: [totalItemCount, " item", totalItemCount === 1 ? "" : "s"]
-                        })
-                      ]
-                    }),
-
-                    v.jsxs("div", {
-                      className: "flex items-center gap-3",
-                      children: [
-                        n.length > 0 && v.jsx("button", {
-                          onClick: handleClearBag,
-                          className: "text-[11px] font-bold uppercase tracking-wider text-[#6b4a58] hover:text-[#1a030d] transition-colors cursor-pointer underline",
-                          children: "Clear All"
-                        }),
-                        v.jsx("button", {
-                          onClick: () => { w(); t(false); },
-                          className: "w-8 h-8 rounded-full border border-black/15 bg-black/5 flex items-center justify-center text-[#1a030d] hover:bg-[#1a030d] hover:text-white transition-all cursor-pointer",
-                          "aria-label": "Close cart drawer",
-                          children: v.jsx("span", { className: "text-base font-bold leading-none", children: "✕" })
-                        })
-                      ]
-                    })
-                  ]
-                }),
-
-                // 2. Free Stealth Shipping Progress Card
-                v.jsxs("div", {
-                  className: "rounded-2xl border border-black/10 bg-[#fbf3f7] p-3.5 sm:p-4 space-y-2.5 text-xs text-[#1a030d]",
-                  children: [
-                    v.jsxs("div", {
-                      className: "flex justify-between items-center font-bold tracking-wide",
-                      children: [
-                        v.jsx("span", {
-                          className: h ? "text-emerald-600 font-extrabold flex items-center gap-1.5" : "text-[#1a030d]",
-                          children: h ? "✓ Free discreet express shipping unlocked!" : `Add ${p(L)} more for free stealth delivery`
-                        }),
-                        v.jsxs("span", {
-                          className: "font-mono font-bold text-[#5c3d4a] text-[11px]",
-                          children: [N, "%"]
-                        })
-                      ]
-                    }),
-                    // Progress Bar Fill
-                    v.jsx("div", {
-                      className: "w-full h-2 rounded-full bg-black/10 overflow-hidden",
-                      children: v.jsx("div", {
-                        className: "h-full rounded-full transition-all duration-500",
-                        style: {
-                          width: `${N}%`,
-                          background: h ? "linear-gradient(90deg, #10b981 0%, #059669 100%)" : "linear-gradient(90deg, #ad1457 0%, #10b981 100%)"
-                        }
-                      })
-                    }),
-                    v.jsx("p", {
-                      className: "text-[10.5px] text-[#6b4a58]",
-                      children: "📦 Plain unbranded packaging • Dispatched within 24 hours"
-                    })
-                  ]
-                }),
-
-                // 3. Cart Items List
-                v.jsx("div", {
-                  className: "space-y-3 pt-1",
-                  children: n.length === 0 ? (
-                    v.jsxs("div", {
-                      className: "py-16 sm:py-20 text-center space-y-4",
-                      children: [
-                        v.jsx("div", {
-                          className: "w-16 h-16 rounded-full bg-[#fbf3f7] border border-black/10 flex items-center justify-center mx-auto text-2xl",
-                          children: "🛍️"
-                        }),
-                        v.jsx("p", {
-                          className: "text-sm text-[#5c3d4a] font-medium",
-                          children: "Your shopping bag is currently empty."
-                        }),
-                        v.jsx("button", {
-                          onClick: () => t(false),
-                          className: "px-6 py-2.5 rounded-full bg-[#1a030d] text-white font-extrabold text-xs uppercase tracking-wider hover:bg-[#ad1457] transition-all cursor-pointer shadow-lg",
-                          children: "Explore The Collection"
-                        })
-                      ]
-                    })
-                  ) : (
-                    n.map((item) => {
-                      const itemId = item.cartItemId || item.id;
-                      const itemPrice = item.priceINR || item.price || 2499;
-                      const itemColor = item.selectedColor || item.color || "signature";
-                      return v.jsxs("div", {
-                        key: itemId,
-                        className: "p-3.5 sm:p-4 rounded-2xl bg-[#fbf3f7] border border-black/10 hover:border-[#ad1457]/40 transition-all flex gap-3.5 sm:gap-4 items-center group",
-                        children: [
-                          // Thumbnail
-                          v.jsx("div", {
-                            onClick: () => handleNavigateToProduct(item),
-                            className: "w-16 h-16 sm:w-18 sm:h-18 rounded-xl bg-white border border-black/10 overflow-hidden shrink-0 flex items-center justify-center p-1 cursor-pointer",
-                            children: v.jsx("img", {
-                              src: item.image,
-                              alt: item.name,
-                              className: "editorial-bw-img w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform"
-                            })
-                          }),
-
-                          // Product Info
-                          v.jsxs("div", {
-                            className: "flex-1 min-w-0 space-y-1.5 text-left",
-                            children: [
-                              v.jsxs("div", {
-                                className: "flex items-start justify-between gap-2",
-                                children: [
-                                  v.jsx("h4", {
-                                    onClick: () => handleNavigateToProduct(item),
-                                    className: "font-bold text-xs sm:text-sm text-[#1a030d] hover:text-[#ad1457] cursor-pointer truncate",
-                                    children: item.name
-                                  }),
-                                  // Remove Item Button
-                                  v.jsx("button", {
-                                    onClick: () => { w(); i(itemId, itemColor); },
-                                    className: "w-6 h-6 rounded-full flex items-center justify-center text-[#6b4a58] hover:text-rose-600 hover:bg-rose-50 transition-all cursor-pointer",
-                                    title: "Remove item",
-                                    children: v.jsx("span", { className: "text-xs font-bold", children: "✕" })
-                                  })
-                                ]
-                              }),
-
-                              // Shade Pill
-                              v.jsxs("div", {
-                                className: "inline-flex items-center gap-1.5 text-[11px] text-[#5c3d4a] bg-white px-2 py-0.5 rounded-full border border-black/10",
-                                children: [
-                                  v.jsx("span", { className: "text-[#7d5d6a]", children: "shade:" }),
-                                  v.jsx("span", { className: "font-semibold text-[#1a030d]", children: itemColor })
-                                ]
-                              }),
-
-                              // Quantity Controls & Item Total
-                              v.jsxs("div", {
-                                className: "flex items-center justify-between pt-1",
-                                children: [
-                                  v.jsxs("div", {
-                                    className: "inline-flex items-center rounded-full border border-black/15 bg-white px-2.5 py-0.5",
-                                    children: [
-                                      v.jsx("button", {
-                                        onClick: () => { w(); r(itemId, item.quantity - 1); },
-                                        className: "text-[#4e2f3b] hover:text-[#1a030d] px-1.5 py-0.5 text-xs font-bold cursor-pointer",
-                                        title: "Decrease quantity",
-                                        children: "−"
-                                      }),
-                                      v.jsx("span", {
-                                        className: "px-2 font-mono font-bold text-xs text-[#1a030d]",
-                                        children: item.quantity
-                                      }),
-                                      v.jsx("button", {
-                                        onClick: () => { w(); r(itemId, item.quantity + 1); },
-                                        className: "text-[#4e2f3b] hover:text-[#1a030d] px-1.5 py-0.5 text-xs font-bold cursor-pointer",
-                                        title: "Increase quantity",
-                                        children: "+"
-                                      })
-                                    ]
-                                  }),
-
-                                  v.jsx("span", {
-                                    className: "font-bold text-xs sm:text-sm text-[#1a030d] font-mono",
-                                    children: p(itemPrice * item.quantity)
-                                  })
-                                ]
-                              })
-                            ]
-                          })
-                        ]
-                      });
-                    })
-                  )
-                })
-
-              ]
-            }),
-
-            // BOTTOM FIXED CHECKOUT & PROMO FOOTER
-            n.length > 0 && v.jsxs("div", {
-              className: "border-t border-black/10 bg-[#fbf3f7]/95 px-5 sm:px-7 py-4 sm:py-5 space-y-3.5 backdrop-blur-xl",
-              children: [
-
-                // Stealth Packaging Toggle Pill
-                v.jsxs("label", {
-                  className: "flex items-center gap-2.5 p-2 rounded-xl bg-white border border-black/10 cursor-pointer select-none",
-                  children: [
-                    v.jsx("input", {
-                      type: "checkbox",
-                      checked: stealthBoxChecked,
-                      onChange: (e) => setStealthBoxChecked(e.target.checked),
-                      className: "accent-emerald-600 rounded cursor-pointer"
-                    }),
-                    v.jsx("span", {
-                      className: "text-[11px] text-[#4e2f3b] font-medium leading-tight",
-                      children: "🔒 Plain Eco-Protective Box (Zero exterior brand markings)"
-                    })
-                  ]
-                }),
-
-                // Promo Code Box
-                v.jsxs("form", {
-                  onSubmit: handleApplyPromo,
-                  className: "flex gap-2",
-                  children: [
-                    v.jsx("input", {
-                      type: "text",
-                      placeholder: "Promo code (e.g. PLEZZY10)",
-                      value: M,
-                      onChange: (P) => T(P.target.value),
-                      className: "flex-1 rounded-full border border-black/15 bg-white px-4 py-2 text-xs text-[#1a030d] placeholder:text-[#7d5d6a] outline-none uppercase font-bold tracking-wider focus:border-[#ad1457] transition-colors"
-                    }),
-                    v.jsx("button", {
-                      type: "submit",
-                      className: "px-4 py-2 rounded-full bg-[#1a030d] hover:bg-[#ad1457] text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer",
-                      children: "Apply"
-                    })
-                  ]
-                }),
-
-                // Quick Promo Suggestions
-                !x && v.jsxs("div", {
-                  className: "flex items-center gap-2 text-[10.5px] text-[#6b4a58]",
-                  children: [
-                    v.jsx("span", { children: "Tap to apply:" }),
-                    v.jsx("button", {
-                      onClick: () => handleQuickPromo("PLEZZY10"),
-                      className: "px-2 py-0.5 rounded-full bg-white hover:bg-[#fbf3f7] text-[#1a030d] font-mono font-bold border border-black/15 cursor-pointer",
-                      children: "PLEZZY10 (-10%)"
-                    }),
-                    v.jsx("button", {
-                      onClick: () => handleQuickPromo("SECRET20"),
-                      className: "px-2 py-0.5 rounded-full bg-white hover:bg-[#fbf3f7] text-[#1a030d] font-mono font-bold border border-black/15 cursor-pointer",
-                      children: "SECRET20 (-20%)"
-                    })
-                  ]
-                }),
-
-                // Promo Feedback (Error or Applied Code)
-                y && v.jsxs("p", {
-                  className: "text-[11px] font-bold text-rose-600 flex items-center gap-1",
-                  children: ["⚠️ ", y]
-                }),
-                x && v.jsxs("div", {
-                  className: "flex items-center justify-between text-xs text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl",
-                  children: [
-                    v.jsxs("span", {
-                      children: ["✓ Code ", typeof x === 'object' ? x.code : x, " applied (-", p(a), ")"]
-                    }),
-                    v.jsx("button", {
-                      onClick: S,
-                      className: "text-[#6b4a58] hover:text-[#1a030d] underline text-[11px] cursor-pointer",
-                      children: "Remove"
-                    })
-                  ]
-                }),
-
-                // Cost Summary Rows
-                v.jsxs("div", {
-                  className: "space-y-1.5 text-xs text-[#4e2f3b] border-t border-black/10 pt-3",
-                  children: [
-                    v.jsxs("div", {
-                      className: "flex justify-between items-center",
-                      children: [
-                        v.jsx("span", { className: "text-[#6b4a58]", children: "Subtotal" }),
-                        v.jsx("span", { className: "text-[#1a030d] font-mono font-bold", children: p(s || o) })
-                      ]
-                    }),
-                    a > 0 && v.jsxs("div", {
-                      className: "flex justify-between items-center text-emerald-600 font-bold",
-                      children: [
-                        v.jsx("span", { children: "Promo Discount" }),
-                        v.jsxs("span", { className: "font-mono", children: ["-", p(a)] })
-                      ]
-                    }),
-                    v.jsxs("div", {
-                      className: "flex justify-between items-center",
-                      children: [
-                        v.jsx("span", { className: "text-[#6b4a58]", children: "Discreet Express Shipping" }),
-                        v.jsx("span", { className: "text-[#1a030d] font-mono font-bold", children: h ? "FREE" : p(u) })
-                      ]
-                    }),
-                    v.jsxs("div", {
-                      className: "flex justify-between items-baseline text-base font-extrabold text-[#1a030d] pt-2 border-t border-black/10",
-                      children: [
-                        v.jsxs("div", {
-                          children: [
-                            v.jsx("span", { children: "Total" }),
-                            v.jsx("span", { className: "text-[10px] text-[#6b4a58] font-normal ml-1.5", children: "(taxes included)" })
-                          ]
-                        }),
-                        v.jsx("span", { className: "text-lg sm:text-xl font-bold font-mono text-[#1a030d]", children: p(d) })
-                      ]
-                    })
-                  ]
-                }),
-
-                // Checkout Button
-                v.jsxs("button", {
-                  onClick: handleCheckout,
-                  className: "w-full py-3.5 px-6 rounded-full bg-[#ad1457] text-white hover:bg-[#8a1046] shadow-xl shadow-[#ad1457]/35 active:scale-98 transition-all font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer",
-                  children: [
-                    "Proceed To Checkout",
-                    v.jsx("span", { className: "font-bold font-mono", children: `• ${p(d)}` }),
-                    v.jsx("span", { children: "→" })
-                  ]
-                }),
-
-                // Trust & Discreet Notice
-                v.jsxs("div", {
-                  className: "text-center text-[10.5px] text-[#6b4a58] flex items-center justify-center gap-3 pt-0.5",
-                  children: [
-                    v.jsx("span", { children: "🔒 256-Bit SSL" }),
-                    v.jsx("span", { children: "•" }),
-                    v.jsx("span", { children: "💳 Neutral Card Billing" }),
-                    v.jsx("span", { children: "•" }),
-                    v.jsx("span", { children: "⚡ 2-3 Day BlueDart" })
-                  ]
-                })
-
-              ]
-            })
-
-          ]
-        })
-      })
-
-    ]
-  });
+  return pzEl("div", { className: "pz-drawer-back", onClick: (ev) => { if (ev.target === ev.currentTarget) t(false); } },
+    pzEl("aside", { className: "pz-drawer", role: "dialog", "aria-modal": true, "aria-label": "Your bag" },
+      pzEl("div", { className: "pz-drawer-head" },
+        pzEl("h2", null, "Your bag"),
+        n.length > 0 && pzEl("button", { type: "button", className: "pz-link", onClick: handleClearBag }, "Clear"),
+        pzEl("button", { type: "button", className: "pz-link", onClick: () => { w(); t(false); } }, "Close")),
+      n.length === 0
+        ? pzEl("div", { className: "pz-drawer-empty" },
+          pzEl("p", null, "Nothing in here yet."),
+          pzEl("a", { className: "pz-btn pz-btn-fill", href: "/collections", onClick: () => t(false) }, "Browse the collection"))
+        : pzEl(G.Fragment, null,
+          pzEl("div", { className: "pz-drawer-body" },
+            pzEl(PlezzyFreeShip, { free: h, left: p(L), pct: N }),
+            pzEl("ul", { className: "pz-lines" }, n.map((item) => pzEl(PlezzyBagLine, {
+              key: item.cartItemId || item.id, item, onOpen: handleNavigateToProduct,
+              onQty: (id, q) => { w(); r(id, q); }, onRemove: (id, shade) => { w(); i(id, shade); }
+            }))),
+            pzEl("label", { className: "pz-check" },
+              pzEl("input", { type: "checkbox", checked: stealthBoxChecked, onChange: (ev) => setStealthBoxChecked(ev.target.checked) }),
+              pzEl("span", null, "Plain protective box with no brand markings outside.")),
+            pzEl(PlezzyPromo, { value: M, setValue: T, onApply: handleApplyPromo, applied: x, onRemove: S, error: y, codes: [["PLEZZY10", "10%"], ["SECRET20", "20%"]], onQuick: handleQuickPromo })),
+          pzEl("div", { className: "pz-drawer-foot" },
+            pzSum([
+              ["Subtotal", p(s || o)],
+              a > 0 && ["Promo discount", `− ${p(a)}`],
+              ["Delivery", h ? "Free" : p(u)],
+              ["Total, taxes included", p(d), "pz-total"]
+            ]),
+            pzEl("button", { type: "button", className: "pz-btn pz-btn-fill", onClick: handleCheckout }, "Checkout")))));
 }
+
 function SF() { const n = document.createElement("canvas"); n.style.position = "fixed", n.style.top = "0", n.style.left = "0", n.style.width = "100vw", n.style.height = "100vh", n.style.pointerEvents = "none", n.style.zIndex = "99999", document.body.appendChild(n); const e = n.getContext("2d"); let t = n.width = window.innerWidth, i = n.height = window.innerHeight; const r = [], s = ["#d68aab", "#ec4899", "#c084fc", "#d946ef", "#fb7185", "#fbbf24", "#ffffff"]; for (let u = 0; u < 120; u++)r.push({ x: t / 2 + (Math.random() - .5) * 200, y: i * .4 + (Math.random() - .5) * 100, vx: (Math.random() - .5) * 16, vy: (Math.random() - 1.2) * 16 - 4, size: Math.random() * 8 + 4, color: s[Math.floor(Math.random() * s.length)], rotation: Math.random() * 360, rotationSpeed: (Math.random() - .5) * 10, opacity: 1, gravity: .35 }); let a; function o() { e.clearRect(0, 0, t, i); let u = 0; r.forEach(d => { d.x += d.vx, d.y += d.vy, d.vy += d.gravity, d.rotation += d.rotationSpeed, d.opacity -= .008, d.opacity > 0 && (u++, e.save(), e.translate(d.x, d.y), e.rotate(d.rotation * Math.PI / 180), e.globalAlpha = Math.max(0, d.opacity), e.fillStyle = d.color, e.fillRect(-d.size / 2, -d.size / 2, d.size, d.size * .6), e.restore()) }), u > 0 ? a = requestAnimationFrame(o) : (cancelAnimationFrame(a), n.parentNode && n.parentNode.removeChild(n)) } o() } function MF() {
   const {
     activeModal: n,
@@ -14292,19 +9790,18 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
               children: [
                 v.jsxs("span", {
                   className: "inline-flex items-center px-3 py-0.5 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] text-[#6b4a58] dark:text-[#a39f9a] text-[11px] font-medium tracking-tight border border-[#dddedc]/60 mb-1",
-                  children: ["Checkout • Step ", u, " of 2"]
+                  children: ["Checkout, step ", u, " of 2"]
                 }),
                 v.jsx("h3", {
                   className: "font-sans font-medium text-xl tracking-[-0.03em] text-[#1a030d] dark:text-white",
-                  children: u === 1 ? "Shipping & Recipient Details" : "Payment & Order Review"
+                  children: u === 1 ? "Where should it go?" : "How will you pay?"
                 })
               ]
             }),
             v.jsxs("div", {
               className: "flex items-center gap-1.5 text-xs text-[#6b4a58] dark:text-[#a39f9a] tracking-tight",
               children: [
-                v.jsx(RO, { className: "size-3.5 text-emerald-600" }),
-                v.jsx("span", { children: "256-Bit Encrypted Checkout" })
+                v.jsx("span", { children: "Encrypted checkout" })
               ]
             })
           ]
@@ -14508,7 +10005,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
               type: "submit",
               className: "w-full btn-rhode btn-rhode-dark text-xs sm:text-sm py-3.5 justify-center shadow-md cursor-pointer",
               children: v.jsxs("span", {
-                children: ["Continue to Payment • ", r(i)]
+                children: ["Continue to payment, ", r(i)]
               })
             })
           ]
@@ -14587,10 +10084,6 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                     v.jsxs("div", {
                       className: "flex items-center gap-3",
                       children: [
-                        v.jsx("div", {
-                          className: "size-9 rounded-full bg-[#f1f0ed] dark:bg-[#1f1e1c] border border-[#dddedc] dark:border-[#2d2c29] flex items-center justify-center text-[#1a030d] dark:text-white",
-                          children: "💵"
-                        }),
                         v.jsxs("div", {
                           children: [
                             v.jsx("h4", { className: "text-xs font-medium text-[#1a030d] dark:text-white tracking-tight", children: "Cash on Delivery (COD)" }),
@@ -14661,8 +10154,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
                   disabled: isSubmitting,
                   className: "flex-1 btn-rhode btn-rhode-dark text-xs sm:text-sm py-3 px-6 justify-center shadow-md cursor-pointer disabled:opacity-60",
                   children: [
-                    isSubmitting && v.jsx("span", { className: "animate-spin mr-2", children: "◤" }),
-                    isSubmitting ? "Encrypting & Placing Order..." : "Place Order • " + r(i)
+                    isSubmitting && isSubmitting ? "Encrypting & Placing Order..." : "Place order, " + r(i)
                   ]
                 })
               ]
@@ -14683,11 +10175,11 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
               children: [
                 v.jsx("span", {
                   className: "inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider",
-                  children: "Order Confirmed & Encrypted"
+                  children: "Order confirmed"
                 }),
                 v.jsx("h3", {
                   className: "font-sans font-medium text-2xl sm:text-3xl text-[#1a030d] dark:text-white lowercase tracking-tight mt-1",
-                  children: "thank you for your order."
+                  children: "Thank you for your order."
                 }),
                 v.jsxs("p", {
                   className: "text-xs sm:text-sm text-[#6b4a58] dark:text-[#a39f9a] max-w-md mx-auto leading-relaxed",
@@ -14714,7 +10206,7 @@ function SF() { const n = document.createElement("canvas"); n.style.position = "
             v.jsx("button", {
               onClick: handleClose,
               className: "btn-rhode btn-rhode-dark text-xs py-3 px-8 mx-auto shadow-sm cursor-pointer",
-              children: "return to store"
+              children: "Return to the shop"
             })
           ]
         })

@@ -1,9 +1,5 @@
 /* Plezzy Guarantee Card & Luminous Glass Bento Tiles */
-      .plezzy-guarantee-card {
-        border-radius: 32px !important;
-        overflow: hidden !important;
-        border: none !important;
-      }
+      
       .plezzy-guarantee-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -20,8 +16,8 @@
         border: 1px solid rgba(26, 3, 13, 0.08) !important;
         background: linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%) !important;
         box-shadow: none !important;
-        backdrop-filter: blur(20px) saturate(140%) !important;
-        -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+        
+        
         color: #1a030d !important;
         transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
       }
@@ -408,8 +404,8 @@
         background: rgba(14, 14, 16, 0.94) !important;
         color: #ffffff !important;
         border: 1px solid rgba(255, 255, 255, 0.3) !important;
-        backdrop-filter: blur(8px) !important;
-        -webkit-backdrop-filter: blur(8px) !important;
+        
+        
         padding: 7px 15px !important;
         border-radius: 9999px !important;
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
@@ -436,8 +432,8 @@
         left: 8px !important;
         background: rgba(0, 0, 0, 0.72) !important;
         color: #ffffff !important;
-        backdrop-filter: blur(6px) !important;
-        -webkit-backdrop-filter: blur(6px) !important;
+        
+        
         border: 1px solid rgba(255, 255, 255, 0.18) !important;
         padding: 3px 8px !important;
         border-radius: 6px !important;
@@ -553,8 +549,8 @@
           text-transform: none !important;
           background: rgba(14, 14, 16, 0.90) !important;
           border: 1px solid rgba(255, 255, 255, 0.3) !important;
-          backdrop-filter: blur(6px) !important;
-          -webkit-backdrop-filter: blur(6px) !important;
+          
+          
           box-shadow: none !important;
           gap: 4px !important;
         }
@@ -652,77 +648,9 @@
       }
 
       /* ── Hero Banner Full Size Display (Seamless Edge-to-Edge) ── */
-      #hero {
-        position: relative !important;
-        width: 100% !important;
-        margin-top: 0 !important;
-        padding-top: 0 !important;
-        aspect-ratio: 1024 / 388 !important;
-        height: auto !important;
-        min-height: auto !important;
-        max-height: none !important;
-        overflow: hidden !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-end !important;
-        background-color: #2c2a27 !important;
-      }
-      #plezzy-hero-video-banner {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        object-position: center center !important;
-        transform: none !important;
-        animation: none !important;
-        z-index: 0 !important;
-        image-rendering: auto !important;
-      }
-      @media (max-width: 768px) {
-        #hero {
-          margin-top: 0 !important;
-          padding-top: 0 !important;
-          width: 100% !important;
-          aspect-ratio: 1024 / 900 !important;
-          height: auto !important;
-          min-height: auto !important;
-          max-height: none !important;
-          background-color: #2c2a27 !important;
-          display: flex !important;
-          flex-direction: column !important;
-          justify-content: flex-end !important;
-          align-items: flex-start !important;
-          position: relative !important;
-          overflow: hidden !important;
-        }
-        #plezzy-hero-video-banner {
-          content: url('/assets/plezzy-hero-wholecake-mobile.jpg?v=20261230_hero_wholecake_v154') !important;
-          position: absolute !important;
-          inset: 0 !important;
-          width: 100% !important;
-          height: 100% !important;
-          object-fit: cover !important;
-          object-position: center !important;
-          transform: none !important;
-          animation: none !important;
-        }
-        #hero-left-content {
-          position: absolute !important;
-          bottom: clamp(18px, 5vw, 32px) !important;
-          left: 5.96% !important;
-          padding: 0 !important;
-          margin: 0 !important;
-          width: auto !important;
-          max-width: none !important;
-          z-index: 10 !important;
-        }
-        #hero-left-content h1 {
-          font-size: clamp(18px, 4.8vw, 32px) !important;
-          line-height: 1.05 !important;
-          margin-bottom: 14px !important;
-        }
-      }
+      
+      
+      
 
       /* ── Movable Community Slideshow Styles ────────────────────────────── */
       .plezzy-slideshow-track {
@@ -786,23 +714,7 @@
           right: 3.5rem !important;
         }
       }
-      @media (max-width: 639px) {
-        #hero-left-content {
-          position: absolute !important;
-          bottom: clamp(18px, 5vw, 28px) !important;
-          left: 5.96% !important;
-          padding: 0 !important;
-          margin: 0 !important;
-          width: auto !important;
-          max-width: none !important;
-        }
-        #hero-left-content button, #hero-explore-btn {
-          min-height: 0 !important;
-          padding: 9px 20px !important;
-          font-size: 11.5px !important;
-          line-height: 1.15 !important;
-        }
-      }
+      
 
       #community-grid {
         display: grid !important;
@@ -823,22 +735,9 @@
       }
 
 
-      #footer-nav-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 2rem !important;
-      }
-      @media (min-width: 768px) {
-        #footer-nav-grid {
-          grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        }
-      }
-      @media (min-width: 1024px) {
-        #footer-nav-grid {
-          grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-          gap: 2.5rem !important;
-        }
-      }
+      
+      
+      
 
       .starburst-badge {
         display: none !important;
@@ -877,8 +776,8 @@
       .plezzy-box-frame {
         position: relative;
         background-color: rgba(250, 249, 246, 0.88);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        
+        
         border: 1.5px solid #dedad2;
         border-radius: 28px;
         box-shadow: none !important;
@@ -894,8 +793,8 @@
       }
       .plezzy-box-frame-luxe {
         background: linear-gradient(180deg, rgba(250, 249, 247, 0.9) 0%, rgba(244, 242, 236, 0.9) 100%);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        
+        
         border: 1.5px solid #dcd7ce;
       }
       .plezzy-box-frame-luxe:hover {
@@ -904,8 +803,8 @@
       }
       .plezzy-card-inner {
         background-color: rgba(241, 240, 236, 0.88);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        
+        
         border: 1px solid #e5e2dd;
         border-radius: 20px;
         transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -919,8 +818,8 @@
       /* ── CRISP PEARL WHITE & SILVER PDP LUXURY FRAMES ─────────────────────────── */
       .plezzy-nav-box {
         background: linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%) !important;
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
+        
+        
         border: 1px solid rgba(26, 3, 13, 0.1) !important;
         border-radius: 24px !important;
         box-shadow: none !important;
@@ -928,8 +827,8 @@
       }
       .plezzy-pdp-card {
         background: linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%) !important;
-        backdrop-filter: blur(28px) !important;
-        -webkit-backdrop-filter: blur(28px) !important;
+        
+        
         border: 1px solid rgba(26, 3, 13, 0.1) !important;
         border-radius: 32px !important;
         box-shadow: none !important;
@@ -937,8 +836,8 @@
       }
       .plezzy-split-frame {
         background: linear-gradient(145deg, #ffffff 0%, #fbf3f7 100%) !important;
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
+        
+        
         border: 1px solid rgba(26, 3, 13, 0.1) !important;
         border-radius: 32px !important;
         overflow: hidden !important;
@@ -1007,8 +906,8 @@
       .plezzy-product-frame-animated {
         position: relative;
         background: rgba(255, 255, 255, 0.62) !important;
-        backdrop-filter: blur(18px) saturate(140%) !important;
-        -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+        
+        
         border: 1.5px solid rgba(222, 218, 210, 0.85) !important;
         border-radius: 24px !important;
         box-shadow: none !important;
@@ -1167,20 +1066,20 @@
       [class*="bg-[#f1f0ed]"],
       .bg-\[\#f1f0ed\] {
         background-color: rgba(255, 255, 255, 0.45) !important;
-        backdrop-filter: blur(14px) saturate(130%) !important;
-        -webkit-backdrop-filter: blur(14px) saturate(130%) !important;
+        
+        
       }
       [class*="bg-[#f5f4f0]"],
       .bg-\[\#f5f4f0\] {
         background-color: rgba(255, 255, 255, 0.5) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
+        
+        
       }
       [class*="bg-[#f0eee9]"],
       .bg-\[\#f0eee9\] {
         background-color: rgba(240, 238, 233, 0.5) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
+        
+        
       }
       .border-\[\#e5e2dd\] { border-color: #e5e2dd !important; }
       .border-\[\#6b4a58\] { border-color: #6b4a58 !important; }
@@ -1439,10 +1338,7 @@
       }
       #the-collection-section,
       #suede-pouch-campaign,
-      #campaign-statement,
-      #plezzy-editorial-products-grid,
       .plezzy-editorial-grid-section,
-      .plezzy-bento-grid,
       #root,
       .plezzy-app-container {
         position: relative;
@@ -1460,8 +1356,8 @@
       header.nav-scrolled {
         background: rgba(255, 255, 255, 0.88) !important;
         background-color: rgba(255, 255, 255, 0.88) !important;
-        backdrop-filter: blur(24px) saturate(180%) !important;
-        -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+        
+        
         border-bottom: 1px solid rgba(26, 3, 13, 0.08) !important;
         box-shadow: none !important;
         color: #1a030d !important;
@@ -1585,215 +1481,52 @@
         display: none !important;
       }
 
-      .plezzy-editorial-title {
-        font-family: 'Rektorat Heavy', 'Plus Jakarta Sans', -apple-system, sans-serif !important;
-        font-size: clamp(2.5rem, 6.5vw, 5.5rem) !important;
-        font-weight: 900 !important;
-        text-transform: none !important;
-        letter-spacing: -0.035em !important;
-        color: #ad1457 !important;
-        line-height: 0.95 !important;
-        margin: 0 !important;
-        text-shadow: none !important;
-      }
+      
 
-      .plezzy-bento-grid {
-        display: grid !important;
-        grid-template-columns: repeat(12, 1fr) !important;
-        gap: 20px !important;
-        width: 100% !important;
-        margin-top: 28px !important;
-      }
+      
 
-      .plezzy-bento-card {
-        position: relative !important;
-        border-radius: 24px !important;
-        overflow: hidden !important;
-        cursor: pointer !important;
-        background-color: #ffffff !important;
-        border: 1px solid rgba(26, 3, 13, 0.09) !important;
-        box-shadow: none !important;
-        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: flex-start !important;
-      }
+      
 
-      .plezzy-bento-card:hover {
-        transform: translateY(-5px) !important;
-        box-shadow: none !important;
-        border-color: rgba(173, 20, 87, 0.45) !important;
-      }
+      
 
-      .plezzy-bento-card-5 {
-        grid-column: span 5 / span 5 !important;
-      }
+      
 
-      .plezzy-bento-card-7 {
-        grid-column: span 7 / span 7 !important;
-      }
+      
 
-      .plezzy-bento-image-wrap {
-        position: relative !important;
-        width: 100% !important;
-        height: 340px !important;
-        background-color: #f7e8ee !important;
-        overflow: hidden !important;
-      }
+      
 
-      .plezzy-bento-bg-img {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        object-position: center !important;
-        transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        z-index: 1 !important;
-      }
+      
 
-      .plezzy-bento-card:hover .plezzy-bento-bg-img {
-        transform: scale(1.05) !important;
-      }
+      
 
-      .plezzy-bento-overlay {
-        display: none !important;
-      }
+      
 
-      .plezzy-bento-top-bar {
-        position: absolute !important;
-        top: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        z-index: 3 !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        padding: 16px 18px !important;
-      }
+      
 
-      .plezzy-bento-badge {
-        background-color: #8a1046 !important;
-        color: #ffffff !important;
-        font-family: 'Swiss', 'Plus Jakarta Sans', sans-serif !important;
-        font-size: 11.5px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.04em !important;
-        padding: 6px 13px !important;
-        border-radius: 9999px !important;
-        box-shadow: none !important;
-      }
+      
 
-      .plezzy-bento-rating {
-        background: rgba(255, 255, 255, 0.92) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
-        border: 1px solid rgba(26, 3, 13, 0.1) !important;
-        border-radius: 9999px !important;
-        padding: 4px 10px !important;
-        display: flex !important;
-        align-items: center !important;
-        gap: 5px !important;
-        color: #1a030d !important;
-        font-size: 11px !important;
-        font-weight: 700 !important;
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        box-shadow: none !important;
-      }
+      
 
-      .plezzy-bento-bottom-panel {
-        position: relative !important;
-        z-index: 2 !important;
-        width: 100% !important;
-        background-color: #ffffff !important;
-        border-top: 1px solid rgba(26, 3, 13, 0.08) !important;
-        padding: 14px 18px 16px 18px !important;
-        color: #1a030d !important;
-        box-sizing: border-box !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 8px !important;
-      }
+      
 
-      .plezzy-bento-product-tag {
-        display: none !important;
-      }
+      
 
-      .plezzy-bento-product-name {
-        font-family: 'Swiss', 'Plus Jakarta Sans', sans-serif !important;
-        font-size: 18px !important;
-        font-weight: 800 !important;
-        color: #1a030d !important;
-        line-height: 1.2 !important;
-        margin: 0 !important;
-        text-shadow: none !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-      }
+      
 
-      .plezzy-bento-product-desc {
-        display: none !important;
-      }
+      
 
-      .plezzy-bento-footer-row {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 10px !important;
-        border-top: 1px solid rgba(26, 3, 13, 0.08) !important;
-        padding-top: 10px !important;
-        margin-top: 2px !important;
-      }
+      
 
-      .plezzy-bento-pricing {
-        display: flex !important;
-        align-items: baseline !important;
-        gap: 6px !important;
-      }
+      
 
-      .plezzy-bento-price {
-        color: #1a030d !important;
-        font-weight: 800 !important;
-        font-size: 16px !important;
-        font-family: 'Swiss', 'Plus Jakarta Sans', sans-serif !important;
-      }
+      
 
-      .plezzy-bento-compare {
-        color: rgba(26, 3, 13, 0.42) !important;
-        font-size: 12.5px !important;
-        text-decoration: line-through !important;
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-      }
+      
 
-      .plezzy-bento-add-btn {
-        background-color: #8a1046 !important;
-        color: #ffffff !important;
-        border-radius: 9999px !important;
-        padding: 9px 18px !important;
-        min-height: 38px !important;
-        font-size: 12px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.03em !important;
-        text-transform: none !important;
-        border: none !important;
-        cursor: pointer !important;
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        box-shadow: none !important;
-        transition: background-color 0.2s ease, transform 0.2s ease !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 6px !important;
-      }
-      .plezzy-bento-add-btn:hover {
-        background-color: #8a1046 !important;
-        transform: translateY(-1px) !important;
-        box-shadow: none !important;
-      }
+      
+      
 
-      .plezzy-bento-add-btn:active {
-        transform: scale(0.96) !important;
-      }
+      
 
       .plezzy-divider-cta-wrap {
         position: relative !important;
@@ -1853,14 +1586,14 @@
       @keyframes plezzyOverlayIn {
         0% {
           opacity: 0;
-          backdrop-filter: blur(0px) saturate(100%);
-          -webkit-backdrop-filter: blur(0px) saturate(100%);
+          
+          
           transform: scale(1.02);
         }
         100% {
           opacity: 1;
-          backdrop-filter: blur(50px) saturate(200%) brightness(1.06);
-          -webkit-backdrop-filter: blur(50px) saturate(200%) brightness(1.06);
+          
+          
           transform: scale(1);
         }
       }
@@ -1868,14 +1601,14 @@
       @keyframes plezzyOverlayOut {
         0% {
           opacity: 1;
-          backdrop-filter: blur(50px) saturate(200%) brightness(1.06);
-          -webkit-backdrop-filter: blur(50px) saturate(200%) brightness(1.06);
+          
+          
           transform: scale(1);
         }
         100% {
           opacity: 0;
-          backdrop-filter: blur(0px) saturate(100%);
-          -webkit-backdrop-filter: blur(0px) saturate(100%);
+          
+          
           transform: scale(0.985);
         }
       }
@@ -1952,8 +1685,8 @@
         background-image: 
           radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.96) 0%, rgba(251, 243, 247, 0.75) 50%, rgba(235, 238, 245, 0.6) 100%),
           radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0.95) 0%, rgba(240, 243, 248, 0.7) 50%, rgba(230, 235, 245, 0.5) 100%) !important;
-        backdrop-filter: blur(32px) saturate(180%) !important;
-        -webkit-backdrop-filter: blur(32px) saturate(180%) !important;
+        
+        
         box-shadow: none !important;
         color: #1a030d !important;
         will-change: opacity, transform, backdrop-filter;
@@ -2223,8 +1956,8 @@
         border: none !important;
         border-radius: 0 !important;
         box-shadow: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+        
+        
         padding: 8px !important;
         margin-left: -8px !important;
         display: flex !important;
@@ -2283,19 +2016,8 @@
             /* ══════════════════════════════════════════════════════════════
          PLEZZY CART PAGE LUXURY STYLING
          ══════════════════════════════════════════════════════════════ */
-      .plezzy-cart-page {
-        position: relative;
-        z-index: 10;
-        max-width: 1240px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        padding-top: calc(88px + env(safe-area-inset-top, 0px)) !important;
-      }
-      @media (min-width: 640px) {
-        .plezzy-cart-page {
-          padding-top: calc(108px + env(safe-area-inset-top, 0px)) !important;
-        }
-      }
+      
+      
       .plezzy-cart-item-card {
         background: #ffffff !important;
         border: 1px solid rgba(0, 0, 0, 0.08) !important;
@@ -2356,19 +2078,9 @@
         }
       }
 
-      .plezzy-collections-grid .plezzy-bento-card {
-        grid-column: auto !important;
-        width: 100% !important;
-      }
-      .plezzy-collections-grid .plezzy-bento-image-wrap {
-        height: 320px !important;
-      }
-      @media (max-width: 768px) {
-        .plezzy-collections-grid .plezzy-bento-image-wrap {
-          height: auto !important;
-          aspect-ratio: 1 / 1 !important;
-        }
-      }
+      
+      
+      
 
       /* Compact White Product Card */
       .plezzy-collection-card {
@@ -2546,50 +2258,12 @@
       }
 
       /* 3. Hero Cinematic Ken-Burns Zoom Disabled for Uncut Image */
-      #plezzy-hero-video-banner {
-        animation: none !important;
-        will-change: auto;
-        transform: none !important;
-      }
+      
 
       /* Hero Content Smooth Entrance & Lower Left Positioning */
-      #hero-left-content {
-        position: absolute !important;
-        bottom: 18% !important;
-        left: 5.66% !important;
-        width: auto !important;
-        max-width: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        text-align: left !important;
-        display: block !important;
-        z-index: 10 !important;
-        animation: heroContentEntrance 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-      #hero-left-content button, #hero-explore-btn {
-        width: auto !important;
-        max-width: none !important;
-        height: auto !important;
-        padding: 10px 24px !important;
-        font-size: 12px !important;
-        letter-spacing: 0.06em !important;
-        font-weight: 800 !important;
-        border-radius: 9999px !important;
-        background-color: #ad1457 !important;
-        color: #ffffff !important;
-        border: none !important;
-        box-shadow: none !important;
-        white-space: nowrap !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        cursor: pointer !important;
-        transition: all 0.25s ease !important;
-      }
-      #hero-left-content button:hover, #hero-explore-btn:hover {
-        background-color: #8a1046 !important;
-        transform: scale(1.04) !important;
-      }
+      
+      
+      
 
       @keyframes heroContentEntrance {
         from {
@@ -2634,45 +2308,19 @@
       }
 
       /* Add-to-cart diagonal specular light beam */
-      .plezzy-bento-add-btn {
-        position: relative !important;
-        overflow: hidden !important;
-      }
+      
 
-      .plezzy-bento-add-btn::after {
-        content: '' !important;
-        position: absolute !important;
-        top: -60% !important;
-        left: -80% !important;
-        width: 50% !important;
-        height: 220% !important;
-        background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent) !important;
-        transform: rotate(25deg) !important;
-        transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1) !important;
-        pointer-events: none !important;
-      }
+      
 
-      .plezzy-bento-add-btn:hover::after {
-        left: 140% !important;
-      }
+      
 
       /* Bento Card Glow & Tactile Scale */
-      .plezzy-bento-card {
-        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                    box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                    border-color 0.4s ease !important;
-      }
+      
 
-      .plezzy-bento-card:hover {
-        transform: translateY(-7px) !important;
-        box-shadow: none !important;
-        border-color: rgba(255, 255, 255, 0.8) !important;
-      }
+      
 
       /* 30% OFF Badge Ambient Pulse */
-      .plezzy-bento-badge {
-        animation: plezzyBadgeBreathe 3.5s ease-in-out infinite alternate !important;
-      }
+      
 
       @keyframes plezzyBadgeBreathe {
         0% {
@@ -2707,14 +2355,8 @@
       }
 
       /* 8. Newsletter Card Refinement */
-      #newsletter > div {
-        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
-      }
-      #newsletter > div:hover {
-        transform: translateY(-4px) !important;
-        box-shadow: none !important;
-      }
+      
+      
 
       .plezzy-shelf-container {
         width: 100% !important;
@@ -3039,18 +2681,16 @@
     
       /* Shiny Silver Foil Global Section Integration */
       .plezzy-translucent-section-fix {}
-      #community,
-      #newsletter,
+      
       #the-collection-section,
-      #suede-pouch-campaign,
-      #campaign-statement {
+      #suede-pouch-campaign{
         background-color: transparent !important;
         background: transparent !important;
       }
       footer {
         background: #fbf3f7 !important;
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
+        
+        
         border-top: 1px solid rgba(26, 3, 13, 0.08) !important;
       }
     
@@ -3103,7 +2743,7 @@
          ════════════════════════════════════════════════════════════ */
       @media (max-width: 768px) {
         /* Global Mobile Foundation & Touch Optimizations */
-        html, body, #root, .plezzy-app-container, #plezzy-editorial-products-grid, .plezzy-editorial-grid-section, .plezzy-bento-grid {
+        html, body, #root, .plezzy-app-container, .plezzy-editorial-grid-section{
           background-color: #ffffff !important;
           background: #ffffff !important;
           background-image: none !important;
@@ -3129,8 +2769,8 @@
           height: 60px !important;
           background: rgba(255, 255, 255, 0.9) !important;
           background-color: rgba(255, 255, 255, 0.9) !important;
-          backdrop-filter: blur(24px) saturate(180%) !important;
-          -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+          
+          
           border-bottom: 1px solid rgba(26, 3, 13, 0.08) !important;
           box-shadow: none !important;
           color: #1a030d !important;
@@ -3187,63 +2827,10 @@
         }
 
         /* 2. Hero Section & Mobile Hero Image (Balanced 1024x900 Editorial Hero on Mobile) */
-        #hero {
-          margin-top: 0 !important;
-          padding-top: 0 !important;
-          width: 100% !important;
-          aspect-ratio: 1024 / 900 !important;
-          height: auto !important;
-          min-height: auto !important;
-          max-height: none !important;
-          background-color: #2c2a27 !important;
-          display: flex !important;
-          flex-direction: column !important;
-          justify-content: flex-end !important;
-          align-items: flex-start !important;
-          position: relative !important;
-          overflow: hidden !important;
-        }
-        #plezzy-hero-video-banner {
-          content: url('/assets/plezzy-hero-wholecake-mobile.jpg?v=20261230_hero_wholecake_v154') !important;
-          position: absolute !important;
-          inset: 0 !important;
-          width: 100% !important;
-          height: 100% !important;
-          object-fit: cover !important;
-          object-position: center !important;
-        }
-        #hero-left-content {
-          position: absolute !important;
-          bottom: clamp(18px, 5vw, 32px) !important;
-          left: 5.96% !important;
-          width: auto !important;
-          max-width: none !important;
-          padding: 0 !important;
-          margin: 0 !important;
-          text-align: left !important;
-          display: block !important;
-          justify-content: flex-start !important;
-          z-index: 10 !important;
-        }
-        #hero-left-content button, #hero-explore-btn {
-          width: auto !important;
-          max-width: none !important;
-          height: auto !important;
-          padding: 8px 18px !important;
-          font-size: 11px !important;
-          letter-spacing: 0.06em !important;
-          font-weight: 800 !important;
-          border-radius: 9999px !important;
-          background-color: #ad1457 !important;
-          color: #ffffff !important;
-          border: none !important;
-          box-shadow: none !important;
-          white-space: nowrap !important;
-          display: inline-flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          margin: 0 !important;
-        }
+        
+        
+        
+        
 
         /* 3. Infinite Ticker Marquee Bar */
         #plezzy-ticker-marquee-bar {
@@ -3256,13 +2843,7 @@
           padding: 32px 14px 44px 14px !important;
           width: 100% !important;
         }
-        .plezzy-editorial-title {
-          font-size: clamp(2rem, 9.5vw, 3.4rem) !important;
-          line-height: 0.95 !important;
-          letter-spacing: -0.04em !important;
-          text-align: center !important;
-          margin-bottom: 8px !important;
-        }
+        
         .plezzy-editorial-grid-section p {
           font-size: 13px !important;
           padding: 0 12px !important;
@@ -3271,130 +2852,22 @@
         }
 
         /* Bento Product Grid: 4 Equally Sized Squares on Mobile */
-        .plezzy-bento-grid {
-          display: grid !important;
-          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-          gap: 10px !important;
-          margin-top: 16px !important;
-          width: 100% !important;
-        }
-        .plezzy-bento-card,
-        .plezzy-bento-card-5,
-        .plezzy-bento-card-7 {
-          grid-column: span 1 / span 1 !important;
-          width: 100% !important;
-          aspect-ratio: auto !important;
-          min-height: unset !important;
-          max-height: unset !important;
-          border-radius: 16px !important;
-          display: flex !important;
-          flex-direction: column !important;
-          justify-content: flex-start !important;
-          position: relative !important;
-          overflow: hidden !important;
-          background-color: #ffffff !important;
-          border: 1px solid rgba(26, 3, 13, 0.1) !important;
-        }
-        .plezzy-bento-image-wrap {
-          position: relative !important;
-          width: 100% !important;
-          aspect-ratio: 1 / 1 !important;
-          height: auto !important;
-          background-color: #f7e8ee !important;
-          overflow: hidden !important;
-        }
-        .plezzy-bento-bg-img {
-          position: absolute !important;
-          inset: 0 !important;
-          width: 100% !important;
-          height: 100% !important;
-          object-fit: cover !important;
-          object-position: center !important;
-        }
-        .plezzy-bento-overlay {
-          display: none !important;
-        }
-        .plezzy-bento-top-bar {
-          position: absolute !important;
-          top: 0 !important;
-          left: 0 !important;
-          right: 0 !important;
-          z-index: 3 !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: space-between !important;
-          padding: 8px 8px !important;
-        }
-        .plezzy-bento-badge {
-          font-size: 8.5px !important;
-          font-weight: 800 !important;
-          padding: 3px 7px !important;
-          border-radius: 9999px !important;
-          line-height: 1.2 !important;
-        }
-        .plezzy-bento-rating {
-          font-size: 8px !important;
-          padding: 2px 5px !important;
-          gap: 2px !important;
-          line-height: 1.2 !important;
-        }
-        .plezzy-bento-bottom-panel {
-          position: relative !important;
-          z-index: 2 !important;
-          width: 100% !important;
-          background-color: #ffffff !important;
-          border-top: 1px solid rgba(26, 3, 13, 0.08) !important;
-          padding: 10px 10px 12px 10px !important;
-          display: flex !important;
-          flex-direction: column !important;
-          gap: 6px !important;
-          box-sizing: border-box !important;
-        }
-        .plezzy-bento-product-tag {
-          display: none !important;
-        }
-        .plezzy-bento-product-name {
-          font-size: clamp(12.5px, 3.5vw, 15px) !important;
-          font-weight: 800 !important;
-          line-height: 1.2 !important;
-          margin: 0 !important;
-          white-space: nowrap !important;
-          overflow: hidden !important;
-          text-overflow: ellipsis !important;
-          color: #1a030d !important;
-          text-shadow: none !important;
-        }
-        .plezzy-bento-product-desc {
-          display: none !important;
-        }
-        .plezzy-bento-footer-row {
-          display: flex !important;
-          flex-direction: column !important;
-          align-items: stretch !important;
-          gap: 8px !important;
-          border-top: none !important;
-          padding-top: 0 !important;
-          margin-top: 0 !important;
-        }
-        .plezzy-bento-pricing {
-          display: flex !important;
-          align-items: baseline !important;
-          gap: 6px !important;
-          width: 100% !important;
-        }
-        .plezzy-bento-price {
-          font-size: 13px !important;
-          font-weight: 800 !important;
-          line-height: 1 !important;
-          color: #1a030d !important;
-        }
-        .plezzy-bento-compare {
-          font-size: 10.5px !important;
-          font-weight: 500 !important;
-          color: rgba(26, 3, 13, 0.42) !important;
-          text-decoration: line-through !important;
-          line-height: 1 !important;
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .plezzy-filter-trigger-btn {
           height: 34px !important;
           padding: 0 13px !important;
@@ -3402,27 +2875,8 @@
           gap: 5px !important;
         }
 
-        .plezzy-bento-add-btn {
-          width: 100% !important;
-          height: 34px !important;
-          min-height: 34px !important;
-          padding: 0 10px !important;
-          font-size: 10.5px !important;
-          letter-spacing: 0.06em !important;
-          font-weight: 800 !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          border-radius: 8px !important; /* Slightly rounded rectangle */
-          white-space: nowrap !important;
-          gap: 6px !important;
-          box-shadow: none !important;
-          box-sizing: border-box !important;
-        }
-        .plezzy-bento-add-btn svg {
-          width: 12px !important;
-          height: 12px !important;
-        }
+        
+        
         .plezzy-qty-pill {
           width: 100% !important;
           height: 34px !important;
@@ -3476,56 +2930,27 @@
         }
 
         /* 8. Newsletter Section */
-        #newsletter {
-          padding: 24px 14px !important;
-          width: 100% !important;
-        }
-        #newsletter > div {
-          padding: 28px 18px !important;
-          border-radius: 22px !important;
-        }
-        #newsletter form {
-          flex-direction: column !important;
-          gap: 10px !important;
-        }
-        #newsletter input {
-          width: 100% !important;
-          height: 48px !important;
-          font-size: 14px !important;
-          text-align: center !important;
-        }
-        #newsletter button {
-          width: 100% !important;
-          height: 46px !important;
-        }
+        
+        
+        
+        
+        
 
         /* 9. Giant Wordmark Banner */
-        #campaign-statement {
-          margin: 20px 14px !important;
-          padding: 36px 14px !important;
-          border-radius: 22px !important;
-        }
+        
         .giant-wordmark {
           font-size: clamp(2.4rem, 14.5vw, 5.2rem) !important;
           line-height: 0.9 !important;
           letter-spacing: -0.04em !important;
         }
-        #campaign-statement p {
-          font-size: 11px !important;
-          letter-spacing: 0.16em !important;
-          line-height: 1.4 !important;
-          padding: 0 8px !important;
-        }
+        
 
         /* 10. Footer on Mobile */
         footer {
           padding: 36px 16px 40px 16px !important;
           padding-bottom: max(36px, env(safe-area-inset-bottom)) !important;
         }
-        #footer-nav-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-          gap: 24px 16px !important;
-        }
+        
 
         /* 11. Collections Page & Sticky Bar */
         .plezzy-collections-page {
@@ -3552,18 +2977,13 @@
         }
 
         /* 12. Cart Page & Checkout on Mobile */
-        .plezzy-cart-page {
-          padding-top: 76px !important;
-          padding-left: 14px !important;
-          padding-right: 14px !important;
-          padding-bottom: 80px !important;
-        }
+        
         .plezzy-qty-pill {
           height: 34px !important;
         }
       }
 
-  .plezzy-bento-product-desc { display: none !important; }
+  
     
       /* ══════════════════════════════════════════════════════════════
          LUXURY SILVER STYLE BUTTONS WITH PINK HOVER
@@ -3572,10 +2992,8 @@
          3. Bento Grid "Add to Cart" button (.plezzy-bento-add-btn)
          4. Split Panels "Shop Luxe" & "Shop Standard" buttons (.plezzy-split-shop-btn)
          ══════════════════════════════════════════════════════════════ */
-      #hero-explore-btn,
-      #hero-left-content button,
+      
       .plezzy-header-cart-btn,
-      .plezzy-bento-add-btn,
       .plezzy-split-shop-btn {
         background: #f4f2f6 !important;
         background-color: #f4f2f6 !important;
@@ -3587,25 +3005,21 @@
         cursor: pointer !important;
       }
 
-      #hero-explore-btn,
-      #hero-left-content button,
+      
       .plezzy-split-shop-btn {
         background: #ffffff !important;
         background-color: #ffffff !important;
         border: 1.5px solid rgba(26, 3, 13, 0.18) !important;
       }
 
-      .plezzy-header-cart-btn svg,
-      .plezzy-bento-add-btn svg {
+      .plezzy-header-cart-btn svg{
         stroke: #1a030d !important;
         transition: stroke 0.25s ease !important;
       }
 
       /* Hover: Vibrant Pink (Flat & Crisp, No Drop Shadow) */
-      #hero-explore-btn:hover,
-      #hero-left-content button:hover,
+      
       .plezzy-header-cart-btn:hover,
-      .plezzy-bento-add-btn:hover,
       .plezzy-split-shop-btn:hover,
       .split-panel-editorial:hover .plezzy-split-shop-btn {
         background: #8a1046 !important;
@@ -3616,48 +3030,19 @@
         transform: translateY(-1px) scale(1.02) !important;
       }
 
-      .plezzy-header-cart-btn:hover svg,
-      .plezzy-bento-add-btn:hover svg {
+      .plezzy-header-cart-btn:hover svg{
         stroke: #ffffff !important;
       }
 
-      #hero-explore-btn:active,
-      #hero-left-content button:active,
+      
       .plezzy-header-cart-btn:active,
-      .plezzy-bento-add-btn:active,
       .plezzy-split-shop-btn:active {
         transform: scale(0.96) !important;
       }
 
       /* Responsive Proportional Sizing for Explore Now Button */
-      #hero-left-content button,
-      #hero-explore-btn {
-        width: auto !important;
-        max-width: none !important;
-        height: auto !important;
-        min-height: 0 !important;
-        padding: clamp(9px, 0.85vw, 13px) clamp(22px, 2vw, 32px) !important;
-        font-size: clamp(11.5px, 0.95vw, 13.5px) !important;
-        line-height: 1.15 !important;
-        font-weight: 800 !important;
-        letter-spacing: 0.08em !important;
-        text-transform: none !important;
-        border-radius: 9999px !important;
-        white-space: nowrap !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-      }
-      @media (max-width: 768px) {
-        #hero-left-content button,
-        #hero-explore-btn {
-          min-height: 0 !important;
-          padding: 9px 22px !important;
-          font-size: 11.5px !important;
-          line-height: 1.15 !important;
-          letter-spacing: 0.07em !important;
-        }
-      }
+      
+      
 
       /* Split Editorial Shop Luxe & Shop Standard Silver Capsule Buttons */
       .plezzy-split-shop-btn {
@@ -3693,18 +3078,7 @@
       }
 
       /* Bento Add to Cart Button (Desktop) */
-      .plezzy-bento-add-btn {
-        border-radius: 9999px !important;
-        padding: 9px 20px !important;
-        font-size: 11.5px !important;
-        font-weight: 800 !important;
-        letter-spacing: 0.08em !important;
-        text-transform: none !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        gap: 6px !important;
-      }
+      
 
       /* Crisp Pearl Filter Button (White Editorial Style) */
       .plezzy-filter-trigger-btn {
@@ -3730,8 +3104,8 @@
         transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
         user-select: none !important;
         flex-shrink: 0 !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
+        
+        
       }
       .plezzy-filter-trigger-btn svg {
         stroke: #1a030d !important;
@@ -3776,27 +3150,9 @@
       }
 
       @media (max-width: 768px) {
-        #hero-left-content button,
-        #hero-explore-btn {
-          padding: 12px 28px !important;
-          font-size: 13px !important;
-          letter-spacing: 0.08em !important;
-          min-height: 44px !important;
-        }
-        .plezzy-bento-add-btn {
-          width: 100% !important;
-          height: 34px !important;
-          min-height: 34px !important;
-          border-radius: 8px !important;
-          padding: 0 10px !important;
-          font-size: 10.5px !important;
-          letter-spacing: 0.06em !important;
-          gap: 6px !important;
-        }
-        .plezzy-bento-add-btn svg {
-          width: 12px !important;
-          height: 12px !important;
-        }
+        
+        
+        
         #plezzy-ticker-marquee-bar {
           padding: 12px 0 !important;
         }
@@ -4000,37 +3356,9 @@
          TEMPTATIONS TITLE (SMALLER THAN HEADER LOGO PLEZZY)
          & 30% BAR IN BUTTER YELLOW (ENLARGED)
          ══════════════════════════════════════════════════════════════ */
-      .plezzy-editorial-title {
-        font-family: 'Rektorat Heavy', 'Plus Jakarta Sans', -apple-system, sans-serif !important;
-        font-size: clamp(22px, 3vw, 36px) !important;
-        font-weight: 800 !important;
-        text-transform: none !important;
-        letter-spacing: -0.025em !important;
-        color: #8a1046 !important;
-        line-height: 1.1 !important;
-        margin: 0 !important;
-        text-shadow: none !important;
-      }
+      
 
-      .plezzy-bento-badge {
-        background: #8a1046 !important;
-        background-color: #8a1046 !important;
-        color: #ffffff !important;
-        border: 1px solid rgba(255, 255, 255, 0.25) !important;
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        font-size: 11.5px !important;
-        font-weight: 800 !important;
-        letter-spacing: 0.05em !important;
-        padding: 6px 13px !important;
-        border-radius: 9999px !important;
-        box-shadow: none !important;
-        text-shadow: none !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        line-height: 1.1 !important;
-        white-space: nowrap !important;
-      }
+      
 
       @keyframes plezzyBadgeBreathe {
         0% {
@@ -4041,19 +3369,7 @@
         }
       }
 
-      @media (max-width: 768px) {
-        .plezzy-editorial-title {
-          font-size: clamp(19px, 5.2vw, 26px) !important;
-        }
-        .plezzy-bento-badge {
-          font-size: 10.5px !important;
-          font-weight: 900 !important;
-          letter-spacing: 0.06em !important;
-          padding: 5px 12px !important;
-          border-radius: 9999px !important;
-          line-height: 1.1 !important;
-        }
-      }
+      
 
     
       #plezzy-circular-categories-row,
@@ -4118,8 +3434,6 @@ html {
 
 /* Defer layout and rendering of heavy off-screen sections until scrolled into view */
 #campaign-video-frame,
-#campaign-statement,
-#footer-nav-grid,
 footer,
 #photoshoot-showcase {
   content-visibility: auto;
@@ -4169,8 +3483,8 @@ header.sticky,
   border-radius: 20px;
   background: #ffffff;
   border: 1px solid rgba(26, 3, 13, 0.09);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  
+  
   box-shadow: none !important;
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
@@ -4276,10 +3590,7 @@ header.sticky,
   .plezzy-menu-nav-label {
     font-size: clamp(1.45rem, 6.4vw, 1.9rem) !important;
   }
-  .plezzy-music-page {
-    padding-top: 76px !important;
-    padding-bottom: 56px !important;
-  }
+  
   .plezzy-music-topbar {
     gap: 8px !important;
     padding-bottom: 14px !important;
@@ -4307,16 +3618,8 @@ header.sticky,
 }
 
 @media (max-width: 768px) {
-  #footer-nav-grid {
-    gap: 1.5rem 1.25rem !important;
-  }
-  #footer-nav-grid ul li button,
-  #footer-nav-grid ul li a {
-    min-height: 28px !important;
-    padding-top: 3px !important;
-    padding-bottom: 3px !important;
-    line-height: 1.35 !important;
-  }
+  
+  
   .plezzy-trust-card {
     padding: 12px !important;
   }
@@ -4336,11 +3639,7 @@ header.sticky,
 .hover\:shadow-md:hover, .hover\:shadow-lg:hover, .hover\:shadow-xl:hover, .hover\:shadow-2xl:hover {
   box-shadow: none !important;
 }
-.plezzy-bento-badge {
-  animation: none !important;
-  border: 1px solid rgba(138, 16, 70, 0.25) !important;
-  box-shadow: none !important;
-}
+
 #plezzy-ticker-marquee-bar {
   background: #f4f2f6 !important;
   background-color: #f4f2f6 !important;
@@ -4389,9 +3688,7 @@ input:focus-visible,
 .plezzy-collection-card {
   border: 1px solid rgba(26, 3, 13, 0.12) !important;
 }
-.plezzy-bento-card {
-  border: 1px solid rgba(26, 3, 13, 0.12) !important;
-}
+
 .search-hover-popup-card {
   border: 1px solid rgba(26, 3, 13, 0.14) !important;
 }
@@ -4401,10 +3698,7 @@ input:focus-visible,
   border-color: #ad1457 !important;
 }
 @media (max-width: 640px) {
-  #love-music-home {
-    padding-top: 8px !important;
-    padding-bottom: 16px !important;
-  }
+  
   .plezzy-love-music-cta {
     width: 100% !important;
   }
@@ -4444,12 +3738,9 @@ html,
 body,
 #root,
 .plezzy-app-container,
-#plezzy-editorial-products-grid,
 .plezzy-editorial-grid-section,
 .plezzy-collections-page,
-.plezzy-cart-page,
-.plezzy-account-page,
-.plezzy-music-page {
+.plezzy-account-page{
   background-color: var(--plezzy-soft-bg) !important;
   background: var(--plezzy-soft-bg) !important;
   color: var(--plezzy-soft-ink) !important;
@@ -4526,67 +3817,13 @@ button.plezzy-cart-checkout-btn:hover {
 }
 
 /* Soft Editorial Hero Frame */
-#hero {
-  border-radius: 0 0 32px 32px !important;
-  overflow: hidden !important;
-}
-#hero-headline-wrap {
-  position: absolute !important;
-  top: 23% !important;
-  left: 5.66% !important;
-  z-index: 10 !important;
-  pointer-events: none !important;
-  max-width: 47% !important;
-  animation: heroContentEntrance 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-#hero-headline {
-  font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: clamp(28px, 5.15vw, 96px) !important;
-  font-weight: 800 !important;
-  font-style: normal !important;
-  line-height: 1.04 !important;
-  letter-spacing: -0.03em !important;
-  color: #ffffff !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  text-align: left !important;
-  text-shadow: 0 2px 16px rgba(90, 20, 14, 0.12) !important;
-  -webkit-font-smoothing: antialiased !important;
-  -moz-osx-font-smoothing: grayscale !important;
-}
-#hero-headline em {
-  font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-style: italic !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.03em !important;
-  color: #ffffff !important;
-}
-@media (max-width: 768px) {
-  #hero-headline-wrap {
-    top: 7.5% !important;
-    left: 5.96% !important;
-    max-width: 58% !important;
-  }
-  #hero-headline {
-    font-size: clamp(22px, 6.4vw, 44px) !important;
-    line-height: 1.04 !important;
-  }
-}
-#hero-explore-btn,
-#hero-left-content button {
-  background: rgba(255, 250, 252, 0.94) !important;
-  color: var(--plezzy-soft-ink) !important;
-  border: 1px solid rgba(173, 20, 87, 0.14) !important;
-  border-radius: 9999px !important;
-  box-shadow: var(--plezzy-soft-glow) !important;
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-#hero-explore-btn:hover,
-#hero-left-content button:hover {
-  background: var(--plezzy-soft-rose) !important;
-  border-color: var(--plezzy-soft-rose) !important;
-  color: #ffffff !important;
-}
+
+
+
+
+
+
+
 
 /* Warm Silk Ticker Strip */
 #plezzy-ticker-marquee-bar {
@@ -4606,12 +3843,8 @@ button.plezzy-cart-checkout-btn:hover {
 }
 
 /* Soft Tactile Bento & Collection Cards */
-.plezzy-editorial-title {
-  color: var(--plezzy-soft-rose-deep) !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.02em !important;
-}
-.plezzy-bento-card,
+
+
 .plezzy-collection-card {
   border-radius: 28px !important;
   background-color: var(--plezzy-soft-surface) !important;
@@ -4620,65 +3853,23 @@ button.plezzy-cart-checkout-btn:hover {
   box-shadow: var(--plezzy-soft-glow) !important;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.45s ease !important;
 }
-.plezzy-bento-card:hover,
+
 .plezzy-collection-card:hover {
   transform: translateY(-3px) !important;
   border-color: var(--plezzy-soft-border-hover) !important;
   box-shadow: 0 16px 38px -18px rgba(177, 32, 95, 0.18) !important;
 }
-.plezzy-bento-image-wrap {
-  background-color: var(--plezzy-soft-blush) !important;
-}
-.plezzy-bento-bottom-panel {
-  background-color: var(--plezzy-soft-surface) !important;
-  border-top: 1px solid rgba(173, 20, 87, 0.08) !important;
-  color: var(--plezzy-soft-ink) !important;
-  padding: 16px 20px 18px 20px !important;
-}
-.plezzy-bento-product-name {
-  color: var(--plezzy-soft-ink) !important;
-}
-.plezzy-bento-price {
-  color: var(--plezzy-soft-ink) !important;
-}
-.plezzy-bento-compare {
-  color: rgba(101, 84, 95, 0.6) !important;
-}
-.plezzy-bento-badge {
-  background: var(--plezzy-soft-blush-deep) !important;
-  background-color: var(--plezzy-soft-blush-deep) !important;
-  color: var(--plezzy-soft-rose-deep) !important;
-  border: 1px solid rgba(173, 20, 87, 0.2) !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.03em !important;
-  border-radius: 9999px !important;
-}
-.plezzy-bento-rating {
-  background: rgba(255, 252, 253, 0.94) !important;
-  border: 1px solid var(--plezzy-soft-border) !important;
-  color: var(--plezzy-soft-ink) !important;
-}
-.plezzy-bento-add-btn {
-  background: var(--plezzy-soft-blush) !important;
-  background-color: var(--plezzy-soft-blush) !important;
-  color: var(--plezzy-soft-rose-deep) !important;
-  border: 1px solid rgba(173, 20, 87, 0.22) !important;
-  border-radius: 9999px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.03em !important;
-}
-.plezzy-bento-add-btn svg {
-  stroke: var(--plezzy-soft-rose-deep) !important;
-}
-.plezzy-bento-add-btn:hover {
-  background: var(--plezzy-soft-rose) !important;
-  background-color: var(--plezzy-soft-rose) !important;
-  border-color: var(--plezzy-soft-rose) !important;
-  color: #ffffff !important;
-}
-.plezzy-bento-add-btn:hover svg {
-  stroke: #ffffff !important;
-}
+
+
+
+
+
+
+
+
+
+
+
 .plezzy-divider-line-inner {
   border-top: 1px solid var(--plezzy-soft-border) !important;
 }
@@ -4782,15 +3973,11 @@ input:focus-visible,
   outline-offset: 2px !important;
 }
 @media (max-width: 768px) {
-  .plezzy-bento-card,
+  
   .plezzy-collection-card {
     border-radius: 22px !important;
   }
-  .plezzy-bento-add-btn {
-    border-radius: 9999px !important;
-    min-height: 36px !important;
-    height: 36px !important;
-  }
+  
   .split-grid-container {
     border-radius: 24px !important;
   }
@@ -4812,8 +3999,8 @@ html {
 /* Scrolled header gentle separation */
 header.nav-scrolled {
   box-shadow: 0 10px 30px -22px rgba(104, 12, 52, 0.28) !important;
-  backdrop-filter: blur(18px) saturate(1.25) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.25) !important;
+  
+  
 }
 
 /* Soft scroll-edge fade cue on mobile circular categories */
@@ -4836,39 +4023,14 @@ header.nav-scrolled {
 }
 
 /* Hero CTA arrow micro-interaction */
-#hero-explore-btn .hero-btn-arrow {
-  display: inline-block;
-  margin-left: 6px;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-#hero-explore-btn:hover .hero-btn-arrow {
-  transform: translateX(3px);
-}
+
+
 
 /* Bento card subtitle & smooth image zoom */
-.plezzy-bento-bg-img {
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-.plezzy-bento-card:hover .plezzy-bento-bg-img {
-  transform: scale(1.045) !important;
-}
-.plezzy-bento-subtitle {
-  font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, sans-serif !important;
-  font-size: 12.5px !important;
-  font-weight: 400 !important;
-  line-height: 1.4 !important;
-  color: var(--plezzy-soft-muted) !important;
-  margin: -2px 0 2px 0 !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-}
-.plezzy-bento-badge-neutral {
-  background: rgba(255, 252, 253, 0.94) !important;
-  background-color: rgba(255, 252, 253, 0.94) !important;
-  color: var(--plezzy-soft-ink) !important;
-  border: 1px solid rgba(173, 20, 87, 0.16) !important;
-}
+
+
+
+
 
 /* Editorial gallery frame captions: subtle on desktop hover, gently visible on touch */
 .community-slide-caption {
@@ -4896,14 +4058,8 @@ header.nav-scrolled {
 }
 
 /* Subtle section breathing room consistency */
-.plezzy-bento-bottom-panel {
-  gap: 6px !important;
-}
-.plezzy-bento-product-name {
-  font-family: 'Plus Jakarta Sans', 'Swiss', -apple-system, sans-serif !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.015em !important;
-}
+
+
 .plezzy-qty-pill {
   box-shadow: 0 8px 20px -10px rgba(173, 20, 87, 0.45) !important;
 }
@@ -4932,21 +4088,8 @@ header.nav-scrolled {
   color: #93114a !important;
   border: 1px solid #ebc4d5 !important;
 }
-.plezzy-bento-add-btn-disabled {
-  background: #f7e8ee !important;
-  background-color: #f7e8ee !important;
-  color: #7a6872 !important;
-  border: 1px solid #efd0dd !important;
-  box-shadow: none !important;
-  cursor: not-allowed !important;
-  opacity: 0.9 !important;
-  transform: none !important;
-}
-.plezzy-bento-add-btn-disabled:hover {
-  background: #f7e8ee !important;
-  color: #7a6872 !important;
-  transform: none !important;
-}
+
+
 @media print {
   .plezzy-admin-shell header,
   .plezzy-admin-shell main {
@@ -4957,7 +4100,7 @@ header.nav-scrolled {
 /* ══ EQUALIZED GRIDS, IMAGE FRAMES & ADMIN UTILITIES (v125) ══ */
 
 /* ── 1. Storefront Homepage "Temptations" & Collections: Equal 4:5 Frames & Cards ── */
-.plezzy-bento-grid,
+
 .plezzy-collections-grid {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
@@ -4966,61 +4109,33 @@ header.nav-scrolled {
   width: 100% !important;
 }
 @media (max-width: 1024px) {
-  .plezzy-bento-grid,
+  
   .plezzy-collections-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 16px !important;
   }
 }
 @media (max-width: 640px) {
-  .plezzy-bento-grid,
+  
   .plezzy-collections-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
   }
 }
 
-.plezzy-bento-grid .plezzy-bento-card,
-.plezzy-bento-grid .plezzy-bento-card-5,
-.plezzy-bento-grid .plezzy-bento-card-7,
-.plezzy-collections-grid .plezzy-bento-card {
-  grid-column: auto !important;
-  width: 100% !important;
-  height: 100% !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-}
 
-.plezzy-bento-grid .plezzy-bento-image-wrap,
-.plezzy-collections-grid .plezzy-bento-image-wrap {
-  position: relative !important;
-  width: 100% !important;
-  height: auto !important;
-  aspect-ratio: 4 / 5 !important;
-  flex-shrink: 0 !important;
-  overflow: hidden !important;
-  background-color: #fbf3f7 !important;
-}
 
-.plezzy-bento-grid .plezzy-bento-bg-img,
-.plezzy-collections-grid .plezzy-bento-bg-img {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  display: block !important;
-}
+
+
+
 
 /* Smart framing for ultra-wide landscape catalog images inside 4:5 frames */
-.plezzy-bento-image-wrap img[src*="panty-vibrator-main"],
+
 .plezzy-admin-thumb img[src*="panty-vibrator-main"] {
   object-fit: cover !important;
   object-position: 34% center !important;
 }
-.plezzy-bento-image-wrap img[src*="plezzy-energy-journal-banner"],
+
 .plezzy-admin-thumb img[src*="plezzy-energy-journal-banner"] {
   object-fit: contain !important;
   background-color: #fff8f2 !important;
@@ -5031,19 +4146,8 @@ header.nav-scrolled {
 }
 
 /* Equal-height bottom info panels with pinned price/button baseline */
-.plezzy-bento-grid .plezzy-bento-bottom-panel,
-.plezzy-collections-grid .plezzy-bento-bottom-panel {
-  flex: 1 1 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-  gap: 6px !important;
-}
-.plezzy-bento-grid .plezzy-bento-footer-row,
-.plezzy-collections-grid .plezzy-bento-footer-row {
-  margin-top: auto !important;
-  padding-top: 10px !important;
-}
+
+
 
 /* ── 2. "Shot on set" Marquee Gallery: Uniform Equal 4:5 Aligned Cards ── */
 .plezzy-marquee-track {
@@ -5218,7 +4322,7 @@ header.nav-scrolled {
 .opacity-90 { opacity: 0.9; }
 .z-\[90\] { z-index: 90; }
 .text-\[15px\] { font-size: 15px; }
-.backdrop-blur-xs { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.backdrop-blur-xs {   }
 
 /* Plezzy dusty-rose & petal-ivory color utilities */
 .text-\[\#2b0516\] { color: #2b0516; }
@@ -5602,9 +4706,7 @@ textarea:focus-visible,
   #community-grid {
     gap: 0.5rem !important;
   }
-  #footer-nav-grid {
-    gap: 1.25rem !important;
-  }
+  
 }
 
 /* Standard phones (<= 640px): balanced card spacing & fluid slider */
@@ -5616,9 +4718,7 @@ textarea:focus-visible,
     max-width: min(78vw, 260px) !important;
     height: min(78vw, 260px) !important;
   }
-  .plezzy-guarantee-card {
-    border-radius: 24px !important;
-  }
+  
   .plezzy-split-frame {
     border-radius: 22px !important;
   }
@@ -5640,8 +4740,7 @@ textarea:focus-visible,
     height: 265px !important;
   }
   .plezzy-pdp-card,
-  .plezzy-split-frame,
-  .plezzy-guarantee-card {
+  .plezzy-split-frame{
     border-radius: 26px !important;
   }
   .product-card-img-box {

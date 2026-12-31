@@ -27,366 +27,53 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
     <style>
-      *, *::before, *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      body {
-        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        background: #fbf3f7;
-        color: #2b0516;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 24px 16px;
-        position: relative;
-        overflow-x: hidden;
-      }
-
-      /* Ambient subtle luminous orbs */
-      .glow-orb-1 {
-        position: fixed;
-        top: -100px;
-        left: -100px;
-        width: 380px;
-        height: 380px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(173, 20, 87, 0.09) 0%, transparent 70%);
-        filter: blur(60px);
-        pointer-events: none;
-        z-index: 0;
-      }
-      .glow-orb-2 {
-        position: fixed;
-        bottom: -120px;
-        right: -80px;
-        width: 440px;
-        height: 440px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(255, 169, 103, 0.12) 0%, transparent 70%);
-        filter: blur(80px);
-        pointer-events: none;
-        z-index: 0;
-      }
-
-      /* Container Card */
-      .auth-container {
-        position: relative;
-        z-index: 10;
-        width: 100%;
-        max-width: 440px;
-        background: #ffffff;
-        border: 1px solid rgba(173, 20, 87, 0.12);
-        backdrop-filter: blur(28px);
-        -webkit-backdrop-filter: blur(28px);
-        border-radius: 36px;
-        padding: 40px 32px;
-        box-shadow: 0 16px 42px -20px rgba(177, 32, 95, 0.16) !important;
-        text-align: center;
-        animation: fadeInCard 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      @keyframes fadeInCard {
-        from { opacity: 0; transform: translateY(16px) scale(0.98); }
-        to { opacity: 1; transform: translateY(0) scale(1); }
-      }
-
-      /* Brand Header */
-      .brand-header {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        margin-bottom: 24px;
-      }
-      .brand-logo {
-        font-size: 34px;
-        font-weight: 800;
-        letter-spacing: -0.04em;
-        color: #ad1457;
-        text-decoration: none;
-        line-height: 1;
-        margin-bottom: 12px;
-        transition: transform 0.2s ease;
-      }
-      .brand-logo:hover {
-        transform: scale(1.03);
-      }
-      .brand-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 14px;
-        border-radius: 9999px;
-        background: #fbf3f7;
-        border: 1px solid rgba(173, 20, 87, 0.22);
-        color: #790e3d;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
-      /* Step Content */
-      .auth-title {
-        font-size: 24px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: #1a030d;
-        margin-bottom: 8px;
-      }
-      .auth-desc {
-        font-size: 13.5px;
-        color: rgba(26, 3, 13, 0.65);
-        line-height: 1.5;
-        margin-bottom: 28px;
-      }
-
-      /* Form Fields */
-      .form-group {
-        text-align: left;
-        margin-bottom: 18px;
-      }
-      .form-label {
-        display: block;
-        font-size: 12px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: rgba(26, 3, 13, 0.85);
-        margin-bottom: 8px;
-      }
-      .input-wrapper {
-        position: relative;
-        display: flex;
-        align-items: center;
-      }
-      .form-input {
-        width: 100%;
-        padding: 14px 18px;
-        border-radius: 16px;
-        background: #fbf3f7;
-        border: 1px solid rgba(26, 3, 13, 0.14);
-        color: #1a030d;
-        font-family: inherit;
-        font-size: 14.5px;
-        outline: none;
-        transition: all 0.2s ease;
-      }
-      .form-input::placeholder {
-        color: rgba(26, 3, 13, 0.38);
-      }
-      .form-input:focus {
-        background: #ffffff;
-        border-color: #ad1457;
-        box-shadow: none !important;
-      }
-
-      /* Primary Button */
-      .btn-primary {
-        width: 100%;
-        padding: 15px 24px;
-        border-radius: 9999px;
-        background: #ad1457;
-        border: none;
-        color: #ffffff;
-        font-family: inherit;
-        font-size: 14px;
-        font-weight: 700;
-        cursor: pointer;
-        box-shadow: none !important;
-        transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        margin-top: 24px;
-      }
-      .btn-primary:hover:not(:disabled) {
-        background: #8a1046;
-        transform: translateY(-1px);
-        box-shadow: none !important;
-      }
-      .btn-primary:active:not(:disabled) {
-        transform: translateY(0) scale(0.99);
-      }
-      .btn-primary:disabled {
-        opacity: 0.6;
-        cursor: not-allowed;
-      }
-
-      /* OTP Digit Inputs Row */
-      .otp-row {
-        display: flex;
-        justify-content: center;
-        gap: 8px;
-        margin: 22px 0 26px 0;
-      }
-      .otp-input {
-        width: 48px;
-        height: 58px;
-        border-radius: 14px;
-        background: #fbf3f7;
-        border: 1.5px solid rgba(26, 3, 13, 0.16);
-        text-align: center;
-        font-size: 22px;
-        font-weight: 800;
-        color: #1a030d;
-        outline: none;
-        transition: all 0.2s ease;
-      }
-      .otp-input:focus {
-        border-color: #ad1457;
-        background: #ffffff;
-        box-shadow: none !important;
-        transform: translateY(-2px);
-      }
-
-      /* Resend & Edit links */
-      .meta-actions {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 12.5px;
-        margin-top: 14px;
-      }
-      .link-btn {
-        background: none;
-        border: none;
-        color: #ad1457;
-        font-family: inherit;
-        font-size: 12.5px;
-        font-weight: 600;
-        cursor: pointer;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        transition: opacity 0.2s ease;
-      }
-      .link-btn:hover {
-        opacity: 0.85;
-      }
-      .countdown-text {
-        color: rgba(26, 3, 13, 0.55);
-      }
-
-      
-
-      /* Success Screen */
-      .success-checkmark {
-        width: 72px;
-        height: 72px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 20px auto;
-        box-shadow: none !important;
-        animation: zoomIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      }
-      @keyframes zoomIn {
-        from { transform: scale(0.6); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
-      }
-
-      /* Back to Store Link */
-      .back-to-store {
-        margin-top: 24px;
-        font-size: 12px;
-        color: rgba(26, 3, 13, 0.55);
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: color 0.2s ease;
-      }
-      .back-to-store:hover {
-        color: #ad1457;
-      }
-
-      /* Inline Status & HA Auth Controls */
-      .auth-alert {
-        display: none;
-        padding: 11px 14px;
-        border-radius: 12px;
-        font-size: 12.5px;
-        line-height: 1.45;
-        text-align: left;
-        margin-bottom: 16px;
-        font-weight: 500;
-      }
-      .auth-alert.error {
-        display: block;
-        background: #fff1f2;
-        border: 1px solid #fecdd3;
-        color: #be123c;
-      }
-      .auth-alert.success {
-        display: block;
-        background: #ecfdf5;
-        border: 1px solid #a7f3d0;
-        color: #047857;
-      }
-      .auth-divider {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin: 18px 0 14px;
-        font-size: 11px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: rgba(26, 3, 13, 0.42);
-      }
-      .auth-divider::before,
-      .auth-divider::after {
-        content: "";
-        flex: 1;
-        height: 1px;
-        background: rgba(26, 3, 13, 0.12);
-      }
-      .btn-passkey {
-        width: 100%;
-        padding: 13px 18px;
-        border-radius: 9999px;
-        background: #ffffff;
-        border: 1.5px solid rgba(26, 3, 13, 0.22);
-        color: #1a030d;
-        font-family: inherit;
-        font-size: 13.5px;
-        font-weight: 700;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        transition: border-color 0.2s ease, background-color 0.2s ease;
-      }
-      .btn-passkey:hover:not(:disabled) {
-        border-color: #ad1457;
-        background: rgba(173, 20, 87, 0.04);
-      }
-      .btn-passkey:disabled {
-        opacity: 0.55;
-        cursor: not-allowed;
-      }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { min-height: 100vh; min-height: 100dvh; padding: clamp(28px, 9vh, 96px) 20px 48px; font: 400 16px/1.55 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif; background: #fbf3f7; color: #2b0516; }
+      .auth-container { width: 100%; max-width: 400px; margin: 0 auto; }
+      .brand-logo { display: block; width: 148px; margin-bottom: clamp(36px, 7vh, 64px); }
+      .brand-logo img { display: block; width: 100%; height: auto; }
+      .auth-title { font: 400 clamp(38px, 9vw, 48px)/1.05 'Gloock', Georgia, serif; letter-spacing: -0.015em; margin-bottom: 12px; }
+      .auth-desc { color: #5a3a48; margin-bottom: 28px; }
+      .form-group { margin-bottom: 18px; }
+      .form-label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+      .form-input, .otp-input { width: 100%; height: 52px; padding: 0 14px; border: 1px solid #2b0516; border-radius: 0; background: #fff; color: #2b0516; font: inherit; outline: none; }
+      .form-input::placeholder { color: #7d5d6a; opacity: 1; }
+      .form-input:focus, .otp-input:focus { border-color: #ad1457; outline: 1px solid #ad1457; }
+      .btn-primary, .btn-passkey { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 52px; padding: 0 18px; border: 1px solid #ad1457; border-radius: 0; background: #ad1457; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background-color 0.18s, color 0.18s; }
+      .btn-primary { margin-top: 24px; }
+      .btn-primary svg, .btn-passkey svg, .back-to-store svg { display: none; }
+      .btn-primary:hover:not(:disabled) { background: #8a1046; }
+      .btn-passkey { background: none; border-color: #2b0516; color: #2b0516; }
+      .btn-passkey:hover:not(:disabled) { background: #2b0516; color: #fff; }
+      :is(.btn-primary, .btn-passkey):disabled { opacity: 0.6; cursor: not-allowed; }
+      :is(button, a):focus-visible { outline: 2px solid #ad1457; outline-offset: 3px; }
+      .otp-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 22px 0 26px; }
+      .otp-input { padding: 0; height: 58px; text-align: center; font-size: 22px; font-weight: 600; }
+      .meta-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 15px; }
+      .link-btn { min-height: 44px; background: none; border: 0; color: #2b0516; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+      .link-btn:hover, .back-to-store:hover { color: #ad1457; }
+      .countdown-text { color: #5a3a48; }
+      .success-checkmark { display: none; }
+      .back-to-store { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; font-size: 15px; color: #2b0516; text-underline-offset: 4px; }
+      .auth-note { margin-top: 20px; font-size: 14px; color: #5a3a48; }
+      .auth-note a { color: #2b0516; text-underline-offset: 3px; }
+      .auth-alert { display: none; padding: 10px 0 10px 14px; margin-bottom: 18px; border-left: 3px solid; font-size: 15px; line-height: 1.45; }
+      .auth-alert.error { display: block; color: #a4001f; }
+      .auth-alert.success { display: block; color: #2b0516; border-color: #ad1457; }
+      .auth-divider { margin: 18px 0 12px; font-size: 14px; color: #5a3a48; }
     </style>
-  <link rel="stylesheet" href="/assets/plezzy-glass.css?v=20261230_plum_v17">
-  <link rel="stylesheet" href="/assets/plezzy-layout.css?v=20261230_plum_v3">
-  <link rel="stylesheet" href="/assets/plezzy-clear-glass.css?v=20261230_clear_v9">
+  <link rel="stylesheet" href="/assets/plezzy-glass.css?v=20261231_ed_v1">
+  <link rel="stylesheet" href="/assets/plezzy-layout.css?v=20261231_ed_v1">
+  <link rel="stylesheet" href="/assets/plezzy-editorial.css?v=20261231_ed_v1">
   </head>
   <body>
-    <div class="glow-orb-1"></div>
-    <div class="glow-orb-2"></div>
 
     <div class="auth-container">
       <div class="brand-header">
         <a href="/" class="brand-logo"><img src="/assets/plezzy-wordmark.svg?v=2" alt="PLEZZY" width="924" height="185"></a>
-        <span class="brand-badge">🔒 VIP Discreet Access</span>
       </div>
 
       <div id="auth-alert" class="auth-alert" role="alert"></div>
@@ -430,7 +117,7 @@
           </div>
 
           <button type="submit" id="send-otp-btn" class="btn-primary">
-            <span>Send Verification Code</span>
+            <span>Send code</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
@@ -451,8 +138,8 @@
           </button>
         </div>
 
-        <p style="font-size: 11px; color: rgba(26, 3, 13, 0.55); line-height: 1.5; margin-top: 20px;">
-          By continuing, you agree to Plezzy's <a href="#" style="color: #1a030d; text-decoration: underline;">Terms of Service</a> & <a href="#" style="color: #1a030d; text-decoration: underline;">Privacy Policy</a>.
+        <p class="auth-note">
+          By continuing, you agree to Plezzy's <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a>.
         </p>
       </div>
 
@@ -464,8 +151,8 @@
         <p class="auth-desc">
           We sent a 6-digit verification code to<br>
           <strong id="display-target-email" style="color: #1a030d;">email@example.com</strong><br>
-          <span id="delivery-channel-hint" style="display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; color: #047857; font-size: 12px; font-weight: 600;">
-            <span>✓</span> Check your inbox (code + 1-click sign-in link sent)
+          <span id="delivery-channel-hint" style="display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 14px;">
+            Check your inbox (code + 1-click sign-in link sent)
           </span>
         </p>
 
@@ -481,7 +168,7 @@
           </div>
 
           <button type="submit" id="verify-otp-btn" class="btn-primary">
-            <span>Verify & Enter Store</span>
+            <span>Verify and continue</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
@@ -522,7 +209,7 @@
           <line x1="19" y1="12" x2="5" y2="12"></line>
           <polyline points="12 19 5 12 12 5"></polyline>
         </svg>
-        <span>Back to Boutique</span>
+        <span>Back to the shop</span>
       </a>
     </div>
 
@@ -533,7 +220,7 @@
       var currentAuthToken = "";
       var countdownTimer = null;
       var redirectTimer = null;
-      var sendBtnDefaultHtml = '<span>Send Verification Code</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
+      var sendBtnDefaultHtml = '<span>Send code</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
 
       function showAuthAlert(message, type) {
         var el = document.getElementById("auth-alert");
@@ -809,7 +496,7 @@
         }
 
         btn.disabled = false;
-        btn.innerHTML = '<span>Verify & Enter Store</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        btn.innerHTML = '<span>Verify and continue</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
         otpInputs.forEach(function(inp) { inp.value = ""; });
         otpInputs[0].focus();
       }

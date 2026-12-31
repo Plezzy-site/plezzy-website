@@ -197,8 +197,7 @@ html body #root .font-mono { font-variant-numeric: tabular-nums; }
 /* ── One page width, header to footer ──────────────────────── */
 html body #root header nav { padding-left: var(--edge) !important; padding-right: var(--edge) !important; }
 html body #root :is(.max-w-7xl, .max-w-6xl).mx-auto[class*="px-4"],
-html body #root #love-music-home,
-html body #root :is(.plezzy-collections-page, .plezzy-cart-page, .plezzy-account-page) {
+html body #root :is(.plezzy-collections-page, .plezzy-account-page) {
   max-width: calc(var(--page) + 2 * var(--gutter)) !important;
   padding-left: var(--gutter) !important;
   padding-right: var(--gutter) !important;
@@ -208,19 +207,16 @@ html body #root footer { padding: clamp(40px, 5vw, 64px) var(--gutter) 32px !imp
 html body #root footer > .max-w-7xl { max-width: var(--page) !important; }
 
 /* ── One rhythm between sections ───────────────────────────── */
-html body #root #plezzy-editorial-products-grid {
-  max-width: calc(var(--page) + 2 * var(--gutter)) !important;
-  padding: clamp(32px, 4vw, 56px) var(--gutter) 0 !important;
-}
-html body #root :is(#editorial-collection-split, #love-music-home, #community, #newsletter) { margin-top: var(--section-gap) !important; margin-bottom: 0 !important; }
-html body #root :is(#love-music-home, #community) { padding-top: 0 !important; padding-bottom: 0 !important; }
-html body #root #newsletter { max-width: calc(var(--page) + 2 * var(--gutter)) !important; padding: 0 var(--gutter) !important; }
-html body #root div:has(> .plezzy-guarantee-card) { max-width: calc(var(--page) + 2 * var(--gutter)) !important; margin: var(--section-gap) auto 0 !important; padding: 0 var(--gutter) !important; }
-html body #root .plezzy-guarantee-card { max-width: none !important; margin: 0 !important; padding: clamp(28px, 4vw, 48px) clamp(16px, 3vw, 40px) !important; border-radius: 32px !important; }
-html body #root #campaign-statement { margin: var(--section-gap) auto 0 !important; padding: clamp(8px, 2vw, 24px) var(--gutter) !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+
+html body #root :is(#editorial-collection-split) { margin-top: var(--section-gap) !important; margin-bottom: 0 !important; }
+
+
+
+
+
 
 /* ── Headings ──────────────────────────────────────────────── */
-html body #root :is(.plezzy-editorial-title, #love-music-home h2, #community h2, #newsletter h3, .plezzy-guarantee-card h2, .plezzy-collections-page h1, .plezzy-music-page h1),
+html body #root :is( .plezzy-collections-page h1),
 html body #root .max-w-6xl .text-center > h3 {
   font-size: var(--heading) !important;
   font-weight: 800 !important;
@@ -229,31 +225,16 @@ html body #root .max-w-6xl .text-center > h3 {
   text-transform: none !important;
   color: var(--plezzy-soft-ink) !important;
 }
-html body #root :is(.plezzy-collections-page, .plezzy-music-page, #any) h1 { font-size: clamp(32px, 4vw, 52px) !important; }
-html body #root .plezzy-editorial-title { margin: 0 0 clamp(18px, 2vw, 28px) !important; }
+html body #root :is(.plezzy-collections-page, #any) h1 { font-size: clamp(32px, 4vw, 52px) !important; }
+
 
 /* ── Hero: copy starts on the page edge ────────────────────── */
-@media (min-width: 769px) {
-  html body #root #hero :is(#hero-headline-wrap, #hero-left-content) { left: var(--edge) !important; }
-}
-@media (max-width: 768px) {
-  html body #root #hero :is(#hero-headline-wrap, #hero-left-content) { left: var(--gutter) !important; }
-}
+
+
 
 /* ── Product cards ─────────────────────────────────────────── */
-html body #root .plezzy-bento-subtitle {
-  display: -webkit-box !important;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden !important;
-  min-height: 2.8em;
-  margin: 0 0 6px !important;
-  padding: 0 !important;
-  white-space: normal !important;
-  text-overflow: clip !important;
-  text-align: left !important;
-}
-html body #root .plezzy-bento-product-name { line-height: 1.25 !important; }
+
+
 
 /* ── Luxe and Standard ─────────────────────────────────────── */
 html body #root .split-panel-editorial { border: 0 !important; }
@@ -265,36 +246,22 @@ html body #root .split-panel-editorial { padding: clamp(24px, 3.4vw, 48px) !impo
 }
 
 /* ── Love Music on the home page ───────────────────────────── */
-html body #root #love-music-home > div { padding: clamp(20px, 3vw, 40px) !important; }
+
 html body #root .plezzy-love-music-preview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 @media (min-width: 1024px) { html body #root .plezzy-love-music-preview-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; } }
 html body #root .plezzy-love-music-preview-card { display: flex; flex-direction: column; justify-content: space-between; }
 
 /* ── Shot on set ───────────────────────────────────────────── */
-html body #root #community .space-y-8 > * + * { margin-top: 24px !important; }
-html body #root #community .plezzy-follow-cta {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(251, 243, 247, 0.6)) !important;
-  color: var(--plezzy-soft-ink) !important;
-  border: 1px solid var(--glass-line) !important;
-  box-shadow: var(--glass-edge) !important;
-}
-@media (max-width: 639px) {
-  html body #root #community .max-w-7xl { flex-direction: column !important; }
-}
+
+
+
 
 /* ── Newsletter: copy on the left, form on the right ───────── */
-html body #root #newsletter > div { padding: clamp(24px, 4vw, 48px) !important; }
-@media (min-width: 900px) {
-  html body #root #newsletter > div { display: grid; grid-template-columns: 1fr minmax(400px, 500px); column-gap: 48px; row-gap: 8px; align-items: center; text-align: left; }
-  html body #root #newsletter > div > * { margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100%; }
-  html body #root #newsletter > div > h3 { grid-area: 1 / 1; align-self: end; }
-  html body #root #newsletter > div > h3 + p { grid-area: 2 / 1; align-self: start; }
-  html body #root #newsletter > div > form { grid-area: 1 / 2; }
-  html body #root #newsletter > div > form ~ p { grid-area: 2 / 2; align-self: start; padding-left: 20px !important; }
-}
+
+
 
 /* ── Guarantee ─────────────────────────────────────────────── */
-html body #root .plezzy-guarantee-card .text-center > span { font-size: 11px !important; letter-spacing: 0.14em !important; }
+
 html body #root .plezzy-guarantee-icon-wrap { width: 76px !important; height: 76px !important; min-width: 0 !important; padding: 0 !important; margin-left: auto; margin-right: auto; border-radius: 50% !important; flex: none !important; }
 html body #root .plezzy-guarantee-icon-wrap svg { width: 44px !important; height: 44px !important; }
 html body #root .plezzy-guarantee-title { text-wrap: balance; }
@@ -333,23 +300,11 @@ html body #root [class~="border-[#ad1457]"][class~="border-b"] { border-bottom: 
 html body #root .max-w-6xl .group.rounded-3xl { justify-content: flex-start !important; }
 
 /* ── Bag ───────────────────────────────────────────────────── */
-html body #root .plezzy-cart-page > .text-center.rounded-3xl {
-  max-width: none !important;
-  background: var(--glass-card) !important;
-  border: 1px solid var(--glass-line) !important;
-  box-shadow: var(--glass-edge) !important;
-}
+
 
 /* ── Love Music page: video beside its controls ────────────── */
-html body #root .plezzy-music-page .plezzy-music-topbar { padding-bottom: 0 !important; margin-bottom: 20px !important; border-bottom: 0 !important; }
-@media (min-width: 1024px) {
-  html body #root #plezzy-music-stage > div { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px 28px; grid-template-rows: auto auto 1fr; align-items: start; }
-  html body #root #plezzy-music-stage > div > * { margin: 0 !important; grid-column: 2; }
-  html body #root #plezzy-music-stage > div > .aspect-video { grid-column: 1; grid-row: 1 / span 3; }
-  html body #root #plezzy-music-stage > div > :first-child { flex-direction: column !important; align-items: flex-start !important; gap: 14px !important; padding: 0 !important; }
-  html body #root #plezzy-music-stage .plezzy-music-transport { flex-wrap: wrap !important; justify-content: flex-start !important; }
-  html body #root #plezzy-music-stage .plezzy-music-transport > :nth-child(2) { display: none !important; }
-}
+
+
 
 /* ── Menu: clear, and it fits one screen ───────────────────── */
 html body #root .plezzy-menu-overlay { background: linear-gradient(160deg, rgba(255, 249, 252, 0.95), rgba(251, 243, 247, 0.93)) !important; }
@@ -367,7 +322,7 @@ html body #root footer .px-1 { padding: 0 !important; }
 html body #root footer h5 { margin: 0 0 14px !important; letter-spacing: 0.06em !important; }
 html body #root footer li { margin: 0 !important; }
 html body #root footer li > :is(button, a) { display: inline-flex; align-items: center; min-height: 30px !important; padding: 0 !important; line-height: 1.4 !important; }
-html body #root #footer-nav-grid { padding-bottom: 32px !important; }
+
 @media (max-width: 767px) { html body #root footer li > :is(button, a) { min-height: 36px !important; } }
 
 /* ── Tidy-ups ──────────────────────────────────────────────── */
@@ -376,12 +331,12 @@ html body #root header:has(> nav) { padding-left: 0 !important; padding-right: 0
 html body #root [class~="blur-[130px]"] { display: none !important; }
 /* The page ends at the footer; room is kept only while a bar is fixed to the bottom */
 html body #root .plezzy-app-container { padding-bottom: 0 !important; }
-html body #root :is(.plezzy-collections-page, .plezzy-cart-page, .plezzy-account-page, .plezzy-music-page) { padding-bottom: 0 !important; }
+html body #root :is(.plezzy-collections-page, .plezzy-account-page) { padding-bottom: 0 !important; }
 html body #root .plezzy-app-container > .min-h-screen.pb-24 { padding-bottom: 0 !important; }
-html body #root .plezzy-app-container:has(.sticky-atb-bar, .plezzy-cart-page .fixed.bottom-0) footer { padding-bottom: 116px !important; }
-html body #root :is(.plezzy-collections-page, .max-w-7xl, .max-w-6xl) div:has(> .plezzy-guarantee-card) { padding: 0 !important; }
-html body #root .plezzy-music-page :is(h1 + p, h2) { text-wrap: balance; }
-html body #root .plezzy-music-page h2.uppercase { text-transform: none !important; }
+
+
+
+
 /* Product page details */
 html body #root .pdp-fixed-stage > div:first-child { top: 18px !important; left: 18px !important; }
 html body #root .pdp-fixed-stage > div:nth-child(2) { top: 14px !important; right: 18px !important; }
@@ -391,24 +346,15 @@ html body #root [class~="lg:col-span-5"] .justify-between > .flex.items-center {
   html body #root [class~="lg:col-span-5"] button.flex-1 { padding-left: 10px !important; padding-right: 10px !important; font-size: 12px !important; letter-spacing: 0.02em !important; white-space: nowrap; }
 }
 /* Account trail stays on one line; the edit button keeps its shape */
-html body #root :is(.plezzy-account-page, .plezzy-cart-page) .tracking-wider.font-mono.flex { align-items: center !important; }
-html body #root :is(.plezzy-account-page, .plezzy-cart-page) .tracking-wider.font-mono.flex > a { display: inline !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; line-height: inherit !important; }
+html body #root :is(.plezzy-account-page) .tracking-wider.font-mono.flex { align-items: center !important; }
+html body #root :is(.plezzy-account-page) .tracking-wider.font-mono.flex > a { display: inline !important; min-height: 0 !important; min-width: 0 !important; padding: 0 !important; margin: 0 !important; line-height: inherit !important; }
 html body #root .plezzy-account-page .justify-between.border-b > button { white-space: nowrap; flex-shrink: 0; }
 html body #root .plezzy-account-page .justify-between.border-b { gap: 16px; }
 /* Playlist heading above its filters until there is room for both */
-@media (max-width: 1100px) {
-  html body #root .plezzy-music-page div:has(> .plezzy-music-filters) { flex-direction: column !important; align-items: flex-start !important; }
-  html body #root .plezzy-music-page .plezzy-music-filters { max-width: 100%; }
-}
-html body #root .plezzy-music-page .plezzy-music-filters button { white-space: nowrap; flex-shrink: 0; }
+
+
 /* Delivery row on phones: pin, address and button on one line */
-@media (max-width: 639px) {
-  html body #root .plezzy-cart-page .sm\:flex-row:has(> .sm\:flex-nowrap) { flex-direction: row !important; align-items: center !important; }
-  html body #root .plezzy-cart-page .sm\:flex-row > .sm\:flex-nowrap { flex-wrap: nowrap !important; flex: 1 1 0; }
-  html body #root .plezzy-cart-page .sm\:flex-row > .sm\:flex-nowrap .truncate { white-space: normal !important; }
-  html body #root .plezzy-cart-page .sm\:flex-nowrap .truncate > .rounded-full { margin: 4px 0 0 !important; display: flex !important; width: max-content; }
-  html body #root .plezzy-cart-page .sm\:flex-row:has(> .sm\:flex-nowrap) > button { align-self: center !important; }
-}
+
 
 /* ── Colour ────────────────────────────────────────────────────
    Primary: plum #ad1457 (hover #8a1046, ink #2b0516, tints #f3dce6 #fbf3f7).
@@ -420,10 +366,10 @@ html body #root .plezzy-header-cart-btn { color: #2b0516; }
 html body ::selection { background: #ebc4d5; color: #2b0516; }
 html body :is(a, button, input):focus-visible { outline-color: #ad1457 !important; }
 /* Newsletter: the one strong block of brand colour on the home page */
-html body #root #newsletter > div { background: linear-gradient(120deg, #ad1457, #790e3d) !important; border: 0 !important; box-shadow: none !important; }
-html body #root #newsletter > div > h3 { color: #ffffff !important; }
-html body #root #newsletter > div > p { color: #fbf3f7 !important; }
-html body #root #newsletter form input { background: #ffffff !important; border-color: transparent !important; }
-html body #root #newsletter form button { background: #2b0516 !important; color: #ffffff !important; border-color: transparent !important; box-shadow: none !important; }
-html body #root #newsletter form button:hover { background: #4e0927 !important; }
-html body #root .plezzy-bento-rating.plezzy-bento-rating > :first-child { color: #ff6f02 !important; }
+
+
+
+
+
+
+
