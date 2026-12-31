@@ -170,7 +170,7 @@ CREATE TABLE IF NOT EXISTS `newsletter_subscribers` (
 -- Seed default promo code & brand settings
 INSERT INTO `admin_settings` (`setting_key`, `setting_value`) VALUES
 ('promo_codes', '[{"code":"PLEZZY10","discountPercent":10,"active":true},{"code":"VIP20","discountPercent":20,"active":true}]'),
-('store_contact_email', 'support@plezzy.in'),
+('store_contact_email', 'info@plezzy.in'),
 ('discreet_carrier_default', 'BlueDart Discreet Express')
 ON DUPLICATE KEY UPDATE `setting_value` = VALUES(`setting_value`);
 

@@ -28,6 +28,8 @@ if (!defined('SMTP_SECURE')) define('SMTP_SECURE', getenv('SMTP_SECURE') ?: 'ssl
 if (!defined('SMTP_USER')) define('SMTP_USER', getenv('SMTP_USER') ?: '');
 if (!defined('SMTP_PASS')) define('SMTP_PASS', getenv('SMTP_PASS') ?: '');
 if (!defined('SMTP_FROM_EMAIL')) define('SMTP_FROM_EMAIL', getenv('SMTP_FROM_EMAIL') ?: 'support@plezzy.in');
+// Customer support inbox: shown to shoppers, and where replies to our emails go
+if (!defined('SUPPORT_EMAIL')) define('SUPPORT_EMAIL', 'info@plezzy.in');
 if (!defined('SMTP_FROM_NAME')) define('SMTP_FROM_NAME', getenv('SMTP_FROM_NAME') ?: 'PLEZZY VIP');
 
 // ==============================================================================

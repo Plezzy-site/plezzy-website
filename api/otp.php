@@ -714,7 +714,7 @@ if ($action === 'delete_account') {
     } catch (Throwable $e) {
         error_log('[Privacy] Account deletion failed: ' . $e->getMessage());
         http_response_code(503);
-        echo json_encode(['success' => false, 'error' => 'Your account was not fully deleted because of a problem on our side. Please try again, or email support@plezzy.in.']);
+        echo json_encode(['success' => false, 'error' => 'Your account was not fully deleted because of a problem on our side. Please try again, or email ' . SUPPORT_EMAIL . '.']);
         exit();
     }
 

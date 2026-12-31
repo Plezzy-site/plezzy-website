@@ -196,7 +196,7 @@ class PlezzyMailer {
         $sender = (defined('BREVO_FROM_EMAIL') && !empty(BREVO_FROM_EMAIL)) ? BREVO_FROM_EMAIL : $fromEmail;
         $payload = [
             'sender' => ['name' => $fromName, 'email' => $sender],
-            'replyTo' => ['name' => $fromName, 'email' => $fromEmail],
+            'replyTo' => ['name' => $fromName, 'email' => SUPPORT_EMAIL],
             'to' => [['email' => $to]],
             'subject' => $subject,
             'htmlContent' => $htmlBody,
@@ -224,7 +224,7 @@ class PlezzyMailer {
         $sender = (defined('RESEND_FROM_EMAIL') && !empty(RESEND_FROM_EMAIL)) ? RESEND_FROM_EMAIL : $fromEmail;
         $payload = [
             'from' => "{$fromName} <{$sender}>",
-            'reply_to' => $fromEmail,
+            'reply_to' => SUPPORT_EMAIL,
             'to' => [$to],
             'subject' => $subject,
             'html' => $htmlBody,
@@ -253,7 +253,7 @@ class PlezzyMailer {
         $payload = [
             'Messages' => [[
                 'From' => ['Email' => $sender, 'Name' => $fromName],
-                'ReplyTo' => ['Email' => $fromEmail, 'Name' => $fromName],
+                'ReplyTo' => ['Email' => SUPPORT_EMAIL, 'Name' => $fromName],
                 'To' => [['Email' => $to]],
                 'Subject' => $subject,
                 'TextPart' => $plainAlt,
@@ -287,7 +287,7 @@ class PlezzyMailer {
             'html' => $htmlBody,
             'text' => $plainAlt,
             'fromName' => $fromName,
-            'replyTo' => $fromEmail
+            'replyTo' => SUPPORT_EMAIL
         ];
         $resp = self::httpPostJson(GAS_WEBHOOK_URL, $payload, ['Accept: application/json']);
         if ($resp['ok'] && (isset($resp['json']['success']) ? !empty($resp['json']['success']) : true)) {
@@ -313,7 +313,7 @@ class PlezzyMailer {
         $headers[] = 'MIME-Version: 1.0';
         $headers[] = 'Content-Type: multipart/alternative; boundary="' . $boundary . '"';
         $headers[] = 'From: ' . self::encodeHeader($fromName) . ' <' . $fromEmail . '>';
-        $headers[] = 'Reply-To: ' . $fromEmail;
+        $headers[] = 'Reply-To: ' . SUPPORT_EMAIL;
         $headers[] = 'Return-Path: <' . $fromEmail . '>';
         $headers[] = 'Message-ID: ' . $msgId;
         $headers[] = 'Date: ' . date('r');
@@ -483,7 +483,7 @@ class PlezzyMailer {
             'From: ' . self::encodeHeader($fromName) . ' <' . $envelopeFrom . '>',
             'To: <' . $to . '>',
             'Subject: ' . self::encodeHeader($subject),
-            'Reply-To: ' . $fromEmail,
+            'Reply-To: ' . SUPPORT_EMAIL,
             'Message-ID: ' . $msgId,
             'Date: ' . date('r'),
             'X-Mailer: PLEZZY HA SMTP'

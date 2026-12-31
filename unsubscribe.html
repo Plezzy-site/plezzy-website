@@ -45,7 +45,7 @@
         go.hidden = !retry;
         go.disabled = false;
       }
-      var byHand = "Email support@plezzy.in with \u201cUnsubscribe\u201d in the subject and we\u2019ll do it for you.";
+      var byHand = "Email info@plezzy.in with \u201cUnsubscribe\u201d in the subject and we\u2019ll do it for you.";
       if (!/^[a-f0-9]{48}$/.test(token)) say("This link isn\u2019t complete", byHand, false);
       go.addEventListener("click", async function () {
         go.disabled = true;
