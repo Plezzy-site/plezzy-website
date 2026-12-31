@@ -4476,7 +4476,7 @@ function PlezzyGallery({ product, active, setActive }) {
   }, [product.id]);
   const now = shots[active] || shots[0];
   return pzEl("div", { className: "pz-gallery" },
-    pzEl("div", { className: "pz-gallery-strip", ref: strip }, shots.map((m, i) => pzEl("figure", { key: m.src },
+    pzEl("div", { className: "pz-gallery-strip", ref: strip, style: /^plz-(pebble|ritual-set)$/.test(product.id) ? { "--frame": "4 / 5" } : undefined }, shots.map((m, i) => pzEl("figure", { key: m.src },
       isVideo(m)
         ? pzEl("video", { src: m.src, poster: m.poster || undefined, controls: true, muted: true, loop: true, playsInline: true, preload: "none" })
         : pzEl("img", { src: m.src, alt: m.label || product.name, loading: i < 2 ? "eager" : "lazy", draggable: false })))),

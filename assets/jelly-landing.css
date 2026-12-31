@@ -79,7 +79,7 @@
   min-height: 52px;
   padding: 0 34px;
   border: 0;
-  border-radius: 0;
+  border-radius: 14px;
   background: #fbf3f7;
   color: #2b0516;
   font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -134,7 +134,7 @@
   max-width: min(92vw, 424px);
   max-height: 92dvh;
   overflow-y: auto;
-  border-radius: 0;
+  border-radius: 22px;
   padding: clamp(26px, 5vw, 38px) clamp(22px, 5vw, 34px);
   text-align: left;
   background: #fbf3f7;
@@ -176,7 +176,7 @@
 }
 .plezzy-age-btn {
   min-height: 50px;
-  border-radius: 0;
+  border-radius: 14px;
   padding: 0 18px;
   font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16px;

@@ -4,8 +4,8 @@
    House rules
    - Colour is flat. No gradients, glass, glows or drop shadows.
    - Rules and space separate things, not boxes.
-   - The arch belongs to products. Everything else has square corners,
-     except the floating bar.
+   - The arch belongs to products. Buttons, fields, photos and pop-ups share
+     the three corner sizes below; full-width colour bands run edge to edge.
    - Yellow marks a discount. Orange marks a rating. Nothing else uses them.
    - Things move when the visitor acts, not by themselves.
    ══════════════════════════════════════════════════════════════ */
@@ -25,6 +25,9 @@
   --h1: clamp(38px, 5.2vw, 72px);
   --h2: clamp(30px, 3.6vw, 48px);
   --h3: 21px;
+  --r-s: 8px;   /* tags, thumbnails */
+  --r: 14px;    /* buttons, fields */
+  --r-l: 22px;  /* photos, pop-ups */
   --body: 16px;
   --small: 14px;
   --wrap: 1280px;
@@ -62,7 +65,7 @@ html body #root .pz-small { font-size: var(--small); line-height: 1.5; color: va
 .pz-btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 26px; box-sizing: border-box;
-  border: 1px solid transparent; border-radius: 0;
+  border: 1px solid transparent; border-radius: var(--r);
   font: 600 15px/1.2 var(--text-font); letter-spacing: 0; text-decoration: none; white-space: nowrap;
   cursor: pointer; transition: background-color 0.18s, color 0.18s, border-color 0.18s;
 }
@@ -108,7 +111,7 @@ html body #root#root #plezzy-editorial-products-grid { max-width: calc(var(--wra
 .pz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4.4vw, 60px) clamp(16px, 2.4vw, 32px); }
 .pz-card { display: flex; flex-direction: column; }
 .pz-card-link { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; color: var(--ink); text-decoration: none; }
-.pz-arch { grid-column: 1 / -1; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--tint); -webkit-clip-path: inset(0 round 50% 50% 0 0 / 40% 40% 0 0); clip-path: inset(0 round 50% 50% 0 0 / 40% 40% 0 0); }
+.pz-arch { grid-column: 1 / -1; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--tint); -webkit-clip-path: inset(0 round 50% 50% var(--r-l) var(--r-l) / 40% 40% var(--r-l) var(--r-l)); clip-path: inset(0 round 50% 50% var(--r-l) var(--r-l) / 40% 40% var(--r-l) var(--r-l)); }
 .pz-arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pz-arch img[data-product="plz-elixir"] { object-position: 39% 50%; }
 .pz-tag { padding: 4px 8px; background: var(--paper); color: var(--ink); font: 600 13px/1.3 var(--text-font); }
@@ -277,8 +280,8 @@ html body #root#root .pz-music-page + .pz-footer, html body #root#root .pz-music
 html body #root#root header:has(> nav) { box-shadow: none !important; }
 html body header:is(.header-pdp, .nav-scrolled, .fixed, .sticky)::before { background: var(--paper) !important; border-bottom: 1px solid var(--rule) !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html body #root#root header :is(#plezzy-header-account-btn, #plezzy-header-cart-btn, .plz-search:not(.is-open) .plz-search-pill) { background: none !important; border-color: transparent !important; box-shadow: none !important; }
-html body #root#root .plz-search.is-open .plz-search-pill { background: #fff !important; border: 1px solid var(--ink) !important; border-radius: 0 !important; box-shadow: none !important; }
-html body #root#root header div.absolute.right-0.top-full { background: var(--paper) !important; border: 1px solid var(--ink) !important; border-radius: 0 !important; box-shadow: none !important; }
+html body #root#root .plz-search.is-open .plz-search-pill { background: #fff !important; border: 1px solid var(--ink) !important; border-radius: var(--r) !important; box-shadow: none !important; }
+html body #root#root header div.absolute.right-0.top-full { background: var(--paper) !important; border: 1px solid var(--ink) !important; border-radius: var(--r) !important; box-shadow: none !important; }
 
 /* ── Menu ──────────────────────────────────────────────────── */
 html body #root#root .plezzy-menu-overlay { background: var(--paper) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
@@ -323,7 +326,7 @@ html body:has(.plezzy-dock) #root .plezzy-toast { bottom: calc(96px + env(safe-a
 @media (max-width: 1023px) {
   .pz-split { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
   .pz-shop > .pz-intro { display: flex; justify-content: space-between; align-items: baseline; width: 100%; }
-  .pz-buy, .pz-player, .pz-bag-cols { grid-template-columns: minmax(0, 1fr); }
+  .pz-buy, .pz-player { grid-template-columns: minmax(0, 1fr); }
   .pz-gallery-strip :is(img, video) { height: clamp(380px, 58vh, 620px); }
   .pz-design dl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   .pz-footer-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -361,7 +364,8 @@ html body:has(.plezzy-dock) #root .plezzy-toast { bottom: calc(96px + env(safe-a
   .pz-card-price { margin-bottom: 12px; }
   .pz-set .pz-arrows { display: none; }
   .pz-gallery-bar .pz-link { display: none; }
-  .pz-gallery-strip :is(img, video) { height: auto; width: calc(100vw - 2 * var(--gutter) - 28px); max-height: none; }
+  .pz-gallery-strip :is(img, video) { height: auto; aspect-ratio: var(--frame, 2 / 3); width: calc(100vw - 2 * var(--gutter) - 28px); max-height: none; } /* one frame shape per product, so nothing leaves a gap */
+  .pz-gallery-strip img[src*="bellarina-main"] { object-position: 27% 50%; }
   .pz-promise dl > div { grid-template-columns: 1fr; gap: 2px; padding: 16px 0; }
 }
 @media (max-width: 359px) { .pz-design dl { grid-template-columns: 1fr; } .pz-buy-row { flex-direction: column; } .pz-step-line { width: 100%; } }
@@ -378,6 +382,7 @@ html body #root#root .pz-bag h1 { font-size: var(--h1) !important; }
 .pz-bag > h1 + p { margin-top: 14px; }
 html body #root#root .pz-bag-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: clamp(24px, 3vw, 44px); padding: 0; background: none; border: 0; }
 .pz-bag-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+@media (max-width: 1023px) { .pz-bag-cols { grid-template-columns: minmax(0, 1fr); } }
 .pz-bag-cols aside { display: grid; gap: 20px; }
 @media (min-width: 1024px) { .pz-bag-cols aside { position: sticky; top: 104px; } }
 .pz-freeship p { font-size: 15px; margin: 0 0 10px; }
@@ -433,7 +438,8 @@ html body #root#root .pz-drawer > .pz-drawer-foot { display: grid; border-top: 1
 
 /* ── Pages built from older parts: account, checkout, pop-ups ─
    One flat treatment, so they read as the same shop. */
-html body #root#root :is([class*="rounded-"], .rounded):not(.plezzy-dock *, .w-2, .w-1\.5, .w-2\.5, [role="switch"], [role="switch"] *, [type="radio"]) { border-radius: 0 !important; }
+html body #root#root :is([class*="rounded-"], .rounded):not(.rounded-full, .plezzy-dock *) { border-radius: var(--r) !important; }
+html body #root#root .plezzy-account-page .bg-white:not(button, input) { border-radius: 0 !important; }
 html body #root#root [class*="shadow"] { box-shadow: none !important; text-shadow: none !important; }
 html body #root#root :is(.uppercase, [class*="tracking-"]) { text-transform: none !important; letter-spacing: 0 !important; }
 html body #root#root input.uppercase { text-transform: uppercase !important; }
@@ -448,19 +454,42 @@ html body #root#root .plezzy-account-page .bg-white:not(button, input) { border-
 html body #root#root .plezzy-account-page :is(h1, h2) { font-family: var(--display) !important; font-weight: 400 !important; letter-spacing: -0.01em !important; }
 html body #root#root .plezzy-account-page h1 { font-size: var(--h1) !important; line-height: 1.05 !important; }
 html body #root#root .plezzy-account-page h2 { font-size: 30px !important; line-height: 1.15 !important; }
-html body #root#root :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { border-radius: 0 !important; box-shadow: none !important; }
+html body #root#root :is(input:not([type="checkbox"], [type="radio"]), select, textarea) { border-radius: var(--r) !important; box-shadow: none !important; }
 html body #root#root header > nav { max-width: calc(var(--wrap) + 2 * var(--gutter)) !important; margin-inline: auto !important; padding-inline: calc(var(--gutter) - 10px) !important; }
-html body #root#root .plezzy-account-page [style*="border-radius"] { border-radius: 0 !important; }
 html body #root#root .plezzy-account-page :is(h1 + *, .pz-plain) { border: 0 !important; }
 /* Checkout and the other pop-ups */
 html body #root#root :is([class*="backdrop-blur"], .plezzy-modal) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-html body #root#root .fixed.inset-0 button:not(.pz-link, .pz-btn, .plezzy-dock *) { border-radius: 0 !important; }
+html body #root#root .fixed.inset-0 button:not(.pz-link, .pz-btn, .plezzy-dock *) { border-radius: var(--r) !important; }
 html body #root#root .fixed.inset-0 h3 { font-family: var(--display) !important; font-weight: 400 !important; font-size: 28px !important; line-height: 1.1 !important; letter-spacing: -0.01em !important; }
 @media (max-width: 639px) { .pz-line { grid-template-columns: 84px minmax(0, 1fr) auto; column-gap: 14px; } .pz-line-photo { width: 84px; } }
-html body #root#root .btn-rhode { min-height: 50px; border-radius: 0 !important; font: 600 15px/1.2 var(--text-font) !important; text-transform: none !important; box-shadow: none !important; transform: none !important; }
+html body #root#root .btn-rhode { min-height: 50px; border-radius: var(--r) !important; font: 600 15px/1.2 var(--text-font) !important; text-transform: none !important; box-shadow: none !important; transform: none !important; }
 html body #root#root .fixed.inset-0 .inline-flex.rounded-full:not(button) { padding: 0 !important; margin-bottom: 4px; border: 0 !important; background: none !important; }
 html body #root#root .fixed.inset-0, html body #root#root .fixed.inset-0 > * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html body #root#root .plezzy-account-page h1 + span { padding: 0 !important; border: 0 !important; background: none !important; }
 html body #plezzy-jelly-landing :is(.plezzy-age-title, .plezzy-reveal-soon) { font-family: var(--display) !important; font-weight: 400 !important; }
 html body #root#root .fixed.inset-0 .flex:has(> div > h3) { flex-wrap: wrap; gap: 4px 16px; padding-right: 44px; }
 html body #root#root header:is(.header-pdp, .nav-scrolled) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+/* ── Corners ───────────────────────────────────────────────── */
+html body #root#root #hero #hero-explore-btn { border-radius: var(--r); }
+.pz-tag { border-radius: var(--r-s); }
+.pz-card-link .pz-tag { margin: -38px 0 0 12px; }
+.pz-step { border-radius: var(--r); overflow: hidden; }
+.pz-arrows { gap: 8px; }
+.pz-arrows button, .pz-arrows button + button { border: 1px solid var(--ink); border-radius: var(--r); }
+.pz-arrows button:disabled { border-color: var(--rule); }
+:is(.pz-strip img, .pz-gallery-strip :is(img, video), .pz-player-video) { border-radius: var(--r-l); }
+.pz-player-video { overflow: hidden; }
+:is(.pz-tracks img, .pz-line-photo, .pz-buybar img, .pz-thumbs img) { border-radius: var(--r-s); }
+.pz-line-photo { overflow: hidden; }
+.pz-freeship > div, .pz-freeship i { border-radius: 9px; }
+.pz-freeship > div { height: 5px; }
+:is(.pz-bag, .pz-drawer) mark { border-radius: 5px; }
+/* a field and its button read as one shape */
+html body #root#root :is(.pz-field-row, .pz-promo) input { border-radius: var(--r) 0 0 var(--r) !important; }
+:is(.pz-field-row, .pz-promo) .pz-btn { border-radius: 0 var(--r) var(--r) 0; }
+html body #root#root #newsletter form > div { border: 1px solid #fff; border-radius: calc(var(--r) + 5px); padding: 0 5px 0 16px; }
+html body #root#root #newsletter form button { margin: 5px 0; border-radius: var(--r) !important; }
+.pz-drawer { border-radius: var(--r-l) 0 0 var(--r-l); overflow: hidden; }
+html body #root#root .fixed.inset-0 > .relative { border-radius: var(--r-l) !important; }
+@media (max-width: 480px) { .pz-drawer { border-radius: 0; } }
